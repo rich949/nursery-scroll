@@ -4,7 +4,7 @@ A language app in 15 languages for getting by in real conversations. Original na
 
 It assumes you know nothing. A slider on the first screen lets you say otherwise, and moves your starting point.
 
-Greek has 36 places. The other languages have six. Each place is five levels, ticked off in order:
+Greek has 37 places. The other languages have six. Each place is five levels, ticked off in order:
 
 1. Words: two or three at a time, meaning first, then picking the right one, then saying it.
 2. Short answers: the least you can say back, taught with the question that prompts it.
@@ -18,9 +18,10 @@ Right answers earn points, more for saying it out loud. There's a daily goal, a 
 
 A coach reads what you missed, how long you took and where you asked for help, then adjusts. Sound and talking switch off separately: with talking off you pick or build your answers, with sound off everything is written out.
 
+- `GREEK-PATH.md`: the plan for taking Greek from here to fluent.
 - `langs.js`: the six places and every phrase. Add a language by copying a block: 48 scene lines, then 7 for when you're stuck.
 - `words.js`: what each word in those lines means, which words each place teaches, the short answers outside Greek, and the small pictures.
-- `greek.js`: the 30 extra Greek places, the Greek short answers, and how the places are grouped.
+- `greek.js`: the 31 extra Greek places, the Greek short answers, and how the places are grouped.
 - `cast.js`: the characters and backdrops, drawn in SVG.
 - `style.css`: the look and all the animation.
 - `app.js`: lessons, levels, rewards, speech, the coach and saved progress.

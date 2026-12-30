@@ -1,4 +1,4 @@
-// Thirty more places, for Greek only. Each line is written as greek=meaning/greek=meaning | the English.
+// Thirty-one more places, for Greek only. Each line is written as greek=meaning/greek=meaning | the English.
 // A star marks the eight words that place teaches first. Lines alternate: them, you, them, you...
 // Fields: id | who | backdrop | title | You can ... | who they are // goals // twist // what to get across in each of your four lines
 const GREEK = `
@@ -31,6 +31,16 @@ order|Olive|taverna|Order a meal|order a meal|a proud waiter who knows what's go
 Ωραία,=lovely/*θα πάρω=I'll have/αυτό.=that | Lovely, I'll have that.
 Και=and/να πιείτε;=to drink | And to drink?
 Μισό=half/κιλό=a kilo (litre)/*λευκό=white/*κρασί.=wine | Half a litre of white wine.
+
+menu|Olive|taverna|Ask about the menu|find out what's in a dish|a waiter who is proud of the cooking//Ask what a dish is/Say what you can't eat/Choose something//Their first choice has run out today, so suggest another dish.//Ask what this dish is./Ask if it has nuts in it./You don't eat meat. Ask what they recommend./Say they sound perfect and you'll try them.
+Έχετε=do you have/ερωτήσεις=questions/για=about/το=the/μενού;=menu | Do you have any questions about the menu?
+Ναι.=yes/Τι=what/είναι=is/αυτό=this/το=the/*πιάτο;=dish | Yes. What is this dish?
+Είναι=it is/μελιτζάνες=aubergines/με=with/*ντομάτα=tomato/και=and/*τυρί.=cheese | It's aubergines with tomato and cheese.
+Έχει=does it have/μέσα=inside/*ξηρούς καρπούς;=nuts | Does it have nuts in it?
+Όχι,=no/μόνο=only/*σκόρδο=garlic/και=and/μυρωδικά.=herbs | No, just garlic and herbs.
+Δεν τρώω=I don't eat/*κρέας.=meat/Τι=what/*μου προτείνετε;=do you recommend | I don't eat meat. What do you recommend?
+Τα γεμιστά.=stuffed vegetables/Είναι=they are/η=the/σπεσιαλιτέ μας.=our speciality | The stuffed vegetables. They're our speciality.
+Ακούγονται=they sound/τέλεια.=perfect/*Θα τα δοκιμάσω.=I'll try them | They sound perfect. I'll try them.
 
 bar|Fizz|bar|Order at a bar|get a round in|a lively bartender on a warm night//Order some drinks/Say what size/Sort out paying//Only bottles are left, the draught has gone.//Order two beers./One small, one large./Yes, and a water with ice./Now. Then say cheers.
 Γεια!=hi/Τι=what/θα πιείτε;=will you drink | Hi! What are you drinking?
@@ -358,6 +368,7 @@ chemist#Πονάει=hurts/ο=the/λαιμός=throat/μου.=my|My throat hurts
 bakery#Ένα=a/ψωμί,=bread/παρακαλώ.=please|A loaf of bread, please.#Μαύρο,=brown/παρακαλώ.=please|Brown, please.#Κομμένο,=sliced/παρακαλώ.=please|Sliced, please.#Κάτι=something/γλυκό.=sweet|Something sweet.
 taverna#Ένα=a/τραπέζι=table/για=for/δύο.=two|A table for two.#Έξω,=outside/παρακαλώ.=please|Outside, please.#Δεν πειράζει.=no problem|No problem.#Τον κατάλογο,=the menu/παρακαλώ.=please|The menu, please.
 order#Μία=a/σαλάτα,=salad/παρακαλώ.=please|A salad, please.#Έχετε=do you have/ψάρι;=fish|Do you have fish?#Θα πάρω=I'll have/αυτό.=that|I'll have that.#Λευκό=white/κρασί.=wine|White wine.
+menu#Τι είναι=what is/αυτό;=this|What's this?#Έχει=does it have/ξηρούς καρπούς;=nuts|Does it have nuts?#Δεν τρώω=I don't eat/κρέας.=meat|I don't eat meat.#Θα τα δοκιμάσω.=I'll try them|I'll try them.
 bar#Δύο=two/μπίρες.=beers|Two beers.#Μικρές.=small|Small ones.#Ναι,=yes/παρακαλώ.=please|Yes, please.#Τώρα.=now|Now.
 souvlaki#Δύο=two/πίτες.=pittas|Two pittas.#Χωρίς=without/κρεμμύδι.=onion|No onion.#Ναι,=yes/παρακαλώ.=please|Yes, please.#Στο χέρι.=in the hand|To take away.
 bill#Πολύ=very/νόστιμα!=tasty|Very tasty!#Τον λογαριασμό,=the bill/παρακαλώ.=please|The bill, please.#Μαζί.=together|Together.#Δεν πειράζει.=no problem|No problem.
@@ -392,12 +403,14 @@ const brief = BRIEF.trim().split('\n').reduce((o, row) => {
 }, {});
 // How the places are grouped once there are this many. The first in each group is where that group starts.
 const GROUPS = [
-  ['Eating and drinking', 'Olive', 'taverna', ['cafe', 'bakery', 'taverna', 'order', 'bar', 'souvlaki', 'bill', 'table', 'book']],
+  ['Cafés and quick bites', 'Moka', 'cafe', ['cafe', 'bakery', 'souvlaki', 'bar']],
+  ['At a restaurant', 'Olive', 'taverna', ['taverna', 'order', 'menu', 'bill', 'table', 'book']],
   ['Getting around', 'Skip', 'harbour', ['way', 'bus', 'taxi', 'ferry', 'hire', 'petrol']],
-  ['Somewhere to stay', 'Kiki', 'hotel', ['checkin', 'ask', 'aircon']],
   ['Shops', 'Penny', 'shop', ['market', 'kiosk', 'supermarket', 'clothes']],
-  ['People', 'Hettie', 'home', ['meet', 'family', 'work', 'weather', 'plans', 'beach', 'invite', 'guest', 'nameday']],
-  ['When things go wrong', 'Zip', 'road', ['chemist', 'late', 'lost', 'doctor', 'breakdown']],
+  ['People', 'Hettie', 'home', ['meet', 'family', 'work', 'weather']],
+  ['Making plans', 'Sunny', 'beach', ['plans', 'beach', 'invite', 'guest', 'nameday', 'late']],
+  ['Somewhere to stay', 'Kiki', 'hotel', ['checkin', 'ask', 'aircon']],
+  ['When things go wrong', 'Zip', 'road', ['chemist', 'lost', 'doctor', 'breakdown']],
 ];
 
 LANGS.find(l => l.id === 'el').lines.forEach(l => { l.r = sounds(l.t); });

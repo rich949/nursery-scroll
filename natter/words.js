@@ -790,7 +790,7 @@ const CLOCK = '<circle cx="32" cy="32" r="24" fill="#fff"/>' + P('M32 16v16l11 7
 const PICS = [
   [/don't|glad|here you are|can't|won't|isn't/, ''],
   [/half an hour|how long|what time|how often|^at (nine|six)|^when$/, CLOCK], [/evening/, F('M42 8a25 25 0 1 0 14 34A22 22 0 0 1 42 8z', '#ffcf33')], [/morning$/, null],
-  [/cheese pie/, F('M6 48L32 12l26 36z', '#ffcf33') + P('M20 40l6 -8M31 42l6 -8M42 42l4 -6')], [/cheeses/, F('M6 34L46 12q12 6 12 22v18H6z', '#ffcf33') + P('M6 34h52M20 43v.5M36 44v.5M47 41v.5')],
+  [/cheese pie/, F('M6 48L32 12l26 36z', '#ffcf33') + P('M20 40l6 -8M31 42l6 -8M42 42l4 -6')], [/^cheeses?$/, F('M6 34L46 12q12 6 12 22v18H6z', '#ffcf33') + P('M6 34h52M20 43v.5M36 44v.5M47 41v.5')],
   [/^bread/, F('M10 28q-8 -14 10 -16h24q18 2 10 16v26H10z', '#d59a5a') + P('M22 20l6 8M34 20l6 8')], [/^table|^a table/, F('M6 22h52v8H6z', '#d59a5a') + P('M14 30v26M50 30v26')],
   [/^sea$|the sea/, F('M4 24q7 -8 14 0t14 0 14 0 14 0v32H4z', '#7db7f0') + P('M12 40q5 -5 10 0t10 0 10 0')], [/^boat/, F('M6 38h52l-8 16H14z', '#f04e32') + F('M32 8v26H12z', '#fff') + P('M32 8v30')],
   [/^port$/, P('M32 16v40M20 26h24M10 40q4 16 22 16t22 -16') + '<circle cx="32" cy="11" r="6" fill="#ffcf33"/>'],
