@@ -733,7 +733,7 @@ const TEACH = {
   table: [/fish/, /water/, /nut/, /^sorry|I'm sorry/, /drink/, /allerg/, /^this$|^that$/, /right away/],
   chemist: [/throat/, /hurt|^pain/, /cough/, /fever/, /yesterday/, /^(a |the )?day$/, /^three/, /slow/],
 };
-const bareWord = s => s.replace(/^[\p{P}\p{S}]+|[\p{P}\p{S}]+$/gu, '');
+const bareWord = s => s.includes('{n}') ? s.replace(/[.,!?;:]+$/, '') : s.replace(/^[\p{P}\p{S}]+|[\p{P}\p{S}]+$/gu, '');
 function chunksOf(l, i) {
   const row = GLOSS[l.id].split('\n')[i], line = l.lines[i];
   if (/^(ja|zh)$/.test(l.id)) return row.split('/').map(x => { const [t, r, en] = x.split('='); return { t, r, en }; });
@@ -755,10 +755,58 @@ function teachWords(l, id, lines, rest) {
   return out;
 }
 
+// Short answers, cut from the full lines so every word is one the line already explains. Numbers are pieces of that line, one entry for each of the learner's 24 lines.
+const CUT_EN = ['A coffee, please.', 'Here, please.', 'No, thank you.', 'By card?', 'I\'m {n}.', 'I\'m from London.', 'Yes, I love it.', 'No, a few weeks.', 'To the station?', 'Is it far?', 'Which bus?', 'Great, thank you.', 'How much?', 'Half a kilo.', 'Mmm, delicious.', 'No, thank you.', '', 'The fish.', 'There\'s no rush.', 'Water, please.', 'My throat hurts.', 'Since yesterday.', 'I don\'t think so.', 'Sorry, more slowly?'];
+const CUTS = {
+  es: '0 1, 4|2, 3|0, 1|2 3|0 1|0 1 2|0, 1|0, 2 3|4 5|4 5|0 1|0, 1|0|0 1|0, 1 2|0, 4|-|0 1|1 2|2, 3|0 1 2 3|0 1|0 1|0, 3 4',
+  fr: '0 1, 4|0, 1|0, 1|3 4|1 2|0 1 2 3|0, 1|0, 2 3|5 6|3 4|2 3|0, 1|2|0 1|0, 1|0, 1|-|0 1|1|1 2, 3|0 1 2 3|0 1|0 1|0, 4 5',
+  it: '0 1, 4|0, 1|0, 1|2 3 4|0 1|0 1 2|0, 1 2|0, 2 3 4|4 5|3 4|0 1|0, 1|0|0 1|0, 1 2|0, 3|-|0 1|1 2|1 2, 3|0 1 2 3|0 1|0|0, 3 4',
+  de: '0 1, 4|0 1, 2|0, 1|2 3|0 1 2|0 1 2 3|0, 1|0, 3 4|5 6|3 4 5|0 1|0, 1|0 1 2|0 1 2|0, 1|0, 1|-|0 1|1 2|1 2, 3|0 1 2|0 1|0 1 2|0, 5',
+  pt: '0 1, 4|3, 4|0, 1|2 3|0 1|0 1 2|0, 1|0, 3 4|4 5|4 5|0 1|0, 1|0|0 1|0, 1 2|0, 3|-|0 1|1 2|2, 3|0 1 2|0 1|0 1|0, 3 4',
+  nl: '0 1, 4|0 1, 2|0, 1|2 3|0 1 2|0 1 2 3|0, 1|0, 2 3|6 7|3 4 5|0 1|0, 1|-|0 1 2|0, 1|0, 4|-|0 1|1 2|2, 3|0 1 2|0 1|0 1|0, 7',
+  sv: '0 1, 4|1, 2|0, 1|3 4|0 1|0 1 2 3|0, 1 2 3|0, 2 3|6|2 3 4|0 1|0, 1|-|0 1 2|0, 1 2|0, 1|-|0|1 2 3|2, 3|0 1 2 3 4|0 1|0 1|0, 7',
+  pl: '0 3|0 1|0, 1|2|0 1|0 1 2|0, 1|0, 2 3|4 5|3 4|0 1|0, 1|0|0 1|0, 1|0, 1|-|0|1 2|2 3 1|0 1 2|0 1|0 1|0, 3 4',
+  tr: '1 2, 3|0|0, 1|0|0 1|0|0, 1 2|0, 2 3|2|3|0 1|0, 3|1|0 1|0, 1 2|0, 2|-|0|1|2, 3|0 1|0 1|0|0, 1 2',
+  ja: '1 2|0 1|0, 2|0|0 1|0 1|0, 1|0, 2|2|2|0 1|1|1|0 1|0, 1|0, 2|-|0|1 2|1 2|0 1|0 1|0 1|0, 2',
+  zh: '1 3, 4|0 1|0, 1|1 2|0 1|0 1|0, 1|0, 2 3|3|3 4|1 2|0, 1|1|1 2|0, 1|0, 2|-|2|1 2|1 2, 4|0 1 2|0 1 2|0 1|0, 2',
+  ko: '0 3|0|0, 1|-|0 1 2|0 1|0, 1 2|-|2 3 4|2|0 1 2|0, 2|1|0 1 2|0, 1|0, 2|-|0|1|1 3|0 1|0|0 1|0, 1 3',
+  ar: '0, 2|0, 1|0, 1|2|0 1|0 1 2|0, 1|0, 1 2 3|3|2 3|1 2|0, 1|1|0 1|0, 1|0, 3|-|0|1 2|2, 3|0 1|0 1|0|0, 4',
+  hi: '2 3 4|0, 1|0, 1|1 2|0 1 2 3|0 1 2 3|0, 1 2|1 2 3|1|4|0 1|0, 3|1|0 1|0, 1 2|0, 2|-|0|1 2 3|2 3|0 1 2 3 4|0 1|0 1 2|0, 2',
+};
+const CUT_ALSO = { ja11: 'Thank you.', hi7: 'A few weeks.', nl8: 'The station?', ko0: 'A milky coffee, please.', ko8: 'How do I get to the station?', ko13: '500 grams, please.', ko23: 'Sorry, say it slowly, please.', pl19: 'Some water, please.', it19: 'Some water, please.', pl6: 'Yes, very much.', de6: 'Yes, totally.', nl6: 'Yes, it\'s great.' };
+function shortsOf(l, i, rows) {
+  const tight = /^(ja|zh)$/.test(l.id), q = { ar: '؟', ja: '？', zh: '？', fr: ' ?', el: ';' }[l.id] || '?', dot = { ja: '。', zh: '。', hi: '।' }[l.id] || '.', com = { ar: '، ', ja: '、', zh: '，' }[l.id] || ', ', up = s => s && s[0].toLocaleUpperCase(l.code) + s.slice(1);
+  return CUTS[l.id].split('|').slice(i * 4, i * 4 + 4).map((cut, j) => {
+    if (cut === '-') return null; const n = i * 4 + j, en = CUT_ALSO[l.id + n] || CUT_EN[n], ask = en.endsWith('?'), c = [], out = { t: '', r: '' };
+    cut.split(' ').forEach((x, k, a) => { const p = rows[j * 2 + 1].c[parseInt(x)], last = k === a.length - 1, cm = x.endsWith(','); c.push(p); out.t += p.t.trim() + (last ? '' : cm ? com : tight ? '' : ' '); out.r += (p.r || '').trim() + (last ? '' : cm ? ', ' : ' '); });
+    let t = up(out.t).replace(/\bun po d/i, m => m[0] + 'n po\' d') + (ask ? q : dot); if (ask && l.id === 'es') t = t.includes(', ') ? t.replace(/, (.)/, ', ¿$1') : '¿' + t; return { j, t, r: c.some(p => p.r) ? up(out.r) : '', en, c };
+  }).filter(Boolean);
+}
+
 // Small pictures, matched on the meaning. Words with no honest picture just show their meaning.
 const K = '#2b1a10', P = d => `<path d="${d}"/>`, F = (d, f) => `<path d="${d}" fill="${f}"/>`, NUM = n => `<rect x="8" y="12" width="48" height="40" rx="4" fill="#ffcf33"/><text x="32" y="42" text-anchor="middle" font-family="Gabarito,sans-serif" font-weight="900" font-size="28" fill="${K}" stroke="none">${n}</text>`;
 const CUP = F('M12 24h34v18q0 12 -12 12H24q-12 0 -12 -12z', '#fff') + P('M46 28q12 0 12 9t-12 9');
+const CLOCK = '<circle cx="32" cy="32" r="24" fill="#fff"/>' + P('M32 16v16l11 7'), HEAD = hair => F('M14 60q0 -18 18 -18t18 18z', '#23b5a6') + '<circle cx="32" cy="27" r="15" fill="#ffd0ae"/>' + hair + P('M27 28v.5M37 28v.5M28 34q4 3 8 0');
 const PICS = [
+  [/don't|glad|here you are|can't|won't|isn't/, ''],
+  [/half an hour|how long|what time|how often|^at (nine|six)|^when$/, CLOCK], [/evening/, F('M42 8a25 25 0 1 0 14 34A22 22 0 0 1 42 8z', '#ffcf33')], [/morning$/, null],
+  [/cheese pie/, F('M6 48L32 12l26 36z', '#ffcf33') + P('M20 40l6 -8M31 42l6 -8M42 42l4 -6')], [/cheeses/, F('M6 34L46 12q12 6 12 22v18H6z', '#ffcf33') + P('M6 34h52M20 43v.5M36 44v.5M47 41v.5')],
+  [/^bread/, F('M10 28q-8 -14 10 -16h24q18 2 10 16v26H10z', '#d59a5a') + P('M22 20l6 8M34 20l6 8')], [/^table|^a table/, F('M6 22h52v8H6z', '#d59a5a') + P('M14 30v26M50 30v26')],
+  [/^sea$|the sea/, F('M4 24q7 -8 14 0t14 0 14 0 14 0v32H4z', '#7db7f0') + P('M12 40q5 -5 10 0t10 0 10 0')], [/^boat/, F('M6 38h52l-8 16H14z', '#f04e32') + F('M32 8v26H12z', '#fff') + P('M32 8v30')],
+  [/^port$/, P('M32 16v40M20 26h24M10 40q4 16 22 16t22 -16') + '<circle cx="32" cy="11" r="6" fill="#ffcf33"/>'],
+  [/^(your )?wallet|^change$|small change/, '<circle cx="24" cy="36" r="16" fill="#ffcf33"/><circle cx="42" cy="26" r="14" fill="#ffd9b8"/>' + P('M42 20v12')], [/^bill$/, F('M14 6h36v50l-6 -5 -6 5 -6 -5 -6 5 -6 -5 -6 5z', '#fff') + P('M22 18h20M22 28h20M32 38h10')],
+  [/^menu/, F('M12 8h40v48H12z', '#fff') + P('M20 20h24M20 30h24M20 40h14')], [/tickets?$/, F('M6 18h52v9a5 5 0 0 0 0 10v9H6v-9a5 5 0 0 0 0 -10z', '#ffcf33') + P('M40 18v28')],
+  [/^wine/, F('M18 8h28q2 24 -14 26 -16 -2 -14 -26z', '#fff') + F('M18 20h28q-2 13 -14 14 -12 -1 -14 -14z', '#b92f56') + P('M32 34v20M20 56h24')], [/^beers?/, F('M12 20h30v36H12z', '#ffcf33') + F('M10 14q6 -8 16 -4 12 -6 18 6v8H10z', '#fff') + P('M42 28h10v18H42')],
+  [/^glasses/, F('M10 14h18l-3 40H13z', '#fff') + F('M36 14h18l-3 40H39z', '#fff')], [/^ice/, F('M12 20l20 -10 20 10v24L32 54 12 44z', '#cfe6fb') + P('M12 20l20 10 20 -10M32 30v24')], [/^bottle/, F('M26 6h12v12q8 4 8 14v26H18V32q0 -10 8 -14z', '#7db7f0') + F('M18 36h28v12H18z', '#fff')],
+  [/^salad/, F('M6 32h52q-2 24 -26 24T6 32z', '#fff') + '<circle cx="22" cy="24" r="9" fill="#f04e32"/><circle cx="42" cy="23" r="10" fill="#2fa866"/>' + P('M6 32h52')], [/^eggs/, F('M32 8q18 20 18 32a18 18 0 0 1 -36 0q0 -12 18 -32z', '#fff4de')],
+  [/^chicken|^meat/, F('M24 12q22 -8 30 12 2 18 -20 18l-8 8q-6 -4 -8 -10 -8 -20 6 -28z', '#d59a5a') + P('M22 46L10 56M10 50v6h6')], [/^onion/, F('M32 14q22 8 20 26 -4 16 -20 16T12 40q-2 -18 20 -26z', '#e3a6c9') + P('M32 14V4M32 16q-10 20 0 38M32 16q10 20 0 38')], [/^dessert/, F('M10 34h44l-6 22H16z', '#f2799f') + F('M10 34q4 -20 22 -20t22 20z', '#fff') + '<circle cx="32" cy="11" r="5" fill="#f04e32"/>'],
+  [/^car$|^a car/, F('M6 34l8 -14h28l12 14v16H6z', '#ffcf33') + F('M17 24h10v10H12zM31 24h9l7 10H31z', '#fff') + `<circle cx="18" cy="50" r="7" fill="${K}"/><circle cx="44" cy="50" r="7" fill="${K}"/>`], [/^petrol|^unleaded|fill it/, F('M12 10h26v46H12z', '#f04e32') + F('M17 16h16v12H17z', '#fff') + P('M38 26h8v20q6 4 8 -2V22l-8 -8')], [/^tyres/, `<circle cx="32" cy="32" r="24" fill="${K}"/><circle cx="32" cy="32" r="11" fill="#fff"/>`],
+  [/^key$/, '<circle cx="20" cy="24" r="13" fill="#ffcf33"/><circle cx="20" cy="24" r="4" fill="#fff"/>' + P('M30 33l24 23M46 48l6 -6')], [/^room$/, F('M6 30h52v18H6z', '#23b5a6') + F('M10 22h16v10H10z', '#fff') + P('M6 14v42M58 30v26')], [/^nights/, F('M42 8a25 25 0 1 0 14 34A22 22 0 0 1 42 8z', '#ffcf33')], [/^lift$/, F('M12 6h40v52H12z', '#9aa2b4') + P('M32 6v52M22 28l-4 5h8zM42 34l-4 -5h8z')],
+  [/^door/, F('M16 6h32v52H16z', '#d59a5a') + P('M40 32v2')], [/^pillow/, F('M8 18q24 6 48 0 -4 14 0 28 -24 -6 -48 0 4 -14 0 -28z', '#fff')], [/^towels/, F('M12 14h40v14H12z', '#7db7f0') + F('M12 28h40v14H12z', '#fff') + F('M12 42h40v14H12z', '#ff8a5c')], [/^password/, F('M12 28h40v28H12z', '#ffcf33') + P('M20 28V18q0 -10 12 -10t12 10v10M32 38v8')], [/^pool/, F('M4 34q7 -8 14 0t14 0 14 0 14 0v22H4z', '#7db7f0') + P('M22 32V12q0 -5 6 -5M42 32V12q0 -5 6 -5M22 20h20')],
+  [/^sun$|^warm$|^heat$/, '<circle cx="32" cy="32" r="13" fill="#ffcf33"/>' + P('M32 6v7M32 51v7M6 32h7M51 32h7M14 14l5 5M45 45l5 5M50 14l-5 5M19 45l-5 5')], [/raining/, F('M16 34q-10 -2 -8 -11 3 -8 11 -6 4 -11 16 -9 9 1 10 11 11 0 11 8 -1 7 -9 7z', '#fff') + P('M20 42l-4 10M33 42l-4 10M46 42l-4 10')], [/^hat/, F('M4 44q28 14 56 0 -6 -6 -14 -7 0 -21 -14 -21T18 37q-8 1 -14 7z', '#ffcf33')], [/^umbrella/, F('M6 32a26 24 0 0 1 52 0z', '#f04e32') + P('M32 8v44q0 6 -7 5')], [/^sunbeds/, F('M6 38l12 -18 6 4 -8 14h42v8H6z', '#ff8a5c') + P('M14 46v10M50 46v10')], [/^beach/, F('M4 44q28 -14 56 0v14H4z', '#ffd98a') + F('M14 30a18 16 0 0 1 36 0z', '#f04e32') + P('M32 14v32')],
+  [/^house/, F('M8 32L32 10l24 22v26H8z', '#ff8a5c') + F('M26 38h12v20H26z', '#fff')], [/^mobile|^phone/, F('M18 4h28v56H18z', '#2f56e0') + F('M22 12h20v36H22z', '#fff') + P('M32 54v.5')], [/^train/, F('M14 12q0 -6 18 -6t18 6v32q0 6 -6 6H20q-6 0 -6 -6z', '#23b5a6') + F('M20 16h24v14H20z', '#fff') + P('M22 40v.5M42 40v.5M20 50l-6 8M44 50l6 8')], [/^road/, F('M22 6h20l14 52H8z', '#9aa2b4') + P('M32 12v8M32 28v8M32 44v8')],
+  [/^shirt/, F('M20 8l12 8 12 -8 16 12 -7 11 -7 -4v29H18V27l-7 4 -7 -11z', '#2f56e0')], [/^present/, F('M8 26h48v32H8z', '#f04e32') + F('M27 26h10v32H27z', '#ffcf33') + P('M32 26q-16 -4 -10 -14 8 -4 10 14 2 -18 10 -14 6 10 -10 14')], [/^medicines/, F('M12 40L40 12q8 -4 12 2t-2 12L24 52q-8 4 -12 -2t0 -10z', '#fff') + F('M26 26l14 -14q8 -4 12 2t-2 12L38 38z', '#f04e32')], [/^school/, F('M6 30h52v28H6z', '#ffcf33') + F('M18 30l14 -18 14 18z', '#f04e32') + F('M27 42h10v16H27z', '#fff') + P('M32 12V4h8')],
+  [/^brother|^boy/, HEAD(F('M16 24q0 -16 16 -16t16 16q-16 -8 -32 0z', '#7a4a2a'))], [/^sister|^girl/, HEAD(F('M15 40q-6 -32 17 -32t17 32q-6 -4 -5 -16 -12 0 -20 -6 -2 14 -9 22z', '#7a4a2a'))], [/^square/, null], [/^battery/, F('M8 18h44v28H8z', '#2fa866') + F('M52 26h6v12h-6z', K) + P('M30 24v16M22 32h16')], [/^photo/, F('M6 18h14l5 -8h14l5 8h14v36H6z', '#9aa2b4') + '<circle cx="32" cy="35" r="11" fill="#fff"/>'],
   [/coffee/, CUP + F('M12 24h34v6H12z', '#7a4a2a') + P('M24 17q-5 -6 0 -11M34 17q-5 -6 0 -11')],
   [/milk/, F('M20 20l5 -12h14l5 12v36H20z', '#fff') + F('M20 34h24v14H20z', '#7db7f0') + P('M20 20h24')],
   [/water/, F('M16 10h32l-4 46H20z', '#fff') + F('M18 26h28l-3 28H21z', '#7db7f0')],
@@ -771,7 +819,7 @@ const PICS = [
   [/city/, F('M6 56V28h14V14h18v20h20v22z', '#7db7f0') + P('M12 36h2M12 44h2M26 22h4M26 30h4M26 38h4M46 42h4M46 49h4')],
   [/week|yesterday|\bday\b/, F('M9 14h46v42H9z', '#fff') + F('M9 14h46v11H9z', '#f04e32') + P('M20 8v10M44 8v10M18 34h5M30 34h5M42 34h5M18 45h5M30 45h5')],
   [/station/, F('M14 12q0 -6 18 -6t18 6v32q0 6 -6 6H20q-6 0 -6 -6z', '#23b5a6') + F('M20 16h24v14H20z', '#fff') + P('M22 40v.5M42 40v.5M20 50l-6 8M44 50l6 8')],
-  [/bus/, F('M6 14h48q4 0 4 5v29H6z', '#f04e32') + F('M12 20h12v12H12zM28 20h12v12H28zM44 20h14v12H44z', '#fff') + `<circle cx="19" cy="49" r="6" fill="${K}"/><circle cx="46" cy="49" r="6" fill="${K}"/>`],
+  [/\bbus\b/, F('M6 14h48q4 0 4 5v29H6z', '#f04e32') + F('M12 20h12v12H12zM28 20h12v12H28zM44 20h14v12H44z', '#fff') + `<circle cx="19" cy="49" r="6" fill="${K}"/><circle cx="46" cy="49" r="6" fill="${K}"/>`],
   [/left/, F('M6 32L28 12v12h28v16H28v12z', '#ffcf33')], [/straight/, F('M32 6l20 22H40v30H24V28H12z', '#ffcf33')],
   [/^ten\b/, NUM(10)], [/twelve/, NUM(12)], [/^three/, NUM(3)], [/minutes/, '<circle cx="32" cy="34" r="22" fill="#fff"/>' + P('M32 20v14l9 6M26 7h12')],
   [/tomato/, '<circle cx="32" cy="36" r="21" fill="#f04e32"/>' + F('M32 22c-6 -8 -12 -6 -16 -3 6 1 8 5 16 6 8 -1 10 -5 16 -6 -4 -3 -10 -5 -16 3z', '#2fa866') + P('M32 20V9')],
@@ -782,4 +830,4 @@ const PICS = [
   [/throat/, F('M20 6h24v20l12 14v18H8V40l12 -14z', '#ffd0ae') + F('M27 30h10v18H27z', '#f04e32')], [/fever/, F('M26 8h12v28a13 13 0 1 1 -12 0z', '#fff') + '<circle cx="32" cy="47" r="8" fill="#f04e32"/>' + P('M32 20v24')],
   [/slow/, F('M4 52h42q12 0 12 -14v-6h-8v10H40z', '#ffd9b8') + '<circle cx="26" cy="36" r="17" fill="#ff8a5c"/>' + P('M26 36q5 -5 -1 -8t-9 5 5 13 16 -3M52 32l-3 -8M57 32l3 -8')],
 ];
-const pic = en => { const p = PICS.find(([re]) => re.test(en)); return p ? `<svg class="pic" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${p[1]}</svg>` : ''; };
+const pic = en => { const p = PICS.find(([re]) => re.test(en)); return p?.[1] ? `<svg class="pic" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${p[1]}</svg>` : ''; };

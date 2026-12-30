@@ -4,15 +4,26 @@ A language app in 15 languages for getting by in real conversations. Original na
 
 It assumes you know nothing. A slider on the first screen lets you say otherwise, and moves your starting point.
 
-Each place (a café, a party, a street corner and so on) is seven short lessons: two of single words, two that join those words into your own lines, one on what the other person will ask, one that runs the whole conversation, then an open chat with no script. A new word is always picture and meaning first, then picking the right one, then saying it. Lines show what every word means underneath. Whatever you get wrong comes back at the end of the lesson, and again the next day.
+Greek has 36 places. The other languages have six. Each place is five levels, ticked off in order:
+
+1. Words: two or three at a time, meaning first, then picking the right one, then saying it.
+2. Short answers: the least you can say back, taught with the question that prompts it.
+3. Full lines: the short answer grown into the whole thing, one line a lesson.
+4. Their side: what the other person asks.
+5. Real conversation: the whole thing, then an open chat with no script.
+
+A new word is always met on its own before it turns up in a line. Whatever you get wrong comes back at the end of the lesson, again the next day, and before you start a new level. If you know a level already, you can tick it off by hand.
+
+Right answers earn points, more for saying it out loud. There's a daily goal, a streak that forgives one missed day in seven, ranks, and a suitcase sticker for each finished place. Sounds and phone buzzing each have a switch in Settings.
 
 A coach reads what you missed, how long you took and where you asked for help, then adjusts. Sound and talking switch off separately: with talking off you pick or build your answers, with sound off everything is written out.
 
 - `langs.js`: the six places and every phrase. Add a language by copying a block: 48 scene lines, then 7 for when you're stuck.
-- `words.js`: what each word in those lines means, which words each place teaches, and the small pictures.
+- `words.js`: what each word in those lines means, which words each place teaches, the short answers outside Greek, and the small pictures.
+- `greek.js`: the 30 extra Greek places, the Greek short answers, and how the places are grouped.
 - `cast.js`: the characters and backdrops, drawn in SVG.
 - `style.css`: the look and all the animation.
-- `app.js`: lessons, speech, the coach and saved progress.
+- `app.js`: lessons, levels, rewards, speech, the coach and saved progress.
 
 It runs as a claude.ai artifact, which is where the open chat, the coach and Claude's voice come from. Opened anywhere else, the lessons still work but those don't.
 
