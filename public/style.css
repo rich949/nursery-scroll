@@ -1,6 +1,6 @@
 @font-face{font-family:Karla;src:url(fonts/karla-400.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Karla;src:url(fonts/karla-700.woff2) format('woff2');font-weight:700;font-display:swap}
-:root{color-scheme:light;--green:#33553c;--leaf:#4fb979;--tint:#e9f5ee;--ink:#1f2420;--grey:#5f6861;--line:#d8ddd9}
+:root{color-scheme:light;--green:#33553c;--leaf:#4fb979;--ink:#1f2420;--grey:#5f6861;--line:#d8ddd9}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:#fff;color:var(--ink);font:17px/1.4 Karla,Tahoma,sans-serif;overflow:hidden;display:grid;height:100dvh;
@@ -14,10 +14,9 @@ svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 
 /* Name, search and topics */
 header{background:#fff;overflow-y:auto}
-.logo{display:flex;gap:10px;align-items:center;color:var(--green);text-decoration:none}
-.logo img{width:38px;height:38px;display:block}
-h1{font-size:22px;line-height:1.1}
-.logo small{display:block;color:var(--grey);font-size:14px;line-height:1.3}
+.logo{display:grid;gap:14px;justify-items:start;color:var(--green);text-decoration:none}
+.logo img,.brand{width:124px;height:80px;display:block}
+h1{font-size:26px;line-height:1.1}
 .search input{width:100%;height:46px;border:1px solid #8d9890;border-radius:3px;background:#fff;padding:0 12px}
 .search input::placeholder{color:var(--grey)}
 #topics{display:grid}
@@ -50,13 +49,14 @@ h1{font-size:22px;line-height:1.1}
 .words a{color:inherit}
 
 /* True or myth */
-.card{background:var(--tint)}
+.card{background:#fff}
+.brand{margin-bottom:22px}
 .quiz{align-self:center;justify-self:center;width:min(460px,100%);padding:24px}
 .quiz .ask{color:var(--green);margin-bottom:10px}
 .quiz h2{font-size:clamp(27px,8cqw,36px);line-height:1.15;color:var(--green);text-wrap:balance}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:32px}
-.pick button{height:54px;border:1px solid var(--green);border-radius:3px;background:#fff;color:var(--green);font-weight:700}
-.said{margin-top:24px;border-top:1px solid #a9c4b2;padding-top:18px;display:grid;gap:8px}
+.pick button{height:54px;border-radius:3px;background:var(--green);color:#fff;font-weight:700}
+.said{margin-top:24px;border-top:2px solid var(--leaf);padding-top:18px;display:grid;gap:8px}
 .said b{font-size:20px}
 .said small{font-size:15px;color:var(--grey)}
 
@@ -85,7 +85,7 @@ form div{display:flex;gap:10px;justify-content:flex-end}
     padding:calc(16px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
   .menu #feed,.menu #screen{visibility:hidden}
   .search,#topics,#add,#score{grid-column:1/-1}
-  #close{height:44px;padding-left:16px;font-weight:700;color:var(--green)}
+  #close{align-self:start;height:44px;padding-left:16px;font-weight:700;color:var(--green)}
   .step{display:none}
   .slide{grid-template:minmax(0,1fr) 56px/minmax(0,1fr)}
   .words{display:none}
@@ -101,7 +101,7 @@ form div{display:flex;gap:10px;justify-content:flex-end}
   .slide{grid-template:minmax(0,1fr)/minmax(0,1fr) 60px}
   .rail{grid-row:1;grid-column:2;flex-direction:column}
   .rail button{flex:1}.rail button span{display:none}
-  .quiz h2{font-size:25px}.pick,.said{margin-top:14px}.quiz{padding:10px 24px}
+  .brand{display:none}.quiz h2{font-size:25px}.pick,.said{margin-top:14px}.quiz{padding:10px 24px}
 }
 
 /* Bigger screens: topics down the left, video at full height */
@@ -110,7 +110,7 @@ form div{display:flex;gap:10px;justify-content:flex-end}
   header{display:grid;align-content:start;gap:14px;padding:20px;border-right:1px solid var(--line)}
   #topics button{min-height:36px}
   #topics button:hover{color:var(--green)}
-  #close,.rail [data-tool=menu],.card .rail,.empty .rail{display:none}
+  #close,.brand,.rail [data-tool=menu],.card .rail,.empty .rail{display:none}
   .slide:not(.card){grid-template:minmax(0,1fr) auto/auto 64px;justify-content:center;column-gap:14px}
   .stage{height:calc(100cqh - 96px);aspect-ratio:9/16}
   .rail{align-self:end;display:grid;gap:6px;margin-bottom:14px}

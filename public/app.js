@@ -119,7 +119,7 @@ function quizSlide(q) {
   };
   box.append(el('p', { className: 'ask', textContent: 'True or myth?' }), el('h2', { textContent: q.say }),
     el('div', { className: 'pick' }, el('button', { textContent: 'True', onclick: () => answer(true) }), el('button', { textContent: 'Myth', onclick: () => answer(false) })));
-  s.append(box, rail()); return s;
+  box.prepend(el('img', { className: 'brand', src: 'logo.png', alt: 'Greenwood Nursery School', width: 124, height: 80 })); s.append(box, rail()); return s;
 }
 const tally = () => { const a = Object.values(me.quiz); $('#score').textContent = a.length ? `Myth cards: ${a.filter(Boolean).length} right out of ${a.length}` : ''; };
 
