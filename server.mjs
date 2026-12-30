@@ -70,7 +70,7 @@ createServer(async (req, res) => {
       'cache-control': 'no-cache', 'referrer-policy': 'strict-origin-when-cross-origin', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex' });
     res.end(body);
   } catch { res.writeHead(404, { 'content-type': 'text/plain' }); res.end('Not found'); }
-}).listen(PORT, () => console.log(`Greenwood Clips is at http://localhost:${PORT}`));
+}).listen(PORT, () => console.log(`Nursery Scroll is at http://localhost:${PORT}`));
 
 async function daily() {
   const age = await stat(join(root, 'feed.json')).then(s => Date.now() - s.mtimeMs, () => Infinity);

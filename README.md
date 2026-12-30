@@ -1,4 +1,4 @@
-# Greenwood Clips
+# Nursery Scroll
 
 An endless feed of short videos about how young children think, play, eat and learn, for the Greenwood team. It comes with a feed already loaded.
 
