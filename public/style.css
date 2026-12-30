@@ -45,6 +45,7 @@ h1 span{display:block}
 #topics .plain[aria-pressed=true]{background:var(--leaf);color:var(--deep);box-shadow:none}
 #add,.empty>button,form button{height:52px;padding:0 22px;border-radius:0 18px 0 18px;font-weight:700;color:var(--green)}
 #add{background:#fff}
+#fresh{font-size:15px;position:relative}
 .empty>button,#f-ok{background:var(--green);color:#fff}
 
 /* The feed. One YouTube player is laid over whichever clip is showing. */
@@ -83,9 +84,12 @@ h1 span{display:block}
 .art .leaf:nth-child(2){right:auto;left:-42cqw;top:34cqh;rotate:-52deg}
 .art .leaf:nth-child(3){width:46cqw;height:46cqw;right:-6cqw;top:46cqh;rotate:-24deg}
 .quiz h2{font-size:clamp(36px,12.4cqw,64px);line-height:.96;letter-spacing:-.045em;text-wrap:balance;margin-top:8px}
+.try h2{font-size:clamp(32px,10cqw,64px)}.ask .why{font-size:clamp(19px,5.2cqw,24px);line-height:1.3;margin-top:16px;max-width:30em}
+.try .pick button{font-size:27px}.try .pick button:active{font-size:29px}
 .done h2{font-size:clamp(28px,8.4cqw,56px)!important;line-height:1}
-.leaves{display:flex;gap:1px;margin-bottom:14px}
-.leaf{width:21px;height:21px;stroke-width:1.500}
+.leaves{display:grid;grid-template-columns:repeat(17,1fr);max-width:374px;margin-bottom:14px}
+.leaves .leaf{width:100%;height:auto}
+.leaf{stroke-width:1.500}
 .leaf.got path:first-child{fill:var(--green)}.leaf.got path:last-child{stroke:#fff}
 .leaf.todo{opacity:.35}
 .pick{display:grid;grid-template-columns:1fr 1fr;height:clamp(84px,20cqh,150px);flex:none}
@@ -124,7 +128,7 @@ form div{display:flex;gap:10px;justify-content:flex-end}
   header{display:none}
   .menu header{position:fixed;inset:0;z-index:5;display:block;animation:rise .22s ease-out;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
   .top{padding-top:calc(14px + env(safe-area-inset-top))}
-  h1,.search,#topics,#add{margin:26px 16px 0}
+  h1,.search,#topics,#add,#fresh{margin:26px 16px 0}
   .bough{top:calc(100px + env(safe-area-inset-top))}
   .search{display:block}#topics{margin-top:10px}
   #add{width:calc(100% - 32px)}
@@ -140,19 +144,20 @@ form div{display:flex;gap:10px;justify-content:flex-end}
   .empty .rail{position:absolute;inset:auto 0 0;height:58px}
   #toast{left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom))}
 }
-@media(max-height:600px) and (max-width:819px){.brand{padding:10px 20px;width:93px;height:60px}.quiz h2{font-size:34px}.ask{padding-block:8px}.said{padding-block:14px}}
+@media(max-height:600px) and (max-width:819px){.done .leaves{display:none}.brand{padding:10px 20px;width:93px;height:60px}.quiz h2{font-size:34px}.ask{padding-block:8px}.said{padding-block:14px}}
 @media(max-height:480px) and (orientation:landscape){
   .slide{grid-template:minmax(0,1fr)/minmax(0,1fr) 60px}
   .rail{grid-row:1;grid-column:2;flex-direction:column}
   .rail button{flex:1}.rail button span{display:none}.rail .open{flex:none}
   .brand,.leaves{display:none}.pick{height:80px}
+  .quiz .ask{padding-block:8px}.quiz .why{font-size:17px;margin-top:8px}.said{padding-block:12px}
 }
 
 /* Bigger screens: topics down the left, video at full height on the topic's colour */
 @media(min-width:820px) and (min-height:481px){
   body{grid-template:minmax(0,1fr)/340px minmax(0,1fr)}
   header{display:grid;align-content:start;gap:16px;padding-bottom:20px}
-  h1,.search,#topics,#add{margin-inline:20px}
+  h1,.search,#topics,#add,#fresh{margin-inline:20px}
   h1{font-size:62px;margin-top:10px}
   .bough{width:150px;height:165px;top:100px}
   #topics button{height:160px}#topics b{font-size:21px}#topics button:nth-child(5n+3) b{font-size:34px}
@@ -168,7 +173,7 @@ form div{display:flex;gap:10px;justify-content:flex-end}
   .quiz{width:min(720px,100%);justify-self:center}
   .quiz h2{font-size:clamp(48px,8.5cqw,96px)}
   .art .leaf{max-width:none;max-height:none;width:60cqw;height:60cqw;right:-14cqw;top:-10cqw}.art .leaf:nth-child(2){left:-24cqw}.art .leaf:nth-child(3){display:none}
-  .leaf{width:28px;height:28px}
+  .leaves{max-width:476px}
   .pick,.said{margin:0 20px 40px;border-radius:0 40px 0 40px;overflow:hidden}
   .said{padding:28px 30px}
   .step{position:fixed;right:20px;top:50%;translate:0 -50%;display:grid;gap:4px}

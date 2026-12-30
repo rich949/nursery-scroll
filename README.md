@@ -13,6 +13,8 @@ An endless feed of short videos about how young children think, play, eat and le
 
 This is how it's set up here. `.github/workflows/site.yml` puts the app online and fetches new clips every morning. To switch it on, go to Settings, then Pages, and set Source to GitHub Actions. Then open the Actions tab, pick Site and choose Run workflow.
 
+It then looks after itself. Twice a day it checks every channel, adds new clips, drops any that have been taken down and republishes. If YouTube can't be reached, the clips already there stay up. The bottom of the menu says when it last checked. If that goes past a week, the run in the Actions tab turns red.
+
 The link is public, and staff can't add clips on this version, because there's nowhere to save them. If you get a YouTube key, save it under Settings, Secrets and variables, Actions, as `YOUTUBE_API_KEY`.
 
 ## The full version, with team picks
@@ -31,7 +33,7 @@ Anyone with the link can watch. Only people with the staff code can add clips, o
 
 ## Where the clips come from
 
-The feed refreshes once a day while the app is running. It reads the newest Shorts from every channel in `sources.json`, and keeps the older ones, so it grows. With a YouTube key it also runs every search in that file.
+The feed refreshes twice a day on GitHub, or once a day while `server.mjs` is running. It reads the newest Shorts from every channel in `sources.json`, and keeps the older ones, so it grows. With a YouTube key it also runs the searches in that file, half one day and half the next. Without a key the searches do nothing.
 
 TikTok and Instagram don't let other apps search them by topic. Those clips come from links staff paste in.
 
@@ -42,10 +44,18 @@ To change what gets in, edit `sources.json`:
 - `searches`: what to search YouTube for.
 - `topics`: the words that sort a clip into a topic.
 - `block`: a title containing any of these words is left out.
+- `drop`: channels to leave out completely, including their old clips.
+- `first`: channels that turn up earlier in the feed, mostly people who work with children.
+
+Christmas, Halloween and other seasonal clips only show at that time of year.
+
+## The cards
+
+There's a card after every six clips. They take turns: a true or myth question from `public/cards.json`, then something to try from `public/tries.json`. Questions come back later, sooner if you got them wrong. Say you'll try something and it asks how it went a day or so on.
 
 ## YouTube key
 
-In Google Cloud, make a project, switch on "YouTube Data API v3" and create an API key. Limit the key to that one API. Each search uses 100 units of the daily allowance, and there are about 40 searches, so check your project's quota page.
+In Google Cloud, make a project, switch on "YouTube Data API v3" and create an API key. Limit the key to that one API. Each search uses 100 units of the daily allowance, and it runs 48 a day, which is about half of YouTube's usual free 10,000.
 
 ## What to know
 

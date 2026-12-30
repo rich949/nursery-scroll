@@ -1,9 +1,9 @@
-const TOPICS = { brain: 'Growing minds', feelings: 'Big feelings', talking: 'Talking and reading', play: 'Play', reggio: 'Reggio inspired', outdoors: 'Forest school', food: 'Food and eating', send: 'SEND and inclusion', teaching: 'Teaching ideas', maths: 'Early maths', lab: 'Baby lab', laughs: 'Nursery life' };
+const TOPICS = { brain: 'Growing minds', feelings: 'Big feelings', talking: 'Talking and reading', play: 'Play', reggio: 'Reggio inspired', outdoors: 'Forest school', food: 'Food and eating', send: 'SEND and inclusion', teaching: 'Teaching ideas', maths: 'Early maths', lab: 'Baby lab', safe: 'Keeping safe', laughs: 'Nursery life' };
 const COLOURS = { leaf: '#4fb979', sun: '#ffc93c', sky: '#8fd0ee', blush: '#f9b4c4', orange: '#f58a4b', mint: '#bfe6cd' };
-const PAINT = { brain: 'sky', feelings: 'blush', talking: 'sun', play: 'orange', reggio: 'blush', outdoors: 'leaf', food: 'orange', send: 'sky', teaching: 'mint', maths: 'sun', lab: 'blush', laughs: 'leaf' };
+const PAINT = { brain: 'sky', feelings: 'blush', talking: 'sun', play: 'orange', reggio: 'blush', outdoors: 'leaf', food: 'orange', send: 'sky', teaching: 'mint', maths: 'sun', lab: 'blush', safe: 'sky', laughs: 'leaf' };
 // The picture on each topic tile: a clip, and how far down it the interesting bit is. Hands, things and drawings, not children's faces.
 const COVER = { brain: ['1lYpCnhq9Bo', .47], feelings: ['4A2hnUzOk-8', .48], talking: ['kos9a3QrUiI', .42], play: ['UpLjNbLZRlM', .52], reggio: ['cKx5SvBNXWI', .4], outdoors: ['ctPkXS2xryE', .42], food: ['KR2MhLSLYkQ', .4],
-  send: ['WuWdbVYpaGk', .47], teaching: ['GPDL4XC_kzo', .43], maths: ['yVV2EkRAj0s', .5], lab: ['wcyqcnB4Zzk', .5], laughs: ['o1kb-PCTzYY', .42] };
+  send: ['WuWdbVYpaGk', .47], teaching: ['GPDL4XC_kzo', .43], maths: ['yVV2EkRAj0s', .5], lab: ['wcyqcnB4Zzk', .5], safe: ['BR8a9Ut7PI4', .5], laughs: ['o1kb-PCTzYY', .42] };
 const paint = (e, name) => e.style.setProperty('--c', COLOURS[name] || COLOURS.leaf);
 const leaf = kind => `<svg class="leaf ${kind}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.500c5 4 7.500 9 5 14.500-1 2.200-3 3.500-5 3.500s-4-1.300-5-3.500C4.500 10.500 7 5.500 12 1.500Z"/><path d="M12 9v14M12 14l3-3M12 16l-3-3"/></svg>`;
 const ICONS = {
@@ -21,39 +21,59 @@ const $ = s => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 
 const KEY = 'conkers-v1';
-const me = Object.assign({ code: '', likes: {}, saved: [], seen: {}, hidden: {}, muted: {}, quiz: {} }, (() => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } })());
+const me = Object.assign({ code: '', likes: {}, saved: [], seen: {}, hidden: {}, muted: {}, quiz: {}, due: {}, tries: {} }, (() => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } })());
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch { /* private browsing: carry on without saving */ } };
 
 const feed = $('#feed'), slides = $('#slides'), screen = $('#screen'), players = new Map();
 const onYouTube = c => !!c && c.site !== 'tiktok' && c.site !== 'instagram';
-let clips = [], cards = [], queue = [], view = 'all', active = null, sound = false, wish = false, dealt = 0, more = null;
+let clips = [], cards = [], ideas = [], queue = [], view = 'all', active = null, sound = false, wish = false, dealt = 0, more = null;
 
 /* What to show, in what order */
+const DAY = 864e5;
+// Christmas crafts are no use in May. Anything tied to a season only turns up in those months (0 is January).
+const SEASONS = [[/christmas|festive|santa|\belf\b|\belves\b|advent|reindeer|gingerbread|candy cane|jingle|nativity|sleigh|mistletoe|bauble/i, [11]], [/halloween|spooky|trick or treat|viral ghost|pumpkin/i, [9]], [/thanksgiving|turkey/i, [10]],
+  [/\bwinter|snowm[ae]n|snowflake|\bsnow\b|hot cocoa|snowball/i, [11, 0, 1]], [/valentine/i, [1]], [/easter|\bspring\b|springtime/i, [2, 3, 4]], [/\bautumn|\bfall (fun|math|themed|snack|activit)|in the fall/i, [8, 9, 10]],
+  [/bonfire|firework|sparkler/i, [9, 10, 11]], [/diwali/i, [9, 10]], [/new year/i, [11, 0]], [/mother.?s day/i, [2, 4]], [/father.?s day/i, [5]], [/world book day/i, [2]], [/heatwave|summer/i, [4, 5, 6, 7]]];
+const inSeason = c => { const s = SEASONS.filter(([re]) => re.test(c.title)); return !s.length || s.some(([, months]) => months.includes(new Date().getMonth())); };
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function order(list) {
   const taste = {};
   for (const c of clips) if (me.likes[c.id]) taste[c.topic] = (taste[c.topic] || 0) + 1;
-  const rank = new Map(list.map(c => [c, Math.random() + Math.min(.4, (taste[c.topic] || 0) * .08) - (me.seen[c.id] ? 2 : 0)]));
+  const rank = new Map(list.map(c => [c, Math.random() + Math.min(.4, (taste[c.topic] || 0) * .08) + (c.first ? .35 : 0) + (Date.now() - new Date(c.date) < 14 * DAY ? .2 : 0) - (me.seen[c.id] ? 2 : 0)]));
   const left = [...list].sort((a, b) => rank.get(b) - rank.get(a)), out = [];
-  while (left.length) {                         // avoid two in a row from one channel
-    const i = left.findIndex(c => c.channel !== out.at(-1)?.channel);
+  while (left.length) {                         // mix it up: not the same channel or the same topic twice running
+    const last = out.at(-1), near = left.slice(0, 60), far = out.slice(-4).map(c => c.channel);
+    let i = near.findIndex(c => !far.includes(c.channel) && c.topic !== last?.topic);
+    if (i < 0) i = near.findIndex(c => c.channel !== last?.channel);
     out.push(...left.splice(Math.max(i, 0), 1));
   }
   return out;
 }
 function round(list) {
-  const out = order(list), deck = shuffle([...cards]).sort((a, b) => (a.say in me.quiz) - (b.say in me.quiz));
-  if (list.length) for (let i = 5; i < out.length && deck.length; i += 7) out.splice(i, 0, deck.shift());
+  const out = order(list), now = Date.now();
+  // Cards people got wrong come back tomorrow. Ones they got right come back too, after longer and longer gaps.
+  const rank = q => !(q.say in me.quiz) ? 2 : me.quiz[q.say] ? 1 : 0;
+  const deck = shuffle(cards.filter(q => !(me.due[q.say]?.[1] > now))).sort((a, b) => rank(a) - rank(b));
+  const asked = ideas.filter(d => me.tries[d.do]?.at < now && !me.tries[d.do].done);
+  const fresh = shuffle(ideas.filter(d => !me.tries[d.do] || me.tries[d.do].done < now - 60 * DAY));
+  // One card every six clips: true or myth, then something to try that goes with the clip before it.
+  let quiz = true;
+  for (let i = 5; i < out.length && (deck.length || asked.length || fresh.length); i += 7, quiz = !quiz) {
+    const topic = out[i - 1].topic, match = fresh.findIndex(d => d.topic === topic);
+    const card = quiz && deck.length ? deck.shift() : asked.shift() ?? (match >= 0 ? fresh.splice(match, 1)[0] : fresh.shift()) ?? deck.shift();
+    if (card) out.splice(i, 0, card);
+  }
   return out;
 }
 function choose() {
   const words = $('#q').value.toLowerCase().split(/\s+/).filter(Boolean);
-  let list = view === 'saved' ? me.saved : clips.filter(c => !me.hidden[c.id] && !me.muted[c.channel]);
+  let list = view === 'saved' ? me.saved : clips.filter(c => !me.hidden[c.id] && !me.muted[c.channel] && (words.length || inSeason(c)));
   if (view === 'picks') list = list.filter(c => c.pick);
   if (TOPICS[view]) list = list.filter(c => c.topic === view);
   if (words.length) list = list.filter(c => words.every(w => `${c.title} ${c.channel} ${TOPICS[c.topic]}`.toLowerCase().includes(w)));
   const plain = view === 'saved' || view === 'picks' || words.length;
   queue = plain ? [...list] : round(list);
+  if (view === 'saved' && !words.length) queue.unshift(...ideas.filter(d => me.tries[d.do]?.at && !me.tries[d.do].done));
   more = plain ? null : () => round(list);      // the feed never runs out: when it gets to the end, it goes round again
   for (const id of [...players.keys()]) drop(id);
   active = null; dealt = 0; slides.replaceChildren(); feed.scrollTop = 0;
@@ -62,7 +82,7 @@ function choose() {
 function empty(searching) {
   const [h, p] = !clips.length ? ['No clips yet', 'The feed fills itself when the server can reach YouTube. Start the app, give it a minute, then reload.']
     : searching ? ['Nothing matches that', 'Try fewer words, or a different topic.']
-    : view === 'saved' ? ['Nothing saved yet', 'Tap Save on a clip and it will be here when you come back.']
+    : view === 'saved' ? ['Nothing saved yet', 'Clips you save, and ideas you say you\'ll try, will be here when you come back.']
     : view === 'picks' ? ['No team picks yet', 'Seen something good on TikTok, Instagram or YouTube? Copy its link and add it here.']
     : ['Nothing in this topic yet', 'New clips are added every day.'];
   const box = el('div', { className: 'empty' }, el('h2', { textContent: h }), el('p', { textContent: p }));
@@ -72,7 +92,7 @@ function empty(searching) {
 }
 function deal() {
   if (dealt + 10 > queue.length && more) queue.push(...more());
-  for (const item of queue.slice(dealt, dealt += 10)) { const s = item.say ? quizSlide(item) : clipSlide(item); slides.append(s); watch.observe(s); }
+  for (const item of queue.slice(dealt, dealt += 10)) { const s = item.say ? quizSlide(item) : item.do ? trySlide(item) : clipSlide(item); slides.append(s); fit(s); watch.observe(s); }
 }
 
 /* Slides */
@@ -119,6 +139,33 @@ function clipSlide(c) {
       el('p', {}, el('a', { href: url, target: '_blank', rel: 'noopener', textContent: c.channel }), ` · ${c.pick ? 'Team pick · ' : ''}${TOPICS[c.topic] || ''}`)));
   return s;
 }
+// Long questions on small phones: bring the lettering down until it all fits.
+function fit(s) {
+  const box = s.querySelector('.quiz'), h = s.querySelector('h2'); if (!box) return;
+  h.style.fontSize = '';
+  for (let px = parseFloat(getComputedStyle(h).fontSize); box.scrollHeight > box.clientHeight + 1 && px > 19; px -= 2) h.style.setProperty('font-size', px + 'px', 'important');
+}
+addEventListener('resize', () => document.querySelectorAll('.card').forEach(fit));
+function confetti(s) {
+  const f = el('div', { className: 'fall' }); f.innerHTML = Array.from({ length: 34 }, (_, i) => `<i style="left:${(i * 37 + 5) % 98}%;--s:${30 + i * 23 % 52}px;--t:${i % 2 ? '' : '-'}${120 + i * 41 % 260}deg;color:${['#33553c', '#ffc93c', '#fff', '#f58a4b', '#33553c'][i % 5]};animation-delay:${(i * 7 % 17) / 15}s">${leaf('')}</i>`).join(''); s.append(f); setTimeout(() => f.remove(), 4200);
+}
+// Something to try with the children. Say yes and it comes back in a day or so to ask how it went.
+function trySlide(d) {
+  const s = el('section', { className: 'slide card try' }), box = el('div', { className: 'quiz' }), t = me.tries[d.do], back = t?.at && !t.done;
+  paint(s, PAINT[d.topic]);
+  const said = (head, text) => { s.classList.add('done'); choice.replaceWith(el('div', { className: 'said' }, el('b', { textContent: head }), el('p', { textContent: text }))); fit(s); };
+  const set = v => { me.tries[d.do] = v; keep(); };
+  const yes = () => {
+    if (back) { set({ done: Date.now() }); said('Good on you.', 'Tell someone in your room what happened.'); confetti(s); }
+    else { set({ at: Date.now() + .6 * DAY }); said("It's in your Saved list.", "It'll pop up again in a day or so to ask how it went."); }
+  };
+  const no = () => { if (back) { set({ at: Date.now() + 2 * DAY }); said('No rush.', "It'll come round again."); } else { set({ no: 1 }); step(1); } };
+  const choice = el('div', { className: 'pick' }, el('button', { textContent: back ? 'I did' : "I'll try it", onclick: yes }), el('button', { textContent: back ? 'Not yet' : 'Not for me', onclick: no }));
+  box.append(el('img', { className: 'brand', src: 'logo.png', alt: 'Greenwood Nursery School', width: 124, height: 80 }),
+    el('div', { className: 'ask' }, el('p', { textContent: back ? 'Did you get to try this?' : 'Something to try' }), el('h2', { textContent: d.do }), el('p', { className: 'why', textContent: d.why })), choice);
+  const art = el('div', { className: 'art' }); art.innerHTML = leaf('') + leaf('') + leaf('');
+  s.append(art, box, rail('Menu')); return s;
+}
 function quizSlide(q) {
   const s = el('section', { className: 'slide card' }), box = el('div', { className: 'quiz' }), row = el('p', { className: 'leaves' });
   paint(s, ['sun', 'sky', 'blush', 'orange'][cards.indexOf(q) % 4]);
@@ -129,12 +176,13 @@ function quizSlide(q) {
   };
   const answer = said => {
     const right = said === q.true;
-    if (!(q.say in me.quiz)) { me.quiz[q.say] = right; keep(); }
+    const box = right ? Math.min((me.due[q.say]?.[0] ?? 0) + 1, 4) : 0;
+    me.quiz[q.say] = right; me.due[q.say] = [box, Date.now() + [.6, 3, 10, 30, 90][box] * DAY]; keep();
     s.classList.add('done'); count(); paint(s, right ? 'leaf' : 'orange');
     choice.replaceWith(el('div', { className: 'said' },
       el('b', { textContent: right ? 'You got it.' : q.true ? "It's true, actually." : "It's a myth, actually." }),
       el('p', { textContent: q.why }), el('small', { textContent: q.source })));
-    if (right) { const f = el('div', { className: 'fall' }); f.innerHTML = Array.from({ length: 34 }, (_, i) => `<i style="left:${(i * 37 + 5) % 98}%;--s:${30 + i * 23 % 52}px;--t:${i % 2 ? '' : '-'}${120 + i * 41 % 260}deg;color:${['#33553c', '#ffc93c', '#fff', '#f58a4b', '#33553c'][i % 5]};animation-delay:${(i * 7 % 17) / 15}s">${leaf('')}</i>`).join(''); s.append(f); setTimeout(() => f.remove(), 4200); }
+    fit(s); if (right) confetti(s);
   };
   const choice = el('div', { className: 'pick' }, el('button', { textContent: 'True', onclick: () => answer(true) }), el('button', { textContent: 'Myth', onclick: () => answer(false) }));
   count();
@@ -318,17 +366,21 @@ if (mineIs !== 'dev') fetch('version.txt', { cache: 'no-store' }).then(async r =
 }).catch(() => {});
 
 const read = async f => { try { const r = await fetch(f, { cache: 'no-cache' }); return r.ok ? await r.json() : null; } catch { return null; } };
-const [data, deck, picks] = await Promise.all([read('feed.json'), read('cards.json'), read('api/picks')]);
+const [data, deck, todo, picks] = await Promise.all(['feed.json', 'cards.json', 'tries.json', 'api/picks'].map(read));
 const old = data?.clips ?? [], mine = new Set((picks ?? []).map(c => c.id));
 if (!picks) $('#add').remove(); // plain web hosting: nowhere to save the team's links
-clips = [...(picks ?? []), ...old.filter(c => !mine.has(c.id))].map(c => ({ ...c, title: c.title.replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D]/gu, '').replace(/\s+/g, ' ').trim() || c.channel })); cards = deck ?? [];
+clips = [...(picks ?? []), ...old.filter(c => !mine.has(c.id))].map(c => ({ ...c, title: c.title.replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D]/gu, '').replace(/\s+/g, ' ').trim() || c.channel })); cards = deck ?? []; ideas = todo ?? [];
+if (data?.updated) {
+  const n = Math.floor((Date.now() - new Date(data.updated)) / DAY), week = clips.filter(c => Date.now() - new Date(c.date) < 7 * DAY).length;
+  $('#fresh').textContent = `Last checked for new clips ${n < 1 ? 'today' : n < 2 ? 'yesterday' : n + ' days ago'}. ${week} posted this week.`;
+}
 const has = new Set(clips.map(c => c.topic));
 for (const [v, name] of [['all', 'Everything'], ['saved', 'Saved'], ...(picks ? [['picks', 'Team picks']] : []), ...Object.entries(TOPICS).filter(([k]) => has.has(k))]) {
   const b = el('button', { onclick: () => go(v) }, el('b', { textContent: name }));
   if (TOPICS[v]) {
-    paint(b, PAINT[v]); b.style.setProperty('--at', COVER[v][1]);
-    b.prepend(el('span', { className: 'pic' }, el('img', { src: `https://i.ytimg.com/vi/${COVER[v][0]}/hqdefault.jpg`, alt: '', loading: 'lazy', onerror() { this.remove(); } })));
-    b.append(el('i', { textContent: `${clips.filter(c => c.topic === v).length} clips` }));
+    paint(b, PAINT[v] ?? 'mint'); if (COVER[v]) b.style.setProperty('--at', COVER[v][1]);
+    if (COVER[v]) b.prepend(el('span', { className: 'pic' }, el('img', { src: `https://i.ytimg.com/vi/${COVER[v][0]}/hqdefault.jpg`, alt: '', loading: 'lazy', onerror() { this.remove(); } })));
+    b.append(el('i', { textContent: `${clips.filter(c => c.topic === v && inSeason(c)).length} clips` }));
   } else b.className = 'plain'; b.dataset.v = v; $('#topics').append(b);
 }
 go('all');

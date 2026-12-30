@@ -58,9 +58,9 @@ async function fromChannel(ch) {
   return parseFeed(await r.text()).map(c => ({ ...c, home: ch.topic, trusted: ch.keep === 'all', titleOnly: true }));
 }
 
-async function fromSearch(q) {
-  const p = new URLSearchParams({ part: 'snippet', type: 'video', videoDuration: 'short', videoEmbeddable: 'true', safeSearch: 'strict',
-    relevanceLanguage: 'en', regionCode: 'GB', maxResults: '50', q: `${q} #shorts` });
+async function fromSearch(q, since) {
+  const p = new URLSearchParams({ ...(since && { publishedAfter: since }), part: 'snippet', type: 'video', videoDuration: 'short', videoEmbeddable: 'true', safeSearch: 'strict',
+    relevanceLanguage: 'en', regionCode: 'GB', maxResults: '20', q: `${q} #shorts` });
   const r = await get(`https://www.googleapis.com/youtube/v3/search?${p}`, { 'x-goog-api-key': KEY });
   const d = await r.json();
   if (!r.ok) throw new Error(d.error?.message || r.status);
@@ -132,9 +132,18 @@ export async function refresh(log = console.log) {
     if (list) list.forEach(add); else problems.push(src.channels[i].ref);
     log(`${src.channels[i].name || src.channels[i].ref}: ${list ? list.length + ' Shorts' : 'could not be read'}`);
   }
-  if (KEY) for (const q of src.searches) {
-    try { const l = await fromSearch(q); l.forEach(add); log(`search "${q}": ${l.length}`); }
-    catch (e) { problems.push(`search: ${e.message}`); log(`search stopped: ${e.message}`); break; }
+  // Half the searches one day, half the next, and never more than once a day, to stay inside YouTube's free allowance.
+  // The first time round each half looks at everything. After that it only wants the last two months.
+  let search = old.search ?? { at: 0, half: 1, deep: [] };
+  if (KEY && Date.now() - search.at > 20 * 36e5) {
+    const half = 1 - search.half, deep = search.deep.includes(half);
+    const since = deep && new Date(Date.now() - 60 * 864e5).toISOString();
+    let worked = 0;
+    for (const q of src.searches.filter((_, i) => i % 2 === half)) {
+      try { const l = (await fromSearch(q, since)).filter(c => mentions(c.title, src.mustMention)); worked++; l.forEach(add); log(`search "${q}": ${l.length}`); }
+      catch (e) { problems.push(`search: ${e.message}`); log(`search stopped: ${e.message}`); break; }
+    }
+    if (worked) search = { at: Date.now(), half, deep: deep || problems.some(p => p.startsWith('search')) ? search.deep : [...search.deep, half] };
   }
 
   const wanted = [...found.values()].filter(c => c.trusted || mentions(c.titleOnly ? c.title : `${c.title} ${c.about}`, src.mustMention));
@@ -146,15 +155,19 @@ export async function refresh(log = console.log) {
   }
   if (missed) log(`${missed} clips couldn't be checked this time`);
   if (!checked.some((c, i) => c && wanted[i].site === 'youtube')) throw new Error('Nothing could be reached, so the old feed was kept');
+  const named = (c, list) => list.some(n => (c.channel || '').toLowerCase().startsWith(n.toLowerCase()));
   const clips = checked.map((c, i) => c ?? old.clips.find(o => o.id === wanted[i].id) ?? (wanted[i].titleOnly ? wanted[i] : null)).filter(c => c && !c.dead)
+    .filter(c => !named(c, src.drop))
     .filter(c => !mentions(c.title, src.block) && !/^\w+ \d{1,2}, \d{4}$/.test(c.title.trim()) && c.title.length > 4)
     .filter(c => !/[\u0400-\u04ff\u0600-\u06ff\u0900-\u0dff\u3040-\u9fff\uac00-\ud7af]/.test(c.title))
     .map(c => ({ id: c.id, site: c.site, ref: c.ref, url: c.url, title: tidy(c.title), channel: (c.channel || '').trim(), date: c.date || '',
-      topic: (c.site !== 'youtube' && c.topic) || topicOf(c, src.topics) }))
+      topic: (c.site !== 'youtube' && c.topic) || topicOf(c, src.topics), ...(named(c, src.first) && { first: 1 }) }))
     .filter((c, i, all) => all.findIndex(o => o.title === c.title && o.channel === c.channel) === i)
     .sort((a, b) => b.date.localeCompare(a.date)).slice(0, MAX);
 
-  await writeFile(at('public/feed.json.tmp'), JSON.stringify({ updated: new Date().toISOString(), clips }, null, 1));
+  // If YouTube is having a bad day, half the feed can look dead. Don't believe it.
+  if (clips.length < old.clips.length * .6 && !process.env.FORCE) throw new Error(`Only ${clips.length} of ${old.clips.length} clips were left, so the old feed was kept`);
+  await writeFile(at('public/feed.json.tmp'), JSON.stringify({ updated: new Date().toISOString(), search, clips }, null, 1));
   await rename(at('public/feed.json.tmp'), at('public/feed.json'));
   log(`Feed saved: ${clips.length} clips from ${new Set(clips.map(c => c.channel)).size} channels`);
   return { count: clips.length, problems };

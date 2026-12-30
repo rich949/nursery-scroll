@@ -88,5 +88,113 @@
   "true": true,
   "why": "A group from Bridgwater College in Somerset went in the early 1990s, saw nurseries working outdoors all day, and came home to start their own.",
   "source": "Muddy Faces, Forest School history"
+ },
+ {
+  "say": "Children should rinse their mouth with water after brushing.",
+  "true": false,
+  "why": "Spit, don't rinse. Rinsing washes away the fluoride that's protecting their teeth.",
+  "source": "NHS, Taking care of children's teeth"
+ },
+ {
+  "say": "A serious allergic reaction always comes with a rash.",
+  "true": false,
+  "why": "In one or two cases out of ten there's nothing to see on the skin. Watch for trouble breathing, or going pale and floppy. Use the child's allergy pen straight away and ring 999.",
+  "source": "Resuscitation Council UK, 2021"
+ },
+ {
+  "say": "Using signs or pictures puts children off talking.",
+  "true": false,
+  "why": "A review of people with learning disabilities or autism, aged two and up, found nobody spoke less afterwards. Most spoke a little more.",
+  "source": "Millar, Light and Schlosser, Journal of Speech, Language, and Hearing Research, 2006"
+ },
+ {
+  "say": "Naps help babies remember what they've just learned.",
+  "true": true,
+  "why": "Babies of six and twelve months were shown something new. Only those who napped for at least half an hour within four hours remembered it.",
+  "source": "Seehagen and colleagues, PNAS, 2015"
+ },
+ {
+  "say": "Babies pick up a language from a video as well as from a person.",
+  "true": false,
+  "why": "Nine-month-olds learned Mandarin sounds from someone sitting with them. The same lessons on a screen did nothing.",
+  "source": "Kuhl, Tsao and Liu, PNAS, 2003"
+ },
+ {
+  "say": "Children copy pointless steps that chimps will skip.",
+  "true": true,
+  "why": "Shown how to open a see-through box, chimps left out the steps that obviously did nothing. Three and four-year-olds copied the lot. They're watching you closely.",
+  "source": "Horner and Whiten, Animal Cognition, 2005"
+ },
+ {
+  "say": "A child who can count to ten can hand you five bricks.",
+  "true": false,
+  "why": "Saying the numbers comes first. Knowing that \"five\" means five things can take many more months. Ask them to give you some and see.",
+  "source": "Wynn, Cognition, 1990"
+ },
+ {
+  "say": "If a child doesn't like a vegetable, stop offering it.",
+  "true": false,
+  "why": "Two to six-year-olds offered a small daily taste for two weeks ended up liking it more and eating more of it. Keep it small, and don't push.",
+  "source": "Wardle and colleagues, Appetite, 2003"
+ },
+ {
+  "say": "Playing on a forest floor can change a child's immune system in a month.",
+  "true": true,
+  "why": "Nurseries in Finland laid real forest floor in their yards. After 28 days the children had more varied skin bacteria and calmer immune markers. It was a small study.",
+  "source": "Roslund and colleagues, Science Advances, 2020"
+ },
+ {
+  "say": "More time outdoors can protect children's eyesight.",
+  "true": true,
+  "why": "Primary schools in China that added 40 minutes outside each day had fewer children become short-sighted over three years: about 30 in 100, against 40.",
+  "source": "He and colleagues, JAMA, 2015"
+ },
+ {
+  "say": "Treasure baskets were invented by a toy company.",
+  "true": false,
+  "why": "Elinor Goldschmied came up with them. No toys at all, just interesting everyday things for a sitting baby to explore.",
+  "source": "Goldschmied and Jackson, People Under Three, 1994"
+ },
+ {
+  "say": "Every child in an English nursery must have a key person.",
+  "true": true,
+  "why": "It's in the rules, not just good practice. The key person gets to know the child and builds the link with home.",
+  "source": "Early Years Foundation Stage statutory framework"
+ },
+ {
+  "say": "In Reggio Emilia, the \"third teacher\" is the assistant.",
+  "true": false,
+  "why": "It's the room. Light, materials and layout all teach something, so they're planned with the same care.",
+  "source": "Reggio Children"
+ },
+ {
+  "say": "The \"hundred languages of children\" means speaking lots of languages.",
+  "true": false,
+  "why": "It's from a poem by Loris Malaguzzi. He meant all the ways children show what they think: paint, clay, dance, building, talk.",
+  "source": "Reggio Children"
+ },
+ {
+  "say": "PACE was first worked out for children who'd been through trauma.",
+  "true": true,
+  "why": "Playfulness, acceptance, curiosity and empathy. Dan Hughes, a psychologist, developed it for children who'd had a rough start. It's a good way to be with any child.",
+  "source": "Dan Hughes, PACE"
+ },
+ {
+  "say": "Baby monkeys loved whichever \"mother\" fed them.",
+  "true": false,
+  "why": "They clung to the soft cloth one, even when the wire one had the milk. Comfort isn't an extra.",
+  "source": "Harlow, American Psychologist, 1958"
+ },
+ {
+  "say": "Newborns know their own mum's voice.",
+  "true": true,
+  "why": "Days-old babies changed how they sucked on a dummy to hear their mother rather than another woman.",
+  "source": "DeCasper and Fifer, Science, 1980"
+ },
+ {
+  "say": "A toddler who keeps throwing things is being naughty.",
+  "true": false,
+  "why": "Often they're working out how things move through the air. It's called a trajectory schema. Give them something they're allowed to throw.",
+  "source": "Athey, Extending Thought in Young Children, 1990"
  }
 ]

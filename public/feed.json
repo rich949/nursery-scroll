@@ -1,5 +1,10 @@
 {
- "updated": "2026-12-30T16:09:20.242Z",
+ "updated": "2026-12-30T16:28:16.229Z",
+ "search": {
+  "at": 0,
+  "half": 1,
+  "deep": []
+ },
  "clips": [
   {
    "id": "5zMcviGEY7I",
@@ -9,7 +14,8 @@
    "title": "Shelving in your early childhood centre ?",
    "channel": "The Curiosity Approach",
    "date": "2026-12-30",
-   "topic": "reggio"
+   "topic": "reggio",
+   "first": 1
   },
   {
    "id": "a3R9LQfOMII",
@@ -29,7 +35,19 @@
    "title": "Please Monitor Her Emotional Output Today",
    "channel": "The Nursery Nurse",
    "date": "2026-12-30",
-   "topic": "feelings"
+   "topic": "feelings",
+   "first": 1
+  },
+  {
+   "id": "-1T4y8loKYE",
+   "site": "youtube",
+   "ref": "-1T4y8loKYE",
+   "url": "https://www.youtube.com/shorts/-1T4y8loKYE",
+   "title": "Supporting Children Through Trauma & Challenging Behaviour in Nurseries",
+   "channel": "How to open a nursery UK",
+   "date": "2026-12-30",
+   "topic": "feelings",
+   "first": 1
   },
   {
    "id": "POP3HAcG_iw",
@@ -49,7 +67,8 @@
    "title": "She's Probably Going To Get Cancelled One Day",
    "channel": "The Nursery Nurse",
    "date": "2026-12-29",
-   "topic": "laughs"
+   "topic": "laughs",
+   "first": 1
   },
   {
    "id": "T9rFF5OWJiE",
@@ -109,7 +128,8 @@
    "title": "I used noodles two different ways for the letter N",
    "channel": "Preschool Vibes",
    "date": "2026-12-29",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "vhqx0nSaL4c",
@@ -119,7 +139,8 @@
    "title": "How was I able to have a preschool built in my backyard? Let me introduce you to my secret",
    "channel": "Preschool Vibes",
    "date": "2026-12-29",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "7qeER1LEyGA",
@@ -129,7 +150,8 @@
    "title": "Watch what happens when I lift the triangle off the paper",
    "channel": "Preschool Vibes",
    "date": "2026-12-29",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "weYiwoZBmFY",
@@ -139,7 +161,8 @@
    "title": "“Pickle, Pickle, where are you? Who will find you? Who, who, who?” I lay out my number cards from 1",
    "channel": "Preschool Vibes",
    "date": "2026-12-29",
-   "topic": "maths"
+   "topic": "maths",
+   "first": 1
   },
   {
    "id": "YiHYpGOP6JA",
@@ -150,6 +173,17 @@
    "channel": "SPECTRUM STEPS",
    "date": "2026-12-29",
    "topic": "send"
+  },
+  {
+   "id": "y8OCUrNXyN4",
+   "site": "youtube",
+   "ref": "y8OCUrNXyN4",
+   "url": "https://www.youtube.com/shorts/y8OCUrNXyN4",
+   "title": "Children's Regulation Kit",
+   "channel": "TTS Resources",
+   "date": "2026-12-29",
+   "topic": "feelings",
+   "first": 1
   },
   {
    "id": "I3r06GXC-Wo",
@@ -169,7 +203,8 @@
    "title": "I'm UNFOLLOWING Her!",
    "channel": "The Nursery Nurse",
    "date": "2026-12-28",
-   "topic": "laughs"
+   "topic": "laughs",
+   "first": 1
   },
   {
    "id": "d4Y111GjfUE",
@@ -209,7 +244,8 @@
    "title": "In January, I teach two numbers a week",
    "channel": "Preschool Vibes",
    "date": "2026-12-28",
-   "topic": "maths"
+   "topic": "maths",
+   "first": 1
   },
   {
    "id": "eD5fGg5exm8",
@@ -219,7 +255,8 @@
    "title": "Before a painting goes on our drying rack, we make sure it has a name on it",
    "channel": "Preschool Vibes",
    "date": "2026-12-28",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "QH_9jNU5UQs",
@@ -279,7 +316,8 @@
    "title": "How far will your car go? I used a ramp, toy cars, a measuring strip and sticky notes",
    "channel": "Preschool Vibes",
    "date": "2026-12-27",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "5ZsGTK8viI8",
@@ -289,7 +327,8 @@
    "title": "If I could only choose five books to read to my preschoolers in January, these would be the ones",
    "channel": "Preschool Vibes",
    "date": "2026-12-27",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "CDc8ocb-wuw",
@@ -319,7 +358,8 @@
    "title": "We put winter word cards on the whiteboard right above the writing table",
    "channel": "Preschool Vibes",
    "date": "2026-12-26",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "1NSOQScHh98",
@@ -329,7 +369,8 @@
    "title": "Here’s what I keep in my preschool art supply cabinets",
    "channel": "Preschool Vibes",
    "date": "2026-12-26",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "MKNMnKo8eLk",
@@ -409,7 +450,8 @@
    "title": "One of the first things I look at on a preschool easel is the tray",
    "channel": "Preschool Vibes",
    "date": "2026-12-25",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "B33_qSdU0x8",
@@ -419,7 +461,8 @@
    "title": "Our WOW word for the first week of January is “shivered.” We’re reading Sneezy the Snowman, so I",
    "channel": "Preschool Vibes",
    "date": "2026-12-25",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "6YVZpk6gRGY",
@@ -429,7 +472,19 @@
    "title": "In January we read Sneezy the Snowman, and one of our Wow Words is shivered",
    "channel": "Preschool Vibes",
    "date": "2026-12-25",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
+  },
+  {
+   "id": "HaAafOFIoOo",
+   "site": "youtube",
+   "ref": "HaAafOFIoOo",
+   "url": "https://www.youtube.com/shorts/HaAafOFIoOo",
+   "title": "New EYFS Changes 2025 | Is Your Nursery Ready?",
+   "channel": "How to open a nursery UK",
+   "date": "2026-12-25",
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "VXkvxLBemMU",
@@ -489,7 +544,8 @@
    "title": "“Here’s the R.” Cash helped us find the letters for our Preschool Vibes sign.",
    "channel": "Preschool Vibes",
    "date": "2026-12-24",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "iH_rWPjsthI",
@@ -549,17 +605,8 @@
    "title": "Why Have You Made Your Child Vegetarian?",
    "channel": "The Nursery Nurse",
    "date": "2026-12-23",
-   "topic": "food"
-  },
-  {
-   "id": "ds4zxOTixjg",
-   "site": "youtube",
-   "ref": "ds4zxOTixjg",
-   "url": "https://www.youtube.com/shorts/ds4zxOTixjg",
-   "title": "The Most Meaningful Gift Is Being Present💛",
-   "channel": "Institute of Child Psychology",
-   "date": "2026-12-23",
-   "topic": "feelings"
+   "topic": "food",
+   "first": 1
   },
   {
    "id": "zmQQ3B5YPYU",
@@ -589,7 +636,8 @@
    "title": "Salt Crystals STEM Experiment",
    "channel": "EYR",
    "date": "2026-12-23",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "vAddboTHXeI",
@@ -599,7 +647,8 @@
    "title": "Christmas Tuff Tray Science Experiment",
    "channel": "EYR",
    "date": "2026-12-23",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "LcY0sB4e_XA",
@@ -639,7 +688,8 @@
    "title": "NO MORE DUMMY!",
    "channel": "The Nursery Nurse",
    "date": "2026-12-22",
-   "topic": "laughs"
+   "topic": "laughs",
+   "first": 1
   },
   {
    "id": "lGv46BM11GY",
@@ -669,7 +719,7 @@
    "title": "Thumb IP joint hyper-extension exercise with a lemon toothpaste squishy. This exercise takes effort!",
    "channel": "The OT Toolbox",
    "date": "2026-12-22",
-   "topic": "play"
+   "topic": "food"
   },
   {
    "id": "-mgtSm71r1g",
@@ -729,7 +779,8 @@
    "title": "We Have A Leak!",
    "channel": "The Nursery Nurse",
    "date": "2026-12-21",
-   "topic": "laughs"
+   "topic": "laughs",
+   "first": 1
   },
   {
    "id": "cFjTUbyIiEA",
@@ -762,6 +813,17 @@
    "topic": "send"
   },
   {
+   "id": "RKa1-UbG3gc",
+   "site": "youtube",
+   "ref": "RKa1-UbG3gc",
+   "url": "https://www.youtube.com/shorts/RKa1-UbG3gc",
+   "title": "New EYFS Sustainability Requirements: What Every Nursery Needs to Do",
+   "channel": "How to open a nursery UK",
+   "date": "2026-12-21",
+   "topic": "teaching",
+   "first": 1
+  },
+  {
    "id": "mRyl3Z1OoWM",
    "site": "youtube",
    "ref": "mRyl3Z1OoWM",
@@ -769,7 +831,8 @@
    "title": "Confused by the new VEYLDF?",
    "channel": "Storykate",
    "date": "2026-12-20",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "BKK7wxIu29M",
@@ -789,7 +852,8 @@
    "title": "These are TOO UGLY!",
    "channel": "The Nursery Nurse",
    "date": "2026-12-20",
-   "topic": "laughs"
+   "topic": "laughs",
+   "first": 1
   },
   {
    "id": "-z7X7d7kK1I",
@@ -832,6 +896,17 @@
    "topic": "play"
   },
   {
+   "id": "Vt__Rr-8V3A",
+   "site": "youtube",
+   "ref": "Vt__Rr-8V3A",
+   "url": "https://www.youtube.com/shorts/Vt__Rr-8V3A",
+   "title": "New EYFS Nutrition Guidance: What Nurseries Need to Know",
+   "channel": "How to open a nursery UK",
+   "date": "2026-12-20",
+   "topic": "food",
+   "first": 1
+  },
+  {
    "id": "c6pQz84XuYQ",
    "site": "youtube",
    "ref": "c6pQz84XuYQ",
@@ -839,7 +914,8 @@
    "title": "What Kindergartens should look and feel like",
    "channel": "The Curiosity Approach",
    "date": "2026-12-19",
-   "topic": "reggio"
+   "topic": "reggio",
+   "first": 1
   },
   {
    "id": "_Z1mUQkqRCg",
@@ -859,7 +935,8 @@
    "title": "Change Your Child's Name!",
    "channel": "The Nursery Nurse",
    "date": "2026-12-19",
-   "topic": "laughs"
+   "topic": "laughs",
+   "first": 1
   },
   {
    "id": "nn2cThwmL5Q",
@@ -890,16 +967,6 @@
    "channel": "KidBrainExplained",
    "date": "2026-12-19",
    "topic": "feelings"
-  },
-  {
-   "id": "zqzdZhJH_gQ",
-   "site": "youtube",
-   "ref": "zqzdZhJH_gQ",
-   "url": "https://www.youtube.com/shorts/zqzdZhJH_gQ",
-   "title": "My Unhinged Fix for Picky Eaters Obsessed With Sweets I PICKY EATERS I SWEETS I DESSERT I DIETITIAN",
-   "channel": "Family Snack Nutritionist",
-   "date": "2026-12-19",
-   "topic": "food"
   },
   {
    "id": "umXjzGJFkbA",
@@ -959,7 +1026,8 @@
    "title": "You're NOT Invited!",
    "channel": "The Nursery Nurse",
    "date": "2026-12-18",
-   "topic": "laughs"
+   "topic": "laughs",
+   "first": 1
   },
   {
    "id": "IQzxmVyBWkc",
@@ -980,6 +1048,17 @@
    "channel": "KidBrainExplained",
    "date": "2026-12-18",
    "topic": "feelings"
+  },
+  {
+   "id": "kU_UEu7UrUw",
+   "site": "youtube",
+   "ref": "kU_UEu7UrUw",
+   "url": "https://www.youtube.com/shorts/kU_UEu7UrUw",
+   "title": "Do You Really Know Your Key Children?",
+   "channel": "How to open a nursery UK",
+   "date": "2026-12-18",
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "kMeAX2oxuS4",
@@ -1009,7 +1088,8 @@
    "title": "What Is My Child's Nickname?",
    "channel": "The Nursery Nurse",
    "date": "2026-12-17",
-   "topic": "laughs"
+   "topic": "laughs",
+   "first": 1
   },
   {
    "id": "y9XK1-ImM0I",
@@ -1069,7 +1149,8 @@
    "title": "Why early childhood matters: Public awareness is growing",
    "channel": "Centre for Early Childhood",
    "date": "2026-12-16",
-   "topic": "brain"
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "1IATpIGBgVY",
@@ -1119,7 +1200,8 @@
    "title": "DIY Christmas Decorations",
    "channel": "EYR",
    "date": "2026-12-16",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "6LIq5QrY2j4",
@@ -1129,7 +1211,8 @@
    "title": "Sensory Candy Cane Oobleck",
    "channel": "EYR",
    "date": "2026-12-16",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "hhNAF8UVQNM",
@@ -1139,7 +1222,19 @@
    "title": "Jingle Bell Toss Target Game",
    "channel": "EYR",
    "date": "2026-12-16",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
+  },
+  {
+   "id": "s8njmSNImLE",
+   "site": "youtube",
+   "ref": "s8njmSNImLE",
+   "url": "https://www.youtube.com/shorts/s8njmSNImLE",
+   "title": "Episode 24: How can early years educators and leaders protect children’s right to play? | Jo Clip",
+   "channel": "Froebel Trust",
+   "date": "2026-12-16",
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "_JIcdn88taQ",
@@ -1159,7 +1254,8 @@
    "title": "You Need Help To Do Your Job!",
    "channel": "The Nursery Nurse",
    "date": "2026-12-15",
-   "topic": "laughs"
+   "topic": "laughs",
+   "first": 1
   },
   {
    "id": "Zpkjqc8Sbkk",
@@ -1202,6 +1298,17 @@
    "topic": "play"
   },
   {
+   "id": "AkP7hIxOE7U",
+   "site": "youtube",
+   "ref": "AkP7hIxOE7U",
+   "url": "https://www.youtube.com/shorts/AkP7hIxOE7U",
+   "title": "What Do Exceptional Interactions Look Like in Early Years?",
+   "channel": "How to open a nursery UK",
+   "date": "2026-12-15",
+   "topic": "teaching",
+   "first": 1
+  },
+  {
    "id": "6ZbG0h5ME9g",
    "site": "youtube",
    "ref": "6ZbG0h5ME9g",
@@ -1219,7 +1326,8 @@
    "title": "A Unique Toilet Request",
    "channel": "The Nursery Nurse",
    "date": "2026-12-14",
-   "topic": "laughs"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "PR2C4iS7IVQ",
@@ -1259,7 +1367,8 @@
    "title": "Play Sand Cement for Kids",
    "channel": "EYR",
    "date": "2026-12-14",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "w_FNDLJXcTg",
@@ -1299,7 +1408,8 @@
    "title": "Who Is Teaching My Child To BITE?!",
    "channel": "The Nursery Nurse",
    "date": "2026-12-13",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "zXstBHbaPgI",
@@ -1309,7 +1419,8 @@
    "title": "Boys CAN'T Wear THAT!",
    "channel": "The Nursery Nurse",
    "date": "2026-12-12",
-   "topic": "laughs"
+   "topic": "laughs",
+   "first": 1
   },
   {
    "id": "Rfgs5wvZCFM",
@@ -1349,7 +1460,8 @@
    "title": "Do NOT let her NAP!",
    "channel": "The Nursery Nurse",
    "date": "2026-12-11",
-   "topic": "laughs"
+   "topic": "laughs",
+   "first": 1
   },
   {
    "id": "2rrynEwv-Rg",
@@ -1382,6 +1494,17 @@
    "topic": "feelings"
   },
   {
+   "id": "Gs936Q63QPo",
+   "site": "youtube",
+   "ref": "Gs936Q63QPo",
+   "url": "https://www.youtube.com/shorts/Gs936Q63QPo",
+   "title": "Episode 24: How can early years educators & leaders protect children’s right to play? | Nathan Clip",
+   "channel": "Froebel Trust",
+   "date": "2026-12-11",
+   "topic": "teaching",
+   "first": 1
+  },
+  {
    "id": "hDaGkshXEMQ",
    "site": "youtube",
    "ref": "hDaGkshXEMQ",
@@ -1399,7 +1522,8 @@
    "title": "DIY Christmas Wrapping Paper",
    "channel": "EYR",
    "date": "2026-12-10",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "1oC5IZUDk2w",
@@ -1439,7 +1563,8 @@
    "title": "Is the calm-down corner time-out with cushions?",
    "channel": "Storykate",
    "date": "2026-12-09",
-   "topic": "feelings"
+   "topic": "feelings",
+   "first": 1
   },
   {
    "id": "P6xshNxQdWc",
@@ -1469,7 +1594,8 @@
    "title": "Fine Motor Snowflake Beading Activity",
    "channel": "EYR",
    "date": "2026-12-09",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "azpggakilbw",
@@ -1479,7 +1605,8 @@
    "title": "DIY Christmas Angel Ornaments",
    "channel": "EYR",
    "date": "2026-12-09",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "_V_niaKXoEI",
@@ -1489,7 +1616,8 @@
    "title": "9 Ways to Add in PLAY to Your Classroom",
    "channel": "The Kindergarten Connection",
    "date": "2026-12-08",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "bZrO3Xo5VwM",
@@ -1639,7 +1767,8 @@
    "title": "Christmas Fine Motor Pom Pom Pick Up Activity",
    "channel": "EYR",
    "date": "2026-12-04",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "j0nuR8ycP4s",
@@ -1659,7 +1788,8 @@
    "title": "Snow Volcano Winter STEM Experiment for Kids",
    "channel": "EYR",
    "date": "2026-12-03",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "CwVy-DbmJ0w",
@@ -1672,6 +1802,17 @@
    "topic": "maths"
   },
   {
+   "id": "5GKLRVTdMYY",
+   "site": "youtube",
+   "ref": "5GKLRVTdMYY",
+   "url": "https://www.youtube.com/shorts/5GKLRVTdMYY",
+   "title": "Why stillness scares kids",
+   "channel": "Dafna Lender",
+   "date": "2026-12-03",
+   "topic": "feelings",
+   "first": 1
+  },
+  {
    "id": "VAJxbeeJamg",
    "site": "youtube",
    "ref": "VAJxbeeJamg",
@@ -1679,7 +1820,8 @@
    "title": "Play provocation explained with example",
    "channel": "Storykate",
    "date": "2026-12-02",
-   "topic": "reggio"
+   "topic": "reggio",
+   "first": 1
   },
   {
    "id": "KP9upjOYYgQ",
@@ -1739,7 +1881,8 @@
    "title": "Christmas Sensory Bag Activity for Children",
    "channel": "EYR",
    "date": "2026-12-01",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "PN2LaNpIsCA",
@@ -1749,7 +1892,8 @@
    "title": "This centre shares the philosophy through Loris Malaguzzi poem",
    "channel": "Storykate",
    "date": "2026-11-30",
-   "topic": "reggio"
+   "topic": "reggio",
+   "first": 1
   },
   {
    "id": "7mWySdiVjjM",
@@ -1759,7 +1903,8 @@
    "title": "Which One Are You Keeping?",
    "channel": "The Kindergarten Connection",
    "date": "2026-11-30",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "_7p0STBSHeM",
@@ -1789,7 +1934,19 @@
    "title": "Festive Finger Puppet Christmas Crafts",
    "channel": "EYR",
    "date": "2026-11-27",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
+  },
+  {
+   "id": "uuWTgw5nNk4",
+   "site": "youtube",
+   "ref": "uuWTgw5nNk4",
+   "url": "https://www.youtube.com/shorts/uuWTgw5nNk4",
+   "title": "Nature, Connection, and Responsibility: Sustainability Through a Froebelian Lens | Pete clip",
+   "channel": "Froebel Trust",
+   "date": "2026-11-27",
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "4IjJpAYRiXw",
@@ -1799,7 +1956,8 @@
    "title": "Sensory Bins in Pre-K, TK and Kindergarten",
    "channel": "The Kindergarten Connection",
    "date": "2026-11-26",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "oPMIAWtbXnQ",
@@ -1809,7 +1967,8 @@
    "title": "EYFS Winter Tuff Tray Skating Penguins",
    "channel": "EYR",
    "date": "2026-11-26",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "og605Phwxos",
@@ -1819,7 +1978,8 @@
    "title": "Snowflake Stencils Winter Art",
    "channel": "EYR",
    "date": "2026-11-26",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "9sz1aun0sk0",
@@ -1829,7 +1989,8 @@
    "title": "I fell in love with this dramatic play space",
    "channel": "Storykate",
    "date": "2026-11-25",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "XSFHm09VIkk",
@@ -1839,7 +2000,8 @@
    "title": "Why would Australian preschool not use this reward wheel?",
    "channel": "Storykate",
    "date": "2026-11-25",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "bMSqI7VFQQE",
@@ -1862,16 +2024,6 @@
    "topic": "talking"
   },
   {
-   "id": "v02t8JDhQvM",
-   "site": "youtube",
-   "ref": "v02t8JDhQvM",
-   "url": "https://www.youtube.com/shorts/v02t8JDhQvM",
-   "title": "Your Baby Stopped Breathing, Then Was Fine. What Is a BRUE?",
-   "channel": "PedsDocTalk",
-   "date": "2026-11-25",
-   "topic": "feelings"
-  },
-  {
    "id": "bSDz8WfHe8c",
    "site": "youtube",
    "ref": "bSDz8WfHe8c",
@@ -1879,7 +2031,8 @@
    "title": "Why I don't use worksheets with young children",
    "channel": "Storykate",
    "date": "2026-11-24",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "5GGMg3LaEZA",
@@ -1889,7 +2042,8 @@
    "title": "New Teaching Ideas Don't Have to Take Forever to Find",
    "channel": "The Kindergarten Connection",
    "date": "2026-11-24",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "jH0rLfVbEmw",
@@ -1979,7 +2133,8 @@
    "title": "Why using flash cards with the baby is wrong",
    "channel": "Storykate",
    "date": "2026-11-23",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "3VdMfsW84xk",
@@ -2009,7 +2164,8 @@
    "title": "Singing Hands - Makaton - CHRISTMAS SIGN OF THE DAY #23 - SLEIGH BELLS / JINGLE BELLS",
    "channel": "SingingHandsUK",
    "date": "2026-11-22",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "QFp296PYfN8",
@@ -2029,7 +2185,8 @@
    "title": "Best Baby Game For Language Development",
    "channel": "Raising Little Talkers",
    "date": "2026-11-20",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "3xt3XkQvjMM",
@@ -2079,7 +2236,8 @@
    "title": "Using REAL household items in children’s play",
    "channel": "The Curiosity Approach",
    "date": "2026-11-18",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "_Zqjnf_xyCk",
@@ -2089,7 +2247,8 @@
    "title": "Learn About the Developmental Environment",
    "channel": "Center on the Developing Child at Harvard University",
    "date": "2026-11-18",
-   "topic": "brain"
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "6HaUcBW4fWQ",
@@ -2119,7 +2278,8 @@
    "title": "Would you use star chart in your preschool classroom ?",
    "channel": "Storykate",
    "date": "2026-11-17",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "Al9bBMN7X3w",
@@ -2149,7 +2309,8 @@
    "title": "Supporting ADHD in the Classroom: 5 Videos for Teachers",
    "channel": "North Somerset EPS",
    "date": "2026-11-16",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "BO_I16DHBIY",
@@ -2169,17 +2330,8 @@
    "title": "An early childhood centre idea : a sensory garden",
    "channel": "Storykate",
    "date": "2026-11-15",
-   "topic": "outdoors"
-  },
-  {
-   "id": "uwqxoxqUdAU",
-   "site": "youtube",
-   "ref": "uwqxoxqUdAU",
-   "url": "https://www.youtube.com/shorts/uwqxoxqUdAU",
-   "title": "How to Help Your Toddler Speak More Clearly | Speech Therapist Tip 🚗",
-   "channel": "The Speech Scoop",
-   "date": "2026-11-15",
-   "topic": "talking"
+   "topic": "outdoors",
+   "first": 1
   },
   {
    "id": "zNYl8qORgGM",
@@ -2189,7 +2341,8 @@
    "title": "👀 Looking for an easy circle time game you can pull out any day? Meet Who's Missing?",
    "channel": "The Kindergarten Connection",
    "date": "2026-11-14",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "HXC6sG_lK4Q",
@@ -2199,17 +2352,8 @@
    "title": "Child Safety: Your Role as an Educator",
    "channel": "Storykate",
    "date": "2026-11-13",
-   "topic": "teaching"
-  },
-  {
-   "id": "kin2jjGMaL4",
-   "site": "youtube",
-   "ref": "kin2jjGMaL4",
-   "url": "https://www.youtube.com/shorts/kin2jjGMaL4",
-   "title": "Help Your Toddler Say More Words With This Easy Speech Therapist Trick 🚗",
-   "channel": "The Speech Scoop",
-   "date": "2026-11-13",
-   "topic": "talking"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "jh7Gz2jp59c",
@@ -2229,7 +2373,8 @@
    "title": "Would you do it in your service : bribe behaviour with toys?",
    "channel": "Storykate",
    "date": "2026-11-11",
-   "topic": "feelings"
+   "topic": "feelings",
+   "first": 1
   },
   {
    "id": "4dNQCx-hiKY",
@@ -2259,17 +2404,8 @@
    "title": "Giving babies a voice | What is the ADBB?",
    "channel": "Centre for Early Childhood",
    "date": "2026-11-11",
-   "topic": "brain"
-  },
-  {
-   "id": "0XT5RzA-68o",
-   "site": "youtube",
-   "ref": "0XT5RzA-68o",
-   "url": "https://www.youtube.com/shorts/0XT5RzA-68o",
-   "title": "How to Teach Your Toddler New Words | Speech Therapist Tip 🚗",
-   "channel": "The Speech Scoop",
-   "date": "2026-11-11",
-   "topic": "talking"
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "qiq4QiSPZKg",
@@ -2282,16 +2418,6 @@
    "topic": "feelings"
   },
   {
-   "id": "-fhkEIdPyi0",
-   "site": "youtube",
-   "ref": "-fhkEIdPyi0",
-   "url": "https://www.youtube.com/shorts/-fhkEIdPyi0",
-   "title": "How to Get Your Toddler to Say 2 Words Together | Speech Therapist Tip 🚗",
-   "channel": "The Speech Scoop",
-   "date": "2026-11-10",
-   "topic": "talking"
-  },
-  {
    "id": "L4oeB8hZ2eU",
    "site": "youtube",
    "ref": "L4oeB8hZ2eU",
@@ -2300,16 +2426,6 @@
    "channel": "Miss Annette's Preschool",
    "date": "2026-11-10",
    "topic": "play"
-  },
-  {
-   "id": "E1ORUGnDpJk",
-   "site": "youtube",
-   "ref": "E1ORUGnDpJk",
-   "url": "https://www.youtube.com/shorts/E1ORUGnDpJk",
-   "title": "How to Help a Late Talker Say More Words | Speech Therapist Tip 🚗",
-   "channel": "The Speech Scoop",
-   "date": "2026-11-09",
-   "topic": "talking"
   },
   {
    "id": "Wco5IthcQUg",
@@ -2329,7 +2445,8 @@
    "title": "Your Toddler Isn't Being Difficult, They Can't Say What They Need",
    "channel": "Raising Little Talkers",
    "date": "2026-11-06",
-   "topic": "feelings"
+   "topic": "feelings",
+   "first": 1
   },
   {
    "id": "ZdtXJCpTIvA",
@@ -2339,7 +2456,8 @@
    "title": "Cornwall interactive environment",
    "channel": "Early Excellence",
    "date": "2026-11-04",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "xzbB6eNdX9Q",
@@ -2459,7 +2577,8 @@
    "title": "Your Baby Isn't Trying to Trick You With 'Mama' 😂",
    "channel": "Raising Little Talkers",
    "date": "2026-10-28",
-   "topic": "laughs"
+   "topic": "laughs",
+   "first": 1
   },
   {
    "id": "1i6VUjZ3a2E",
@@ -2470,6 +2589,17 @@
    "channel": "Brightwheel - #1 Rated Childcare Software & App",
    "date": "2026-10-28",
    "topic": "teaching"
+  },
+  {
+   "id": "MT6waCJorW0",
+   "site": "youtube",
+   "ref": "MT6waCJorW0",
+   "url": "https://www.youtube.com/shorts/MT6waCJorW0",
+   "title": "Episode 23 : Equality, diversity and inclusion in early years settings | Carole Clip",
+   "channel": "Froebel Trust",
+   "date": "2026-10-28",
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "2CgwVubRFaE",
@@ -2499,7 +2629,8 @@
    "title": "How nature supports children's social and emotional development",
    "channel": "Centre for Early Childhood",
    "date": "2026-10-27",
-   "topic": "feelings"
+   "topic": "feelings",
+   "first": 1
   },
   {
    "id": "x2X-ZWcQhOw",
@@ -2619,7 +2750,8 @@
    "title": "How to raise a bilingual toddler the right way ✅",
    "channel": "Raising Little Talkers",
    "date": "2026-10-21",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "L9vNGAV-zHA",
@@ -2649,17 +2781,8 @@
    "title": "What to do when your toddler says a new word for the first time 🤔",
    "channel": "Raising Little Talkers",
    "date": "2026-10-19",
-   "topic": "talking"
-  },
-  {
-   "id": "9WxPKptlui8",
-   "site": "youtube",
-   "ref": "9WxPKptlui8",
-   "url": "https://www.youtube.com/shorts/9WxPKptlui8",
-   "title": "Baked yogurt bars aka “breakfast cheesecake” for all those egg refusing toddlers 🙂‍↔️🙌🏼",
-   "channel": "Toddler Dietitian Tiff",
-   "date": "2026-10-19",
-   "topic": "food"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "wwgHB75kl7U",
@@ -2669,7 +2792,8 @@
    "title": "Stop planning a different activity every day",
    "channel": "The Curiosity Approach",
    "date": "2026-10-17",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "blBS82SB_So",
@@ -2679,7 +2803,8 @@
    "title": "Movement breaks GriffinOT",
    "channel": "GriffinOT",
    "date": "2026-10-15",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "SQ8ZlWs-xxY",
@@ -2689,7 +2814,8 @@
    "title": "Look at this outdoor environment. A concrete play space",
    "channel": "The Curiosity Approach",
    "date": "2026-10-14",
-   "topic": "outdoors"
+   "topic": "outdoors",
+   "first": 1
   },
   {
    "id": "KR2MhLSLYkQ",
@@ -2712,6 +2838,17 @@
    "topic": "food"
   },
   {
+   "id": "xUlacj8EwyQ",
+   "site": "youtube",
+   "ref": "xUlacj8EwyQ",
+   "url": "https://www.youtube.com/shorts/xUlacj8EwyQ",
+   "title": "Episode 23 : Equality, diversity and inclusion in early years settings | Stella Clip",
+   "channel": "Froebel Trust",
+   "date": "2026-10-14",
+   "topic": "teaching",
+   "first": 1
+  },
+  {
    "id": "YwZ-GBNbc0A",
    "site": "youtube",
    "ref": "YwZ-GBNbc0A",
@@ -2719,17 +2856,8 @@
    "title": "Stop Doing This When You Talk to Your Toddler",
    "channel": "Raising Little Talkers",
    "date": "2026-10-13",
-   "topic": "talking"
-  },
-  {
-   "id": "ZB8rj3QP7aw",
-   "site": "youtube",
-   "ref": "ZB8rj3QP7aw",
-   "url": "https://www.youtube.com/shorts/ZB8rj3QP7aw",
-   "title": "easy no bake pumpkin peanut butter cookies for toddlers!",
-   "channel": "Toddler Dietitian Tiff",
-   "date": "2026-10-13",
-   "topic": "food"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "cKx5SvBNXWI",
@@ -2739,7 +2867,8 @@
    "title": "Before and after 🤩",
    "channel": "The Curiosity Approach",
    "date": "2026-10-12",
-   "topic": "reggio"
+   "topic": "reggio",
+   "first": 1
   },
   {
    "id": "xyI31iymUHA",
@@ -2749,7 +2878,8 @@
    "title": "Do you only see the MESS?",
    "channel": "The Curiosity Approach",
    "date": "2026-10-11",
-   "topic": "reggio"
+   "topic": "reggio",
+   "first": 1
   },
   {
    "id": "4IbSzPWFJ0Y",
@@ -2769,7 +2899,8 @@
    "title": "World Mental Health Day: Supporting wellbeing from the start.",
    "channel": "Centre for Early Childhood",
    "date": "2026-10-10",
-   "topic": "brain"
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "BjYFjKSP2tE",
@@ -2792,16 +2923,6 @@
    "topic": "maths"
   },
   {
-   "id": "B8AczfGbTfs",
-   "site": "youtube",
-   "ref": "B8AczfGbTfs",
-   "url": "https://www.youtube.com/shorts/B8AczfGbTfs",
-   "title": "Feels good to do something good for my body and mind 💚 @ENE@ENERGYbitsomlife",
-   "channel": "The Speech Scoop",
-   "date": "2026-10-08",
-   "topic": "talking"
-  },
-  {
    "id": "kQOHmbUTxVA",
    "site": "youtube",
    "ref": "kQOHmbUTxVA",
@@ -2809,7 +2930,8 @@
    "title": "Thinking differently about behaviour",
    "channel": "Accepting Behaviour Education Channel",
    "date": "2026-10-08",
-   "topic": "feelings"
+   "topic": "feelings",
+   "first": 1
   },
   {
    "id": "RGxVjJdAY-M",
@@ -2819,7 +2941,8 @@
    "title": "Pretty is not a pedogogy",
    "channel": "The Curiosity Approach",
    "date": "2026-10-07",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "pgrIXnpN1IY",
@@ -2902,16 +3025,6 @@
    "topic": "food"
   },
   {
-   "id": "Y5pMETvr1WM",
-   "site": "youtube",
-   "ref": "Y5pMETvr1WM",
-   "url": "https://www.youtube.com/shorts/Y5pMETvr1WM",
-   "title": "Thank goodness for @ENERGYbits 😮‍💨 Keeping me nourished & healthy for busy moms on the GO",
-   "channel": "The Speech Scoop",
-   "date": "2026-10-02",
-   "topic": "talking"
-  },
-  {
    "id": "byvJE9iRdDo",
    "site": "youtube",
    "ref": "byvJE9iRdDo",
@@ -2919,7 +3032,8 @@
    "title": "Look at this Curiosity Approach setting.",
    "channel": "The Curiosity Approach",
    "date": "2026-10-01",
-   "topic": "reggio"
+   "topic": "reggio",
+   "first": 1
   },
   {
    "id": "MITnv9yy8wY",
@@ -2952,16 +3066,6 @@
    "topic": "brain"
   },
   {
-   "id": "cu4gWLYpAG8",
-   "site": "youtube",
-   "ref": "cu4gWLYpAG8",
-   "url": "https://www.youtube.com/shorts/cu4gWLYpAG8",
-   "title": "In case your chocolate loving toddler needs a dose of fiber!🙂‍↔️🤎",
-   "channel": "Toddler Dietitian Tiff",
-   "date": "2026-09-30",
-   "topic": "food"
-  },
-  {
    "id": "aIYrJvyyAjk",
    "site": "youtube",
    "ref": "aIYrJvyyAjk",
@@ -2969,7 +3073,8 @@
    "title": "Guide Conflict Resolution With Preschoolers",
    "channel": "Teach Pre-K",
    "date": "2026-09-30",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "zL6YHm8T7EA",
@@ -3019,7 +3124,8 @@
    "title": "What to say when you can’t understand your toddler (from a pediatric speech therapist)",
    "channel": "Raising Little Talkers",
    "date": "2026-09-28",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "phqWcgfNN1E",
@@ -3029,7 +3135,8 @@
    "title": "Teach Calm Morning Routines",
    "channel": "Teach Pre-K",
    "date": "2026-09-28",
-   "topic": "feelings"
+   "topic": "feelings",
+   "first": 1
   },
   {
    "id": "T3vHMM49_Ek",
@@ -3049,7 +3156,8 @@
    "title": "Look beyond the mess",
    "channel": "The Curiosity Approach",
    "date": "2026-09-27",
-   "topic": "reggio"
+   "topic": "reggio",
+   "first": 1
   },
   {
    "id": "rziOW97sSOw",
@@ -3069,7 +3177,8 @@
    "title": "A classroom or a place to feel at home ?",
    "channel": "The Curiosity Approach",
    "date": "2026-09-26",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "z4Ffp-sCRLs",
@@ -3119,7 +3228,8 @@
    "title": "A Cheeky Little Snail made from plaited brambles stems.",
    "channel": "Forest School Lou",
    "date": "2026-09-26",
-   "topic": "outdoors"
+   "topic": "outdoors",
+   "first": 1
   },
   {
    "id": "qHLE6mYRIxk",
@@ -3129,7 +3239,19 @@
    "title": "Fine Motor Activities Every Day",
    "channel": "Teach Pre-K",
    "date": "2026-09-25",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
+  },
+  {
+   "id": "KVLjgjh53ds",
+   "site": "youtube",
+   "ref": "KVLjgjh53ds",
+   "url": "https://www.youtube.com/shorts/KVLjgjh53ds",
+   "title": "Episode 22: Birth to Three | Polly Clip",
+   "channel": "Froebel Trust",
+   "date": "2026-09-25",
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "ipWS37E-Z2c",
@@ -3139,7 +3261,8 @@
    "title": "What is The Curiosity Approach ?",
    "channel": "The Curiosity Approach",
    "date": "2026-09-24",
-   "topic": "reggio"
+   "topic": "reggio",
+   "first": 1
   },
   {
    "id": "dJ99QIalk58",
@@ -3159,17 +3282,8 @@
    "title": "Don’t play cars with your toddler like this (and what do do instead)",
    "channel": "Raising Little Talkers",
    "date": "2026-09-24",
-   "topic": "play"
-  },
-  {
-   "id": "2Wg8irxVi00",
-   "site": "youtube",
-   "ref": "2Wg8irxVi00",
-   "url": "https://www.youtube.com/shorts/2Wg8irxVi00",
-   "title": "No bake pumpkin cheesecake bites for the fall snack win!!",
-   "channel": "Toddler Dietitian Tiff",
-   "date": "2026-09-24",
-   "topic": "food"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "3w-N5TSooZQ",
@@ -3199,7 +3313,8 @@
    "title": "Early Childhood centres should look like this",
    "channel": "The Curiosity Approach",
    "date": "2026-09-23",
-   "topic": "reggio"
+   "topic": "reggio",
+   "first": 1
   },
   {
    "id": "cNVoyPGQp0M",
@@ -3219,7 +3334,8 @@
    "title": "Will counting to 10 get my toddler to say “up”?",
    "channel": "Raising Little Talkers",
    "date": "2026-09-23",
-   "topic": "maths"
+   "topic": "maths",
+   "first": 1
   },
   {
    "id": "VWYezPPQYYQ",
@@ -3229,7 +3345,19 @@
    "title": "Simplify Your Centers",
    "channel": "Teach Pre-K",
    "date": "2026-09-23",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
+  },
+  {
+   "id": "zBekcJZif_Q",
+   "site": "youtube",
+   "ref": "zBekcJZif_Q",
+   "url": "https://www.youtube.com/shorts/zBekcJZif_Q",
+   "title": "Episode 22: Birth to Three | Zeny Clip",
+   "channel": "Froebel Trust",
+   "date": "2026-09-23",
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "25xbQQSUBFk",
@@ -3292,6 +3420,17 @@
    "topic": "teaching"
   },
   {
+   "id": "bx-ukjnmS60",
+   "site": "youtube",
+   "ref": "bx-ukjnmS60",
+   "url": "https://www.youtube.com/shorts/bx-ukjnmS60",
+   "title": "Episode 22: Birth to Three | Maria Clip",
+   "channel": "Froebel Trust",
+   "date": "2026-09-22",
+   "topic": "teaching",
+   "first": 1
+  },
+  {
    "id": "uLQnYMxI6cU",
    "site": "youtube",
    "ref": "uLQnYMxI6cU",
@@ -3309,7 +3448,19 @@
    "title": "Add More Movement to Your Classroom",
    "channel": "Teach Pre-K",
    "date": "2026-09-21",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
+  },
+  {
+   "id": "Zg1Wiyid1X0",
+   "site": "youtube",
+   "ref": "Zg1Wiyid1X0",
+   "url": "https://www.youtube.com/shorts/Zg1Wiyid1X0",
+   "title": "Froebelian Practice Across Primary School - STEAM Clip",
+   "channel": "Froebel Trust",
+   "date": "2026-09-21",
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "_KQrOngh0LI",
@@ -3349,7 +3500,30 @@
    "title": "Catch the Good Stuff",
    "channel": "Teach Pre-K",
    "date": "2026-09-18",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
+  },
+  {
+   "id": "yjje7YbABlg",
+   "site": "youtube",
+   "ref": "yjje7YbABlg",
+   "url": "https://www.youtube.com/shorts/yjje7YbABlg",
+   "title": "Episode 23 : Equality, diversity and inclusion in early years settings | Rachna Clip",
+   "channel": "Froebel Trust",
+   "date": "2026-09-18",
+   "topic": "teaching",
+   "first": 1
+  },
+  {
+   "id": "MqulUVZ_OiA",
+   "site": "youtube",
+   "ref": "MqulUVZ_OiA",
+   "url": "https://www.youtube.com/shorts/MqulUVZ_OiA",
+   "title": "Episode 22: Birth to Three | Annamaria Clip",
+   "channel": "Froebel Trust",
+   "date": "2026-09-18",
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "qTe77cx4X3k",
@@ -3379,7 +3553,19 @@
    "title": "A Calm Morning Can Lead to a Calm Day",
    "channel": "Teach Pre-K",
    "date": "2026-09-16",
-   "topic": "feelings"
+   "topic": "feelings",
+   "first": 1
+  },
+  {
+   "id": "q8Zv_lSMO40",
+   "site": "youtube",
+   "ref": "q8Zv_lSMO40",
+   "url": "https://www.youtube.com/shorts/q8Zv_lSMO40",
+   "title": "Episode 21: Relationships matter in the early years",
+   "channel": "Froebel Trust",
+   "date": "2026-09-16",
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "r6_9qCOBtMc",
@@ -3399,7 +3585,8 @@
    "title": "Supporting Your Neurodivergent Child",
    "channel": "North Somerset EPS",
    "date": "2026-09-15",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "fcZgcvhlE-s",
@@ -3409,7 +3596,8 @@
    "title": "Teach Voice Levels for a More Peaceful Classroom",
    "channel": "Teach Pre-K",
    "date": "2026-09-14",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "k1WAOf4Hi38",
@@ -3419,7 +3607,8 @@
    "title": "Read to Preschoolers Every day",
    "channel": "Teach Pre-K",
    "date": "2026-09-11",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "HJ9xDeNllcg",
@@ -3429,7 +3618,18 @@
    "title": "Write Rules GriffinOT Handwriting",
    "channel": "GriffinOT",
    "date": "2026-09-11",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
+  },
+  {
+   "id": "qP4MUBVf1uc",
+   "site": "youtube",
+   "ref": "qP4MUBVf1uc",
+   "url": "https://www.youtube.com/shorts/qP4MUBVf1uc",
+   "title": "Building Something BIG!",
+   "channel": "Child's Play Activities",
+   "date": "2026-09-11",
+   "topic": "play"
   },
   {
    "id": "cPOkAYwvfiM",
@@ -3439,7 +3639,8 @@
    "title": "The Worst Advice I've Heard for a Late Talker",
    "channel": "Raising Little Talkers",
    "date": "2026-09-09",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "6Jke1A96cLk",
@@ -3449,7 +3650,8 @@
    "title": "Singing is the Best Attention Getter",
    "channel": "Teach Pre-K",
    "date": "2026-09-09",
-   "topic": "brain"
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "9rGbn_wVg6Q",
@@ -3479,7 +3681,8 @@
    "title": "Walking Feet Are Safe Feet",
    "channel": "Teach Pre-K",
    "date": "2026-09-07",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "5_pZHMYGrdM",
@@ -3489,7 +3692,8 @@
    "title": "Why You Should Sound Like a Broken Record to Your Toddler",
    "channel": "Raising Little Talkers",
    "date": "2026-09-05",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "m7bWm-RrkXE",
@@ -3499,7 +3703,8 @@
    "title": "Give a Short warning Before Changing Activities",
    "channel": "Teach Pre-K",
    "date": "2026-09-04",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "Xx3ZE9XeZog",
@@ -3509,7 +3714,8 @@
    "title": "What happens when your child meets an Educational Psychologist (EP)?",
    "channel": "North Somerset EPS",
    "date": "2026-09-04",
-   "topic": "feelings"
+   "topic": "feelings",
+   "first": 1
   },
   {
    "id": "qoyZWfSKlC8",
@@ -3529,7 +3735,8 @@
    "title": "Teach Independence to Your Preschoolers",
    "channel": "Teach Pre-K",
    "date": "2026-09-02",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "8utyIAnet90",
@@ -3539,7 +3746,8 @@
    "title": "\"Use Your Words\" Has an Age Minimum (Speech Therapist Explains)",
    "channel": "Raising Little Talkers",
    "date": "2026-09-01",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "_o0DMpkCksU",
@@ -3559,7 +3767,8 @@
    "title": "Why I Wave Back at Every Toddler (Speech Therapist Explains)",
    "channel": "Raising Little Talkers",
    "date": "2026-08-31",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "Fzmj334IKw8",
@@ -3569,7 +3778,8 @@
    "title": "Slow Your Teaching Process",
    "channel": "Teach Pre-K",
    "date": "2026-08-31",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "Sgc6ggi4eqk",
@@ -3599,17 +3809,8 @@
    "title": "An Early Years leader on a bias he sees often",
    "channel": "Famly",
    "date": "2026-08-28",
-   "topic": "teaching"
-  },
-  {
-   "id": "9zAie-FFzd4",
-   "site": "youtube",
-   "ref": "9zAie-FFzd4",
-   "url": "https://www.youtube.com/shorts/9zAie-FFzd4",
-   "title": "A clean car is a less stressed mama IMO 🧽 Loving our new car seats @chiccousababy @chicco",
-   "channel": "The Speech Scoop",
-   "date": "2026-08-28",
-   "topic": "brain"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "HIjMa8_6-fo",
@@ -3629,7 +3830,8 @@
    "title": "Shout Out to All You Preschool Teachers",
    "channel": "Teach Pre-K",
    "date": "2026-08-18",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "d1bFCuiJVQs",
@@ -3669,7 +3871,8 @@
    "title": "It's Not Just Child's PLAY: The Power of PLAY Across the Curriculum",
    "channel": "Early Years Matters TV",
    "date": "2026-08-14",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "lOx3UGHVhy8",
@@ -3709,7 +3912,8 @@
    "title": "SPD explored",
    "channel": "GriffinOT",
    "date": "2026-08-13",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "Y0SF09hSlW4",
@@ -3749,17 +3953,8 @@
    "title": "How many times a day do children laugh?",
    "channel": "Famly",
    "date": "2026-08-07",
-   "topic": "teaching"
-  },
-  {
-   "id": "9_S0gvKSDGg",
-   "site": "youtube",
-   "ref": "9_S0gvKSDGg",
-   "url": "https://www.youtube.com/shorts/9_S0gvKSDGg",
-   "title": "🚨Way too good for speech & language development! ​@toniesUS 🙌 Link below or visit my Amazon Store",
-   "channel": "The Speech Scoop",
-   "date": "2026-08-06",
-   "topic": "talking"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "NLMMH8dGKqo",
@@ -3769,7 +3964,8 @@
    "title": "Signs of dyspraxia you may not know",
    "channel": "GriffinOT",
    "date": "2026-08-06",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "Xz6u6_sN7PU",
@@ -3779,7 +3975,8 @@
    "title": "\"We don't want check listing in Early Years\"",
    "channel": "Famly",
    "date": "2026-08-05",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "KFQmZjv-GwI",
@@ -3809,17 +4006,8 @@
    "title": "Sensory processing in autism",
    "channel": "GriffinOT",
    "date": "2026-07-30",
-   "topic": "send"
-  },
-  {
-   "id": "7fQG8Tm80kE",
-   "site": "youtube",
-   "ref": "7fQG8Tm80kE",
-   "url": "https://www.youtube.com/shorts/7fQG8Tm80kE",
-   "title": "Top 10 Vehicle Toys (part 1) 🚛🚒👷",
-   "channel": "The Speech Scoop",
-   "date": "2026-07-29",
-   "topic": "play"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "_ePqtVbzlOI",
@@ -3899,7 +4087,18 @@
    "title": "Pre-writing Shapes explained",
    "channel": "GriffinOT",
    "date": "2026-07-23",
-   "topic": "maths"
+   "topic": "maths",
+   "first": 1
+  },
+  {
+   "id": "WwuLRpq2n9Y",
+   "site": "youtube",
+   "ref": "WwuLRpq2n9Y",
+   "url": "https://www.youtube.com/shorts/WwuLRpq2n9Y",
+   "title": "These Bubbles Bounce Before They Pop! 🫧 Easy Science Experiment for Kids",
+   "channel": "Child's Play Activities",
+   "date": "2026-07-22",
+   "topic": "play"
   },
   {
    "id": "uJ3VFzQEvAI",
@@ -3909,7 +4108,8 @@
    "title": "The problem with EBSA support",
    "channel": "Accepting Behaviour Education Channel",
    "date": "2026-07-18",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "oi7aeBHPvYQ",
@@ -3929,7 +4129,8 @@
    "title": "Regulation explained",
    "channel": "GriffinOT",
    "date": "2026-07-16",
-   "topic": "feelings"
+   "topic": "feelings",
+   "first": 1
   },
   {
    "id": "fmIEH6DM6Jc",
@@ -3939,7 +4140,8 @@
    "title": "Makaton- FREED FROM DESIRE - Singing Hands",
    "channel": "SingingHandsUK",
    "date": "2026-07-16",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "FGNQnrEgChc",
@@ -3949,7 +4151,8 @@
    "title": "The checklist problem with Birth to 5 Matters",
    "channel": "Famly",
    "date": "2026-07-15",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "ED9oHLtP0NA",
@@ -3959,7 +4162,8 @@
    "title": "Unlock Math Skills: Playful Building for Young Learners",
    "channel": "The Kindergarten Connection",
    "date": "2026-07-14",
-   "topic": "maths"
+   "topic": "maths",
+   "first": 1
   },
   {
    "id": "Lway2uAnlyA",
@@ -3969,7 +4173,8 @@
    "title": "Learn About Lifelong Health & Well-being",
    "channel": "Center on the Developing Child at Harvard University",
    "date": "2026-07-14",
-   "topic": "brain"
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "DIv_tZ6_9ds",
@@ -3979,7 +4184,8 @@
    "title": "We Work in Early Years... You'll Know By the End of This",
    "channel": "Famly",
    "date": "2026-07-10",
-   "topic": "laughs"
+   "topic": "laughs",
+   "first": 1
   },
   {
    "id": "VnzH9zrXcVA",
@@ -3992,6 +4198,16 @@
    "topic": "outdoors"
   },
   {
+   "id": "kFGiPb9tlvc",
+   "site": "youtube",
+   "ref": "kFGiPb9tlvc",
+   "url": "https://www.youtube.com/shorts/kFGiPb9tlvc",
+   "title": "Let's normalise talking about this. 💚",
+   "channel": "Child's Play Activities",
+   "date": "2026-07-10",
+   "topic": "talking"
+  },
+  {
    "id": "3K6M_yMbIi8",
    "site": "youtube",
    "ref": "3K6M_yMbIi8",
@@ -3999,7 +4215,8 @@
    "title": "Why Safer Recruitment Isn't About Paperwork",
    "channel": "Famly",
    "date": "2026-07-09",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "-BQakNPzFjY",
@@ -4009,17 +4226,8 @@
    "title": "Is there a place for tickling in Early Years settings?",
    "channel": "Famly",
    "date": "2026-07-09",
-   "topic": "teaching"
-  },
-  {
-   "id": "JLBskX_l9DM",
-   "site": "youtube",
-   "ref": "JLBskX_l9DM",
-   "url": "https://www.youtube.com/shorts/JLBskX_l9DM",
-   "title": "Let’s get your child talking with Band-Aids! 🗣️🩹💡",
-   "channel": "The Speech Scoop",
-   "date": "2026-07-09",
-   "topic": "talking"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "EKtgVK8pWf8",
@@ -4029,7 +4237,8 @@
    "title": "Sensory overload explored",
    "channel": "GriffinOT",
    "date": "2026-07-09",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "njUGfkmEvNA",
@@ -4039,7 +4248,8 @@
    "title": "The Lions have escaped!",
    "channel": "Accepting Behaviour Education Channel",
    "date": "2026-07-06",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "ss7n9gKP4bk",
@@ -4049,17 +4259,8 @@
    "title": "Giving babies a voice: Investing in the Alarm Distress Baby Scale (ADBB)",
    "channel": "Centre for Early Childhood",
    "date": "2026-07-05",
-   "topic": "brain"
-  },
-  {
-   "id": "8x60JpClY9A",
-   "site": "youtube",
-   "ref": "8x60JpClY9A",
-   "url": "https://www.youtube.com/shorts/8x60JpClY9A",
-   "title": "15 years of payments…I owe $16k more then I borrowed. Anyone else? 🫠",
-   "channel": "The Speech Scoop",
-   "date": "2026-07-05",
-   "topic": "talking"
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "WjGLo0NHehI",
@@ -4069,17 +4270,19 @@
    "title": "The Black Swan Problem",
    "channel": "Accepting Behaviour Education Channel",
    "date": "2026-07-05",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
-   "id": "b14xRsmuK8I",
+   "id": "3LC3hQ0SUfw",
    "site": "youtube",
-   "ref": "b14xRsmuK8I",
-   "url": "https://www.youtube.com/shorts/b14xRsmuK8I",
-   "title": "@LeesaSleep @busywood4230 @Beddysbeds @Dannicowoodworks @thetypesetco.7317",
-   "channel": "The Speech Scoop",
+   "ref": "3LC3hQ0SUfw",
+   "url": "https://www.youtube.com/shorts/3LC3hQ0SUfw",
+   "title": "Your child's life-saving medication—are you carrying it?",
+   "channel": "Anaphylaxis UK",
    "date": "2026-07-03",
-   "topic": "teaching"
+   "topic": "safe",
+   "first": 1
   },
   {
    "id": "PQqn3VBamNU",
@@ -4089,7 +4292,28 @@
    "title": "Sensory inclusion primaryschool explore",
    "channel": "GriffinOT",
    "date": "2026-07-02",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
+  },
+  {
+   "id": "q6HK8MBfgHw",
+   "site": "youtube",
+   "ref": "q6HK8MBfgHw",
+   "url": "https://www.youtube.com/shorts/q6HK8MBfgHw",
+   "title": "Easy Fine Motor Activity for Babies & Toddlers | Ball Pit Ball Wall",
+   "channel": "Child's Play Activities",
+   "date": "2026-07-02",
+   "topic": "play"
+  },
+  {
+   "id": "cU__cFvvhX8",
+   "site": "youtube",
+   "ref": "cU__cFvvhX8",
+   "url": "https://www.youtube.com/shorts/cU__cFvvhX8",
+   "title": "If Your Child Loves Bubbles, Try This! 🫧",
+   "channel": "Child's Play Activities",
+   "date": "2026-07-01",
+   "topic": "play"
   },
   {
    "id": "amo6ai-ypoQ",
@@ -4099,7 +4323,8 @@
    "title": "Need to know the best way to teach handwriting effectively?",
    "channel": "GriffinOT",
    "date": "2026-06-25",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "ultb4ebXvoQ",
@@ -4109,7 +4334,8 @@
    "title": "Learn About Toxic Stress",
    "channel": "Center on the Developing Child at Harvard University",
    "date": "2026-06-24",
-   "topic": "brain"
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "gd1POvyi2dI",
@@ -4159,7 +4385,8 @@
    "title": "Happy Father’s Day! 💛 Here’s to all of the fathers, carers and father figures!",
    "channel": "Centre for Early Childhood",
    "date": "2026-06-21",
-   "topic": "brain"
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "6oUsIExjqzQ",
@@ -4169,7 +4396,8 @@
    "title": "Wait... JoJo & Gran Gran is based on a TRUE story?",
    "channel": "Famly",
    "date": "2026-06-19",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "-oAu7TLvNtQ",
@@ -4179,17 +4407,8 @@
    "title": "Diversity in reading materials has a bigger impact than you realize",
    "channel": "Famly",
    "date": "2026-06-18",
-   "topic": "talking"
-  },
-  {
-   "id": "wnQ_XO5JlPM",
-   "site": "youtube",
-   "ref": "wnQ_XO5JlPM",
-   "url": "https://www.youtube.com/shorts/wnQ_XO5JlPM",
-   "title": "If Your Child Still Melts Down When Screen Time Ends... Try This.",
-   "channel": "Montessori With Sonia",
-   "date": "2026-06-18",
-   "topic": "teaching"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "MxMvxsEdtoI",
@@ -4209,7 +4428,8 @@
    "title": "Do you use pencil grips to help with handwriting?",
    "channel": "GriffinOT",
    "date": "2026-06-18",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "wRUeSafZtQg",
@@ -4219,7 +4439,8 @@
    "title": "Learn About Serve & Return",
    "channel": "Center on the Developing Child at Harvard University",
    "date": "2026-06-17",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "jc07TTnZozw",
@@ -4229,7 +4450,8 @@
    "title": "If this isn't the best feeling, I don't know if we can hang out",
    "channel": "Famly",
    "date": "2026-06-16",
-   "topic": "feelings"
+   "topic": "feelings",
+   "first": 1
   },
   {
    "id": "4-wlIPDM60k",
@@ -4239,7 +4461,8 @@
    "title": "It's not doom scrolling, it's professional development",
    "channel": "Famly",
    "date": "2026-06-15",
-   "topic": "brain"
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "OzpIVVSvQH0",
@@ -4249,7 +4472,8 @@
    "title": "Learn About Brain Architecture",
    "channel": "Center on the Developing Child at Harvard University",
    "date": "2026-06-15",
-   "topic": "brain"
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "FyYszmYvIEM",
@@ -4259,7 +4483,29 @@
    "title": "A 20-Second Reset for Early Childhood Educators",
    "channel": "Teaching Strategies for Early Childhood Education",
    "date": "2026-06-12",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
+  },
+  {
+   "id": "RHemCQW_4FU",
+   "site": "youtube",
+   "ref": "RHemCQW_4FU",
+   "url": "https://www.youtube.com/shorts/RHemCQW_4FU",
+   "title": "Reading the Hungry Caterpillar",
+   "channel": "Together for Children",
+   "date": "2026-06-12",
+   "topic": "talking",
+   "first": 1
+  },
+  {
+   "id": "StfVivKCik8",
+   "site": "youtube",
+   "ref": "StfVivKCik8",
+   "url": "https://www.youtube.com/shorts/StfVivKCik8",
+   "title": "One Simple Activity for Stronger Hand Skills",
+   "channel": "Child's Play Activities",
+   "date": "2026-06-12",
+   "topic": "play"
   },
   {
    "id": "q2zp4HqrZOI",
@@ -4269,7 +4515,8 @@
    "title": "Plot twist: you're the bad guy now",
    "channel": "Famly",
    "date": "2026-06-11",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "vJHz0zToqBE",
@@ -4279,7 +4526,8 @@
    "title": "Small Group Is NOT Choice Time. Here’s Why.",
    "channel": "Teaching Strategies for Early Childhood Education",
    "date": "2026-06-11",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "ZaUIXS9o7iE",
@@ -4299,7 +4547,8 @@
    "title": "Why are they always chewing?",
    "channel": "GriffinOT",
    "date": "2026-06-11",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "rCuzjYHv_yg",
@@ -4329,7 +4578,8 @@
    "title": "They grow up too fast and we are not okay",
    "channel": "Famly",
    "date": "2026-06-08",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "5zdhwhtTt9k",
@@ -4339,7 +4589,8 @@
    "title": "Infant Mental Health Awareness Week: Attuned conversations for emotional development.",
    "channel": "Centre for Early Childhood",
    "date": "2026-06-08",
-   "topic": "feelings"
+   "topic": "feelings",
+   "first": 1
   },
   {
    "id": "iWgMDz2CHN0",
@@ -4359,7 +4610,8 @@
    "title": "Naptime hits different when you're the one still awake",
    "channel": "Famly",
    "date": "2026-06-04",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "ZaJBQBDFZ48",
@@ -4369,7 +4621,8 @@
    "title": "There’s more to dyspraxia than clumsiness.",
    "channel": "GriffinOT",
    "date": "2026-06-04",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "4VpnleYt6gE",
@@ -4379,7 +4632,8 @@
    "title": "Learn How Promoting Stability Can Have a Multiplier Effect",
    "channel": "Center on the Developing Child at Harvard University",
    "date": "2026-06-03",
-   "topic": "brain"
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "ITFT8cznBzo",
@@ -4392,6 +4646,17 @@
    "topic": "outdoors"
   },
   {
+   "id": "qTZSfmmrSio",
+   "site": "youtube",
+   "ref": "qTZSfmmrSio",
+   "url": "https://www.youtube.com/shorts/qTZSfmmrSio",
+   "title": "Is your baby ready for allergens?",
+   "channel": "Anaphylaxis UK",
+   "date": "2026-05-29",
+   "topic": "safe",
+   "first": 1
+  },
+  {
    "id": "T1aRBD3-LO4",
    "site": "youtube",
    "ref": "T1aRBD3-LO4",
@@ -4399,7 +4664,8 @@
    "title": "Partnering With Families to Support Infant and Toddler Development",
    "channel": "Teaching Strategies for Early Childhood Education",
    "date": "2026-05-28",
-   "topic": "brain"
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "lrHB-Zsa6Vk",
@@ -4409,7 +4675,8 @@
    "title": "Oral seeking - why are they putting everything in their mouth?",
    "channel": "GriffinOT",
    "date": "2026-05-28",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "42P6-MFuOWY",
@@ -4419,7 +4686,8 @@
    "title": "The Importance of Stable Sleep Routines",
    "channel": "Center on the Developing Child at Harvard University",
    "date": "2026-05-27",
-   "topic": "brain"
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "dYFgV2DUggA",
@@ -4429,7 +4697,8 @@
    "title": "Children must be given opportunities to explore, take risks, and experience new things",
    "channel": "Early Years Matters TV",
    "date": "2026-05-26",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "atTsD45MT8M",
@@ -4439,7 +4708,8 @@
    "title": "One effective way to communicate with young children",
    "channel": "Early Years Matters TV",
    "date": "2026-05-22",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "4u5vF21uWaM",
@@ -4449,7 +4719,8 @@
    "title": "The Importance of Food Security in Early Childhood",
    "channel": "Center on the Developing Child at Harvard University",
    "date": "2026-05-21",
-   "topic": "food"
+   "topic": "food",
+   "first": 1
   },
   {
    "id": "YbvVbN17RMs",
@@ -4459,7 +4730,8 @@
    "title": "This time last week: Reggio Emilia!",
    "channel": "Centre for Early Childhood",
    "date": "2026-05-21",
-   "topic": "reggio"
+   "topic": "reggio",
+   "first": 1
   },
   {
    "id": "ReSJ6i4xrN0",
@@ -4469,7 +4741,8 @@
    "title": "Early Childhood Educators: Your Self-Care Matters",
    "channel": "Early Years Matters TV",
    "date": "2026-05-19",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "MEfkGZI25bQ",
@@ -4479,7 +4752,8 @@
    "title": "How to Calm Your Chaotic Dismissal",
    "channel": "The Kindergarten Connection",
    "date": "2026-05-16",
-   "topic": "feelings"
+   "topic": "feelings",
+   "first": 1
   },
   {
    "id": "aUC4emybfAY",
@@ -4499,7 +4773,8 @@
    "title": "Exploring Reggio Emilia’s “One Hundred Languages” of Children. Join us as we travel to Italy.",
    "channel": "Centre for Early Childhood",
    "date": "2026-05-11",
-   "topic": "reggio"
+   "topic": "reggio",
+   "first": 1
   },
   {
    "id": "LRbuvsOKcWo",
@@ -4559,7 +4834,8 @@
    "title": "Learn About the Foundations of Mental Health",
    "channel": "Center on the Developing Child at Harvard University",
    "date": "2026-05-06",
-   "topic": "brain"
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "4KkVzuICA_k",
@@ -4579,7 +4855,8 @@
    "title": "Foundations for Life: A guide to Social and Emotional Development.",
    "channel": "Centre for Early Childhood",
    "date": "2026-05-06",
-   "topic": "feelings"
+   "topic": "feelings",
+   "first": 1
   },
   {
    "id": "l0LNxLZyFjM",
@@ -4589,7 +4866,8 @@
    "title": "The Importance of Consistently Available, Supportive Caregivers",
    "channel": "Center on the Developing Child at Harvard University",
    "date": "2026-05-05",
-   "topic": "brain"
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "BVUoakOGPnc",
@@ -4672,6 +4950,39 @@
    "topic": "feelings"
   },
   {
+   "id": "lxJntwN885o",
+   "site": "youtube",
+   "ref": "lxJntwN885o",
+   "url": "https://www.youtube.com/shorts/lxJntwN885o",
+   "title": "Deep pocket pedagogy",
+   "channel": "Storypark",
+   "date": "2026-05-01",
+   "topic": "teaching",
+   "first": 1
+  },
+  {
+   "id": "8tffXCAhzmE",
+   "site": "youtube",
+   "ref": "8tffXCAhzmE",
+   "url": "https://www.youtube.com/shorts/8tffXCAhzmE",
+   "title": "What is play?",
+   "channel": "Storypark",
+   "date": "2026-05-01",
+   "topic": "play",
+   "first": 1
+  },
+  {
+   "id": "Zz7gqnJhhqE",
+   "site": "youtube",
+   "ref": "Zz7gqnJhhqE",
+   "url": "https://www.youtube.com/shorts/Zz7gqnJhhqE",
+   "title": "The power of safe mistakes in play",
+   "channel": "Storypark",
+   "date": "2026-05-01",
+   "topic": "play",
+   "first": 1
+  },
+  {
    "id": "XdqSDcVqnFg",
    "site": "youtube",
    "ref": "XdqSDcVqnFg",
@@ -4689,7 +5000,8 @@
    "title": "Learn About Housing Stability and Early Development",
    "channel": "Center on the Developing Child at Harvard University",
    "date": "2026-04-29",
-   "topic": "brain"
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "T6S8c3rJKvM",
@@ -4729,7 +5041,8 @@
    "title": "Financial Stability in Early Childhood",
    "channel": "Center on the Developing Child at Harvard University",
    "date": "2026-04-20",
-   "topic": "brain"
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "szw21h5Cats",
@@ -4739,7 +5052,8 @@
    "title": "Supporting a Web of Stability in Early Childhood",
    "channel": "Center on the Developing Child at Harvard University",
    "date": "2026-04-15",
-   "topic": "brain"
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "676EcQvdN6E",
@@ -4749,7 +5063,8 @@
    "title": "School avoidance",
    "channel": "Accepting Behaviour Education Channel",
    "date": "2026-04-10",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "m5SW_HceyXg",
@@ -4759,7 +5074,8 @@
    "title": "Strategies to Show Children They Matter: Value Caregivers",
    "channel": "Center on the Developing Child at Harvard University",
    "date": "2026-04-09",
-   "topic": "brain"
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "aJn7AbmjPjs",
@@ -4779,7 +5095,8 @@
    "title": "Strategies to Show Children They Matter: Practice Serve and Return Daily",
    "channel": "Center on the Developing Child at Harvard University",
    "date": "2026-04-07",
-   "topic": "brain"
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "sje24ofuDoY",
@@ -4789,7 +5106,8 @@
    "title": "The Problem With Emotional Resilience",
    "channel": "Accepting Behaviour Education Channel",
    "date": "2026-04-04",
-   "topic": "feelings"
+   "topic": "feelings",
+   "first": 1
   },
   {
    "id": "JmSC6Au1xm0",
@@ -4799,7 +5117,8 @@
    "title": "The Runaway Wheelchair",
    "channel": "Accepting Behaviour Education Channel",
    "date": "2026-04-03",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "zbd4h7s1Qws",
@@ -4809,7 +5128,8 @@
    "title": "Conditional Acceptance",
    "channel": "Accepting Behaviour Education Channel",
    "date": "2026-04-02",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "WNnGQ6Mylso",
@@ -4829,7 +5149,8 @@
    "title": "You Can't Put a Square Peg Round Hole:",
    "channel": "Accepting Behaviour Education Channel",
    "date": "2026-03-31",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "gjXY9af2zeo",
@@ -4839,7 +5160,8 @@
    "title": "Is the new UK SEND Reform Right or Effective?",
    "channel": "Accepting Behaviour Education Channel",
    "date": "2026-03-31",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "JGFobsXC-6c",
@@ -4849,7 +5171,30 @@
    "title": "Leading a Play-Based Program: What Leaders Need to First",
    "channel": "Teaching Strategies for Early Childhood Education",
    "date": "2026-03-30",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
+  },
+  {
+   "id": "9Wjq6GKrNL0",
+   "site": "youtube",
+   "ref": "9Wjq6GKrNL0",
+   "url": "https://www.youtube.com/shorts/9Wjq6GKrNL0",
+   "title": "Best Start in Life | Screen time guidance for children under 5",
+   "channel": "Best Start in Life",
+   "date": "2026-03-27",
+   "topic": "brain",
+   "first": 1
+  },
+  {
+   "id": "wSdQ9aGD8A4",
+   "site": "youtube",
+   "ref": "wSdQ9aGD8A4",
+   "url": "https://www.youtube.com/shorts/wSdQ9aGD8A4",
+   "title": "Screen time guidance for children under 5",
+   "channel": "Best Start in Life",
+   "date": "2026-03-27",
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "RDQNmdUcrYk",
@@ -4859,7 +5204,18 @@
    "title": "Why Children Struggle with Classroom Materials (And What to Do)",
    "channel": "Teaching Strategies for Early Childhood Education",
    "date": "2026-03-26",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
+  },
+  {
+   "id": "oCXSTRTQ9hM",
+   "site": "youtube",
+   "ref": "oCXSTRTQ9hM",
+   "url": "https://www.youtube.com/shorts/oCXSTRTQ9hM",
+   "title": "Improve Handwriting with This Simple Trick",
+   "channel": "Child's Play Activities",
+   "date": "2026-03-26",
+   "topic": "play"
   },
   {
    "id": "7WSPz9xm3Mo",
@@ -4882,14 +5238,56 @@
    "topic": "feelings"
   },
   {
-   "id": "eZ-v-JHosMI",
+   "id": "mt7eL8z6q2k",
    "site": "youtube",
-   "ref": "eZ-v-JHosMI",
-   "url": "https://www.youtube.com/shorts/eZ-v-JHosMI",
-   "title": "toddler singing with ms.zoey",
-   "channel": "Ms. Zoey Speech Therapy- Toddler Learning Videos",
+   "ref": "mt7eL8z6q2k",
+   "url": "https://www.youtube.com/shorts/mt7eL8z6q2k",
+   "title": "They called it inclusive, then I looked around",
+   "channel": "Storypark",
+   "date": "2026-03-18",
+   "topic": "send",
+   "first": 1
+  },
+  {
+   "id": "ckIgTUP3bJQ",
+   "site": "youtube",
+   "ref": "ckIgTUP3bJQ",
+   "url": "https://www.youtube.com/shorts/ckIgTUP3bJQ",
+   "title": "More hands doesn't mean better inclusion...",
+   "channel": "Storypark",
+   "date": "2026-03-18",
+   "topic": "send",
+   "first": 1
+  },
+  {
+   "id": "VgddcZEK4IA",
+   "site": "youtube",
+   "ref": "VgddcZEK4IA",
+   "url": "https://www.youtube.com/shorts/VgddcZEK4IA",
+   "title": "Peg Activity for Kids | Strengthens Pencil Grip",
+   "channel": "Child's Play Activities",
+   "date": "2026-03-18",
+   "topic": "play"
+  },
+  {
+   "id": "GRc4EBBoN0Y",
+   "site": "youtube",
+   "ref": "GRc4EBBoN0Y",
+   "url": "https://www.youtube.com/shorts/GRc4EBBoN0Y",
+   "title": "Fine Motor Activity For Preschooler | Writing Readiness",
+   "channel": "Child's Play Activities",
+   "date": "2026-03-17",
+   "topic": "play"
+  },
+  {
+   "id": "wE8FJd3XNjs",
+   "site": "youtube",
+   "ref": "wE8FJd3XNjs",
+   "url": "https://www.youtube.com/shorts/wE8FJd3XNjs",
+   "title": "Fine Motor Activity for 3 Year Olds | Pre Writing Skills",
+   "channel": "Child's Play Activities",
    "date": "2026-03-16",
-   "topic": "talking"
+   "topic": "play"
   },
   {
    "id": "Mk2McVfntf4",
@@ -4899,7 +5297,8 @@
    "title": "Happy Mother's Day 🤍",
    "channel": "Centre for Early Childhood",
    "date": "2026-03-15",
-   "topic": "brain"
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "GoBRQojAqTo",
@@ -4912,24 +5311,25 @@
    "topic": "food"
   },
   {
-   "id": "r6GqVvTp4sY",
+   "id": "axl61_fnM84",
    "site": "youtube",
-   "ref": "r6GqVvTp4sY",
-   "url": "https://www.youtube.com/shorts/r6GqVvTp4sY",
-   "title": "toddler learning to count with ms.zoey",
-   "channel": "Ms. Zoey Speech Therapy- Toddler Learning Videos",
+   "ref": "axl61_fnM84",
+   "url": "https://www.youtube.com/shorts/axl61_fnM84",
+   "title": "When are children ready to carry their own adrenaline devices?",
+   "channel": "Anaphylaxis UK",
    "date": "2026-03-10",
-   "topic": "maths"
+   "topic": "safe",
+   "first": 1
   },
   {
-   "id": "LKZc4OIoC0I",
+   "id": "tJHIMZYwenY",
    "site": "youtube",
-   "ref": "LKZc4OIoC0I",
-   "url": "https://www.youtube.com/shorts/LKZc4OIoC0I",
-   "title": "Toddler learning shapes with ms.zoey",
-   "channel": "Ms. Zoey Speech Therapy- Toddler Learning Videos",
+   "ref": "tJHIMZYwenY",
+   "url": "https://www.youtube.com/shorts/tJHIMZYwenY",
+   "title": "An Easy Way to Build Hand Strength Through Play",
+   "channel": "Child's Play Activities",
    "date": "2026-03-07",
-   "topic": "maths"
+   "topic": "play"
   },
   {
    "id": "UWG1REikCjU",
@@ -4939,7 +5339,8 @@
    "title": "Critical Competencies Series: Responsive Caregiving",
    "channel": "ZERO TO THREE",
    "date": "2026-03-06",
-   "topic": "brain"
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "Q1h66Tpcdic",
@@ -4949,7 +5350,8 @@
    "title": "Critical Competencies Series: Reading",
    "channel": "ZERO TO THREE",
    "date": "2026-03-06",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "cDuQRexO9eY",
@@ -4959,7 +5361,71 @@
    "title": "Critical Competencies Series: Social Interaction",
    "channel": "ZERO TO THREE",
    "date": "2026-03-06",
-   "topic": "brain"
+   "topic": "brain",
+   "first": 1
+  },
+  {
+   "id": "CTlQJqDBE1c",
+   "site": "youtube",
+   "ref": "CTlQJqDBE1c",
+   "url": "https://www.youtube.com/shorts/CTlQJqDBE1c",
+   "title": "Best Start in Life - For parents' questions BIG & small",
+   "channel": "Best Start in Life",
+   "date": "2026-03-06",
+   "topic": "brain",
+   "first": 1
+  },
+  {
+   "id": "_lq2oYQ8ECo",
+   "site": "youtube",
+   "ref": "_lq2oYQ8ECo",
+   "url": "https://www.youtube.com/shorts/_lq2oYQ8ECo",
+   "title": "Best Start in Life | For parents' questions BIG & small",
+   "channel": "Best Start in Life",
+   "date": "2026-03-06",
+   "topic": "brain",
+   "first": 1
+  },
+  {
+   "id": "I1_Z_5444L0",
+   "site": "youtube",
+   "ref": "I1_Z_5444L0",
+   "url": "https://www.youtube.com/shorts/I1_Z_5444L0",
+   "title": "This Simple Playdough Activity Builds Fine Motor Skills",
+   "channel": "Child's Play Activities",
+   "date": "2026-03-06",
+   "topic": "play"
+  },
+  {
+   "id": "G3TLSkXbCis",
+   "site": "youtube",
+   "ref": "G3TLSkXbCis",
+   "url": "https://www.youtube.com/shorts/G3TLSkXbCis",
+   "title": "One Simple Activity for Stronger Little Hands",
+   "channel": "Child's Play Activities",
+   "date": "2026-03-05",
+   "topic": "play"
+  },
+  {
+   "id": "hyAkmV6pGLg",
+   "site": "youtube",
+   "ref": "hyAkmV6pGLg",
+   "url": "https://www.youtube.com/shorts/hyAkmV6pGLg",
+   "title": "Child Struggling With Writing? Do This First",
+   "channel": "Child's Play Activities",
+   "date": "2026-03-04",
+   "topic": "play"
+  },
+  {
+   "id": "R3VhrDLBiLU",
+   "site": "youtube",
+   "ref": "R3VhrDLBiLU",
+   "url": "https://www.youtube.com/shorts/R3VhrDLBiLU",
+   "title": "Bat and Moth Game",
+   "channel": "The Outdoor Teacher",
+   "date": "2026-03-02",
+   "topic": "outdoors",
+   "first": 1
   },
   {
    "id": "OM7rDV2RNY0",
@@ -4969,7 +5435,8 @@
    "title": "Types of Play in Preschool and How They Work Together",
    "channel": "Teaching Strategies for Early Childhood Education",
    "date": "2026-02-26",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "PqnAK7G0D54",
@@ -4982,16 +5449,6 @@
    "topic": "outdoors"
   },
   {
-   "id": "DqZrOWO1xo0",
-   "site": "youtube",
-   "ref": "DqZrOWO1xo0",
-   "url": "https://www.youtube.com/shorts/DqZrOWO1xo0",
-   "title": "A valentines chocolatey treat that’s quietly good for you -- count me in 🙋🏻‍♀️ recipe below!",
-   "channel": "Mama Knows Nutrition",
-   "date": "2026-02-19",
-   "topic": "maths"
-  },
-  {
    "id": "a-rxnVwS4wU",
    "site": "youtube",
    "ref": "a-rxnVwS4wU",
@@ -4999,7 +5456,8 @@
    "title": "Snow Gear Song for Early Childhood Classrooms",
    "channel": "The Kindergarten Connection",
    "date": "2026-02-18",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "yNzuhKjV0Zs",
@@ -5032,26 +5490,6 @@
    "topic": "feelings"
   },
   {
-   "id": "8Lae1h-E_2c",
-   "site": "youtube",
-   "ref": "8Lae1h-E_2c",
-   "url": "https://www.youtube.com/shorts/8Lae1h-E_2c",
-   "title": "Toddlers learning to read with ms.zoey!",
-   "channel": "Ms. Zoey Speech Therapy- Toddler Learning Videos",
-   "date": "2026-02-10",
-   "topic": "talking"
-  },
-  {
-   "id": "GK8VHZzf22U",
-   "site": "youtube",
-   "ref": "GK8VHZzf22U",
-   "url": "https://www.youtube.com/shorts/GK8VHZzf22U",
-   "title": "Toddler learning with mszoey",
-   "channel": "Ms. Zoey Speech Therapy- Toddler Learning Videos",
-   "date": "2026-02-09",
-   "topic": "talking"
-  },
-  {
    "id": "QMTN9Bo70ko",
    "site": "youtube",
    "ref": "QMTN9Bo70ko",
@@ -5059,7 +5497,8 @@
    "title": "What is The Creative Curriculum for Preschool?",
    "channel": "Teaching Strategies for Early Childhood Education",
    "date": "2026-02-07",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "ySlp_5ljikA",
@@ -5069,7 +5508,8 @@
    "title": "The Snowdrop Song - Songs for Forest School",
    "channel": "Forest School Lou",
    "date": "2026-02-06",
-   "topic": "outdoors"
+   "topic": "outdoors",
+   "first": 1
   },
   {
    "id": "5n89TN_V4uk",
@@ -5079,7 +5519,8 @@
    "title": "A thousand cuddles, delivered!",
    "channel": "Centre for Early Childhood",
    "date": "2026-02-05",
-   "topic": "brain"
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "gWlym1jOT0o",
@@ -5139,7 +5580,8 @@
    "title": "Building Stronger Family Partnerships in Early Learning",
    "channel": "Teaching Strategies for Early Childhood Education",
    "date": "2026-01-21",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "GihczheX8ck",
@@ -5169,7 +5611,8 @@
    "title": "Combining materials to deepen learning even more",
    "channel": "James Tunnell",
    "date": "2026-01-21",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "yTObxNihdiQ",
@@ -5179,7 +5622,8 @@
    "title": "Developing depth of understanding of tools using your tools and tuff spot.",
    "channel": "James Tunnell",
    "date": "2026-01-21",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "wWYw_epNCwM",
@@ -5219,7 +5663,8 @@
    "title": "9 January 2026",
    "channel": "James Tunnell",
    "date": "2026-01-15",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "4bfRQG5S8gY",
@@ -5239,7 +5684,8 @@
    "title": "Choosing resources for your Early Years",
    "channel": "James Tunnell",
    "date": "2026-01-09",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "MxKNGVk6erc",
@@ -5249,7 +5695,8 @@
    "title": "Choosing materials for the tuff spot",
    "channel": "James Tunnell",
    "date": "2026-01-09",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "gi-RwTo8DvQ",
@@ -5259,7 +5706,18 @@
    "title": "We can do better than this with tuff spots",
    "channel": "James Tunnell",
    "date": "2026-01-09",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
+  },
+  {
+   "id": "rLkRklCTO2g",
+   "site": "youtube",
+   "ref": "rLkRklCTO2g",
+   "url": "https://www.youtube.com/shorts/rLkRklCTO2g",
+   "title": "Magic Bouncing Bubbles (easy recipe)",
+   "channel": "Child's Play Activities",
+   "date": "2025-12-31",
+   "topic": "play"
   },
   {
    "id": "3FmFkxg2sVk",
@@ -5279,7 +5737,8 @@
    "title": "Seeing the Math in Play: Strengthening Early Learning Practices",
    "channel": "Teaching Strategies for Early Childhood Education",
    "date": "2025-12-22",
-   "topic": "maths"
+   "topic": "maths",
+   "first": 1
   },
   {
    "id": "pxmjeFew76k",
@@ -5289,7 +5748,8 @@
    "title": "Singing Hands - Makaton - CHRISTMAS SIGN OF THE DAY #22 - STAR",
    "channel": "SingingHandsUK",
    "date": "2025-12-22",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "aJGsOADRbXg",
@@ -5299,7 +5759,8 @@
    "title": "Singing Hands - Makaton - CHRISTMAS SIGN OF THE DAY #21 - HOLLY",
    "channel": "SingingHandsUK",
    "date": "2025-12-22",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "_CbNkFnUTlQ",
@@ -5309,7 +5770,8 @@
    "title": "Singing Hands - Makaton - CHRISTMAS SIGN OF THE DAY #20 - TO DECORATE",
    "channel": "SingingHandsUK",
    "date": "2025-12-22",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "CMGhACzH_lc",
@@ -5319,7 +5781,8 @@
    "title": "Singing Hands - Makaton - CHRISTMAS SIGN OF THE DAY #19 - TOYS",
    "channel": "SingingHandsUK",
    "date": "2025-12-22",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "p4KGG9mGp48",
@@ -5329,7 +5792,8 @@
    "title": "Singing Hands - Makaton - CHRISTMAS SIGN OF THE DAY #18 - BAUBLE",
    "channel": "SingingHandsUK",
    "date": "2025-12-22",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "6bZCHZP0LeQ",
@@ -5339,7 +5803,8 @@
    "title": "Singing Hands - Makaton - CHRISTMAS SIGN OF THE DAY #17 - MISTLETOE",
    "channel": "SingingHandsUK",
    "date": "2025-12-22",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "-YLIRKvNMLo",
@@ -5349,7 +5814,8 @@
    "title": "Singing Hands - Makaton - CHRISTMAS SIGN OF THE DAY #16 - CANDLE",
    "channel": "SingingHandsUK",
    "date": "2025-12-22",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "YTb8YIqVuFE",
@@ -5359,17 +5825,8 @@
    "title": "Singing Hands - Makaton - CHRISTMAS SIGN OF THE DAY #15 - DONKEY",
    "channel": "SingingHandsUK",
    "date": "2025-12-22",
-   "topic": "send"
-  },
-  {
-   "id": "ogbOPYYbKsM",
-   "site": "youtube",
-   "ref": "ogbOPYYbKsM",
-   "url": "https://www.youtube.com/shorts/ogbOPYYbKsM",
-   "title": "Why Your Child Can't Hold a Pencil (3 Activities That Actually Fix It!)",
-   "channel": "Montessori With Sonia",
-   "date": "2025-12-21",
-   "topic": "play"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "Yamnh06LIEs",
@@ -5379,7 +5836,8 @@
    "title": "Singing Hands - Makaton - CHRISTMAS SIGN OF THE DAY #14 - CHRISTMAS CARD",
    "channel": "SingingHandsUK",
    "date": "2025-12-21",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "2wHsL0FhSBY",
@@ -5389,7 +5847,8 @@
    "title": "Singing Hands - Makaton - CHRISTMAS SIGN OF THE DAY #13 - ANGEL",
    "channel": "SingingHandsUK",
    "date": "2025-12-21",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "XvbCvdYBbug",
@@ -5399,7 +5858,8 @@
    "title": "Singing Hands - Makaton - CHRISTMAS SIGN OF THE DAY #12 - CHRISTMAS CRACKER",
    "channel": "SingingHandsUK",
    "date": "2025-12-21",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "Pst1v8IMLdU",
@@ -5409,7 +5869,8 @@
    "title": "How Pre-K & Childcare Leaders Are Tackling the Staffing Crisis",
    "channel": "Teaching Strategies for Early Childhood Education",
    "date": "2025-12-19",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "gv_VoPgMDkg",
@@ -5422,6 +5883,17 @@
    "topic": "teaching"
   },
   {
+   "id": "XPISZV_gC90",
+   "site": "youtube",
+   "ref": "XPISZV_gC90",
+   "url": "https://www.youtube.com/shorts/XPISZV_gC90",
+   "title": "The power of 'front porches' in building community 🪑",
+   "channel": "Storypark",
+   "date": "2025-12-18",
+   "topic": "teaching",
+   "first": 1
+  },
+  {
    "id": "d6hEiVUQcPE",
    "site": "youtube",
    "ref": "d6hEiVUQcPE",
@@ -5430,6 +5902,36 @@
    "channel": "Center for Guided Montessori Studies",
    "date": "2025-12-11",
    "topic": "teaching"
+  },
+  {
+   "id": "p1JB2-p3imo",
+   "site": "youtube",
+   "ref": "p1JB2-p3imo",
+   "url": "https://www.youtube.com/shorts/p1JB2-p3imo",
+   "title": "Hyper Accelerated Childhood",
+   "channel": "The Artful Parent",
+   "date": "2025-12-11",
+   "topic": "play"
+  },
+  {
+   "id": "Ov0N4mCCtIw",
+   "site": "youtube",
+   "ref": "Ov0N4mCCtIw",
+   "url": "https://www.youtube.com/shorts/Ov0N4mCCtIw",
+   "title": "The Moment That Changes Everything",
+   "channel": "The Artful Parent",
+   "date": "2025-12-09",
+   "topic": "play"
+  },
+  {
+   "id": "cZZ6bzNybSw",
+   "site": "youtube",
+   "ref": "cZZ6bzNybSw",
+   "url": "https://www.youtube.com/shorts/cZZ6bzNybSw",
+   "title": "The Loop That Creates Anxiety",
+   "channel": "The Artful Parent",
+   "date": "2025-12-08",
+   "topic": "feelings"
   },
   {
    "id": "Mc3kJp_IkYI",
@@ -5442,14 +5944,24 @@
    "topic": "food"
   },
   {
-   "id": "y4-OVlmlp3Q",
+   "id": "aU4qiW-Ya_M",
    "site": "youtube",
-   "ref": "y4-OVlmlp3Q",
-   "url": "https://www.youtube.com/shorts/y4-OVlmlp3Q",
-   "title": "Soft Funfetti Banana Oat Bars | Recipe in description!",
-   "channel": "Mama Knows Nutrition",
+   "ref": "aU4qiW-Ya_M",
+   "url": "https://www.youtube.com/shorts/aU4qiW-Ya_M",
+   "title": "How to Play Again",
+   "channel": "The Artful Parent",
    "date": "2025-12-05",
-   "topic": "food"
+   "topic": "play"
+  },
+  {
+   "id": "GWUv7mc-Zd8",
+   "site": "youtube",
+   "ref": "GWUv7mc-Zd8",
+   "url": "https://www.youtube.com/shorts/GWUv7mc-Zd8",
+   "title": "What Happens When We Stop Playing",
+   "channel": "The Artful Parent",
+   "date": "2025-12-04",
+   "topic": "play"
   },
   {
    "id": "huw7CuuxS4k",
@@ -5462,6 +5974,16 @@
    "topic": "food"
   },
   {
+   "id": "6tIu7Y9dd7o",
+   "site": "youtube",
+   "ref": "6tIu7Y9dd7o",
+   "url": "https://www.youtube.com/shorts/6tIu7Y9dd7o",
+   "title": "Your Brain When You Play",
+   "channel": "The Artful Parent",
+   "date": "2025-12-03",
+   "topic": "brain"
+  },
+  {
    "id": "gZcpDyNcmy0",
    "site": "youtube",
    "ref": "gZcpDyNcmy0",
@@ -5470,26 +5992,6 @@
    "channel": "Woodland Classroom",
    "date": "2025-12-02",
    "topic": "outdoors"
-  },
-  {
-   "id": "ZlQVEmCTpFE",
-   "site": "youtube",
-   "ref": "ZlQVEmCTpFE",
-   "url": "https://www.youtube.com/shorts/ZlQVEmCTpFE",
-   "title": "3 Bedtime Mistakes Ruining Your Child's Sleep (Fix These Tonight!)",
-   "channel": "Montessori With Sonia",
-   "date": "2025-11-30",
-   "topic": "teaching"
-  },
-  {
-   "id": "vP9nZmIT8_o",
-   "site": "youtube",
-   "ref": "vP9nZmIT8_o",
-   "url": "https://www.youtube.com/shorts/vP9nZmIT8_o",
-   "title": "\"Stop Crying\" Makes Tantrums WORSE (Say These lines Instead!)",
-   "channel": "Montessori With Sonia",
-   "date": "2025-11-28",
-   "topic": "feelings"
   },
   {
    "id": "tQHEaVV7gFQ",
@@ -5512,16 +6014,6 @@
    "topic": "teaching"
   },
   {
-   "id": "M3e2TOHZbhM",
-   "site": "youtube",
-   "ref": "M3e2TOHZbhM",
-   "url": "https://www.youtube.com/shorts/M3e2TOHZbhM",
-   "title": "Montessori Dynamic Subtraction Golden Beads",
-   "channel": "Montessori With Sonia",
-   "date": "2025-11-25",
-   "topic": "teaching"
-  },
-  {
    "id": "lQKn7SgaREQ",
    "site": "youtube",
    "ref": "lQKn7SgaREQ",
@@ -5532,34 +6024,15 @@
    "topic": "feelings"
   },
   {
-   "id": "3HdrJNa-1FU",
+   "id": "WCJthkg4Sck",
    "site": "youtube",
-   "ref": "3HdrJNa-1FU",
-   "url": "https://www.youtube.com/shorts/3HdrJNa-1FU",
-   "title": "One Phrase That Destroys Child's Confidence",
-   "channel": "Montessori With Sonia",
+   "ref": "WCJthkg4Sck",
+   "url": "https://www.youtube.com/shorts/WCJthkg4Sck",
+   "title": "Working with High Tarps",
+   "channel": "The Outdoor Teacher",
    "date": "2025-11-24",
-   "topic": "feelings"
-  },
-  {
-   "id": "kCSAGXhH4tI",
-   "site": "youtube",
-   "ref": "kCSAGXhH4tI",
-   "url": "https://www.youtube.com/shorts/kCSAGXhH4tI",
-   "title": "How to Cultivate Student Ownership in Montessori",
-   "channel": "Center for Guided Montessori Studies",
-   "date": "2025-11-22",
-   "topic": "teaching"
-  },
-  {
-   "id": "srdzQP2K3-Q",
-   "site": "youtube",
-   "ref": "srdzQP2K3-Q",
-   "url": "https://www.youtube.com/shorts/srdzQP2K3-Q",
-   "title": "Montessori Shelf Activities For (2.5 - 4) yrs Old Kids",
-   "channel": "Montessori With Sonia",
-   "date": "2025-11-22",
-   "topic": "teaching"
+   "topic": "outdoors",
+   "first": 1
   },
   {
    "id": "Y33oEAMH1hI",
@@ -5580,6 +6053,17 @@
    "channel": "Wee Talkers",
    "date": "2025-11-18",
    "topic": "talking"
+  },
+  {
+   "id": "U3lsOetNhLw",
+   "site": "youtube",
+   "ref": "U3lsOetNhLw",
+   "url": "https://www.youtube.com/shorts/U3lsOetNhLw",
+   "title": "Animal Tracking Games",
+   "channel": "The Outdoor Teacher",
+   "date": "2025-11-17",
+   "topic": "outdoors",
+   "first": 1
   },
   {
    "id": "kos9a3QrUiI",
@@ -5622,14 +6106,15 @@
    "topic": "talking"
   },
   {
-   "id": "kvSFsDysI1s",
+   "id": "N_POxknQdUU",
    "site": "youtube",
-   "ref": "kvSFsDysI1s",
-   "url": "https://www.youtube.com/shorts/kvSFsDysI1s",
-   "title": "If toxins were really “building up,” you’d be in the hospital, not on a cleanse.",
-   "channel": "Mama Knows Nutrition",
-   "date": "2025-11-05",
-   "topic": "food"
+   "ref": "N_POxknQdUU",
+   "url": "https://www.youtube.com/shorts/N_POxknQdUU",
+   "title": "We all have different stories! How do we support children's innate empathy?",
+   "channel": "Storypark",
+   "date": "2025-11-10",
+   "topic": "feelings",
+   "first": 1
   },
   {
    "id": "eKztW72IZVc",
@@ -5639,7 +6124,8 @@
    "title": "A super simple phase 1 phonics activity, building strong mouth muscles, ready for saying sounds",
    "channel": "The Learning Lady",
    "date": "2025-11-04",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "AYRS0MWhSTQ",
@@ -5649,7 +6135,8 @@
    "title": "phase 1 phonics 2",
    "channel": "The Learning Lady",
    "date": "2025-11-03",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "rKMjkKynxjc",
@@ -5660,36 +6147,6 @@
    "channel": "Mama Knows Nutrition",
    "date": "2025-11-02",
    "topic": "food"
-  },
-  {
-   "id": "yxGYNaRoN94",
-   "site": "youtube",
-   "ref": "yxGYNaRoN94",
-   "url": "https://www.youtube.com/shorts/yxGYNaRoN94",
-   "title": "How to Keep the Montessori Spirit Alive in Upper Elementary?",
-   "channel": "Center for Guided Montessori Studies",
-   "date": "2025-10-30",
-   "topic": "teaching"
-  },
-  {
-   "id": "2r4VF6HBzeA",
-   "site": "youtube",
-   "ref": "2r4VF6HBzeA",
-   "url": "https://www.youtube.com/shorts/2r4VF6HBzeA",
-   "title": "How To Teach Addition or Subtraction To Kids",
-   "channel": "Montessori With Sonia",
-   "date": "2025-10-26",
-   "topic": "teaching"
-  },
-  {
-   "id": "GEUbbNuWnnw",
-   "site": "youtube",
-   "ref": "GEUbbNuWnnw",
-   "url": "https://www.youtube.com/shorts/GEUbbNuWnnw",
-   "title": "Montessori Multiplication Board For Kids",
-   "channel": "Montessori With Sonia",
-   "date": "2025-10-22",
-   "topic": "teaching"
   },
   {
    "id": "EJdKa89-0x0",
@@ -5719,26 +6176,6 @@
    "title": "What Montessori Schools Can Do to Strengthen Parent Partnerships?",
    "channel": "Center for Guided Montessori Studies",
    "date": "2025-10-17",
-   "topic": "teaching"
-  },
-  {
-   "id": "30GUR9po9Qo",
-   "site": "youtube",
-   "ref": "30GUR9po9Qo",
-   "url": "https://www.youtube.com/shorts/30GUR9po9Qo",
-   "title": "Continent Song For kids | How To Teach Names Of The Continents",
-   "channel": "Montessori With Sonia",
-   "date": "2025-10-17",
-   "topic": "teaching"
-  },
-  {
-   "id": "GPDL4XC_kzo",
-   "site": "youtube",
-   "ref": "GPDL4XC_kzo",
-   "url": "https://www.youtube.com/shorts/GPDL4XC_kzo",
-   "title": "Life Cycle Of A Butterfly",
-   "channel": "Montessori With Sonia",
-   "date": "2025-10-16",
    "topic": "teaching"
   },
   {
@@ -5872,6 +6309,126 @@
    "topic": "talking"
   },
   {
+   "id": "1vFc1Zv68vw",
+   "site": "youtube",
+   "ref": "1vFc1Zv68vw",
+   "url": "https://www.youtube.com/shorts/1vFc1Zv68vw",
+   "title": "Make your own treasure basket with Tracy",
+   "channel": "Together for Children",
+   "date": "2025-09-18",
+   "topic": "reggio",
+   "first": 1
+  },
+  {
+   "id": "FUMnCiEA9DQ",
+   "site": "youtube",
+   "ref": "FUMnCiEA9DQ",
+   "url": "https://www.youtube.com/shorts/FUMnCiEA9DQ",
+   "title": "Simple Makaton signs with Katherine",
+   "channel": "Together for Children",
+   "date": "2025-09-18",
+   "topic": "send",
+   "first": 1
+  },
+  {
+   "id": "MbEa21XUzZI",
+   "site": "youtube",
+   "ref": "MbEa21XUzZI",
+   "url": "https://www.youtube.com/shorts/MbEa21XUzZI",
+   "title": "Read and explore: The Very Hungry Caterpillar with Katherine",
+   "channel": "Together for Children",
+   "date": "2025-09-18",
+   "topic": "talking",
+   "first": 1
+  },
+  {
+   "id": "1FKoIBEFWus",
+   "site": "youtube",
+   "ref": "1FKoIBEFWus",
+   "url": "https://www.youtube.com/shorts/1FKoIBEFWus",
+   "title": "Make sensory bottles with Tracy - bringing stories to life through senses",
+   "channel": "Together for Children",
+   "date": "2025-09-18",
+   "topic": "play",
+   "first": 1
+  },
+  {
+   "id": "_wyFbjJ-4d0",
+   "site": "youtube",
+   "ref": "_wyFbjJ-4d0",
+   "url": "https://www.youtube.com/shorts/_wyFbjJ-4d0",
+   "title": "Sing and sign: Old MacDonald with Katherine",
+   "channel": "Together for Children",
+   "date": "2025-09-18",
+   "topic": "play",
+   "first": 1
+  },
+  {
+   "id": "m-C-c6M8ACQ",
+   "site": "youtube",
+   "ref": "m-C-c6M8ACQ",
+   "url": "https://www.youtube.com/shorts/m-C-c6M8ACQ",
+   "title": "Learn animal Makaton signs with Katherine",
+   "channel": "Together for Children",
+   "date": "2025-09-18",
+   "topic": "send",
+   "first": 1
+  },
+  {
+   "id": "5jDH8u5N7RA",
+   "site": "youtube",
+   "ref": "5jDH8u5N7RA",
+   "url": "https://www.youtube.com/shorts/5jDH8u5N7RA",
+   "title": "Make a sensory bag with Tracy - fun, mess-free play for little hands",
+   "channel": "Together for Children",
+   "date": "2025-09-18",
+   "topic": "play",
+   "first": 1
+  },
+  {
+   "id": "7Ohsk3mEoyA",
+   "site": "youtube",
+   "ref": "7Ohsk3mEoyA",
+   "url": "https://www.youtube.com/shorts/7Ohsk3mEoyA",
+   "title": "Make your own playdough with Tracy and Digby",
+   "channel": "Together for Children",
+   "date": "2025-09-18",
+   "topic": "play",
+   "first": 1
+  },
+  {
+   "id": "D3uwXNrTH6U",
+   "site": "youtube",
+   "ref": "D3uwXNrTH6U",
+   "url": "https://www.youtube.com/shorts/D3uwXNrTH6U",
+   "title": "Den building magic - imaginative play with Tracy and Katherine",
+   "channel": "Together for Children",
+   "date": "2025-09-18",
+   "topic": "play",
+   "first": 1
+  },
+  {
+   "id": "6_BEgk7OyIg",
+   "site": "youtube",
+   "ref": "6_BEgk7OyIg",
+   "url": "https://www.youtube.com/shorts/6_BEgk7OyIg",
+   "title": "Exploring the five senses during a walk with your little one",
+   "channel": "Together for Children",
+   "date": "2025-09-18",
+   "topic": "play",
+   "first": 1
+  },
+  {
+   "id": "tm6v8UpUXNM",
+   "site": "youtube",
+   "ref": "tm6v8UpUXNM",
+   "url": "https://www.youtube.com/shorts/tm6v8UpUXNM",
+   "title": "Artsy Fun!",
+   "channel": "The Artful Parent",
+   "date": "2025-09-18",
+   "topic": "play"
+  },
+  {
    "id": "2RIRsnqLVOg",
    "site": "youtube",
    "ref": "2RIRsnqLVOg",
@@ -5880,6 +6437,16 @@
    "channel": "Mr Mc",
    "date": "2025-09-17",
    "topic": "maths"
+  },
+  {
+   "id": "GQkPjnyWRTI",
+   "site": "youtube",
+   "ref": "GQkPjnyWRTI",
+   "url": "https://www.youtube.com/shorts/GQkPjnyWRTI",
+   "title": "Fly Swatter Painting",
+   "channel": "The Artful Parent",
+   "date": "2025-09-15",
+   "topic": "play"
   },
   {
    "id": "pMUrwVLrsBk",
@@ -5892,6 +6459,27 @@
    "topic": "teaching"
   },
   {
+   "id": "WIZAduVDYJo",
+   "site": "youtube",
+   "ref": "WIZAduVDYJo",
+   "url": "https://www.youtube.com/shorts/WIZAduVDYJo",
+   "title": "Early childhood educators in dialogue with each other is where innovation happens",
+   "channel": "Storypark",
+   "date": "2025-09-12",
+   "topic": "teaching",
+   "first": 1
+  },
+  {
+   "id": "sa7r4EWK9Tw",
+   "site": "youtube",
+   "ref": "sa7r4EWK9Tw",
+   "url": "https://www.youtube.com/shorts/sa7r4EWK9Tw",
+   "title": "Spooky Halloween Art for Kids!",
+   "channel": "The Artful Parent",
+   "date": "2025-09-12",
+   "topic": "play"
+  },
+  {
    "id": "hkyoG6fyVXw",
    "site": "youtube",
    "ref": "hkyoG6fyVXw",
@@ -5899,7 +6487,8 @@
    "title": "TOP TIPS! Learning Support and Autism",
    "channel": "North Somerset EPS",
    "date": "2025-09-09",
-   "topic": "send"
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "kuQGaP3EZrs",
@@ -5910,6 +6499,17 @@
    "channel": "Conscious Discipline",
    "date": "2025-09-09",
    "topic": "feelings"
+  },
+  {
+   "id": "vTONKRyDVgc",
+   "site": "youtube",
+   "ref": "vTONKRyDVgc",
+   "url": "https://www.youtube.com/shorts/vTONKRyDVgc",
+   "title": "ECE documentation is about the educators voice too!",
+   "channel": "Storypark",
+   "date": "2025-09-09",
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "8vLT1VcXXrw",
@@ -5952,6 +6552,56 @@
    "topic": "teaching"
   },
   {
+   "id": "sqG92veH2ls",
+   "site": "youtube",
+   "ref": "sqG92veH2ls",
+   "url": "https://www.youtube.com/shorts/sqG92veH2ls",
+   "title": "Halloween Watercolor Idea",
+   "channel": "The Artful Parent",
+   "date": "2025-09-04",
+   "topic": "play"
+  },
+  {
+   "id": "ur0DRw2-bKg",
+   "site": "youtube",
+   "ref": "ur0DRw2-bKg",
+   "url": "https://www.youtube.com/shorts/ur0DRw2-bKg",
+   "title": "Ice Cream Craft",
+   "channel": "The Artful Parent",
+   "date": "2025-08-28",
+   "topic": "play"
+  },
+  {
+   "id": "Av0h9kc8Xl0",
+   "site": "youtube",
+   "ref": "Av0h9kc8Xl0",
+   "url": "https://www.youtube.com/shorts/Av0h9kc8Xl0",
+   "title": "Melted Crayon Shells",
+   "channel": "The Artful Parent",
+   "date": "2025-08-26",
+   "topic": "play"
+  },
+  {
+   "id": "lfrhHtmDWfM",
+   "site": "youtube",
+   "ref": "lfrhHtmDWfM",
+   "url": "https://www.youtube.com/shorts/lfrhHtmDWfM",
+   "title": "The Neurodiversity Toolkit: Practical Strategies for Early Years settings",
+   "channel": "Ange Anderson's Neurodivergent Support",
+   "date": "2025-08-22",
+   "topic": "teaching"
+  },
+  {
+   "id": "esPKTFBfvHE",
+   "site": "youtube",
+   "ref": "esPKTFBfvHE",
+   "url": "https://www.youtube.com/shorts/esPKTFBfvHE",
+   "title": "Neon Cardboard Sculptures",
+   "channel": "The Artful Parent",
+   "date": "2025-08-21",
+   "topic": "play"
+  },
+  {
    "id": "11sxRooJc1Y",
    "site": "youtube",
    "ref": "11sxRooJc1Y",
@@ -5959,7 +6609,8 @@
    "title": "How to Help Children OVERCOME FEARS",
    "channel": "North Somerset EPS",
    "date": "2025-08-20",
-   "topic": "feelings"
+   "topic": "feelings",
+   "first": 1
   },
   {
    "id": "8N4-SnBQyOI",
@@ -5969,7 +6620,8 @@
    "title": "How to Reduce THROWING in Early Years Settings",
    "channel": "North Somerset EPS",
    "date": "2025-08-20",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "FFqeDV16n-E",
@@ -5979,7 +6631,8 @@
    "title": "How to Use ATTACHMENT THEORY in Early Years Settings",
    "channel": "North Somerset EPS",
    "date": "2025-08-20",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "lYQQAiZgSSA",
@@ -5989,7 +6642,8 @@
    "title": "How to Reduce BITING in Early Years Settings",
    "channel": "North Somerset EPS",
    "date": "2025-08-20",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "tipZ5VmDOt0",
@@ -5999,7 +6653,8 @@
    "title": "How To Reduce SEPARATION ANXIETY",
    "channel": "North Somerset EPS",
    "date": "2025-08-20",
-   "topic": "feelings"
+   "topic": "feelings",
+   "first": 1
   },
   {
    "id": "vb9Lhp26fUY",
@@ -6009,7 +6664,18 @@
    "title": "How to Help Children GIVE UP CONTROL",
    "channel": "North Somerset EPS",
    "date": "2025-08-20",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
+  },
+  {
+   "id": "8C_ECEbfaFg",
+   "site": "youtube",
+   "ref": "8C_ECEbfaFg",
+   "url": "https://www.youtube.com/shorts/8C_ECEbfaFg",
+   "title": "Satisfying Sounds of making sensory bin filler!",
+   "channel": "The Artful Parent",
+   "date": "2025-08-19",
+   "topic": "play"
   },
   {
    "id": "BEVwIIyjLHk",
@@ -6019,7 +6685,8 @@
    "title": "VIDEO TRAINING for EDUCATORS in the UK",
    "channel": "North Somerset EPS",
    "date": "2025-08-15",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "YLFJl7pZy4Q",
@@ -6039,7 +6706,8 @@
    "title": "Teach Students How to Use Crayons with this Simple Song",
    "channel": "The Kindergarten Connection",
    "date": "2025-07-18",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "1CPOZWaMvfQ",
@@ -6059,7 +6727,19 @@
    "title": "Make Routines Your Lesson Plans! Skip the rush into curriculum & teach your students how to school.",
    "channel": "The Kindergarten Connection",
    "date": "2025-07-11",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
+  },
+  {
+   "id": "lec2Gw6p3pA",
+   "site": "youtube",
+   "ref": "lec2Gw6p3pA",
+   "url": "https://www.youtube.com/shorts/lec2Gw6p3pA",
+   "title": "Play is Brain Fuel for Preschoolers",
+   "channel": "PreK Pages",
+   "date": "2025-06-29",
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "79-M3zEZv_s",
@@ -6072,54 +6752,26 @@
    "topic": "teaching"
   },
   {
-   "id": "YwljpLmvGuk",
+   "id": "E78KVQRhfgw",
    "site": "youtube",
-   "ref": "YwljpLmvGuk",
-   "url": "https://www.youtube.com/shorts/YwljpLmvGuk",
-   "title": "How to Boost Oral Development Before Baby Follows Directions | No Waiting Needed!",
-   "channel": "The Feeding Mom- Mallory Roberts",
-   "date": "2025-06-12",
-   "topic": "brain"
+   "ref": "E78KVQRhfgw",
+   "url": "https://www.youtube.com/shorts/E78KVQRhfgw",
+   "title": "WARNING: Dangerous magnetic toy",
+   "channel": "Child Accident Prevention Trust",
+   "date": "2025-06-24",
+   "topic": "safe",
+   "first": 1
   },
   {
-   "id": "F6117tsQ7LI",
+   "id": "zYUb77xBNr0",
    "site": "youtube",
-   "ref": "F6117tsQ7LI",
-   "url": "https://www.youtube.com/shorts/F6117tsQ7LI",
-   "title": "Anxious While Feeding Your Baby? Try This Calming Tip for You and Your Little One",
-   "channel": "The Feeding Mom- Mallory Roberts",
-   "date": "2025-06-10",
-   "topic": "feelings"
-  },
-  {
-   "id": "3d95Rg-pKyE",
-   "site": "youtube",
-   "ref": "3d95Rg-pKyE",
-   "url": "https://www.youtube.com/shorts/3d95Rg-pKyE",
-   "title": "Why You Must Remove the Pacifier When Baby is Calm (Support Sucking the Right Way!)",
-   "channel": "The Feeding Mom- Mallory Roberts",
-   "date": "2025-06-09",
-   "topic": "feelings"
-  },
-  {
-   "id": "SxxpiPbHYYI",
-   "site": "youtube",
-   "ref": "SxxpiPbHYYI",
-   "url": "https://www.youtube.com/shorts/SxxpiPbHYYI",
-   "title": "Why Do Babies Get Hiccups So Often? + Simple Moves to Help!",
-   "channel": "The Feeding Mom- Mallory Roberts",
-   "date": "2025-06-07",
-   "topic": "food"
-  },
-  {
-   "id": "JdgrBVA3BFQ",
-   "site": "youtube",
-   "ref": "JdgrBVA3BFQ",
-   "url": "https://www.youtube.com/shorts/JdgrBVA3BFQ",
-   "title": "👐 Why Your Baby Won’t Relax with Dad (and What Helps!)",
-   "channel": "The Feeding Mom- Mallory Roberts",
-   "date": "2025-06-06",
-   "topic": "food"
+   "ref": "zYUb77xBNr0",
+   "url": "https://www.youtube.com/shorts/zYUb77xBNr0",
+   "title": "Cheap copies of popular magnetic toys can be dangerous",
+   "channel": "Child Accident Prevention Trust",
+   "date": "2025-06-22",
+   "topic": "safe",
+   "first": 1
   },
   {
    "id": "V_UDZbZCT9A",
@@ -6152,56 +6804,6 @@
    "topic": "food"
   },
   {
-   "id": "8VNH68KnxV8",
-   "site": "youtube",
-   "ref": "8VNH68KnxV8",
-   "url": "https://www.youtube.com/shorts/8VNH68KnxV8",
-   "title": "Why Baby Feet Matter More Than You Think 👣 | Gentle Footwork for Calm & Development",
-   "channel": "The Feeding Mom- Mallory Roberts",
-   "date": "2025-06-04",
-   "topic": "feelings"
-  },
-  {
-   "id": "vovNmB6DEYw",
-   "site": "youtube",
-   "ref": "vovNmB6DEYw",
-   "url": "https://www.youtube.com/shorts/vovNmB6DEYw",
-   "title": "This Baby Stretch Changes Everything — Guppy Pose for Better Feeding & Breathing 🐟✨",
-   "channel": "The Feeding Mom- Mallory Roberts",
-   "date": "2025-06-03",
-   "topic": "food"
-  },
-  {
-   "id": "P4nHqpOsQZg",
-   "site": "youtube",
-   "ref": "P4nHqpOsQZg",
-   "url": "https://www.youtube.com/shorts/P4nHqpOsQZg",
-   "title": "More Than 250 SYMPTOMS of CELIAC!!",
-   "channel": "Jill Castle | Pediatric Dietitian",
-   "date": "2025-06-02",
-   "topic": "food"
-  },
-  {
-   "id": "BnmjKOpYWtk",
-   "site": "youtube",
-   "ref": "BnmjKOpYWtk",
-   "url": "https://www.youtube.com/shorts/BnmjKOpYWtk",
-   "title": "Why Your Baby Struggles with Sucking: It’s Not Laziness—It’s Tension",
-   "channel": "The Feeding Mom- Mallory Roberts",
-   "date": "2025-06-02",
-   "topic": "food"
-  },
-  {
-   "id": "sbRVKc7zlbI",
-   "site": "youtube",
-   "ref": "sbRVKc7zlbI",
-   "url": "https://www.youtube.com/shorts/sbRVKc7zlbI",
-   "title": "The Simple Trick to Soothe Your Baby’s Nervous System (It’s Free & Backed by Science!)",
-   "channel": "The Feeding Mom- Mallory Roberts",
-   "date": "2025-06-01",
-   "topic": "feelings"
-  },
-  {
    "id": "9O7MZycR1qA",
    "site": "youtube",
    "ref": "9O7MZycR1qA",
@@ -6219,17 +6821,8 @@
    "title": "Social Emotional Learning without Play?",
    "channel": "The Kindergarten Connection",
    "date": "2025-05-28",
-   "topic": "feelings"
-  },
-  {
-   "id": "dvucVjD3rLw",
-   "site": "youtube",
-   "ref": "dvucVjD3rLw",
-   "url": "https://www.youtube.com/shorts/dvucVjD3rLw",
-   "title": "🕊️ The Healing Power of Gentle Movement | A Personal Moment & Baby Unwind Guide",
-   "channel": "The Feeding Mom- Mallory Roberts",
-   "date": "2025-05-26",
-   "topic": "food"
+   "topic": "feelings",
+   "first": 1
   },
   {
    "id": "NGG6TqE6HC4",
@@ -6249,7 +6842,8 @@
    "title": "6 playful ways to take learning outdoors!",
    "channel": "The Kindergarten Connection",
    "date": "2025-05-23",
-   "topic": "outdoors"
+   "topic": "outdoors",
+   "first": 1
   },
   {
    "id": "OXSWu_Fxqkc",
@@ -6259,16 +6853,6 @@
    "title": "Child FIXATED on Food?!",
    "channel": "Jill Castle | Pediatric Dietitian",
    "date": "2025-05-23",
-   "topic": "food"
-  },
-  {
-   "id": "j-6bwioG5QQ",
-   "site": "youtube",
-   "ref": "j-6bwioG5QQ",
-   "url": "https://www.youtube.com/shorts/j-6bwioG5QQ",
-   "title": "Kids Have HIGH CHOLESTEROL Too!",
-   "channel": "Jill Castle | Pediatric Dietitian",
-   "date": "2025-05-22",
    "topic": "food"
   },
   {
@@ -6302,16 +6886,6 @@
    "topic": "food"
   },
   {
-   "id": "fdcbLzHq3n0",
-   "site": "youtube",
-   "ref": "fdcbLzHq3n0",
-   "url": "https://www.youtube.com/shorts/fdcbLzHq3n0",
-   "title": "Are Omega-3 Supplements Safe For Kids?",
-   "channel": "Jill Castle | Pediatric Dietitian",
-   "date": "2025-05-14",
-   "topic": "food"
-  },
-  {
    "id": "xLD_YZNGwdo",
    "site": "youtube",
    "ref": "xLD_YZNGwdo",
@@ -6339,7 +6913,8 @@
    "title": "Need phase 1 phonics activities for alliteration?",
    "channel": "The Learning Lady",
    "date": "2025-05-07",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "3qqMuPxtYAM",
@@ -6349,7 +6924,8 @@
    "title": "phonics games phase 1 | Nursery alliteration",
    "channel": "The Learning Lady",
    "date": "2025-05-05",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "MRtwSY5ao6s",
@@ -6359,7 +6935,8 @@
    "title": "phonics for nursery | alliteration fun",
    "channel": "The Learning Lady",
    "date": "2025-05-05",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "5mUK8cBwD3o",
@@ -6369,7 +6946,8 @@
    "title": "phonics | phase 1 phonics game | blending",
    "channel": "The Learning Lady",
    "date": "2025-05-04",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "1LZY1qt2BPw",
@@ -6379,7 +6957,8 @@
    "title": "New phase 1 phonics | nursery oral blending game",
    "channel": "The Learning Lady",
    "date": "2025-05-02",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "GhQODJryhbs",
@@ -6389,7 +6968,8 @@
    "title": "Phonics | Phase 1 phonics activities",
    "channel": "The Learning Lady",
    "date": "2025-05-01",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "r50vmSrwBAo",
@@ -6409,7 +6989,8 @@
    "title": "phonics activities phase 1 | oral blending fun!",
    "channel": "The Learning Lady",
    "date": "2025-04-30",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "lRUzCHOnLCo",
@@ -6419,7 +7000,8 @@
    "title": "Phonics phase 1 | oral blending for nursery phonics",
    "channel": "The Learning Lady",
    "date": "2025-04-29",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "l9_AMbWRvJA",
@@ -6439,7 +7021,8 @@
    "title": "Bertha the bus | Phonics Phase 1 Game",
    "channel": "The Learning Lady",
    "date": "2025-04-28",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "KF7_SaGF08A",
@@ -6449,7 +7032,8 @@
    "title": "Four Corners - The Ultimate Spring Brain Break",
    "channel": "The Kindergarten Connection",
    "date": "2025-04-27",
-   "topic": "brain"
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "rceD14m93m4",
@@ -6459,47 +7043,8 @@
    "title": "Rock Art Easter Eggs",
    "channel": "Forest School Lou",
    "date": "2025-04-20",
-   "topic": "outdoors"
-  },
-  {
-   "id": "HDVqmFfTCD4",
-   "site": "youtube",
-   "ref": "HDVqmFfTCD4",
-   "url": "https://www.youtube.com/shorts/HDVqmFfTCD4",
-   "title": "How ACECQA's Educational documentation information sheets have provoked critical reflection",
-   "channel": "ACECQA",
-   "date": "2025-04-17",
-   "topic": "teaching"
-  },
-  {
-   "id": "CZHSPugUPzA",
-   "site": "youtube",
-   "ref": "CZHSPugUPzA",
-   "url": "https://www.youtube.com/shorts/CZHSPugUPzA",
-   "title": "How ACECQA's Educational documentation information sheets have resonated with educators",
-   "channel": "ACECQA",
-   "date": "2025-04-17",
-   "topic": "teaching"
-  },
-  {
-   "id": "nA-QM_VxXMQ",
-   "site": "youtube",
-   "ref": "nA-QM_VxXMQ",
-   "url": "https://www.youtube.com/shorts/nA-QM_VxXMQ",
-   "title": "The intent of ACECQA's Educational documentation information sheets",
-   "channel": "ACECQA",
-   "date": "2025-04-17",
-   "topic": "teaching"
-  },
-  {
-   "id": "X_dUTPo31-I",
-   "site": "youtube",
-   "ref": "X_dUTPo31-I",
-   "url": "https://www.youtube.com/shorts/X_dUTPo31-I",
-   "title": "🌽 🥔 High Calorie Vegetables to Help Toddlers Gain Weight🫛🫛",
-   "channel": "Jill Castle | Pediatric Dietitian",
-   "date": "2025-04-12",
-   "topic": "food"
+   "topic": "outdoors",
+   "first": 1
   },
   {
    "id": "7BINOcU70uQ",
@@ -6509,7 +7054,8 @@
    "title": "Fun phonics phase 1 game | Play Along Today!",
    "channel": "The Learning Lady",
    "date": "2025-04-09",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "oGV2m3FSAxY",
@@ -6519,7 +7065,8 @@
    "title": "Fun Phonics Phase 1 | Easy Alliteration Activity",
    "channel": "The Learning Lady",
    "date": "2025-04-07",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "j7M1EBIZQlI",
@@ -6539,7 +7086,8 @@
    "title": "Think BIG Outdoor",
    "channel": "Early Excellence",
    "date": "2025-03-19",
-   "topic": "outdoors"
+   "topic": "outdoors",
+   "first": 1
   },
   {
    "id": "j5FT-QsR-ew",
@@ -6569,7 +7117,8 @@
    "title": "Happy World Book Day! 📚✨",
    "channel": "Early Excellence",
    "date": "2025-03-06",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "KZ9trCt3tL8",
@@ -6649,7 +7198,8 @@
    "title": "Does Your Circle Time Need a Reset?",
    "channel": "The Kindergarten Connection",
    "date": "2025-02-11",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "QlRqG9MAMl8",
@@ -6679,7 +7229,8 @@
    "title": "Phonics for preschoolers | Listening to sounds game",
    "channel": "The Learning Lady",
    "date": "2025-01-09",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "rkoYwbTHmjU",
@@ -6719,7 +7270,8 @@
    "title": "Circle Time Song for Interrupting",
    "channel": "The Kindergarten Connection",
    "date": "2024-11-23",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "BDulVgU04gE",
@@ -6739,7 +7291,8 @@
    "title": "The Power of Play: How Creativity Shapes Genius",
    "channel": "Forest School Lou",
    "date": "2024-11-03",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "dFW-D5pvy_M",
@@ -6749,7 +7302,8 @@
    "title": "The Evolutionary Importance of Play Across Species",
    "channel": "Forest School Lou",
    "date": "2024-10-27",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "zaCkAOPuNYA",
@@ -6759,17 +7313,8 @@
    "title": "Unlocking Deep Play: Why Time is Essential",
    "channel": "Forest School Lou",
    "date": "2024-10-21",
-   "topic": "play"
-  },
-  {
-   "id": "qi5bgjP7d1E",
-   "site": "youtube",
-   "ref": "qi5bgjP7d1E",
-   "url": "https://www.youtube.com/shorts/qi5bgjP7d1E",
-   "title": "Montessori Elementary School - \"Creating that space\"",
-   "channel": "Montessori Education",
-   "date": "2024-09-26",
-   "topic": "teaching"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "DdEt9GTyKTk",
@@ -6799,7 +7344,8 @@
    "title": "Plantain popgun",
    "channel": "Forest School Lou",
    "date": "2024-09-13",
-   "topic": "outdoors"
+   "topic": "outdoors",
+   "first": 1
   },
   {
    "id": "5Eab9qmUgu8",
@@ -6829,7 +7375,8 @@
    "title": "I say yes",
    "channel": "Grass Roots Muddy Boots Forest School",
    "date": "2024-07-22",
-   "topic": "outdoors"
+   "topic": "outdoors",
+   "first": 1
   },
   {
    "id": "jd4xCxjtlWg",
@@ -6849,7 +7396,8 @@
    "title": "PHASE ONE PHONICS ORAL BLENDING GAME",
    "channel": "The Learning Lady",
    "date": "2024-06-19",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "VxjZRK5t2vU",
@@ -6899,7 +7447,8 @@
    "title": "Reasons to do Forest School #14 - Improves Teachers Job Satisfaction",
    "channel": "Forest School Lou",
    "date": "2024-05-24",
-   "topic": "outdoors"
+   "topic": "outdoors",
+   "first": 1
   },
   {
    "id": "QQF1QzL66ew",
@@ -7019,7 +7568,8 @@
    "title": "Reasons to do Forest School #13 - Appropriate Risk Taking",
    "channel": "Forest School Lou",
    "date": "2024-05-10",
-   "topic": "outdoors"
+   "topic": "outdoors",
+   "first": 1
   },
   {
    "id": "P1UgeYThCCg",
@@ -7039,7 +7589,8 @@
    "title": "How to identify a Sycamore Tree for kids",
    "channel": "Grass Roots Muddy Boots Forest School",
    "date": "2024-05-09",
-   "topic": "outdoors"
+   "topic": "outdoors",
+   "first": 1
   },
   {
    "id": "MGww84GJUDA",
@@ -7082,6 +7633,17 @@
    "topic": "play"
   },
   {
+   "id": "_1EG7b4fMLg",
+   "site": "youtube",
+   "ref": "_1EG7b4fMLg",
+   "url": "https://www.youtube.com/shorts/_1EG7b4fMLg",
+   "title": "Why mini eggs are not recommended for small children",
+   "channel": "Child Accident Prevention Trust",
+   "date": "2024-03-29",
+   "topic": "safe",
+   "first": 1
+  },
+  {
    "id": "omwIFnPXevg",
    "site": "youtube",
    "ref": "omwIFnPXevg",
@@ -7089,7 +7651,8 @@
    "title": "The perfect game for getting them to expend that energy without a single piece of equipment.",
    "channel": "Five Minute Mum",
    "date": "2024-03-26",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "DnHQ3VXfADQ",
@@ -7109,7 +7672,8 @@
    "title": "Play posties for speech and language",
    "channel": "Five Minute Mum",
    "date": "2024-03-22",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "12bPX7S2Dok",
@@ -7149,7 +7713,8 @@
    "title": "Get any squeezy bottle, put in a squirt of any liquid soap then a splash of water and shake!",
    "channel": "Five Minute Mum",
    "date": "2024-03-12",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "s6g80cKSBDs",
@@ -7169,7 +7734,7 @@
    "title": "How to make your toddler let you brush their teeth!",
    "channel": "Speech Sisters",
    "date": "2024-02-29",
-   "topic": "talking"
+   "topic": "food"
   },
   {
    "id": "thnHkWpHp84",
@@ -7180,6 +7745,17 @@
    "channel": "Speech Sisters",
    "date": "2024-02-27",
    "topic": "talking"
+  },
+  {
+   "id": "S7nyFmoad3s",
+   "site": "youtube",
+   "ref": "S7nyFmoad3s",
+   "url": "https://www.youtube.com/shorts/S7nyFmoad3s",
+   "title": "Please watch out for dangerous baby products when shopping online",
+   "channel": "Child Accident Prevention Trust",
+   "date": "2024-02-27",
+   "topic": "safe",
+   "first": 1
   },
   {
    "id": "bYHixBjrSz8",
@@ -7242,6 +7818,17 @@
    "topic": "play"
   },
   {
+   "id": "pbr-LqTEAtE",
+   "site": "youtube",
+   "ref": "pbr-LqTEAtE",
+   "url": "https://www.youtube.com/shorts/pbr-LqTEAtE",
+   "title": "Are your toys safe?",
+   "channel": "Child Accident Prevention Trust",
+   "date": "2023-12-17",
+   "topic": "play",
+   "first": 1
+  },
+  {
    "id": "Rmre3e6l6t0",
    "site": "youtube",
    "ref": "Rmre3e6l6t0",
@@ -7252,6 +7839,17 @@
    "topic": "feelings"
   },
   {
+   "id": "f56ZFkMiktM",
+   "site": "youtube",
+   "ref": "f56ZFkMiktM",
+   "url": "https://www.youtube.com/shorts/f56ZFkMiktM",
+   "title": "Does your child have magnets like these?",
+   "channel": "Child Accident Prevention Trust",
+   "date": "2023-12-13",
+   "topic": "safe",
+   "first": 1
+  },
+  {
    "id": "eV2GVefutsM",
    "site": "youtube",
    "ref": "eV2GVefutsM",
@@ -7259,7 +7857,8 @@
    "title": "CAML06SQU Mid Level Unit with Square Seagrass Basket Set",
    "channel": "Early Excellence",
    "date": "2023-12-07",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "_nGXRp84P0M",
@@ -7269,7 +7868,19 @@
    "title": "Did you know this about LEGO? lego @LEGO",
    "channel": "Five Minute Mum",
    "date": "2023-11-25",
-   "topic": "maths"
+   "topic": "maths",
+   "first": 1
+  },
+  {
+   "id": "BR8a9Ut7PI4",
+   "site": "youtube",
+   "ref": "BR8a9Ut7PI4",
+   "url": "https://www.youtube.com/shorts/BR8a9Ut7PI4",
+   "title": "Button batteries are in more places than you think",
+   "channel": "Child Accident Prevention Trust",
+   "date": "2023-11-17",
+   "topic": "safe",
+   "first": 1
   },
   {
    "id": "ZJD1kkT8ZKs",
@@ -7279,7 +7890,19 @@
    "title": "Ironing board netball",
    "channel": "Five Minute Mum",
    "date": "2023-11-15",
-   "topic": "maths"
+   "topic": "maths",
+   "first": 1
+  },
+  {
+   "id": "2QRyKN-onEs",
+   "site": "youtube",
+   "ref": "2QRyKN-onEs",
+   "url": "https://www.youtube.com/shorts/2QRyKN-onEs",
+   "title": "Dangers of blind cords",
+   "channel": "Child Accident Prevention Trust",
+   "date": "2023-11-14",
+   "topic": "safe",
+   "first": 1
   },
   {
    "id": "yDuwwPQ0JTU",
@@ -7289,7 +7912,30 @@
    "title": "NUMBER THIEF GAME for anything from numbers 1-5 or times tables. You only need 4 items & 5 minutes!",
    "channel": "Five Minute Mum",
    "date": "2023-11-01",
-   "topic": "maths"
+   "topic": "maths",
+   "first": 1
+  },
+  {
+   "id": "ihzU5T_It4I",
+   "site": "youtube",
+   "ref": "ihzU5T_It4I",
+   "url": "https://www.youtube.com/shorts/ihzU5T_It4I",
+   "title": "Staying safe with sparklers",
+   "channel": "Child Accident Prevention Trust",
+   "date": "2023-11-01",
+   "topic": "safe",
+   "first": 1
+  },
+  {
+   "id": "CGDtLK74Q34",
+   "site": "youtube",
+   "ref": "CGDtLK74Q34",
+   "url": "https://www.youtube.com/shorts/CGDtLK74Q34",
+   "title": "No carve pumpkin ideas",
+   "channel": "Child Accident Prevention Trust",
+   "date": "2023-10-25",
+   "topic": "safe",
+   "first": 1
   },
   {
    "id": "b5bloNG5b60",
@@ -7300,6 +7946,17 @@
    "channel": "My First Montessori School Online",
    "date": "2023-10-23",
    "topic": "teaching"
+  },
+  {
+   "id": "pngpN_VAFc0",
+   "site": "youtube",
+   "ref": "pngpN_VAFc0",
+   "url": "https://www.youtube.com/shorts/pngpN_VAFc0",
+   "title": "Did you know toys like these contain water beads? Please keep them away from young children.",
+   "channel": "Child Accident Prevention Trust",
+   "date": "2023-10-23",
+   "topic": "safe",
+   "first": 1
   },
   {
    "id": "xGwuW0Db3-g",
@@ -7329,7 +7986,8 @@
    "title": "The Code Breaker Game",
    "channel": "Five Minute Mum",
    "date": "2023-10-18",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "Q5yEgn8GStY",
@@ -7349,7 +8007,8 @@
    "title": "Wrecking Ball Flashcard Game",
    "channel": "Five Minute Mum",
    "date": "2023-10-11",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "HVUxbv80Xiw",
@@ -7389,7 +8048,8 @@
    "title": "what funny things have your kids packed for a holiday?",
    "channel": "Five Minute Mum",
    "date": "2023-06-14",
-   "topic": "laughs"
+   "topic": "laughs",
+   "first": 1
   },
   {
    "id": "XIGvsemUvEc",
@@ -7409,7 +8069,8 @@
    "title": "Five a day - five minute activities for play (with a celebratory theme 😜🏆⚒️🙌🏻)",
    "channel": "Five Minute Mum",
    "date": "2023-06-09",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "bj6J_lgpnws",
@@ -7419,7 +8080,8 @@
    "title": "Have you had one of your five a day today?!",
    "channel": "Five Minute Mum",
    "date": "2023-06-07",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "kXXIw0IAFEU",
@@ -7439,7 +8101,8 @@
    "title": "Did you know this?",
    "channel": "Five Minute Mum",
    "date": "2023-05-19",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "7W6iCfhlRrQ",
@@ -7449,7 +8112,8 @@
    "title": "From my ON THE GO book. Lots of boxes for different ages. This is the challenge box for older ones.",
    "channel": "Five Minute Mum",
    "date": "2023-05-18",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "pKmYNZ8BrNI",
@@ -7459,7 +8123,8 @@
    "title": "Omelettes for lunch, egg shells for a quick maths game! Sums for Ewan (5) numbers for 3yos. Win!",
    "channel": "Five Minute Mum",
    "date": "2023-05-17",
-   "topic": "maths"
+   "topic": "maths",
+   "first": 1
   },
   {
    "id": "ZBQdZV7e02Q",
@@ -7469,7 +8134,7 @@
    "title": "The \"Natural Teething Remedy\" That Isn't Safe For Babies",
    "channel": "Emma Hubbard",
    "date": "2023-05-09",
-   "topic": "brain"
+   "topic": "food"
   },
   {
    "id": "TRui0PeP7vU",
@@ -7482,6 +8147,94 @@
    "topic": "play"
   },
   {
+   "id": "ddLyhYPWBrw",
+   "site": "youtube",
+   "ref": "ddLyhYPWBrw",
+   "url": "https://www.youtube.com/shorts/ddLyhYPWBrw",
+   "title": "Discover My Transitions Process!",
+   "channel": "PreK Pages",
+   "date": "2023-04-19",
+   "topic": "teaching",
+   "first": 1
+  },
+  {
+   "id": "_qu42ViOfKQ",
+   "site": "youtube",
+   "ref": "_qu42ViOfKQ",
+   "url": "https://www.youtube.com/shorts/_qu42ViOfKQ",
+   "title": "Struggling With Transitions in the Preschool Classroom? Here's What to Do",
+   "channel": "PreK Pages",
+   "date": "2023-04-17",
+   "topic": "teaching",
+   "first": 1
+  },
+  {
+   "id": "dYRcmJWE93Y",
+   "site": "youtube",
+   "ref": "dYRcmJWE93Y",
+   "url": "https://www.youtube.com/shorts/dYRcmJWE93Y",
+   "title": "Here's How Your Students Can Improve Their Fine Motor Skills",
+   "channel": "PreK Pages",
+   "date": "2023-04-10",
+   "topic": "play",
+   "first": 1
+  },
+  {
+   "id": "c4tYEG50jig",
+   "site": "youtube",
+   "ref": "c4tYEG50jig",
+   "url": "https://www.youtube.com/shorts/c4tYEG50jig",
+   "title": "Is Your Classroom Too Loud?",
+   "channel": "PreK Pages",
+   "date": "2023-04-05",
+   "topic": "teaching",
+   "first": 1
+  },
+  {
+   "id": "GDX4NueVJew",
+   "site": "youtube",
+   "ref": "GDX4NueVJew",
+   "url": "https://www.youtube.com/shorts/GDX4NueVJew",
+   "title": "Is Your Preschool Classroom Too Loud? Use THIS!",
+   "channel": "PreK Pages",
+   "date": "2023-04-03",
+   "topic": "teaching",
+   "first": 1
+  },
+  {
+   "id": "9N-SMMluX3Y",
+   "site": "youtube",
+   "ref": "9N-SMMluX3Y",
+   "url": "https://www.youtube.com/shorts/9N-SMMluX3Y",
+   "title": "Here's Why You Should Use ASL in Your Preschool Classroom",
+   "channel": "PreK Pages",
+   "date": "2023-03-29",
+   "topic": "teaching",
+   "first": 1
+  },
+  {
+   "id": "SYxsf81_MS0",
+   "site": "youtube",
+   "ref": "SYxsf81_MS0",
+   "url": "https://www.youtube.com/shorts/SYxsf81_MS0",
+   "title": "The Benefits of Using ASL in the Preschool Classroom",
+   "channel": "PreK Pages",
+   "date": "2023-03-27",
+   "topic": "teaching",
+   "first": 1
+  },
+  {
+   "id": "WFmabSglIlk",
+   "site": "youtube",
+   "ref": "WFmabSglIlk",
+   "url": "https://www.youtube.com/shorts/WFmabSglIlk",
+   "title": "What to Do if Your Students Eat Playdough",
+   "channel": "PreK Pages",
+   "date": "2023-03-22",
+   "topic": "play",
+   "first": 1
+  },
+  {
    "id": "tY2CZTsQcEs",
    "site": "youtube",
    "ref": "tY2CZTsQcEs",
@@ -7492,6 +8245,17 @@
    "topic": "play"
   },
   {
+   "id": "i6RmbZ68mOs",
+   "site": "youtube",
+   "ref": "i6RmbZ68mOs",
+   "url": "https://www.youtube.com/shorts/i6RmbZ68mOs",
+   "title": "HELP! My Students Keep Getting Playdough on the Floor!",
+   "channel": "PreK Pages",
+   "date": "2023-03-20",
+   "topic": "play",
+   "first": 1
+  },
+  {
    "id": "7C9F1QsAj-o",
    "site": "youtube",
    "ref": "7C9F1QsAj-o",
@@ -7500,6 +8264,28 @@
    "channel": "Maria and Montessori",
    "date": "2023-03-08",
    "topic": "play"
+  },
+  {
+   "id": "67zu_fKNrgk",
+   "site": "youtube",
+   "ref": "67zu_fKNrgk",
+   "url": "https://www.youtube.com/shorts/67zu_fKNrgk",
+   "title": "Here's How to Teach Your Preschool Students Independence",
+   "channel": "PreK Pages",
+   "date": "2023-03-08",
+   "topic": "teaching",
+   "first": 1
+  },
+  {
+   "id": "tJr_-BGyBNI",
+   "site": "youtube",
+   "ref": "tJr_-BGyBNI",
+   "url": "https://www.youtube.com/shorts/tJr_-BGyBNI",
+   "title": "Stress-Free Habits to Kickstart Your Students' Day",
+   "channel": "PreK Pages",
+   "date": "2023-03-06",
+   "topic": "brain",
+   "first": 1
   },
   {
    "id": "Dbp6qvFBlJ8",
@@ -7619,7 +8405,8 @@
    "title": "Can play really come from anywhere and anything?",
    "channel": "The LEGO Foundation",
    "date": "2023-01-16",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "1wLuKQ2tYVQ",
@@ -7629,7 +8416,8 @@
    "title": "MentalHealth is crucial in ensuring the wellbeing of every child, their parents and caregivers.",
    "channel": "The LEGO Foundation",
    "date": "2023-01-16",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "4vijBH0Qt64",
@@ -7639,7 +8427,8 @@
    "title": "Does play =",
    "channel": "The LEGO Foundation",
    "date": "2023-01-16",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "jy5ybnQP6dU",
@@ -7649,7 +8438,8 @@
    "title": "Play helps children try out new ideas!",
    "channel": "The LEGO Foundation",
    "date": "2023-01-16",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "RMa_DcWhBis",
@@ -7659,7 +8449,8 @@
    "title": "Domestic Role Play Area in EYFS",
    "channel": "Early Excellence",
    "date": "2023-01-13",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "0xcgiEH0axo",
@@ -7679,7 +8470,8 @@
    "title": "eyfs",
    "channel": "Early Excellence",
    "date": "2022-12-08",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "sdcP8M1HAJ8",
@@ -7689,7 +8481,8 @@
    "title": "Complete Domestic and Role Play Area",
    "channel": "Early Excellence",
    "date": "2022-12-06",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "HBqzBcDxWNM",
@@ -7699,7 +8492,8 @@
    "title": "Every Child an Artist - KS1 Art Area",
    "channel": "Early Excellence",
    "date": "2022-11-22",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "p_KHWc7FUUw",
@@ -7709,7 +8503,8 @@
    "title": "Take a look at our KS1 complete classroom area 👌",
    "channel": "Early Excellence",
    "date": "2022-11-15",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "MXyxNGk4lmI",
@@ -7719,7 +8514,8 @@
    "title": "World Science Day - Here's a Look at Our Science Area for EYFS",
    "channel": "Early Excellence",
    "date": "2022-11-10",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "wHacYAzAqgQ",
@@ -7729,7 +8525,8 @@
    "title": "Water. Water. Everywhere!",
    "channel": "Early Excellence",
    "date": "2022-10-20",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "Rpyxb3Md038",
@@ -7762,6 +8559,61 @@
    "topic": "teaching"
   },
   {
+   "id": "Qm-gwZknbZg",
+   "site": "youtube",
+   "ref": "Qm-gwZknbZg",
+   "url": "https://www.youtube.com/shorts/Qm-gwZknbZg",
+   "title": "WHAT IS THE REGGIO EMILIA APPROACH - see full video on channel 💻☕️👌",
+   "channel": "Cultivating Confidence - Early Years Consultancy",
+   "date": "2022-08-29",
+   "topic": "reggio",
+   "first": 1
+  },
+  {
+   "id": "9sVDNyw4SVk",
+   "site": "youtube",
+   "ref": "9sVDNyw4SVk",
+   "url": "https://www.youtube.com/shorts/9sVDNyw4SVk",
+   "title": "Making Musical Instruments at Home with the Early Childhood and Family Service",
+   "channel": "Early Childhood and Family Service",
+   "date": "2022-07-07",
+   "topic": "play",
+   "first": 1
+  },
+  {
+   "id": "zrxN4gelZDY",
+   "site": "youtube",
+   "ref": "zrxN4gelZDY",
+   "url": "https://www.youtube.com/shorts/zrxN4gelZDY",
+   "title": "Loose Parts Play and Behaviours",
+   "channel": "Cultivating Confidence - Early Years Consultancy",
+   "date": "2022-07-06",
+   "topic": "reggio",
+   "first": 1
+  },
+  {
+   "id": "bdu98xvtg24",
+   "site": "youtube",
+   "ref": "bdu98xvtg24",
+   "url": "https://www.youtube.com/shorts/bdu98xvtg24",
+   "title": "Play Defined",
+   "channel": "Cultivating Confidence - Early Years Consultancy",
+   "date": "2022-07-02",
+   "topic": "play",
+   "first": 1
+  },
+  {
+   "id": "kssEirj12gE",
+   "site": "youtube",
+   "ref": "kssEirj12gE",
+   "url": "https://www.youtube.com/shorts/kssEirj12gE",
+   "title": "Example of Connecting Exploratory Play and Loose Parts Play",
+   "channel": "Cultivating Confidence - Early Years Consultancy",
+   "date": "2022-07-01",
+   "topic": "reggio",
+   "first": 1
+  },
+  {
    "id": "xhNIRy22KDs",
    "site": "youtube",
    "ref": "xhNIRy22KDs",
@@ -7770,6 +8622,17 @@
    "channel": "My First Montessori School Online",
    "date": "2022-03-07",
    "topic": "teaching"
+  },
+  {
+   "id": "1EZ5rzN0FbM",
+   "site": "youtube",
+   "ref": "1EZ5rzN0FbM",
+   "url": "https://www.youtube.com/shorts/1EZ5rzN0FbM",
+   "title": "Repeating an experience through play | Pancake Day",
+   "channel": "Early Childhood and Family Service",
+   "date": "2022-03-01",
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "P4f4LHmTxWw",
@@ -7782,6 +8645,17 @@
    "topic": "play"
   },
   {
+   "id": "HPnhG5m3Rv4",
+   "site": "youtube",
+   "ref": "HPnhG5m3Rv4",
+   "url": "https://www.youtube.com/shorts/HPnhG5m3Rv4",
+   "title": "Dingley's Promise Sign of the Month: February 2022",
+   "channel": "Dingley's Promise",
+   "date": "2022-02-16",
+   "topic": "send",
+   "first": 1
+  },
+  {
    "id": "GkCrWIQjcxA",
    "site": "youtube",
    "ref": "GkCrWIQjcxA",
@@ -7792,6 +8666,83 @@
    "topic": "outdoors"
   },
   {
+   "id": "ugKpBOB39A8",
+   "site": "youtube",
+   "ref": "ugKpBOB39A8",
+   "url": "https://www.youtube.com/shorts/ugKpBOB39A8",
+   "title": "Why sing to your baby?",
+   "channel": "Early Childhood and Family Service",
+   "date": "2021-11-23",
+   "topic": "talking",
+   "first": 1
+  },
+  {
+   "id": "Xbo_Sm1qhiQ",
+   "site": "youtube",
+   "ref": "Xbo_Sm1qhiQ",
+   "url": "https://www.youtube.com/shorts/Xbo_Sm1qhiQ",
+   "title": "How to tell if your baby is too hot or too cold",
+   "channel": "Early Childhood and Family Service",
+   "date": "2021-11-18",
+   "topic": "safe",
+   "first": 1
+  },
+  {
+   "id": "rgZ_reid5h4",
+   "site": "youtube",
+   "ref": "rgZ_reid5h4",
+   "url": "https://www.youtube.com/shorts/rgZ_reid5h4",
+   "title": "Top tips to help your little one's early speech and language skills",
+   "channel": "Early Childhood and Family Service",
+   "date": "2021-11-09",
+   "topic": "talking",
+   "first": 1
+  },
+  {
+   "id": "VTcG_lb3YWM",
+   "site": "youtube",
+   "ref": "VTcG_lb3YWM",
+   "url": "https://www.youtube.com/shorts/VTcG_lb3YWM",
+   "title": "How to have a happy and safe bonfire and fireworks night with under 5s",
+   "channel": "Early Childhood and Family Service",
+   "date": "2021-11-03",
+   "topic": "play",
+   "first": 1
+  },
+  {
+   "id": "Rui-i760O-8",
+   "site": "youtube",
+   "ref": "Rui-i760O-8",
+   "url": "https://www.youtube.com/shorts/Rui-i760O-8",
+   "title": "Treasure Basket Ideas | Black and White",
+   "channel": "Early Childhood and Family Service",
+   "date": "2021-08-09",
+   "topic": "reggio",
+   "first": 1
+  },
+  {
+   "id": "lld8388FJoY",
+   "site": "youtube",
+   "ref": "lld8388FJoY",
+   "url": "https://www.youtube.com/shorts/lld8388FJoY",
+   "title": "Treasure Basket Ideas | Kitchen Theme",
+   "channel": "Early Childhood and Family Service",
+   "date": "2021-08-03",
+   "topic": "reggio",
+   "first": 1
+  },
+  {
+   "id": "0hWDQ9G5sUQ",
+   "site": "youtube",
+   "ref": "0hWDQ9G5sUQ",
+   "url": "https://www.youtube.com/shorts/0hWDQ9G5sUQ",
+   "title": "Dingley's Promise Sign of the month - May 2021",
+   "channel": "Dingley's Promise",
+   "date": "2021-05-13",
+   "topic": "send",
+   "first": 1
+  },
+  {
    "id": "Hu5VPSveEto",
    "site": "youtube",
    "ref": "Hu5VPSveEto",
@@ -7799,7 +8750,8 @@
    "title": "Zip wire problem solving",
    "channel": "Grass Roots Muddy Boots Forest School",
    "date": "2021-04-22",
-   "topic": "outdoors"
+   "topic": "outdoors",
+   "first": 1
   },
   {
    "id": "lXeJcPsKbWw",
@@ -7809,7 +8761,41 @@
    "title": "Early knife skills",
    "channel": "Grass Roots Muddy Boots Forest School",
    "date": "2021-04-22",
-   "topic": "outdoors"
+   "topic": "outdoors",
+   "first": 1
+  },
+  {
+   "id": "vzq6r9zErGI",
+   "site": "youtube",
+   "ref": "vzq6r9zErGI",
+   "url": "https://www.youtube.com/shorts/vzq6r9zErGI",
+   "title": "Dingley's Promise Sign Of The Month: March",
+   "channel": "Dingley's Promise",
+   "date": "2021-03-09",
+   "topic": "send",
+   "first": 1
+  },
+  {
+   "id": "zffyU5MUtxE",
+   "site": "youtube",
+   "ref": "zffyU5MUtxE",
+   "url": "https://www.youtube.com/shorts/zffyU5MUtxE",
+   "title": "Sharing Stories | Baby Days with the Early Childhood and Family Service",
+   "channel": "Early Childhood and Family Service",
+   "date": "2021-03-01",
+   "topic": "feelings",
+   "first": 1
+  },
+  {
+   "id": "DTYrrmuXh1Y",
+   "site": "youtube",
+   "ref": "DTYrrmuXh1Y",
+   "url": "https://www.youtube.com/shorts/DTYrrmuXh1Y",
+   "title": "Dingley's Promise Sign of the Month - February 2021",
+   "channel": "Dingley's Promise",
+   "date": "2021-02-09",
+   "topic": "send",
+   "first": 1
   },
   {
    "id": "SvcFFTwH1dw",
@@ -7819,7 +8805,8 @@
    "title": "Children Fire lighting",
    "channel": "Grass Roots Muddy Boots Forest School",
    "date": "2021-02-08",
-   "topic": "outdoors"
+   "topic": "outdoors",
+   "first": 1
   },
   {
    "id": "bJN7vr6LXq0",
@@ -7839,7 +8826,8 @@
    "title": "Why children need effective waterproof clothing.",
    "channel": "Grass Roots Muddy Boots Forest School",
    "date": "2021-01-22",
-   "topic": "outdoors"
+   "topic": "outdoors",
+   "first": 1
   },
   {
    "id": "PfFtsbS1IBw",
@@ -7849,7 +8837,8 @@
    "title": "Nolan, aged 3. Firelighting with a flint and steel. What do you think he said?",
    "channel": "Grass Roots Muddy Boots Forest School",
    "date": "2021-01-16",
-   "topic": "outdoors"
+   "topic": "outdoors",
+   "first": 1
   },
   {
    "id": "p7W0NWhopTI",
@@ -7859,7 +8848,8 @@
    "title": "What you will need for simple fire lighting",
    "channel": "Grass Roots Muddy Boots Forest School",
    "date": "2021-01-08",
-   "topic": "outdoors"
+   "topic": "outdoors",
+   "first": 1
   },
   {
    "id": "00GN-Hspi7U",
@@ -7869,7 +8859,8 @@
    "title": "How to make a fire area for simple fire lighting",
    "channel": "Grass Roots Muddy Boots Forest School",
    "date": "2021-01-08",
-   "topic": "outdoors"
+   "topic": "outdoors",
+   "first": 1
   },
   {
    "id": "S-gzfJD-r8c",
@@ -7879,7 +8870,8 @@
    "title": "Introduction to simple fire lighting blogs",
    "channel": "Grass Roots Muddy Boots Forest School",
    "date": "2021-01-08",
-   "topic": "outdoors"
+   "topic": "outdoors",
+   "first": 1
   },
   {
    "id": "OQzV_y7A9Gg",
@@ -7889,7 +8881,8 @@
    "title": "Nolan (3 years old) using a flint and steel",
    "channel": "Grass Roots Muddy Boots Forest School",
    "date": "2020-12-18",
-   "topic": "outdoors"
+   "topic": "outdoors",
+   "first": 1
   },
   {
    "id": "TO2dNs_9arw",
@@ -7899,47 +8892,8 @@
    "title": "George lighting a fire",
    "channel": "Grass Roots Muddy Boots Forest School",
    "date": "2020-12-18",
-   "topic": "outdoors"
-  },
-  {
-   "id": "6zBq13-IrhA",
-   "site": "youtube",
-   "ref": "6zBq13-IrhA",
-   "url": "https://www.youtube.com/shorts/6zBq13-IrhA",
-   "title": "Children and families are the centre of early learning services",
-   "channel": "ACECQA",
-   "date": "2020-12-01",
-   "topic": "teaching"
-  },
-  {
-   "id": "xfe3D_o3yvg",
-   "site": "youtube",
-   "ref": "xfe3D_o3yvg",
-   "url": "https://www.youtube.com/shorts/xfe3D_o3yvg",
-   "title": "How can Starting Blocks help your family?",
-   "channel": "ACECQA",
-   "date": "2020-11-30",
-   "topic": "teaching"
-  },
-  {
-   "id": "RMkgCXiE9c0",
-   "site": "youtube",
-   "ref": "RMkgCXiE9c0",
-   "url": "https://www.youtube.com/shorts/RMkgCXiE9c0",
-   "title": "Let’s open up the world for your young explorer",
-   "channel": "ACECQA",
-   "date": "2020-11-24",
-   "topic": "teaching"
-  },
-  {
-   "id": "eurz_fw_4MQ",
-   "site": "youtube",
-   "ref": "eurz_fw_4MQ",
-   "url": "https://www.youtube.com/shorts/eurz_fw_4MQ",
-   "title": "Playing and exploring – what a great way to learn!",
-   "channel": "ACECQA",
-   "date": "2020-11-23",
-   "topic": "play"
+   "topic": "outdoors",
+   "first": 1
   },
   {
    "id": "-OFWdNdeZsU",
@@ -7949,87 +8903,118 @@
    "title": "Whittling in action at Forest School",
    "channel": "Grass Roots Muddy Boots Forest School",
    "date": "2020-11-20",
-   "topic": "outdoors"
+   "topic": "outdoors",
+   "first": 1
   },
   {
-   "id": "bC2F_fQMUmY",
+   "id": "1Zb0cSm7nqA",
    "site": "youtube",
-   "ref": "bC2F_fQMUmY",
-   "url": "https://www.youtube.com/shorts/bC2F_fQMUmY",
-   "title": "Children explore their world through outdoor play",
-   "channel": "ACECQA",
-   "date": "2020-11-15",
-   "topic": "outdoors"
+   "ref": "1Zb0cSm7nqA",
+   "url": "https://www.youtube.com/shorts/1Zb0cSm7nqA",
+   "title": "Sign of the Month - September 2020",
+   "channel": "Dingley's Promise",
+   "date": "2020-09-10",
+   "topic": "send",
+   "first": 1
   },
   {
-   "id": "KDqh47g4iIc",
+   "id": "itXw7ug_2nc",
    "site": "youtube",
-   "ref": "KDqh47g4iIc",
-   "url": "https://www.youtube.com/shorts/KDqh47g4iIc",
-   "title": "Quality early learning experiences for your child is our goal",
-   "channel": "ACECQA",
-   "date": "2020-11-03",
-   "topic": "teaching"
+   "ref": "itXw7ug_2nc",
+   "url": "https://www.youtube.com/shorts/itXw7ug_2nc",
+   "title": "Sign of the Month - August 2020",
+   "channel": "Dingley's Promise",
+   "date": "2020-08-03",
+   "topic": "send",
+   "first": 1
   },
   {
-   "id": "9pFX6ETJmX8",
+   "id": "0n7Ju98D80o",
    "site": "youtube",
-   "ref": "9pFX6ETJmX8",
-   "url": "https://www.youtube.com/shorts/9pFX6ETJmX8",
-   "title": "Quality early learning helps children explore, learn and thrive",
-   "channel": "ACECQA",
-   "date": "2020-10-28",
-   "topic": "teaching"
+   "ref": "0n7Ju98D80o",
+   "url": "https://www.youtube.com/shorts/0n7Ju98D80o",
+   "title": "Sign of the month - July 2020",
+   "channel": "Dingley's Promise",
+   "date": "2020-07-13",
+   "topic": "send",
+   "first": 1
   },
   {
-   "id": "UQzOevyckhw",
+   "id": "SXXjD8mKPds",
    "site": "youtube",
-   "ref": "UQzOevyckhw",
-   "url": "https://www.youtube.com/shorts/UQzOevyckhw",
-   "title": "Quality early learning values every child’s unique interests",
-   "channel": "ACECQA",
-   "date": "2020-10-21",
-   "topic": "teaching"
+   "ref": "SXXjD8mKPds",
+   "url": "https://www.youtube.com/shorts/SXXjD8mKPds",
+   "title": "The Nut Tree - Dingley's Promise Resources",
+   "channel": "Dingley's Promise",
+   "date": "2020-07-06",
+   "topic": "outdoors",
+   "first": 1
   },
   {
-   "id": "sICOHUtSZIA",
+   "id": "DGaeBAD3G8s",
    "site": "youtube",
-   "ref": "sICOHUtSZIA",
-   "url": "https://www.youtube.com/shorts/sICOHUtSZIA",
-   "title": "Children’s ideas contribute to quality early learning",
-   "channel": "ACECQA",
-   "date": "2020-10-20",
-   "topic": "teaching"
+   "ref": "DGaeBAD3G8s",
+   "url": "https://www.youtube.com/shorts/DGaeBAD3G8s",
+   "title": "Sign of the month - June 2020",
+   "channel": "Dingley's Promise",
+   "date": "2020-06-08",
+   "topic": "send",
+   "first": 1
   },
   {
-   "id": "gqfeawWdQ6k",
+   "id": "fdiHuXDn-Zg",
    "site": "youtube",
-   "ref": "gqfeawWdQ6k",
-   "url": "https://www.youtube.com/shorts/gqfeawWdQ6k",
-   "title": "Children play, learn and thrive together",
-   "channel": "ACECQA",
-   "date": "2020-10-14",
-   "topic": "play"
+   "ref": "fdiHuXDn-Zg",
+   "url": "https://www.youtube.com/shorts/fdiHuXDn-Zg",
+   "title": "Sign of the month - May 2020",
+   "channel": "Dingley's Promise",
+   "date": "2020-05-11",
+   "topic": "send",
+   "first": 1
   },
   {
-   "id": "ZZBJG0Q9ehE",
+   "id": "lVPgU_Qy89I",
    "site": "youtube",
-   "ref": "ZZBJG0Q9ehE",
-   "url": "https://www.youtube.com/shorts/ZZBJG0Q9ehE",
-   "title": "Quality early learning helps children be the best they can be",
-   "channel": "ACECQA",
-   "date": "2020-06-24",
-   "topic": "teaching"
+   "ref": "lVPgU_Qy89I",
+   "url": "https://www.youtube.com/shorts/lVPgU_Qy89I",
+   "title": "Makaton Signs - People and Animals",
+   "channel": "Dingley's Promise",
+   "date": "2020-04-20",
+   "topic": "send",
+   "first": 1
   },
   {
-   "id": "ed1HgjOKN-s",
+   "id": "H-jzK_Gmjk0",
    "site": "youtube",
-   "ref": "ed1HgjOKN-s",
-   "url": "https://www.youtube.com/shorts/ed1HgjOKN-s",
-   "title": "Quality early learning gives children new experiences",
-   "channel": "ACECQA",
-   "date": "2020-03-12",
-   "topic": "teaching"
+   "ref": "H-jzK_Gmjk0",
+   "url": "https://www.youtube.com/shorts/H-jzK_Gmjk0",
+   "title": "Shadow Drawing Activity - Dingley's Promise Resources",
+   "channel": "Dingley's Promise",
+   "date": "2020-04-07",
+   "topic": "play",
+   "first": 1
+  },
+  {
+   "id": "csscTy0iNk0",
+   "site": "youtube",
+   "ref": "csscTy0iNk0",
+   "url": "https://www.youtube.com/shorts/csscTy0iNk0",
+   "title": "Dingley's Promise Sign of the Month - April 2020",
+   "channel": "Dingley's Promise",
+   "date": "2020-04-06",
+   "topic": "send",
+   "first": 1
+  },
+  {
+   "id": "9DiCbs4_ya8",
+   "site": "youtube",
+   "ref": "9DiCbs4_ya8",
+   "url": "https://www.youtube.com/shorts/9DiCbs4_ya8",
+   "title": "What's in the ice? Activity - Dingley's Promise Resources",
+   "channel": "Dingley's Promise",
+   "date": "2020-04-06",
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "aiAh7d_US7Y",
@@ -8099,7 +9084,7 @@
    "title": "The Toilet Training Handbook",
    "channel": "The Inspired Treehouse",
    "date": "2020-01-02",
-   "topic": "play"
+   "topic": "teaching"
   },
   {
    "id": "Kx_Bp-lw22I",
@@ -8120,6 +9105,17 @@
    "channel": "Janet Lansbury",
    "date": "2019-12-11",
    "topic": "feelings"
+  },
+  {
+   "id": "Zbdr1HzuNIY",
+   "site": "youtube",
+   "ref": "Zbdr1HzuNIY",
+   "url": "https://www.youtube.com/shorts/Zbdr1HzuNIY",
+   "title": "Ronnie's Preschool - Process Art Exploration",
+   "channel": "Cultivating Confidence - Early Years Consultancy",
+   "date": "2019-05-28",
+   "topic": "reggio",
+   "first": 1
   },
   {
    "id": "9xVeF1km1KE",
@@ -8199,7 +9195,8 @@
    "title": "Learning Through Play: Building Brighter Futures for Every Child 🎨🧸",
    "channel": "UNICEF Philippines",
    "date": "",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "aIACVP6C8eY",
@@ -8209,7 +9206,8 @@
    "title": "Keeping Play in the Picture: Imagination and Learning in Early Education",
    "channel": "Monash Education",
    "date": "",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "TDfDYxodTDY",
@@ -8220,16 +9218,6 @@
    "channel": "Dr. James Q. Simmons, NP",
    "date": "",
    "topic": "feelings"
-  },
-  {
-   "id": "ryZZxXT9AIU",
-   "site": "youtube",
-   "ref": "ryZZxXT9AIU",
-   "url": "https://www.youtube.com/shorts/ryZZxXT9AIU",
-   "title": "The best gift you can give your child, from a child psychologist",
-   "channel": "Dr. McKenzie | Clinical Child Psychologist",
-   "date": "",
-   "topic": "brain"
   },
   {
    "id": "wAH_kmMQdFw",
@@ -8249,7 +9237,8 @@
    "title": "Speech Therapists love when parents do THIS",
    "channel": "Raising Little Talkers",
    "date": "",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "oHYiK_TbLcI",
@@ -8269,7 +9258,8 @@
    "title": "3 Ways To Get Your Toddler Talking More Today (With Examples From Speech Therapist)",
    "channel": "Raising Little Talkers",
    "date": "",
-   "topic": "talking"
+   "topic": "talking",
+   "first": 1
   },
   {
    "id": "yCfPbjK15r0",
@@ -8359,7 +9349,8 @@
    "title": "Object permanence in children and dog - Piaget experiment",
    "channel": "Storykate",
    "date": "",
-   "topic": "lab"
+   "topic": "lab",
+   "first": 1
   },
   {
    "id": "GoKvEXHzOPk",
@@ -8459,7 +9450,8 @@
    "title": "Trajectory Schema",
    "channel": "Susie Beghin",
    "date": "",
-   "topic": "play"
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "OCn-S8o2fN8",
@@ -8499,7 +9491,8 @@
    "title": "The Magic Wand transition tip for your classroom 🪄",
    "channel": "The Kindergarten Connection",
    "date": "",
-   "topic": "teaching"
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "oP1_pLseaUc",
@@ -8530,16 +9523,6 @@
    "channel": "International Parenting Health Institute",
    "date": "",
    "topic": "lab"
-  },
-  {
-   "id": "YSFgivULj-4",
-   "site": "youtube",
-   "ref": "YSFgivULj-4",
-   "url": "https://www.youtube.com/shorts/YSFgivULj-4",
-   "title": "😅",
-   "channel": "seraiah Leigh",
-   "date": "",
-   "topic": "laughs"
   },
   {
    "id": "KQ6H5NlyUJ4",
@@ -8589,7 +9572,8 @@
    "title": "Making a Mini Den - Forest School Adventures",
    "channel": "Forest School Lou",
    "date": "",
-   "topic": "outdoors"
+   "topic": "outdoors",
+   "first": 1
   },
   {
    "id": "aYkedsPmj28",
@@ -8609,7 +9593,8 @@
    "title": "Here’s what my preschool light table looks like right now ✨ I’ve set it up with translucent heart",
    "channel": "Preschool Vibes",
    "date": "",
-   "topic": "reggio"
+   "topic": "reggio",
+   "first": 1
   },
   {
    "id": "tt7356672569912741153",
@@ -8872,16 +9857,6 @@
    "topic": "play"
   },
   {
-   "id": "PstIakwZuHg",
-   "site": "youtube",
-   "ref": "PstIakwZuHg",
-   "url": "https://www.youtube.com/shorts/PstIakwZuHg",
-   "title": "Every Kid Created a Masterpiece! 😍🎨",
-   "channel": "Mind Fast",
-   "date": "",
-   "topic": "brain"
-  },
-  {
    "id": "hWVn01PP5Ao",
    "site": "youtube",
    "ref": "hWVn01PP5Ao",
@@ -8950,6 +9925,205 @@
    "channel": "Learning Resources UK",
    "date": "",
    "topic": "teaching"
+  },
+  {
+   "id": "82kkXFvKKZE",
+   "site": "youtube",
+   "ref": "82kkXFvKKZE",
+   "url": "https://www.youtube.com/shorts/82kkXFvKKZE",
+   "title": "❌STOP Cutting grapes the wrong way! 🍇 Grapes are a high risk choking hazard for babies and",
+   "channel": "101 before one",
+   "date": "",
+   "topic": "safe"
+  },
+  {
+   "id": "QRFDQNNlGv4",
+   "site": "youtube",
+   "ref": "QRFDQNNlGv4",
+   "url": "https://www.youtube.com/shorts/QRFDQNNlGv4",
+   "title": "How to cut grapes safely",
+   "channel": "MadeForMums",
+   "date": "",
+   "topic": "safe"
+  },
+  {
+   "id": "yJzf_Ubvc9Q",
+   "site": "youtube",
+   "ref": "yJzf_Ubvc9Q",
+   "url": "https://www.youtube.com/shorts/yJzf_Ubvc9Q",
+   "title": "How to offer grapes to Baby BLW Baby Led Weaning",
+   "channel": "BLW Meals App",
+   "date": "",
+   "topic": "safe"
+  },
+  {
+   "id": "Se48nbTnDf8",
+   "site": "youtube",
+   "ref": "Se48nbTnDf8",
+   "url": "https://www.youtube.com/shorts/Se48nbTnDf8",
+   "title": "Transporting Schema",
+   "channel": "Susie Beghin",
+   "date": "",
+   "topic": "play",
+   "first": 1
+  },
+  {
+   "id": "F7XGCaBamWg",
+   "site": "youtube",
+   "ref": "F7XGCaBamWg",
+   "url": "https://www.youtube.com/shorts/F7XGCaBamWg",
+   "title": "What is Understanding the World?",
+   "channel": "MyProgression",
+   "date": "",
+   "topic": "teaching",
+   "first": 1
+  },
+  {
+   "id": "7U02jq2KzOk",
+   "site": "youtube",
+   "ref": "7U02jq2KzOk",
+   "url": "https://www.youtube.com/shorts/7U02jq2KzOk",
+   "title": "Well Designed Learning Environments",
+   "channel": "MyProgression",
+   "date": "",
+   "topic": "teaching",
+   "first": 1
+  },
+  {
+   "id": "m6WqCDrZ7jc",
+   "site": "youtube",
+   "ref": "m6WqCDrZ7jc",
+   "url": "https://www.youtube.com/shorts/m6WqCDrZ7jc",
+   "title": "EYFS Literacy in Practice",
+   "channel": "MyProgression",
+   "date": "",
+   "topic": "talking",
+   "first": 1
+  },
+  {
+   "id": "RhQA38t2QO0",
+   "site": "youtube",
+   "ref": "RhQA38t2QO0",
+   "url": "https://www.youtube.com/shorts/RhQA38t2QO0",
+   "title": "Why is Physical Development Important for EYFS?",
+   "channel": "MyProgression",
+   "date": "",
+   "topic": "teaching",
+   "first": 1
+  },
+  {
+   "id": "4LjRjVAVvIk",
+   "site": "youtube",
+   "ref": "4LjRjVAVvIk",
+   "url": "https://www.youtube.com/shorts/4LjRjVAVvIk",
+   "title": "What Are the Early Learning Goals?",
+   "channel": "MyProgression",
+   "date": "",
+   "topic": "teaching",
+   "first": 1
+  },
+  {
+   "id": "65ikogBEEH4",
+   "site": "youtube",
+   "ref": "65ikogBEEH4",
+   "url": "https://www.youtube.com/shorts/65ikogBEEH4",
+   "title": "Child oral health: Taking your child to the Dentist",
+   "channel": "NHS Essex",
+   "date": "",
+   "topic": "food"
+  },
+  {
+   "id": "lK9YitcM3jg",
+   "site": "youtube",
+   "ref": "lK9YitcM3jg",
+   "url": "https://www.youtube.com/shorts/lK9YitcM3jg",
+   "title": "Brushing your child's teeth.",
+   "channel": "Oral Health Victoria (OHV)",
+   "date": "",
+   "topic": "food"
+  },
+  {
+   "id": "NLw8m5NKHqQ",
+   "site": "youtube",
+   "ref": "NLw8m5NKHqQ",
+   "url": "https://www.youtube.com/shorts/NLw8m5NKHqQ",
+   "title": "3 Surprising Potty Training Tips from the Experts (feat. ERIC Charity)",
+   "channel": "The Nappy Gurus",
+   "date": "",
+   "topic": "teaching"
+  },
+  {
+   "id": "k3xgh_1f6bg",
+   "site": "youtube",
+   "ref": "k3xgh_1f6bg",
+   "url": "https://www.youtube.com/shorts/k3xgh_1f6bg",
+   "title": "Does Bilingualism Cause Speech Delays? A Pediatrician Explains",
+   "channel": "PedsDocTalk",
+   "date": "",
+   "topic": "talking"
+  },
+  {
+   "id": "JT4qcQpUJ-U",
+   "site": "youtube",
+   "ref": "JT4qcQpUJ-U",
+   "url": "https://www.youtube.com/shorts/JT4qcQpUJ-U",
+   "title": "When \"Connection Before Correction\" Doesn't Work",
+   "channel": "The Jai Institute for Parenting",
+   "date": "",
+   "topic": "feelings"
+  },
+  {
+   "id": "jGeramQxKlk",
+   "site": "youtube",
+   "ref": "jGeramQxKlk",
+   "url": "https://www.youtube.com/shorts/jGeramQxKlk",
+   "title": "Process Art or Product Art?",
+   "channel": "PreK Pages",
+   "date": "",
+   "topic": "reggio",
+   "first": 1
+  },
+  {
+   "id": "bCn9TdW9na4",
+   "site": "youtube",
+   "ref": "bCn9TdW9na4",
+   "url": "https://www.youtube.com/shorts/bCn9TdW9na4",
+   "title": "Kids Explore and Create in the Mud Kitchen at Kindergarten",
+   "channel": "Twin Twin",
+   "date": "",
+   "topic": "outdoors"
+  },
+  {
+   "id": "7i0E4aVbQpY",
+   "site": "youtube",
+   "ref": "7i0E4aVbQpY",
+   "url": "https://www.youtube.com/shorts/7i0E4aVbQpY",
+   "title": "ERIC Podcast - Withholding Poo - Tips to help children relax on the toilet",
+   "channel": "ERIC The Children's Bowel & Bladder Charity",
+   "date": "",
+   "topic": "teaching"
+  },
+  {
+   "id": "sA5aRMzU5A0",
+   "site": "youtube",
+   "ref": "sA5aRMzU5A0",
+   "url": "https://www.youtube.com/shorts/sA5aRMzU5A0",
+   "title": "Safeguarding at Lunchtime: What If a Child Tells You Something Worrying?",
+   "channel": "MyProgression",
+   "date": "",
+   "topic": "safe",
+   "first": 1
+  },
+  {
+   "id": "kcKth9zryf8",
+   "site": "youtube",
+   "ref": "kcKth9zryf8",
+   "url": "https://www.youtube.com/shorts/kcKth9zryf8",
+   "title": "School Allergy Awareness: What Lunchtime Supervisors Need to Know",
+   "channel": "MyProgression",
+   "date": "",
+   "topic": "safe",
+   "first": 1
   }
  ]
 }

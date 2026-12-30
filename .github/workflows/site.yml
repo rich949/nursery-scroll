@@ -1,12 +1,14 @@
-# Puts the app online with GitHub Pages and fetches new clips every morning.
+# Puts the app online with GitHub Pages and fetches new clips every morning. Nobody needs to touch it.
 name: Site
 on:
   push:
     branches: [main]
   schedule:
     - cron: '17 4 * * *'
+    - cron: '43 16 * * *'   # a second go, in case GitHub skips the morning one
   workflow_dispatch:
 permissions:
+  actions: write
   contents: write
   pages: write
   id-token: write
@@ -22,16 +24,18 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+      # If this fails, yesterday's clips stay up and the site still goes out.
       - run: node refresh.mjs
         continue-on-error: true
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       - name: Save the new clips
+        continue-on-error: true
         run: |
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
           git add public/feed.json
-          git diff --cached --quiet || (git commit -m "New clips" && git push)
+          git diff --cached --quiet || (git commit -m "New clips" && git pull --rebase && git push)
       - name: Stamp the version, so phones fetch the new one
         run: |
           v=$(git rev-parse --short=10 HEAD)
@@ -43,3 +47,14 @@ jobs:
           path: public
       - id: live
         uses: actions/deploy-pages@v5
+      # GitHub switches off timed jobs in public repositories after 60 quiet days. This tells it we're still here.
+      - name: Keep the daily run switched on
+        if: always()
+        continue-on-error: true
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/site.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      # A failed run is what makes GitHub send an email, so only fail when something really needs a look.
+      - name: Check the clips aren't getting old
+        if: always()
+        run: node -e "const d=(Date.now()-new Date(require('./public/feed.json').updated))/864e5; console.log('Clips last fetched '+d.toFixed(1)+' days ago'); if(d>7) process.exit(1)"
