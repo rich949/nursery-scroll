@@ -6,6 +6,7 @@ const ICONS = {
   sound: '<path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500ZM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>',
   mute: '<path d="M4 9.500v5h3.500L12 18.500V5.500L7.500 9.500ZM16 9.500l5 5M21 9.500l-5 5"/>',
   hide: '<circle cx="12" cy="12" r="8.500"/><path d="m6 6 12 12"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   up: '<path d="m5 15 7-7 7 7"/>', down: '<path d="m5 9 7 7 7-7"/>',
 };
 const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
@@ -16,8 +17,9 @@ const KEY = 'conkers-v1';
 const me = Object.assign({ code: '', likes: {}, saved: [], seen: {}, hidden: {}, muted: {}, quiz: {} }, (() => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } })());
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch { /* private browsing: carry on without saving */ } };
 
-const feed = $('#feed'), players = new Map();
-let clips = [], cards = [], queue = [], view = 'all', active = null, sound = false, dealt = 0, more = null;
+const feed = $('#feed'), slides = $('#slides'), screen = $('#screen'), players = new Map();
+const onYouTube = c => !!c && c.site !== 'tiktok' && c.site !== 'instagram';
+let clips = [], cards = [], queue = [], view = 'all', active = null, sound = false, wish = false, dealt = 0, more = null;
 
 /* What to show, in what order */
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -47,7 +49,7 @@ function choose() {
   queue = plain ? [...list] : round(list);
   more = plain ? null : () => round(list);      // the feed never runs out: when it gets to the end, it goes round again
   for (const id of [...players.keys()]) drop(id);
-  active = null; dealt = 0; feed.replaceChildren(); feed.scrollTop = 0;
+  active = null; dealt = 0; slides.replaceChildren(); feed.scrollTop = 0;
   if (queue.length) deal(); else empty(words.length);
 }
 function empty(searching) {
@@ -59,11 +61,11 @@ function empty(searching) {
   const box = el('div', { className: 'empty' }, el('img', { src: 'icon.svg', alt: '' }), el('h2', { textContent: h }), el('p', { textContent: p }));
   if (view === 'picks' && !searching) box.append(el('button', { textContent: 'Add a clip', onclick: openForm }));
   else if (clips.length) box.append(el('button', { textContent: 'Show all clips', onclick: () => { $('#q').value = ''; go('all'); } }));
-  feed.append(box);
+  box.append(rail()); slides.append(box);
 }
 function deal() {
   if (dealt + 10 > queue.length && more) queue.push(...more());
-  for (const item of queue.slice(dealt, dealt += 10)) { const s = item.say ? quizSlide(item) : clipSlide(item); feed.append(s); watch.observe(s); }
+  for (const item of queue.slice(dealt, dealt += 10)) { const s = item.say ? quizSlide(item) : clipSlide(item); slides.append(s); watch.observe(s); }
 }
 
 /* Slides */
@@ -72,15 +74,17 @@ function tool(name, label, on, fn) {
   if (on !== null) b.setAttribute('aria-pressed', on);
   b.dataset.tool = name; return b;
 }
+// The buttons under (or beside) a clip. Menu and Next only show on phones: bigger screens have the sidebar and arrows.
+const rail = (...tools) => el('div', { className: 'rail' }, tool('menu', 'Menu', null, () => menu(true)), ...tools, tool('down', 'Next', null, () => step(1)));
 function clipSlide(c) {
   const s = el('section', { className: 'slide', clip: c });
   s.setAttribute('aria-label', c.title);
-  const yt = c.site !== 'tiktok' && c.site !== 'instagram', url = c.url;
+  const yt = onYouTube(c), url = c.url;
   const back = yt ? el('img', { src: `https://i.ytimg.com/vi/${c.ref}/hqdefault.jpg`, alt: '', loading: 'lazy', onerror() { this.remove(); } })
     : el('div', { className: 'label', textContent: c.site === 'tiktok' ? 'Loading from TikTok' : 'Loading from Instagram' });
   s.append(
     el('div', { className: 'stage' }, back),
-    el('div', { className: 'rail' },
+    rail(
       tool('like', 'Like', !!me.likes[c.id], b => { me.likes[c.id] ? delete me.likes[c.id] : me.likes[c.id] = 1; b.setAttribute('aria-pressed', !!me.likes[c.id]); keep(); }),
       tool('save', 'Pocket', me.saved.some(x => x.id === c.id), b => {
         const had = me.saved.some(x => x.id === c.id);
@@ -115,40 +119,66 @@ function quizSlide(q) {
   };
   box.append(el('p', { className: 'ask', textContent: 'True, or a myth?' }), el('h2', { textContent: q.say }),
     el('div', { className: 'pick' }, el('button', { textContent: 'True', onclick: () => answer(true) }), el('button', { textContent: 'Myth', onclick: () => answer(false) })));
-  s.append(box); return s;
+  s.append(box, rail()); return s;
 }
 const tally = () => { const a = Object.values(me.quiz); $('#score').textContent = a.length ? `Myth cards: ${a.filter(Boolean).length} right out of ${a.length}` : ''; };
 
-/* Playing. The current clip plays and the next one is loaded ready. Everything else is taken down. */
+/* Playing. Only the clip on screen plays.
+   All YouTube clips share one player, which moves from clip to clip. Phones let a player that's already going start the next
+   video by itself, with sound if it's on, but often refuse a brand new one. */
 const ready = new Promise(done => { window.onYouTubeIframeAPIReady = done; document.head.append(el('script', { src: 'https://www.youtube.com/iframe_api' })); });
-function drop(slide) { const p = players.get(slide); players.delete(slide); try { p?.end?.(); } catch { /* already gone */ } slide.querySelectorAll('.stage iframe, .stage .yt').forEach(x => x.remove()); }
-// A clip that won't play is dropped before anyone sees it or, if it's already on screen, skipped.
+let tube = null, tubeOk = false, showing = null, heard = false, hinted = false, quiet = 0;
+function drop(slide) { const p = players.get(slide); players.delete(slide); try { p?.end?.(); } catch { /* already gone */ } slide.querySelectorAll('.stage iframe').forEach(x => x.remove()); }
+// A clip that won't play is skipped.
 function gone(slide, text) {
+  if (!slide) return;
   drop(slide);
-  if (slide !== active) { const was = slide === active?.nextElementSibling; slide.remove(); if (was) load(active.nextElementSibling); return; }
+  if (slide !== active) return;
   slide.querySelector('.gone')?.remove();
   slide.querySelector('.stage').append(el('p', { className: 'gone', textContent: text || "This one won't play. On to the next." }));
-  if (!text) setTimeout(() => { if (slide === active) step(1); }, 1200);
+  if (!text) setTimeout(() => { if (slide === active) step(1); }, 900);
+}
+function place() {                              // lay the player exactly over the current clip's space, so it scrolls with it
+  if (!showing?.isConnected) return;
+  const s = showing.querySelector('.stage').getBoundingClientRect(), f = feed.getBoundingClientRect();
+  Object.assign(screen.style, { top: `${s.top - f.top + feed.scrollTop}px`, left: `${s.left - f.left}px`, width: `${s.width}px`, height: `${s.height}px` });
+}
+new ResizeObserver(place).observe(feed);
+function hint() {
+  if (hinted) return; hinted = true;
+  toast('Tap the video once and the rest will play by themselves. Low Power Mode can stop videos starting.', 'OK', () => {});
 }
 // Each site gets the same few controls: play, pause, mute, unmute, state (1 is playing, 3 is loading).
 const makers = {
   async youtube(slide, p) {
     await ready;
-    if (players.get(slide) !== p) return;
-    const spot = el('div', { className: 'yt' }); slide.querySelector('.stage').append(spot);
-    const y = new YT.Player(spot, {
-      videoId: slide.clip.ref, host: 'https://www.youtube-nocookie.com',
-      playerVars: { playsinline: 1, rel: 0, mute: 1, origin: location.origin },
+    if (players.get(slide) !== p || slide !== active) return;
+    showing = slide; place(); screen.className = 'on';
+    const go = f => () => { if (tubeOk && showing === slide) f(); };
+    Object.assign(p, { ok: tubeOk, play: go(() => tube.playVideo()), pause: go(() => tube.pauseVideo()), mute: go(() => tube.mute()), unmute: go(() => tube.unMute()),
+      state: () => tubeOk ? tube.getPlayerState() : -1, end: () => { if (showing !== slide) return; if (tubeOk) tube.pauseVideo(); showing = null; screen.className = ''; } });
+    if (tubeOk) { tube.loadVideoById(slide.clip.ref); return play(slide); }
+    if (tube) return;                           // still opening: onReady picks up whichever clip is showing by then
+    const first = slide.clip.ref;
+    tube = new YT.Player($('#tube'), {
+      videoId: first, host: 'https://www.youtube-nocookie.com', width: '100%', height: '100%',
+      playerVars: { autoplay: 1, mute: 1, playsinline: 1, rel: 0, origin: location.origin },
       events: {
-        onReady: () => { p.ok = true; if (slide === active) play(slide); },
-        onStateChange: e => { if (e.data === 0 && slide === active) { y.seekTo(0); y.playVideo(); } if (e.data === 1 && slide !== active) y.pauseVideo(); },
-        onError: e => gone(slide, e.data === 153 ? 'YouTube needs this page to run from a web address, not a file.' : ''),
+        onReady: () => {
+          tubeOk = true; const now = players.get(showing); if (!now) return tube.pauseVideo();
+          now.ok = true; if (showing.clip.ref !== first) tube.loadVideoById(showing.clip.ref); play(showing);
+        },
+        onStateChange: e => {
+          if (e.data === 0 && showing) { tube.seekTo(0); tube.playVideo(); }
+          if (e.data === 1) { if (!showing || showing !== active) tube.pauseVideo(); else if (!tube.isMuted()) heard = true; }
+        },
+        onAutoplayBlocked: hint,
+        onError: e => gone(showing, e.data === 153 ? 'YouTube needs this page to run from a web address, not a file.' : ''),
       },
     });
-    Object.assign(p, { play: () => y.playVideo(), pause: () => y.pauseVideo(), mute: () => y.mute(), unmute: () => y.unMute(), state: () => y.getPlayerState(), end: () => y.destroy() });
   },
   tiktok(slide, p) {
-    const f = el('iframe', { src: `https://www.tiktok.com/player/v1/${slide.clip.ref}?loop=1&rel=0&description=0&music_info=0&muted=1${slide === active ? '&autoplay=1' : ''}`, allow: 'autoplay; fullscreen; encrypted-media', title: slide.clip.title });
+    const f = el('iframe', { src: `https://www.tiktok.com/player/v1/${slide.clip.ref}?autoplay=1&muted=1&loop=1&rel=0&description=1&music_info=0`, allow: 'autoplay; fullscreen; encrypted-media', title: slide.clip.title });
     const tell = type => f.contentWindow?.postMessage({ 'x-tiktok-player': true, type }, 'https://www.tiktok.com');
     let state = -1;
     const hear = e => {
@@ -169,23 +199,33 @@ const makers = {
 };
 function load(slide) {
   if (!slide?.clip || players.has(slide)) return;
-  if (slide.clip.site === 'instagram' && slide !== active) return;
   const p = { ok: false }; players.set(slide, p);
   (makers[slide.clip.site] || makers.youtube)(slide, p);
 }
 function play(slide) {
-  const p = players.get(slide); if (!p?.ok) return;
-  sound ? p.unmute() : p.mute();
+  const p = players.get(slide); if (!p?.ok || document.body.classList.contains('menu')) return;
+  const yt = onYouTube(slide.clip), loud = wish; quiet = Date.now() + 2500;
+  loud ? p.unmute() : p.mute();
   p.play();
-  if (sound) setTimeout(() => {                 // some phones refuse to start a clip with sound on
-    if (slide === active && p.ok && ![1, 3].includes(p.state())) { p.mute(); p.play(); showSound(false); }
-  }, 1500);
+  setTimeout(() => {
+    if (slide !== active || players.get(slide) !== p || document.hidden || [0, 1, 3].includes(p.state())) return;
+    if (loud && !(yt && heard)) {               // the phone won't start it with sound on, so start it without
+      p.mute(); p.play(); showSound(false);
+      if (yt) { wish = false; toast('Tap the speaker on the video itself to turn sound on'); }
+    } else if (p.state() !== 2) hint();
+  }, 2500);
 }
 function showSound(on) {
   sound = on;
-  document.querySelectorAll('.rail button:last-child').forEach(b => { b.setAttribute('aria-pressed', on); b.firstChild.outerHTML = icon(on ? 'sound' : 'mute'); });
+  document.querySelectorAll('.rail [data-tool=sound],.rail [data-tool=mute]').forEach(b => { b.setAttribute('aria-pressed', on); b.firstChild.outerHTML = icon(on ? 'sound' : 'mute'); });
 }
-function setSound(on) { showSound(on); if (active) play(active); }
+function setSound(on) { wish = on; showSound(on); if (active) play(active); }
+// If someone uses the speaker on the YouTube player, remember that for the next clip too.
+setInterval(() => {
+  if (!tubeOk || !showing || showing !== active || Date.now() < quiet || tube.getPlayerState() !== 1) return;
+  const on = !tube.isMuted(); if (on) heard = true;
+  if (on !== sound) { wish = on; showSound(on); }
+}, 700);
 
 let settle;
 const watch = new IntersectionObserver(list => {
@@ -195,10 +235,11 @@ function show(slide) {
   if (slide === active || !slide.isConnected) return;
   active = slide;
   const next = slide.nextElementSibling;
-  for (const [s, p] of [...players]) if (s !== slide && s !== next || s !== slide && !p.play) drop(s);
-  load(slide); play(slide); load(next);
+  for (const s of [...players.keys()]) if (s !== slide) drop(s);
+  if (sound !== wish) showSound(wish);
+  load(slide);
   if (slide.clip) { me.seen[slide.clip.id] = 1; keep(); }
-  if (!next || !next.nextElementSibling || [...feed.children].indexOf(slide) > feed.children.length - 5) deal();
+  if (!next || !next.nextElementSibling || [...slides.children].indexOf(slide) > slides.children.length - 5) deal();
 }
 
 /* Getting about */
@@ -214,13 +255,21 @@ addEventListener('keydown', e => {
   e.preventDefault(); act();
 });
 document.addEventListener('visibilitychange', () => { const p = players.get(active); if (p?.ok) document.hidden ? p.pause() : p.play(); });
+// On phones the search and topics live behind the Menu button, so the video gets the screen.
+function menu(open) {
+  document.body.classList.toggle('menu', open); const p = players.get(active);
+  if (open) { p?.pause?.(); $('#close').focus(); } else if (active) play(active);
+}
+$('#close').onclick = () => menu(false);
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu')) menu(false); });
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(typing); choose(); e.target.blur(); menu(false); } });
 let clear;
 function toast(text, label, fn) {
   const t = $('#toast'); t.replaceChildren(el('span', { textContent: text }));
   if (label) t.append(el('button', { textContent: label, onclick: () => { t.className = ''; fn(); } }));
   t.className = 'on'; clearTimeout(clear); clear = setTimeout(() => t.className = '', label ? 6000 : 2000);
 }
-function go(v) { view = v; for (const b of document.querySelectorAll('#topics [data-v]')) b.setAttribute('aria-pressed', b.dataset.v === v); choose(); }
+function go(v) { view = v; for (const b of document.querySelectorAll('#topics [data-v]')) b.setAttribute('aria-pressed', b.dataset.v === v); menu(false); choose(); }
 let typing; $('#q').oninput = () => { clearTimeout(typing); typing = setTimeout(choose, 300); };
 $('#home').onclick = e => { e.preventDefault(); $('#q').value = ''; go('all'); };
 

@@ -4,11 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#43160f">
+<meta name="theme-color" content="#000000">
 <meta name="description" content="Short videos about how young children think, play and learn.">
 <meta name="robots" content="noindex">
 <title>Conkers</title>
 <link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Conkers">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Figtree:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -16,12 +20,13 @@
 <body>
 <header>
   <a class="logo" href="#" id="home"><img src="icon.svg" alt="" width="34" height="34"><span><h1>Conkers</h1><small>For the Greenwood team</small></span></a>
+  <button id="close" type="button">Close</button>
   <label class="search"><span class="sr">Search clips</span><input id="q" type="search" placeholder="Search clips" autocomplete="off"></label>
   <nav id="topics" aria-label="Topics"></nav>
   <button id="add" type="button">Add a clip</button>
   <p id="score" aria-live="polite"></p>
 </header>
-<main id="feed" tabindex="-1" aria-label="Clips"></main>
+<main id="feed" tabindex="-1" aria-label="Clips"><div id="slides"></div><div id="screen"><div id="tube"></div></div></main>
 <div class="step"><button id="prev" aria-label="Previous clip"></button><button id="next" aria-label="Next clip"></button></div>
 <dialog id="form" aria-labelledby="form-h">
 <form method="dialog">

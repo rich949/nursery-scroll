@@ -73,7 +73,7 @@ form div{display:flex;gap:10px;justify-content:flex-end}form div button{height:4
 #toast:not(:has(button)){padding-right:18px}
 #toast button{background:var(--nut);color:var(--pith)}
 
-@media(min-width:820px){
+@media(min-width:820px) and (min-height:481px){
   body{grid-template:minmax(0,1fr)/250px minmax(0,1fr)}
   header{grid-template-columns:minmax(0,1fr);align-content:start;gap:12px;padding:20px 18px;background:var(--deep);overflow-y:auto}
   .logo img{width:46px;height:46px}h1{font-size:28px}
@@ -92,17 +92,65 @@ form div{display:flex;gap:10px;justify-content:flex-end}form div button{height:4
   .step button{width:54px;height:54px;border-radius:50%;background:var(--shell);display:grid;place-content:center}
   .step button:hover{background:var(--husk);color:var(--deep)}
 }
-@media(min-width:1180px){
+@media(min-width:1180px) and (min-height:481px){
   .slide{grid-template:minmax(0,1fr)/auto 64px 270px}
   .slide:not(.card){padding-left:100px}
   .stage{height:calc(100cqh - 40px)}
   .words{grid-column:3;grid-row:1;align-self:end;width:auto;min-width:0;height:auto;padding:0 0 12px 10px}
   .words h2{font-size:22px;-webkit-line-clamp:6}.words p{white-space:normal;font-size:16px}
 }
-@media(max-height:480px) and (max-width:819px){.words{height:26px}.words h2{-webkit-line-clamp:1}.words p{display:none}.stage{height:calc(100cqh - 40px)}.rail{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-@media (min-width:820px) and (max-height:880px){
+@media (min-width:820px) and (min-height:481px) and (max-height:880px){
   #topics button{height:33px}
   header{gap:8px!important;padding-top:14px!important;padding-bottom:14px!important}
 }
+
+
+/* One YouTube player, moved over whichever clip is showing */
+#feed{position:relative}
+#slides{display:contents}
+#screen{position:absolute;visibility:hidden;overflow:hidden;background:#000}
+#screen.on{visibility:visible}
+#screen iframe{display:block;width:100%;height:100%;border:0}
+.stage{background:#000}
+#close{display:none}
+
+/* Phones: the video fills the screen above one row of buttons, and everything else is behind Menu */
+@media(max-width:819px),(max-height:480px){
+  body{background:#000;grid-template:minmax(0,1fr)/minmax(0,1fr);height:100dvh}
+  header{display:none}
+  .menu header{position:fixed;inset:0;z-index:5;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:16px;overflow-y:auto;background:var(--nut);
+    padding:calc(16px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom))}
+  .menu #feed{visibility:hidden}.menu #screen{visibility:hidden}
+  #close{display:block;height:44px;padding:0 18px;border-radius:22px;background:var(--pith);color:var(--deep);font-weight:700}
+  .search{grid-column:1/-1}
+  #topics{flex-wrap:wrap;overflow:visible;margin:0;padding:0;gap:8px}
+  #score{display:block;grid-column:1/-1;color:var(--soft)}
+  .slide{grid-template:minmax(0,1fr) 54px/minmax(0,1fr);gap:0;padding:0}
+  .stage{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+  .words{display:none}
+  .rail{grid-row:2;display:flex;gap:0;align-self:stretch;background:#000}
+  .rail button{flex:1;width:auto;min-height:54px;font-size:11px;border-radius:0}
+  .rail svg{width:24px;height:24px}
+  .card{background:var(--nut);place-content:stretch}
+  .card .quiz{place-self:center;min-height:min(620px,100cqh - 82px)}
+  .empty{grid-template-rows:auto;position:relative;background:var(--nut)}
+  .empty .rail{position:absolute;inset:auto 0 0}
+  .empty .rail button{background:none;color:var(--pith)}
+  #toast{bottom:calc(66px + env(safe-area-inset-bottom))}
+}
+@media(max-height:480px) and (orientation:landscape){
+  .slide,.slide:not(.card){grid-template:minmax(0,1fr)/minmax(0,1fr) 60px;gap:0;padding:0}
+  .stage{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+  .rail{grid-row:1;grid-column:2;display:flex;flex-direction:column}
+  .rail button{flex:1;min-height:0}.rail button span{display:none}
+}
+@media(min-width:820px) and (min-height:481px){
+  .rail [data-tool=menu],.rail [data-tool=down],.card .rail,.empty .rail{display:none}
+  .slide:not(.card){padding-top:0;padding-bottom:0}
+  .rail,.words{margin-bottom:12px}
+  .stage{border-radius:0}
+}
+@media(min-width:1180px) and (min-height:481px){.stage{height:100cqh}}
+@media(min-width:820px) and (max-width:1179px) and (min-height:481px){.stage{height:calc(100cqh - 98px)}}
