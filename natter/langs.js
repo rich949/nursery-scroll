@@ -81,7 +81,7 @@ L('el', 'el-GR', 'Greek', 'Ελληνικά', 'Γεια σου!', ['€3.50', '�
 Να σας φέρω κάτι να πιείτε όσο περιμένετε; | Na sas féro káti na pyíte óso periménete?
 Ναι, λίγο νερό, παρακαλώ. | Ne, lígho neró, parakaló.
 Γεια σας, πώς μπορώ να βοηθήσω; | Ya sas, pos boró na voithíso?
-Πονάει ο λαιμός μου. Έχετε κάτι γι' αυτό; | Ponái o lemós mu. Éhete káti yaftó?
+Πονάει ο λαιμός μου. Έχετε κάτι γι' αυτό; | Ponái o lemós mu. Éhete káti yi' aftó?
 Από πότε σας πονάει; | Apó póte sas ponái?
 Από χθες. Και έχω λίγο βήχα. | Apó hthes. Ke ého lígho víha.
 Έχετε πυρετό; | Éhete piretó?
@@ -776,7 +776,7 @@ L('ar', 'ar-EG', 'Arabic (Egyptian)', 'العربية', 'أهلاً!', ['60 poun
 لا شكراً، كده تمام. | La shukran, keda tamam.
 ستين جنيه. | Sittin gineh.
 ممكن أدفع بالكارت؟ | Mumkin adfaʿ bil-kart?
-أهلاً، أظن ما اتقابلناش قبل كده. اسمك إيه؟ | Ahlan, azonn ma-t'abelnash abl keda. Ismak eh?
+أهلاً، أظن ما اتقابلناش قبل كده. اسمك إيه؟ | Ahlan, azonn ma t'abelnash abl keda. Ismak eh?
 اسمي {n}. تشرفنا. | Ismi {n}. Tasharrafna.
 إنت منين؟ | Inta mineen?
 أنا من لندن. وإنت؟ | Ana min London. Winta?
@@ -786,7 +786,7 @@ L('ar', 'ar-EG', 'Arabic (Egyptian)', 'العربية', 'أهلاً!', ['60 poun
 لا، من كام أسبوع بس. بغلط كتير. | La, min kam osbuʿ bass. Baghlat ktir.
 أهلاً، أقدر أساعدك؟ | Ahlan, a'dar asaʿdak?
 أيوه، لو سمحت. أروح المحطة إزاي؟ | Aywa, law samaht. Aruh el-mahatta ezzay?
-امشي على طول، وبعدين تاني شمال. | Imshi ʿala tul, w baʿden tani shmal.
+امشي على طول، وبعدين تاني شمال. | Imshi ʿala tul, wbaʿden tani shmal.
 تاني شمال. هي بعيدة؟ | Tani shmal. Heyya beʿida?
 عشر دقايق مشي. أو ممكن تركب الأتوبيس. | ʿAshar da'aye' mashy. Aw mumkin terkab el-otobis.
 أركب أتوبيس كام؟ | Arkab otobis kam?
@@ -803,7 +803,7 @@ L('ar', 'ar-EG', 'Arabic (Egyptian)', 'العربية', 'أهلاً!', ['60 poun
 كله تمام؟ | Kollo tamam?
 معلش، مش ده اللي طلبته. | Maʿlesh, mish da elli talabto.
 آسف جداً. كان الطلب إيه؟ | Asef geddan. Kan el-talab eh?
-السمك. وعندي حساسية من المكسرات. | El-samak. W ʿandi hasaseyya min el-mekassarat.
+السمك. وعندي حساسية من المكسرات. | El-samak. Wʿandi hasaseyya min el-mekassarat.
 أكيد. هغيره حالاً. | Akid. Haghayyaro halan.
 شكراً. مفيش استعجال. | Shukran. Mafish esteʿgal.
 أجيبلك حاجة للشرب على ما الأكل ييجي؟ | Agiblak haga lel-shorb ʿala ma el-akl yigi?
@@ -811,10 +811,10 @@ L('ar', 'ar-EG', 'Arabic (Egyptian)', 'العربية', 'أهلاً!', ['60 poun
 أهلاً، أقدر أساعدك إزاي؟ | Ahlan, a'dar asaʿdak ezzay?
 زوري بيوجعني. عندك حاجة ليه؟ | Zori byewgaʿni. ʿAndak haga lih?
 بيوجعك من إمتى؟ | Byewgaʿak min emta?
-من امبارح. وعندي كحة شوية. | Min embareh. W ʿandi kohha shwayya.
+من امبارح. وعندي كحة شوية. | Min embareh. Wʿandi kohha shwayya.
 عندك سخونية؟ | ʿAndak sokhoneyya?
-ما أظنش. | Ma-zonnesh.
-ده تلات مرات في اليوم، بعد الأكل. | Da talat marrat fel-yom, baʿd el-akl.
+ما أظنش. | Ma zonnesh.
+ده تلات مرات في اليوم، بعد الأكل. | Da talat marrat fi el-yom, baʿd el-akl.
 معلش، ممكن تاني بس بالراحة؟ | Maʿlesh, mumkin tani bass bel-raha?
 معلش، ممكن تاني؟ | Maʿlesh, mumkin tani?
 بالراحة شوية، لو سمحت. | Bel-raha shwayya, law samaht.
