@@ -1,4 +1,11 @@
 const TOPICS = { brain: 'Growing minds', feelings: 'Big feelings', talking: 'Talking and reading', play: 'Play', reggio: 'Reggio inspired', outdoors: 'Forest school', food: 'Food and eating', send: 'SEND and inclusion', teaching: 'Teaching ideas', maths: 'Early maths', lab: 'Baby lab', laughs: 'Nursery life' };
+const COLOURS = { leaf: '#4fb979', sun: '#ffc93c', sky: '#8fd0ee', blush: '#f9b4c4', orange: '#f58a4b', mint: '#bfe6cd' };
+const PAINT = { brain: 'sky', feelings: 'blush', talking: 'sun', play: 'orange', reggio: 'blush', outdoors: 'leaf', food: 'orange', send: 'sky', teaching: 'mint', maths: 'sun', lab: 'blush', laughs: 'leaf' };
+// The picture on each topic tile: a clip, and how far down it the interesting bit is. Hands, things and drawings, not children's faces.
+const COVER = { brain: ['1lYpCnhq9Bo', .47], feelings: ['4A2hnUzOk-8', .48], talking: ['kos9a3QrUiI', .42], play: ['UpLjNbLZRlM', .52], reggio: ['cKx5SvBNXWI', .4], outdoors: ['ctPkXS2xryE', .42], food: ['KR2MhLSLYkQ', .4],
+  send: ['WuWdbVYpaGk', .47], teaching: ['GPDL4XC_kzo', .43], maths: ['yVV2EkRAj0s', .5], lab: ['wcyqcnB4Zzk', .5], laughs: ['o1kb-PCTzYY', .42] };
+const paint = (e, name) => e.style.setProperty('--c', COLOURS[name] || COLOURS.leaf);
+const leaf = kind => `<svg class="leaf ${kind}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.500c5 4 7.500 9 5 14.500-1 2.200-3 3.500-5 3.500s-4-1.300-5-3.500C4.500 10.500 7 5.500 12 1.500Z"/><path d="M12 9v14M12 14l3-3M12 16l-3-3"/></svg>`;
 const ICONS = {
   like: '<path class="fill" d="M12 20.5S3.5 15.6 3.5 9.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.4c0 6.2-8.5 11.1-8.5 11.1Z"/>',
   save: '<path class="fill" d="M6 4h12v16.500l-6-4.500-6 4.500Z"/>',
@@ -61,7 +68,7 @@ function empty(searching) {
   const box = el('div', { className: 'empty' }, el('h2', { textContent: h }), el('p', { textContent: p }));
   if (view === 'picks' && !searching) box.append(el('button', { textContent: 'Add a clip', onclick: openForm }));
   else if (clips.length) box.append(el('button', { textContent: 'Show all clips', onclick: () => { $('#q').value = ''; go('all'); } }));
-  box.append(rail()); slides.append(box);
+  box.append(rail('Menu')); slides.append(box);
 }
 function deal() {
   if (dealt + 10 > queue.length && more) queue.push(...more());
@@ -74,17 +81,21 @@ function tool(name, label, on, fn) {
   if (on !== null) b.setAttribute('aria-pressed', on);
   b.dataset.tool = name; return b;
 }
-// The buttons under (or beside) a clip. Menu only shows on phones: bigger screens have the sidebar.
-const rail = (...tools) => el('div', { className: 'rail' }, tool('menu', 'Menu', null, () => menu(true)), ...tools);
+// The bar under (or beside) a clip. The leaf opens the menu on phones: bigger screens have the sidebar.
+const rail = (name, ...tools) => {
+  const b = el('button', { className: 'open', onclick: () => menu(true) }, el('img', { src: 'icon-180.png', alt: '' }), el('span', { textContent: name }));
+  b.setAttribute('aria-label', `Menu. Showing ${name}`); b.dataset.tool = 'menu';
+  return el('div', { className: 'rail' }, b, ...tools);
+};
 function clipSlide(c) {
   const s = el('section', { className: 'slide', clip: c });
-  s.setAttribute('aria-label', c.title);
+  s.setAttribute('aria-label', c.title); paint(s, PAINT[c.topic]);
   const yt = onYouTube(c), url = c.url;
   const back = yt ? el('img', { src: `https://i.ytimg.com/vi/${c.ref}/hqdefault.jpg`, alt: '', loading: 'lazy', onerror() { this.remove(); } })
     : el('div', { className: 'label', textContent: c.site === 'tiktok' ? 'Loading from TikTok' : 'Loading from Instagram' });
   s.append(
     el('div', { className: 'stage' }, back),
-    rail(
+    rail(TOPICS[c.topic] || 'Menu',
       tool('like', 'Like', !!me.likes[c.id], b => { me.likes[c.id] ? delete me.likes[c.id] : me.likes[c.id] = 1; b.setAttribute('aria-pressed', !!me.likes[c.id]); keep(); }),
       tool('save', 'Save', me.saved.some(x => x.id === c.id), b => {
         const had = me.saved.some(x => x.id === c.id);
@@ -109,19 +120,29 @@ function clipSlide(c) {
   return s;
 }
 function quizSlide(q) {
-  const s = el('section', { className: 'slide card' }), box = el('div', { className: 'quiz' });
+  const s = el('section', { className: 'slide card' }), box = el('div', { className: 'quiz' }), row = el('p', { className: 'leaves' });
+  paint(s, ['sun', 'sky', 'blush', 'orange'][cards.indexOf(q) % 4]);
+  const count = () => {
+    const a = cards.map(c => me.quiz[c.say]);
+    row.innerHTML = [...a.filter(x => x === true), ...a.filter(x => x === false), ...a.filter(x => x === undefined)].map(x => leaf(x === undefined ? 'todo' : x ? 'got' : 'missed')).join('');
+    row.setAttribute('role', 'img'); row.setAttribute('aria-label', `${a.filter(Boolean).length} right out of ${a.filter(x => x !== undefined).length} answered`);
+  };
   const answer = said => {
     const right = said === q.true;
-    if (!(q.say in me.quiz)) { me.quiz[q.say] = right; keep(); tally(); }
-    box.lastChild.replaceWith(el('div', { className: 'said' },
-      el('b', { textContent: `${right ? 'Right' : 'No'}, it's ${q.true ? 'true' : 'a myth'}.` }),
+    if (!(q.say in me.quiz)) { me.quiz[q.say] = right; keep(); }
+    s.classList.add('done'); count(); paint(s, right ? 'leaf' : 'orange');
+    choice.replaceWith(el('div', { className: 'said' },
+      el('b', { textContent: right ? 'You got it.' : q.true ? "It's true, actually." : "It's a myth, actually." }),
       el('p', { textContent: q.why }), el('small', { textContent: q.source })));
+    if (right) { const f = el('div', { className: 'fall' }); f.innerHTML = Array.from({ length: 34 }, (_, i) => `<i style="left:${(i * 37 + 5) % 98}%;--s:${30 + i * 23 % 52}px;--t:${i % 2 ? '' : '-'}${120 + i * 41 % 260}deg;color:${['#33553c', '#ffc93c', '#fff', '#f58a4b', '#33553c'][i % 5]};animation-delay:${(i * 7 % 17) / 15}s">${leaf('')}</i>`).join(''); s.append(f); setTimeout(() => f.remove(), 4200); }
   };
-  box.append(el('p', { className: 'ask', textContent: 'True or myth?' }), el('h2', { textContent: q.say }),
-    el('div', { className: 'pick' }, el('button', { textContent: 'True', onclick: () => answer(true) }), el('button', { textContent: 'Myth', onclick: () => answer(false) })));
-  box.prepend(el('img', { className: 'brand', src: 'logo.png', alt: 'Greenwood Nursery School', width: 124, height: 80 })); s.append(box, rail()); return s;
+  const choice = el('div', { className: 'pick' }, el('button', { textContent: 'True', onclick: () => answer(true) }), el('button', { textContent: 'Myth', onclick: () => answer(false) }));
+  count();
+  box.append(el('img', { className: 'brand', src: 'logo.png', alt: 'Greenwood Nursery School', width: 124, height: 80 }),
+    el('div', { className: 'ask' }, row, el('p', { textContent: 'True or myth?' }), el('h2', { textContent: q.say })), choice);
+  const art = el('div', { className: 'art' }); art.innerHTML = leaf('') + leaf('') + leaf('');
+  s.append(art, box, rail('Menu')); return s;
 }
-const tally = () => { const a = Object.values(me.quiz); $('#score').textContent = a.length ? `Myth cards: ${a.filter(Boolean).length} right out of ${a.length}` : ''; };
 
 /* Playing. Only the clip on screen plays.
    All YouTube clips share one player, which moves from clip to clip. Phones let a player that's already going start the next
@@ -302,7 +323,12 @@ const old = data?.clips ?? [], mine = new Set((picks ?? []).map(c => c.id));
 if (!picks) $('#add').remove(); // plain web hosting: nowhere to save the team's links
 clips = [...(picks ?? []), ...old.filter(c => !mine.has(c.id))].map(c => ({ ...c, title: c.title.replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D]/gu, '').replace(/\s+/g, ' ').trim() || c.channel })); cards = deck ?? [];
 const has = new Set(clips.map(c => c.topic));
-for (const [v, name] of [['all', 'All'], ...(picks ? [['picks', 'Team picks']] : []), ...Object.entries(TOPICS).filter(([k]) => has.has(k)), ['saved', 'Saved']]) {
-  const b = el('button', { textContent: name, onclick: () => go(v) }); if (TOPICS[v]) b.append(el('i', { textContent: clips.filter(c => c.topic === v).length })); b.dataset.v = v; $('#topics').append(b);
+for (const [v, name] of [['all', 'Everything'], ['saved', 'Saved'], ...(picks ? [['picks', 'Team picks']] : []), ...Object.entries(TOPICS).filter(([k]) => has.has(k))]) {
+  const b = el('button', { onclick: () => go(v) }, el('b', { textContent: name }));
+  if (TOPICS[v]) {
+    paint(b, PAINT[v]); b.style.setProperty('--at', COVER[v][1]);
+    b.prepend(el('span', { className: 'pic' }, el('img', { src: `https://i.ytimg.com/vi/${COVER[v][0]}/hqdefault.jpg`, alt: '', loading: 'lazy', onerror() { this.remove(); } })));
+    b.append(el('i', { textContent: `${clips.filter(c => c.topic === v).length} clips` }));
+  } else b.className = 'plain'; b.dataset.v = v; $('#topics').append(b);
 }
-tally(); go('all');
+go('all');

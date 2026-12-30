@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#33553c">
 <meta name="description" content="Short videos about how young children think, play and learn.">
 <meta name="version" content="dev">
 <meta name="robots" content="noindex">
@@ -18,12 +18,12 @@
 </head>
 <body>
 <header>
-  <a class="logo" href="#" id="home"><img src="logo.png" alt="Greenwood Nursery School" width="124" height="80"><h1>Nursery Scroll</h1></a>
-  <button id="close" type="button">Close</button>
+  <div class="top"><a href="#" id="home"><img src="logo.png" alt="Greenwood Nursery School" width="124" height="80"></a><button id="close" type="button">Close</button></div>
+  <h1><span>Nursery</span> <span>Scroll</span></h1>
+  <svg class="bough" viewBox="0 0 200 220" aria-hidden="true"><g fill="#4fb979"><path d="M196 214C150 190 118 150 104 92l10-3c16 54 46 92 90 114Z"/><path d="M104 96C66 96 34 70 22 22c44 2 78 30 82 74Z"/><path d="M118 130c-40 14-78 2-104-34 44-14 82-2 104 34Z"/><path d="M146 172c-34 26-74 26-110 2 34-28 76-28 110-2Z"/></g><g fill="#ffc93c"><path d="M112 92C96 58 104 24 134 0c18 34 10 68-22 92Z"/><path d="M130 138c4-38 28-62 66-68 0 38-24 64-66 68Z"/></g><path fill="#f58a4b" d="M162 178c-2-26 10-46 38-58v62c-14 4-26 2-38-4Z"/></svg>
   <label class="search"><span class="sr">Search clips</span><input id="q" type="search" placeholder="Search clips" autocomplete="off"></label>
   <nav id="topics" aria-label="Topics"></nav>
   <button id="add" type="button">Add a clip</button>
-  <p id="score" aria-live="polite"></p>
 </header>
 <main id="feed" tabindex="-1" aria-label="Clips"><div id="slides"></div><div id="screen"><div id="tube"></div></div></main>
 <div class="step"><button id="prev" aria-label="Previous clip"></button><button id="next" aria-label="Next clip"></button></div>
