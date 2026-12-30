@@ -1,4 +1,4 @@
-# Conkers
+# Greenwood Clips
 
 An endless feed of short videos about how young children think, play, eat and learn, for the Greenwood team. It comes with a feed already loaded.
 
@@ -51,4 +51,4 @@ In Google Cloud, make a project, switch on "YouTube Data API v3" and create an A
 
 Clips are chosen by channel and title. Nobody has watched them all, so some will be off the mark, and advice from abroad won't always match the EYFS or your own policies. Hide takes a clip out for one person. The `block` list takes it out for everyone at the next refresh.
 
-Likes, pocketed clips and quiz answers stay on each person's own phone. The app has no accounts and doesn't record who watches what. YouTube, TikTok and Instagram see their own players being used, as they would on any website.
+Likes, saved clips and quiz answers stay on each person's own phone. The app has no accounts and doesn't record who watches what. YouTube, TikTok and Instagram see their own players being used, as they would on any website.

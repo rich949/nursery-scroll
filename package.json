@@ -1,2 +1,2 @@
-{ "name": "conkers", "version": "1.0.0", "private": true, "type": "module",
+{ "name": "greenwood-clips", "version": "1.0.0", "private": true, "type": "module",
   "scripts": { "start": "node server.mjs", "refresh": "node refresh.mjs" }, "engines": { "node": ">=20" } }

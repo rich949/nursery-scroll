@@ -1,11 +1,11 @@
 {
- "name": "Conkers",
- "short_name": "Conkers",
+ "name": "Greenwood Clips",
+ "short_name": "Clips",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#000000",
- "theme_color": "#000000",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
  "icons": [
   {
    "src": "icon-180.png",
@@ -13,8 +13,8 @@
    "type": "image/png"
   },
   {
-   "src": "icon-512.png",
-   "sizes": "512x512",
+   "src": "icon-192.png",
+   "sizes": "192x192",
    "type": "image/png"
   }
  ]

@@ -1,7 +1,7 @@
 const TOPICS = { brain: 'Growing minds', feelings: 'Big feelings', talking: 'Talking and reading', play: 'Play', reggio: 'Reggio inspired', outdoors: 'Forest school', food: 'Food and eating', send: 'SEND and inclusion', teaching: 'Teaching ideas', maths: 'Early maths', lab: 'Baby lab', laughs: 'Nursery life' };
 const ICONS = {
   like: '<path class="fill" d="M12 20.5S3.5 15.6 3.5 9.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.4c0 6.2-8.5 11.1-8.5 11.1Z"/>',
-  save: '<path class="fill" d="M4 5h16v8a8 8 0 0 1-16 0Z"/><path d="M4 9.5h16"/>',
+  save: '<path class="fill" d="M6 4h12v16.500l-6-4.500-6 4.500Z"/>',
   share: '<path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 13v7h14v-7"/>',
   sound: '<path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500ZM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>',
   mute: '<path d="M4 9.500v5h3.500L12 18.500V5.500L7.500 9.500ZM16 9.500l5 5M21 9.500l-5 5"/>',
@@ -55,10 +55,10 @@ function choose() {
 function empty(searching) {
   const [h, p] = !clips.length ? ['No clips yet', 'The feed fills itself when the server can reach YouTube. Start the app, give it a minute, then reload.']
     : searching ? ['Nothing matches that', 'Try fewer words, or a different topic.']
-    : view === 'saved' ? ['Your pocket is empty', 'Tap Pocket on any clip to keep it here.']
+    : view === 'saved' ? ['Nothing saved yet', 'Tap Save on a clip and it will be here when you come back.']
     : view === 'picks' ? ['No team picks yet', 'Seen something good on TikTok, Instagram or YouTube? Copy its link and add it here.']
     : ['Nothing in this topic yet', 'New clips are added every day.'];
-  const box = el('div', { className: 'empty' }, el('img', { src: 'icon.svg', alt: '' }), el('h2', { textContent: h }), el('p', { textContent: p }));
+  const box = el('div', { className: 'empty' }, el('h2', { textContent: h }), el('p', { textContent: p }));
   if (view === 'picks' && !searching) box.append(el('button', { textContent: 'Add a clip', onclick: openForm }));
   else if (clips.length) box.append(el('button', { textContent: 'Show all clips', onclick: () => { $('#q').value = ''; go('all'); } }));
   box.append(rail()); slides.append(box);
@@ -74,8 +74,8 @@ function tool(name, label, on, fn) {
   if (on !== null) b.setAttribute('aria-pressed', on);
   b.dataset.tool = name; return b;
 }
-// The buttons under (or beside) a clip. Menu and Next only show on phones: bigger screens have the sidebar and arrows.
-const rail = (...tools) => el('div', { className: 'rail' }, tool('menu', 'Menu', null, () => menu(true)), ...tools, tool('down', 'Next', null, () => step(1)));
+// The buttons under (or beside) a clip. Menu only shows on phones: bigger screens have the sidebar.
+const rail = (...tools) => el('div', { className: 'rail' }, tool('menu', 'Menu', null, () => menu(true)), ...tools);
 function clipSlide(c) {
   const s = el('section', { className: 'slide', clip: c });
   s.setAttribute('aria-label', c.title);
@@ -86,10 +86,10 @@ function clipSlide(c) {
     el('div', { className: 'stage' }, back),
     rail(
       tool('like', 'Like', !!me.likes[c.id], b => { me.likes[c.id] ? delete me.likes[c.id] : me.likes[c.id] = 1; b.setAttribute('aria-pressed', !!me.likes[c.id]); keep(); }),
-      tool('save', 'Pocket', me.saved.some(x => x.id === c.id), b => {
+      tool('save', 'Save', me.saved.some(x => x.id === c.id), b => {
         const had = me.saved.some(x => x.id === c.id);
         me.saved = had ? me.saved.filter(x => x.id !== c.id) : [c, ...me.saved];
-        b.setAttribute('aria-pressed', !had); keep(); toast(had ? 'Taken out of your pocket' : 'In your pocket');
+        b.setAttribute('aria-pressed', !had); keep(); toast(had ? 'Removed from saved' : 'Saved');
       }),
       tool('share', 'Share', null, async () => {
         try { if (navigator.share) await navigator.share({ title: c.title, url }); else { await navigator.clipboard.writeText(url); toast('Link copied'); } }
@@ -114,10 +114,10 @@ function quizSlide(q) {
     const right = said === q.true;
     if (!(q.say in me.quiz)) { me.quiz[q.say] = right; keep(); tally(); }
     box.lastChild.replaceWith(el('div', { className: 'said' },
-      el('b', { textContent: `${right ? 'Yes, got it.' : 'Not this time.'} It's ${q.true ? 'true' : 'a myth'}.` }),
+      el('b', { textContent: `${right ? 'Right' : 'No'}, it's ${q.true ? 'true' : 'a myth'}.` }),
       el('p', { textContent: q.why }), el('small', { textContent: q.source })));
   };
-  box.append(el('p', { className: 'ask', textContent: 'True, or a myth?' }), el('h2', { textContent: q.say }),
+  box.append(el('p', { className: 'ask', textContent: 'True or myth?' }), el('h2', { textContent: q.say }),
     el('div', { className: 'pick' }, el('button', { textContent: 'True', onclick: () => answer(true) }), el('button', { textContent: 'Myth', onclick: () => answer(false) })));
   s.append(box, rail()); return s;
 }
@@ -146,7 +146,7 @@ function place() {                              // lay the player exactly over t
 new ResizeObserver(place).observe(feed);
 function hint() {
   if (hinted) return; hinted = true;
-  toast('Tap the video once and the rest will play by themselves. Low Power Mode can stop videos starting.', 'OK', () => {});
+  toast('Tap the video to start it. Low Power Mode stops videos starting by themselves.', 'OK', () => {});
 }
 // Each site gets the same few controls: play, pause, mute, unmute, state (1 is playing, 3 is loading).
 const makers = {
@@ -289,14 +289,20 @@ $('#form form').onsubmit = async e => {
   $('#f-link').value = $('#f-title').value = $('#q').value = ''; $('#form').close(); go('picks'); toast('Added for the team');
 };
 
-const read = async f => { try { const r = await fetch(f); return r.ok ? await r.json() : null; } catch { return null; } };
+// Phones hold on to old copies of a page. If a newer version is up, go and get it.
+const mineIs = document.querySelector('meta[name=version]').content;
+if (mineIs !== 'dev') fetch('version.txt', { cache: 'no-store' }).then(async r => {
+  const v = r.ok ? (await r.text()).trim() : mineIs;
+  if (/^\w{6,40}$/.test(v) && v !== mineIs && !location.search.includes(v)) location.replace(`?v=${v}`);
+}).catch(() => {});
+
+const read = async f => { try { const r = await fetch(f, { cache: 'no-cache' }); return r.ok ? await r.json() : null; } catch { return null; } };
 const [data, deck, picks] = await Promise.all([read('feed.json'), read('cards.json'), read('api/picks')]);
 const old = data?.clips ?? [], mine = new Set((picks ?? []).map(c => c.id));
 if (!picks) $('#add').remove(); // plain web hosting: nowhere to save the team's links
-clips = [...(picks ?? []), ...old.filter(c => !mine.has(c.id))]; cards = deck ?? [];
+clips = [...(picks ?? []), ...old.filter(c => !mine.has(c.id))].map(c => ({ ...c, title: c.title.replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D]/gu, '').replace(/\s+/g, ' ').trim() || c.channel })); cards = deck ?? [];
 const has = new Set(clips.map(c => c.topic));
-for (const [v, name] of [['all', 'All'], ...(picks ? [['picks', 'Team picks']] : []), ...Object.entries(TOPICS).filter(([k]) => has.has(k)), ['saved', 'My pocket']]) {
-  const b = el('button', { textContent: name, onclick: () => go(v) }); b.dataset.v = v; $('#topics').append(b);
+for (const [v, name] of [['all', 'All'], ...(picks ? [['picks', 'Team picks']] : []), ...Object.entries(TOPICS).filter(([k]) => has.has(k)), ['saved', 'Saved']]) {
+  const b = el('button', { textContent: name, onclick: () => go(v) }); if (TOPICS[v]) b.append(el('i', { textContent: clips.filter(c => c.topic === v).length })); b.dataset.v = v; $('#topics').append(b);
 }
-if (picks) $('#topics').prepend(el('button', { className: 'plus', textContent: 'Add', onclick: openForm }));
 tally(); go('all');

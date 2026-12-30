@@ -10,7 +10,7 @@ import { check, openLink, refresh, tidy } from './refresh.mjs';
 
 const root = fileURLToPath(new URL('public', import.meta.url));
 const PORT = process.env.PORT || 4321, DAY = 864e5;
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
 
 const CODE = process.env.STAFF_CODE || '', DATA = process.env.DATA_DIR || fileURLToPath(new URL('data', import.meta.url)), PICKS = join(DATA, 'picks.json');
 const TOPICS = Object.keys(JSON.parse(await readFile(new URL('sources.json', import.meta.url), 'utf8')).topics);
@@ -70,7 +70,7 @@ createServer(async (req, res) => {
       'cache-control': 'no-cache', 'referrer-policy': 'strict-origin-when-cross-origin', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex' });
     res.end(body);
   } catch { res.writeHead(404, { 'content-type': 'text/plain' }); res.end('Not found'); }
-}).listen(PORT, () => console.log(`Conkers is at http://localhost:${PORT}`));
+}).listen(PORT, () => console.log(`Greenwood Clips is at http://localhost:${PORT}`));
 
 async function daily() {
   const age = await stat(join(root, 'feed.json')).then(s => Date.now() - s.mtimeMs, () => Infinity);

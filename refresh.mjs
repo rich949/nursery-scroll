@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const at = p => new URL(p, import.meta.url);
 const KEY = process.env.YOUTUBE_API_KEY || '';
 const MAX = 5000;
-const UA = { 'user-agent': 'Mozilla/5.0 (compatible; ConkersFeed/1.0)', 'accept-language': 'en-GB,en', cookie: 'SOCS=CAI' };
+const UA = { 'user-agent': 'Mozilla/5.0 (compatible; ClipsFeed/1.0)', 'accept-language': 'en-GB,en', cookie: 'SOCS=CAI' };
 
 const get = (url, headers = UA) => fetch(url, { headers, signal: AbortSignal.timeout(20000) });
 const json = async (p, fallback) => { try { return JSON.parse(await readFile(at(p), 'utf8')); } catch { return fallback; } };
