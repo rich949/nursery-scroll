@@ -1,0 +1,92 @@
+[
+ {
+  "say": "Sugar makes children hyper.",
+  "true": false,
+  "why": "When nobody knew who'd had sugar and who hadn't, behaviour was the same overall. Parties are just exciting.",
+  "source": "Wolraich, Wilson and White, JAMA, 1995"
+ },
+ {
+  "say": "Growing up with two languages gives children a smaller vocabulary.",
+  "true": false,
+  "why": "Count the words across both languages and bilingual toddlers keep pace with children learning one.",
+  "source": "Hoff and colleagues, Journal of Child Language, 2012"
+ },
+ {
+  "say": "Toddlers will help a stranger without being asked.",
+  "true": true,
+  "why": "At 18 months, nearly all the children tested passed a dropped peg back to an adult they'd only just met, often within ten seconds.",
+  "source": "Warneken and Tomasello, Science, 2006"
+ },
+ {
+  "say": "Children learn best when teaching matches their learning style.",
+  "true": false,
+  "why": "A big review went looking for good proof that matching visual, auditory or hands-on styles helps. It didn't find any.",
+  "source": "Pashler and colleagues, Psychological Science in the Public Interest, 2008"
+ },
+ {
+  "say": "Young babies can hear differences in foreign speech that adults miss.",
+  "true": true,
+  "why": "At six months they can. By about their first birthday they've tuned in to the language around them.",
+  "source": "Werker and Tees, Infant Behavior and Development, 1984"
+ },
+ {
+  "say": "Sing-song baby talk holds back speech.",
+  "true": false,
+  "why": "Real words said slowly in a sing-song voice help. Babies whose parents were coached to do more of it said more words at 18 months.",
+  "source": "Ferjan Ramirez, Lytle and Kuhl, PNAS, 2020"
+ },
+ {
+  "say": "Waiting for the second marshmallow tells you how a child will turn out.",
+  "true": false,
+  "why": "A larger repeat of the test found a much weaker link, and most of that went once family background was counted.",
+  "source": "Watts, Duncan and Quan, Psychological Science, 2018"
+ },
+ {
+  "say": "Pointing and waving are linked with later vocabulary.",
+  "true": true,
+  "why": "Children who used more gestures at 14 months tended to know more words at four and a half.",
+  "source": "Rowe and Goldin-Meadow, Science, 2009"
+ },
+ {
+  "say": "Asking questions while you read beats reading straight through.",
+  "true": true,
+  "why": "After a month of open questions at story time, two-year-olds scored higher on spoken language than those read to as usual.",
+  "source": "Whitehurst and colleagues, Developmental Psychology, 1988"
+ },
+ {
+  "say": "A four-month-old thinks a hidden toy has stopped existing.",
+  "true": false,
+  "why": "Piaget thought so. Later tests found babies this age look longer when a hidden object seems to vanish, though people still argue over what that proves.",
+  "source": "Baillargeon, Developmental Psychology, 1987"
+ },
+ {
+  "say": "Whole grapes are fine once a child is three.",
+  "true": false,
+  "why": "For under-fives, cut them lengthways and into quarters. Same goes for cherry tomatoes.",
+  "source": "Department for Education and Food Standards Agency guidance"
+ },
+ {
+  "say": "A baby under one shouldn't have honey.",
+  "true": true,
+  "why": "It can carry bacteria that cause infant botulism, which is rare but serious. Wait until they're one.",
+  "source": "NHS, Best Start in Life"
+ },
+ {
+  "say": "\"Eat your veg, then you can have pudding\" helps children like veg.",
+  "true": false,
+  "why": "Children who had to eat one food to earn another ended up liking the first one less.",
+  "source": "Newman and Taylor, Journal of Experimental Child Psychology, 1992"
+ },
+ {
+  "say": "Reggio Emilia was a famous teacher.",
+  "true": false,
+  "why": "It's a city in northern Italy. The teacher was Loris Malaguzzi, who built the approach with local families after the war.",
+  "source": "Reggio Children"
+ },
+ {
+  "say": "Britain's forest schools began with a trip to Denmark.",
+  "true": true,
+  "why": "A group from Bridgwater College in Somerset went in the early 1990s, saw nurseries working outdoors all day, and came home to start their own.",
+  "source": "Muddy Faces, Forest School history"
+ }
+]

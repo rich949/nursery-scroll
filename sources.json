@@ -1,0 +1,1097 @@
+{
+ "channels": [
+  {
+   "ref": "@famly",
+   "keep": "all",
+   "topic": "teaching"
+  },
+  {
+   "ref": "@TheCuriosityApproach",
+   "keep": "all",
+   "topic": "reggio"
+  },
+  {
+   "ref": "@Storykate",
+   "keep": "all",
+   "topic": "teaching"
+  },
+  {
+   "ref": "@teachingstrategies",
+   "keep": "all",
+   "topic": "teaching"
+  },
+  {
+   "ref": "@thekindergartenconnection",
+   "keep": "all",
+   "topic": "teaching"
+  },
+  {
+   "ref": "user/HarvardCenter",
+   "keep": "all",
+   "topic": "brain"
+  },
+  {
+   "ref": "@zerotothree",
+   "keep": "all",
+   "topic": "brain"
+  },
+  {
+   "ref": "@UnderstandingToddlers",
+   "keep": "all",
+   "topic": "feelings"
+  },
+  {
+   "ref": "@drlindsayemmerson",
+   "keep": "match",
+   "topic": "feelings"
+  },
+  {
+   "ref": "@drmckenziepsych",
+   "keep": "all",
+   "topic": "feelings"
+  },
+  {
+   "ref": "@thriveparentingnetwork",
+   "keep": "match",
+   "topic": "feelings"
+  },
+  {
+   "ref": "@goodinside",
+   "keep": "match",
+   "topic": "feelings"
+  },
+  {
+   "ref": "@janetlansbury",
+   "keep": "match",
+   "topic": "feelings"
+  },
+  {
+   "ref": "@raisinglittletalkers",
+   "keep": "all",
+   "topic": "talking"
+  },
+  {
+   "ref": "@gabandgrow",
+   "keep": "all",
+   "topic": "talking"
+  },
+  {
+   "ref": "channel/UC3yRQh1Qgm3KEbgPGo1fePg",
+   "keep": "all",
+   "topic": "talking"
+  },
+  {
+   "ref": "channel/UCqITx6MI21zh0MLPmPD2PHQ",
+   "keep": "match",
+   "topic": "talking"
+  },
+  {
+   "ref": "@FiveMinuteMum",
+   "keep": "all",
+   "topic": "play"
+  },
+  {
+   "ref": "@Kidactivitieswithalexa",
+   "keep": "all",
+   "topic": "play"
+  },
+  {
+   "ref": "@MariaandMontessori",
+   "keep": "all",
+   "topic": "teaching"
+  },
+  {
+   "ref": "@EdquisitiveMontessori",
+   "keep": "all",
+   "topic": "teaching"
+  },
+  {
+   "ref": "channel/UCZGVADp0GfwioG27mjvpwHg",
+   "keep": "match",
+   "topic": "play"
+  },
+  {
+   "ref": "@MathHappinessProject",
+   "keep": "match",
+   "topic": "maths"
+  },
+  {
+   "ref": "@TheLEGOFoundation",
+   "keep": "all",
+   "topic": "play"
+  },
+  {
+   "ref": "@littleforestfolk6339",
+   "keep": "all",
+   "topic": "outdoors"
+  },
+  {
+   "ref": "@muddyfaces5083",
+   "keep": "all",
+   "topic": "outdoors"
+  },
+  {
+   "ref": "channel/UCINRbMvOUSqNam2ZeKHVvDA",
+   "keep": "all",
+   "topic": "outdoors"
+  },
+  {
+   "ref": "@The_Rat_Lab",
+   "keep": "match",
+   "topic": "lab"
+  },
+  {
+   "ref": "@thenurserynurse",
+   "keep": "all",
+   "topic": "laughs"
+  },
+  {
+   "ref": "channel/UCmIEZJnQsny5ZZufXNb7oaw",
+   "keep": "all",
+   "topic": "food"
+  },
+  {
+   "ref": "@SolidStarts",
+   "keep": "all",
+   "topic": "food"
+  },
+  {
+   "ref": "@MamaKnowsNutrition",
+   "keep": "all",
+   "topic": "food"
+  },
+  {
+   "ref": "@ToddlerDietitianTiff",
+   "keep": "all",
+   "topic": "food"
+  },
+  {
+   "ref": "@ForestSchoolLou",
+   "keep": "all",
+   "topic": "outdoors"
+  },
+  {
+   "ref": "@childrenandnature",
+   "keep": "match",
+   "topic": "outdoors"
+  },
+  {
+   "ref": "channel/UC9bWlX9I1poDjn3gz-gLb2A",
+   "name": "My First Montessori School Online",
+   "keep": "all",
+   "topic": "teaching"
+  },
+  {
+   "ref": "channel/UCY5RkzZtFCJu49x-Lo2dm2w",
+   "name": "Verkcraft",
+   "keep": "all",
+   "topic": "teaching"
+  },
+  {
+   "ref": "channel/UC4jbFzqJIONDJzFtAnKgrsA",
+   "name": "ACECQA",
+   "keep": "all",
+   "topic": "teaching"
+  },
+  {
+   "ref": "channel/UCe5SoxtB8nyHCfkEYzM4jZg",
+   "name": "Early Excellence",
+   "keep": "all",
+   "topic": "teaching"
+  },
+  {
+   "ref": "channel/UCVNWLHK0-o6FnqzpCGl26rA",
+   "name": "Montessori Education",
+   "keep": "all",
+   "topic": "teaching"
+  },
+  {
+   "ref": "channel/UCiyIYdTk40lo-GxzddJ4P2w",
+   "name": "Early Years Matters TV",
+   "keep": "match",
+   "topic": "teaching"
+  },
+  {
+   "ref": "channel/UCcrQyCpPvXlj400ZrYmmd_A",
+   "name": "Teach Pre-K",
+   "keep": "all",
+   "topic": "teaching"
+  },
+  {
+   "ref": "channel/UCKoyLPWPdNPDpJyZdR8Fo0g",
+   "name": "James Tunnell",
+   "keep": "all",
+   "topic": "teaching"
+  },
+  {
+   "ref": "channel/UCQOBpSvImm0ALUE23nPgN8g",
+   "name": "ATS Montessori Teacher Training Academy",
+   "keep": "match",
+   "topic": "teaching"
+  },
+  {
+   "ref": "channel/UCvmQPMOjxlglxJSPgRKlF3A",
+   "name": "Center for Guided Montessori Studies",
+   "keep": "match",
+   "topic": "teaching"
+  },
+  {
+   "ref": "channel/UCVfb154NSPSGYjQdbi0Tipw",
+   "name": "Home and on the Way",
+   "keep": "match",
+   "topic": "teaching"
+  },
+  {
+   "ref": "channel/UCypR1seuZCarvV__eRDlupg",
+   "name": "Montessori With Sonia",
+   "keep": "match",
+   "topic": "teaching"
+  },
+  {
+   "ref": "channel/UCTcZnvuTeovlznioLRo0GOA",
+   "name": "Mr Mc",
+   "keep": "match",
+   "topic": "teaching"
+  },
+  {
+   "ref": "channel/UCz6C8oBkNbny1b79vTYE6jg",
+   "name": "AMI Montessori",
+   "keep": "match",
+   "topic": "teaching"
+  },
+  {
+   "ref": "channel/UCJ4OZWpR_eZ2MWSBtkUbQsw",
+   "name": "Pocket of Preschool",
+   "keep": "match",
+   "topic": "teaching"
+  },
+  {
+   "ref": "channel/UCd6gyC5urEqcNRVVe7thOHg",
+   "name": "Brightwheel - #1 Rated Childcare Software & App",
+   "keep": "match",
+   "topic": "teaching"
+  },
+  {
+   "ref": "channel/UCPApvsf9i1gpMuNz4x-UNBA",
+   "name": "Mrs Mactivity: EYFS, KS1 & KS2 Schemes & Resources",
+   "keep": "match",
+   "topic": "teaching"
+  },
+  {
+   "ref": "channel/UCVvFIz4x65a9LYte36AV19g",
+   "name": "Play to Learn Preschool",
+   "keep": "match",
+   "topic": "teaching"
+  },
+  {
+   "ref": "channel/UCpVePG0LeVxnBZN9QLzVpIg",
+   "name": "Little Sunshine's Playhouse",
+   "keep": "match",
+   "topic": "teaching"
+  },
+  {
+   "ref": "channel/UC5ZH76LqlP41oB1DRTPHs3Q",
+   "name": "Centre for Early Childhood",
+   "keep": "all",
+   "topic": "brain"
+  },
+  {
+   "ref": "channel/UCs_CXnifPUvP1zKIpgAYwqw",
+   "name": "Emma Hubbard",
+   "keep": "all",
+   "topic": "brain"
+  },
+  {
+   "ref": "channel/UC9b9KW4Xjq1AyzOQkHYRgqg",
+   "name": "Harkla - Parenting & Child Development Tips",
+   "keep": "match",
+   "topic": "brain"
+  },
+  {
+   "ref": "channel/UCK7tLZy_TXVyqpxZB3UvTzQ",
+   "name": "North Somerset EPS",
+   "keep": "all",
+   "topic": "feelings"
+  },
+  {
+   "ref": "channel/UClu_7ejrt4mVg-EwfICVU6Q",
+   "name": "Institute of Child Psychology",
+   "keep": "all",
+   "topic": "feelings"
+  },
+  {
+   "ref": "channel/UCadhArtbjVhCpgEb34s-_sw",
+   "name": "Transforming Toddlerhood",
+   "keep": "all",
+   "topic": "feelings"
+  },
+  {
+   "ref": "channel/UCZJdjJ_ggHXFFaTzb0R9pSA",
+   "name": "KidBrainExplained",
+   "keep": "all",
+   "topic": "feelings"
+  },
+  {
+   "ref": "channel/UCUVecCCnEseDxWTDeran1lQ",
+   "name": "Conscious Discipline",
+   "keep": "match",
+   "topic": "feelings"
+  },
+  {
+   "ref": "channel/UC7aKhPwmkYwBVz61tsBJ4Aw",
+   "name": "Mount Sinai Parenting Center",
+   "keep": "all",
+   "topic": "feelings"
+  },
+  {
+   "ref": "channel/UCx2hGbeaOvy8P5m357V3gBw",
+   "name": "PedsDocTalk",
+   "keep": "match",
+   "topic": "feelings"
+  },
+  {
+   "ref": "channel/UCE0W1ki1ieztwHyIThz5XXA",
+   "name": "Dr Justin Coulson's Happy Families",
+   "keep": "match",
+   "topic": "feelings"
+  },
+  {
+   "ref": "channel/UCnjYnmIPoZ1yqUSsQyI0kVQ",
+   "name": "International Parenting Health Institute",
+   "keep": "match",
+   "topic": "feelings"
+  },
+  {
+   "ref": "channel/UCJWqhYTN2h00RsOBQSFEytg",
+   "name": "Child Mind Institute",
+   "keep": "match",
+   "topic": "feelings"
+  },
+  {
+   "ref": "channel/UCEg_V1jDoS5OCdKbTPZxpgA",
+   "name": "Jill Castle | Pediatric Dietitian",
+   "keep": "all",
+   "topic": "food"
+  },
+  {
+   "ref": "channel/UCgIwDHIy46muPyizqf5SBaw",
+   "name": "Family Snack Nutritionist",
+   "keep": "all",
+   "topic": "food"
+  },
+  {
+   "ref": "channel/UCxp_1YWKfB1czEBmaozvbhg",
+   "name": "The Feeding Mom- Mallory Roberts",
+   "keep": "match",
+   "topic": "food"
+  },
+  {
+   "ref": "channel/UCWp4mCmJQ-NpYjIFgjdsThQ",
+   "name": "BLW Meals App",
+   "keep": "match",
+   "topic": "food"
+  },
+  {
+   "ref": "channel/UCYPuCqhDkfy1tApJOex9zJg",
+   "name": "The Speech Scoop",
+   "keep": "all",
+   "topic": "talking"
+  },
+  {
+   "ref": "channel/UCpEwh2-nBp0UeGqIiBC-QUQ",
+   "name": "The Learning Lady",
+   "keep": "all",
+   "topic": "talking"
+  },
+  {
+   "ref": "channel/UCb08eRK942RtYRujGqNi1mw",
+   "name": "Speech Sisters",
+   "keep": "all",
+   "topic": "talking"
+  },
+  {
+   "ref": "channel/UCl2WpSZCX9u_o_LPIM6D9CQ",
+   "name": "Learn With Adrienne",
+   "keep": "all",
+   "topic": "talking"
+  },
+  {
+   "ref": "channel/UC7HasWP1IyqGaQ6r4oRxk8w",
+   "name": "Ms. Zoey Speech Therapy- Toddler Learning Videos",
+   "keep": "match",
+   "topic": "talking"
+  },
+  {
+   "ref": "channel/UCxP_jTpTxUrdnmgPH9K095w",
+   "name": "Wee Talkers",
+   "keep": "match",
+   "topic": "talking"
+  },
+  {
+   "ref": "channel/UC481B98O6mNLN00kXG5OjZg",
+   "name": "Woodland Classroom",
+   "keep": "all",
+   "topic": "outdoors"
+  },
+  {
+   "ref": "channel/UCQyHG5dHeCmvQdpzb_iNOWQ",
+   "name": "Wildlings Forest School",
+   "keep": "all",
+   "topic": "outdoors"
+  },
+  {
+   "ref": "channel/UCxd_9OKeyIJgUfoYfW6TnKg",
+   "name": "The Inspired Treehouse",
+   "keep": "all",
+   "topic": "play"
+  },
+  {
+   "ref": "channel/UCYtrwpATJg8ewVj5rhMEZHw",
+   "name": "Preschool Vibes",
+   "keep": "all",
+   "topic": "play"
+  },
+  {
+   "ref": "channel/UCewxlL-N7fUipQxN_9Dhd3A",
+   "name": "EYR",
+   "keep": "all",
+   "topic": "play"
+  },
+  {
+   "ref": "channel/UCvChTXlmAlAiByyWEULLXmA",
+   "name": "The OT Toolbox",
+   "keep": "all",
+   "topic": "play"
+  },
+  {
+   "ref": "channel/UCp9eRUICOprsqf-lp6uN5Qg",
+   "name": "Learning Resources UK",
+   "keep": "match",
+   "topic": "play"
+  },
+  {
+   "ref": "channel/UC7CVRCoYnfCDM05ZSD685pA",
+   "name": "Miss Annette's Preschool",
+   "keep": "match",
+   "topic": "play"
+  },
+  {
+   "ref": "channel/UCTpUyl_mrGB_rmYZ02UFAlA",
+   "name": "Autism Little Learners",
+   "keep": "all",
+   "topic": "send"
+  },
+  {
+   "ref": "channel/UCekBYHRDrt6KkJMHho0lztw",
+   "name": "SPECTRUM STEPS",
+   "keep": "all",
+   "topic": "send"
+  },
+  {
+   "ref": "channel/UC6dEOeGlgFlpVexvUUcIN8A",
+   "name": "Accepting Behaviour Education Channel",
+   "keep": "all",
+   "topic": "send"
+  },
+  {
+   "ref": "channel/UCUDF9vM1Qdz5CKKl9y_c2bw",
+   "name": "GriffinOT",
+   "keep": "all",
+   "topic": "send"
+  },
+  {
+   "ref": "channel/UCSgfqkristwvJft3BNN-NYQ",
+   "name": "SingingHandsUK",
+   "keep": "all",
+   "topic": "send"
+  },
+  {
+   "ref": "channel/UChGh4NDwUWNE20DrK1E7poQ",
+   "name": "Witherslack Group",
+   "keep": "match",
+   "topic": "send"
+  },
+  {
+   "ref": "channel/UCkrFAB-OwIg1N0CwSXwvdcw",
+   "name": "The OT Butterfly",
+   "keep": "match",
+   "topic": "send"
+  },
+  {
+   "ref": "channel/UCbmHqMHIcD5sXhFZnr3zl1g",
+   "name": "Imagine Nation, A Museum Early Learning Center",
+   "keep": "all",
+   "topic": "reggio"
+  }
+ ],
+ "clips": [
+  "sYcqRzRYZdA",
+  "OdMHa6qt8VI",
+  "gpOI6cN6y1g",
+  "aIACVP6C8eY",
+  "OM7rDV2RNY0",
+  "TDfDYxodTDY",
+  "ryZZxXT9AIU",
+  "wAH_kmMQdFw",
+  "qLt1TSf8H90",
+  "oHYiK_TbLcI",
+  "Yaqg6d2izN8",
+  "nV4clWs5B24",
+  "yCfPbjK15r0",
+  "_LtEMAkpD8A",
+  "wcyqcnB4Zzk",
+  "LcQnlx4n7pA",
+  "fxX3BVVnd5s",
+  "ke_eDF3o6Lc",
+  "EzKmWgq0mfE",
+  "rgZl8GdqOn4",
+  "zScN1rWps8Y",
+  "_nnhkO4jUfU",
+  "frqhXhFI1xQ",
+  "GoKvEXHzOPk",
+  "VAJxbeeJamg",
+  "BmWnXTTx1pg",
+  "gYF6BEjbQ7c",
+  "_5vYClQvdgU",
+  "DZBsAbJM6DI",
+  "mVQDMrgXV7E",
+  "v8OZD92i36I",
+  "ojeGgsX2psY",
+  "teejdtzQwB0",
+  "hRf9NgfZB1Y",
+  "bQxCYJEfoDk",
+  "OCn-S8o2fN8",
+  "-9vFFkb7MVk",
+  "qgmX0T5U_JI",
+  "E-_tSuFCIlY",
+  "oP1_pLseaUc",
+  "Q5sNxLmH3DU",
+  "b0TabHeyMpg",
+  "YSFgivULj-4",
+  "KQ6H5NlyUJ4",
+  "FQJpwbLJAL0",
+  "XpTcXMJWlUU",
+  "sErlk6EFIaM",
+  "6GSze7L63kk",
+  "aYkedsPmj28",
+  "jgJLjYgZbl8",
+  {
+   "link": "https://www.tiktok.com/@denmead.day.care/video/7356672569912741153",
+   "title": "Spring tuff tray ideas",
+   "topic": "play"
+  },
+  {
+   "link": "https://www.tiktok.com/@eyfs_nursery_teacher/video/7080613122595228933",
+   "title": "Maths tuff tray ideas",
+   "topic": "maths"
+  },
+  {
+   "link": "https://www.tiktok.com/@eyfs_nursery_teacher/video/7101379014413044998",
+   "title": "Pasta threading for small hands",
+   "topic": "play"
+  },
+  {
+   "link": "https://www.tiktok.com/@angelsdaynursery/video/7431590595635744033",
+   "title": "Salt, glue and paint fireworks",
+   "topic": "play"
+  },
+  {
+   "link": "https://www.tiktok.com/@missbeth.earlyyea/video/7294684665644895520",
+   "title": "A tour of one classroom's displays",
+   "topic": "teaching"
+  },
+  {
+   "link": "https://www.tiktok.com/@kidsdomnursery/video/7360364409039981857",
+   "title": "Quick construction tuff tray",
+   "topic": "play"
+  },
+  {
+   "link": "https://www.tiktok.com/@playfulpandasnursery/video/7342923140969811232",
+   "title": "Elmer the elephant tuff tray",
+   "topic": "play"
+  },
+  {
+   "link": "https://www.tiktok.com/@montessori.mothering/video/7163406471303089413",
+   "title": "Lining up toys: the positioning schema",
+   "topic": "play"
+  },
+  {
+   "link": "https://www.tiktok.com/@inspiringearlyyears/video/7517530303838047510",
+   "title": "Setting up small world play around schemas",
+   "topic": "reggio"
+  },
+  {
+   "link": "https://www.tiktok.com/@inspiringearlyyears/video/7600359117449973014",
+   "title": "One sand pit, lots of schemas",
+   "topic": "reggio"
+  },
+  {
+   "link": "https://www.tiktok.com/@inspiringearlyyears/video/7518770213631003906",
+   "title": "Small changes that refresh a home corner",
+   "topic": "reggio"
+  },
+  {
+   "link": "https://www.tiktok.com/@earlyyearsoutdoor/video/7385270951811845409",
+   "title": "Summer mud kitchen recipes",
+   "topic": "outdoors"
+  },
+  {
+   "link": "https://www.tiktok.com/@cherubsnurseries/video/7285748545670384929",
+   "title": "Pre-schoolers on what they love about forest school",
+   "topic": "outdoors"
+  },
+  {
+   "link": "https://www.tiktok.com/@polka.dot.farm/video/7364721224133463329",
+   "title": "Early years educators, can you relate?",
+   "topic": "laughs"
+  },
+  {
+   "link": "https://www.tiktok.com/@theefysteacheruk/video/7347970578231364896",
+   "title": "One for anyone who works in early years",
+   "topic": "laughs"
+  },
+  {
+   "link": "https://www.tiktok.com/@cairellotlearningcentre/video/7350338390727970080",
+   "title": "Relatable to any childcare practitioners?",
+   "topic": "laughs"
+  },
+  {
+   "link": "https://www.tiktok.com/@dr.mark.bowers/video/7558642992500755767",
+   "title": "Punishment and discipline: what's the difference?",
+   "topic": "feelings"
+  },
+  "jsDgyu6LOZI",
+  "YQEO-CZBcBo",
+  "yiP8TBYTTvU",
+  "ZWXJjqezPtE",
+  "-brscZgRZ5E",
+  "EVoIgDwKtbc",
+  "6-2Ti2pdfeY",
+  "1CPOZWaMvfQ",
+  "WrbcnGLU_g4",
+  "QzOf9F4bbn8",
+  "p3bKTl-Fgc4",
+  "PstIakwZuHg",
+  "hWVn01PP5Ao",
+  "6HfHTgxfNwk",
+  "en3fshyOAfs",
+  "y22rMd-tuI8",
+  "w923py7jj6s",
+  "mNmaDizJktY",
+  "aJn7AbmjPjs",
+  "6maxP9B7icQ"
+ ],
+ "searches": [
+  "early childhood education shorts",
+  "EYFS early years practice",
+  "play based learning preschool",
+  "toddler tantrums child psychologist",
+  "child development psychology explained",
+  "co-regulation toddlers",
+  "speech therapist toddler language",
+  "early literacy preschool teacher",
+  "early maths preschool subitising",
+  "Montessori toddler activity",
+  "Reggio Emilia provocation",
+  "play schemas toddler",
+  "developmental psychology baby experiment",
+  "Piaget Vygotsky explained",
+  "outdoor play forest school early years",
+  "attachment theory children",
+  "toddler nutrition dietitian fussy eating",
+  "healthy eating nursery early years",
+  "Reggio Emilia loose parts preschool",
+  "forest school leader activity",
+  "autism inclusion preschool classroom",
+  "Makaton signs early years",
+  "sensory processing occupational therapist children",
+  "fine motor skills preschool",
+  "tuff tray ideas",
+  "toddler biting hitting guidance",
+  "separation anxiety nursery drop off",
+  "baby brain development neuroscience",
+  "theory of mind children experiment",
+  "process art preschool",
+  "loose parts play",
+  "phonological awareness early years",
+  "nursery rhymes language development research",
+  "risky play children benefits",
+  "mud kitchen early years",
+  "block play Froebel",
+  "key person attachment nursery",
+  "preschool STEM activity",
+  "nursery worker funny",
+  "day in the life early years practitioner"
+ ],
+ "topics": {
+  "send": [
+   "autism",
+   "autistic",
+   "neurodiver",
+   "adhd",
+   "makaton",
+   "apraxia",
+   "inclusion",
+   "inclusive",
+   "send ",
+   "special needs",
+   "sensory processing",
+   "stimming",
+   "dyslexia"
+  ],
+  "food": [
+   "food",
+   "eat",
+   "eating",
+   "eater",
+   "feeding",
+   "veg",
+   "veggie",
+   "fruit",
+   "meal",
+   "lunch",
+   "snack",
+   "nutrition",
+   "dietitian",
+   "weaning",
+   "solids",
+   "allerg",
+   "puree",
+   "breakfast",
+   "dinner",
+   "milk"
+  ],
+  "reggio": [
+   "reggio",
+   "malaguzzi",
+   "loose parts",
+   "light table",
+   "curiosity approach",
+   "hundred languages",
+   "provocation",
+   "natural materials",
+   "atelier",
+   "third teacher"
+  ],
+  "laughs": [
+   "funny",
+   "relatable",
+   "relate",
+   "meme",
+   "humour",
+   "humor",
+   "pov",
+   "joke",
+   "we work in",
+   "childcarehumor"
+  ],
+  "lab": [
+   "baby lab",
+   "piaget",
+   "object permanence",
+   "conservation",
+   "fantz",
+   "yale",
+   "researcher",
+   "psychologists",
+   "invisible cliff",
+   "still face",
+   "stops responding",
+   "prove babies",
+   "ainsworth",
+   "bowlby",
+   "vygotsky",
+   "harlow",
+   "lanterns",
+   "strange situation",
+   "baby psychology",
+   "psychology experiment",
+   "baby brains"
+  ],
+  "feelings": [
+   "tantrum",
+   "emotion",
+   "feeling",
+   "regulat",
+   "meltdown",
+   "attachment",
+   "secure",
+   "calm",
+   "anger",
+   "anxi",
+   "fear",
+   "frustrat",
+   "jealous",
+   "sibling",
+   "behaviour",
+   "behavior",
+   "bond",
+   "resilien",
+   "whine",
+   "whining",
+   "yell",
+   "share",
+   "sharing",
+   "mine",
+   "turn-taking",
+   "drop-off",
+   "validat",
+   "good job",
+   "limit",
+   "boundar",
+   "cry",
+   "crying",
+   "discipline",
+   "confiden"
+  ],
+  "talking": [
+   "speech",
+   "talk",
+   "language",
+   "vocab",
+   "bilingual",
+   "communicat",
+   "book",
+   "literacy",
+   "phonic",
+   "story",
+   "rhyme",
+   "gesture",
+   "words",
+   "reading",
+   "read aloud",
+   "read to"
+  ],
+  "maths": [
+   "math",
+   "count",
+   "number",
+   "subitis",
+   "subitiz",
+   "stem",
+   "pattern",
+   "shape",
+   "lego"
+  ],
+  "outdoors": [
+   "outdoor",
+   "forest school",
+   "nature",
+   "risky play",
+   "garden",
+   "mud",
+   "mud kitchen",
+   "outside",
+   "tree",
+   "woodland",
+   "puddle",
+   "forest",
+   "bushcraft",
+   "campfire",
+   "leaf",
+   "leaves",
+   "mud"
+  ],
+  "teaching": [
+   "montessori",
+   "vygotsky",
+   "froebel",
+   "steiner",
+   "waldorf",
+   "eyfs",
+   "classroom",
+   "teacher",
+   "teaching",
+   "practitioner",
+   "circle time",
+   "pedagog",
+   "curriculum",
+   "educator",
+   "scaffold",
+   "display",
+   "environment",
+   "provision",
+   "setting",
+   "early years",
+   "small group",
+   "interview",
+   "checklist"
+  ],
+  "play": [
+   "play",
+   "schema",
+   "sensory",
+   "toy",
+   "activity",
+   "activities",
+   "pretend",
+   "fine motor",
+   "pour",
+   "tuff tray",
+   "stem",
+   "experiment"
+  ],
+  "brain": [
+   "brain",
+   "neuro",
+   "sleep",
+   "memory",
+   "attention",
+   "serve and return",
+   "stress",
+   "development"
+  ]
+ },
+ "mustMention": [
+  "child",
+  "toddler",
+  "baby",
+  "babies",
+  "infant",
+  "preschool",
+  "nursery",
+  "eyfs",
+  "early years",
+  "kid",
+  "montessori",
+  "reggio",
+  "kindergarten",
+  "piaget",
+  "vygotsky",
+  "early childhood",
+  "weaning",
+  "outdoor",
+  "nature"
+ ],
+ "block": [
+  "6 years",
+  "accredited setting",
+  "activity pack",
+  "affiliate",
+  "age 9",
+  "ages 12",
+  "ages 6",
+  "appearance:",
+  "appreciation day",
+  "arfid",
+  "asmr",
+  "autumn fest",
+  "bad grade",
+  "believe in babies",
+  "believes in babies",
+  "birth story",
+  "boyfriend",
+  "breastfe",
+  "burnout",
+  "car crash",
+  "career",
+  "cc_socialad",
+  "christmas gift",
+  "cocomelon",
+  "comment",
+  "conference",
+  "conferences in",
+  "cookbook",
+  "cosleeping",
+  "crib bumper",
+  "cure autism",
+  "dating",
+  "depression",
+  "didn’t choose this path",
+  "didn’t start this as",
+  "diploma",
+  "discount",
+  "disturbing",
+  "firelighting blogs",
+  "for mammas",
+  "forage",
+  "foraging",
+  "free kids book",
+  "free roadmap",
+  "free training",
+  "full moon",
+  "fun gifts",
+  "fungus",
+  "girlfriend",
+  "giveaway",
+  "giving away",
+  "giving tuesday",
+  "goodbye to the things",
+  "happy holidays",
+  "happy winter",
+  "here it goes",
+  "high school",
+  "holocaust",
+  "horoscope",
+  "i'll miss this",
+  "in spanish",
+  "interview",
+  "iykyk",
+  "kids song",
+  "kitchen gadget",
+  "learn colors",
+  "learn colours",
+  "level 2",
+  "linktr",
+  "manifest",
+  "membership",
+  "merry christmas",
+  "merrychristmas",
+  "middle school",
+  "months of the year",
+  "narcissist",
+  "newborn sleep",
+  "newest episode",
+  "nursery rhyme",
+  "open evening",
+  "podcast episode",
+  "podcast series",
+  "postpartum",
+  "prank",
+  "pre-order",
+  "pregnan",
+  "preorder",
+  "prison",
+  "promo code",
+  "puzzle just",
+  "recipe book",
+  "register now",
+  "relatableparenting",
+  "roadshow",
+  "sleep training",
+  "smartphone",
+  "spanish for kids",
+  "spanish sounds",
+  "stroller",
+  "strolling thunder",
+  "stroop",
+  "subscribe",
+  "subscribers",
+  "success stories",
+  "suicid",
+  "summit",
+  "teen",
+  "testimonial",
+  "therapy course",
+  "ticket",
+  "toddler song",
+  "training in",
+  "umbilical",
+  "umbillical",
+  "unboxing",
+  "unknown",
+  "use code",
+  "vaccine",
+  "we wish you",
+  "webinar",
+  "weight loss",
+  "welcome to",
+  "where i've been",
+  "winter break",
+  "wintering",
+  "wrapped",
+  "writing a book",
+  "xmas",
+  "yt video"
+ ]
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#43160f">
+<meta name="description" content="Short videos about how young children think, play and learn.">
+<meta name="robots" content="noindex">
+<title>Conkers</title>
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#" id="home"><img src="icon.svg" alt="" width="34" height="34"><span><h1>Conkers</h1><small>For the Greenwood team</small></span></a>
+  <label class="search"><span class="sr">Search clips</span><input id="q" type="search" placeholder="Search clips" autocomplete="off"></label>
+  <nav id="topics" aria-label="Topics"></nav>
+  <button id="add" type="button">Add a clip</button>
+  <p id="score" aria-live="polite"></p>
+</header>
+<main id="feed" tabindex="-1" aria-label="Clips"></main>
+<div class="step"><button id="prev" aria-label="Previous clip"></button><button id="next" aria-label="Next clip"></button></div>
+<dialog id="form" aria-labelledby="form-h">
+<form method="dialog">
+  <h2 id="form-h">Add a clip for the team</h2>
+  <label>Link<input id="f-link" inputmode="url" autocomplete="off" placeholder="Paste a TikTok, Reel or Short" required></label>
+  <label>Topic<select id="f-topic"></select></label>
+  <label>Title <span>(needed for TikToks and Reels)</span><input id="f-title" maxlength="150" autocomplete="off"></label>
+  <label>Staff code<input id="f-code" autocomplete="off" required></label>
+  <p id="f-err" role="alert"></p>
+  <div><button type="button" id="f-no">Cancel</button><button type="submit" id="f-ok">Add clip</button></div>
+</form>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="app.js" type="module"></script>
+</body>
+</html>
