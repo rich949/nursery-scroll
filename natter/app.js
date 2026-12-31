@@ -173,7 +173,7 @@ async function claudeVoice(text, code, { you, slow, ours }, wait) {
     await Promise.race([said, slowly]); return '';
   } catch (e) { if (e?.code === 'slow') try { tts?.stop?.()?.catch?.(() => {}); } catch {} return viewerStopped ? '' : e?.code === 'stopped' && e.reason && !['interrupted', 'stopped'].includes(e.reason) ? '' : e?.code || 'unavailable'; } finally { clearTimeout(late); }
 }
-const where = () => ({ on: IPHONE ? 'iPhone or iPad' : /Android/.test(UA) ? 'Android' : 'computer', app: PHONEAPP ? 'phone app' : DESKAPP ? 'desktop app' : 'browser', ver: VER, claude: tts ? (TAPSOUND ? (soundOn ? 'button on' : 'button off') : 'yes') : 'no' });
+const where = () => ({ on: IPHONE ? 'iPhone or iPad' : /Android/.test(UA) ? 'Android' : 'computer', app: PHONEAPP ? 'phone app' : DESKAPP ? 'desktop app' : BROWSER, ver: VER, claude: tts ? (TAPSOUND ? (soundOn ? 'button on' : 'button off') : 'yes') : 'no' });
 // In the Claude app on an iPhone the phone's own voice says it's speaking, but nothing comes out. Recordings do.
 const MUTE = IPHONE && PHONEAPP;
 let told = 0, stalled = false;
@@ -351,7 +351,10 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let srOff = !SR || PHONEAPP || DESKAPP, srQuiet = 0, dictOff = false, dictWired = false, rec = null, dictOn = null, heardAt = 0, bail = null;
 const dictBad = {}; // languages Claude's dictation doesn't know
 const hasDict = () => !!dict && !dictOff && !dictBad[S.lang], hasMic = () => !srOff || hasDict();
-const noMic = () => `${PHONEAPP ? 'The Claude phone app can\'t pass your voice to Natter.' : 'Natter can\'t use the microphone here.'} Tap the box and use the microphone on your keyboard, set to ${cur().name}.${PHONEAPP ? ' Or open Natter in your phone\'s browser.' : ''}`;
+// On an iPhone every browser borrows Apple's speech recognition. It says no when Dictation is off, or when the browser isn't allowed it.
+const BROWSER = /CriOS/.test(UA) ? 'Chrome' : /FxiOS|Firefox/.test(UA) ? 'Firefox' : /EdgiOS|Edg\//.test(UA) ? 'Edge' : /GSA\//.test(UA) ? 'the Google app' : /Chrome\//.test(UA) ? 'Chrome' : 'Safari';
+let refused = '';
+const noMic = () => IPHONE && !PHONEAPP && refused === 'service-not-allowed' ? `${BROWSER === 'Safari' ? 'Your iPhone blocked speech recognition. In Settings, General, Keyboard, check that Enable Dictation is on. If Safari asks about speech recognition, tap Allow.' : `Your iPhone won't let ${BROWSER} recognise speech. Open Natter in Safari, with Enable Dictation switched on in Settings, General, Keyboard.`} Then tap "Try the microphone again" below.` : IPHONE && !PHONEAPP && refused === 'not-allowed' ? `${BROWSER} isn't letting Natter use the microphone. Allow it for claude.ai in ${BROWSER}'s settings, then tap "Try the microphone again" below.` : `${PHONEAPP ? 'The Claude phone app can\'t pass your voice to Natter.' : 'Natter can\'t use the microphone here.'} Tap the box and use the microphone on your keyboard, set to ${cur().name}.${PHONEAPP ? ' Or open Natter in your phone\'s browser.' : ''}`;
 function stopMic() { const b = bail; if (rec) { try { rec.stop(); } catch {} } if (dictOn) dict?.stop?.()?.catch?.(() => {}); if (b) setTimeout(b, 1500); }
 // score, when there's a line to compare with, picks the closest of the recogniser's guesses.
 function listen(onText, onEnd, score) {
@@ -359,7 +362,7 @@ function listen(onText, onEnd, score) {
   const end = e => {
     if (done) return; done = true; clearTimeout(timer); rec = null; dictOn = null; bail = null; text = text.trim(); err ||= e || '';
     if (way === 'browser') srQuiet = text ? 0 : err === 'network' ? 2 : srQuiet + 1;
-    S.mic = { at: Date.now(), way, err: text ? '' : err || 'silent', lang: S.lang, app: PHONEAPP ? 'phone app' : DESKAPP ? 'desktop app' : 'browser' }; save();
+    S.mic = { at: Date.now(), way, err: text ? '' : err || 'silent', lang: S.lang, app: PHONEAPP ? 'phone app' : DESKAPP ? 'desktop app' : BROWSER, on: IPHONE ? 'iPhone or iPad' : /Android/.test(UA) ? 'Android' : 'computer' }; refused = text ? '' : err; save();
     if (text) { mine().secs += Math.min(60, (Date.now() - heardAt) / 1000); talked(); } onEnd(text, err);
   };
   const quiet = ms => { clearTimeout(timer); timer = setTimeout(stopMic, ms); }; bail = () => { if (!done) { try { rec?.abort?.(); } catch {} end('silent'); } };
@@ -381,7 +384,7 @@ function listen(onText, onEnd, score) {
     const c = e?.code || 'unavailable'; if (c === 'unavailable') dictBad[S.lang] = 1; else if (['not_granted', 'invalid_argument'].includes(c)) dictOff = true; if (dictOn === my) end(c);
   });
 }
-const micSays = err => !hasMic() ? 'The microphone isn\'t available here.' : ['not-allowed', 'service-not-allowed', 'language-not-supported', 'network', 'unavailable', 'upstream_error'].includes(err) ? 'That didn\'t connect. Tap the microphone once more.' : err === 'audio-capture' ? 'No microphone found. Check it\'s plugged in and switched on.' : err === 'rate_limited' ? 'The microphone\'s busy. Give it a moment, then tap again.' : 'I couldn\'t hear anything. Check your microphone isn\'t muted, then tap again.';
+const micSays = err => !hasMic() ? 'The microphone didn\'t start. Here\'s what to try.' : ['not-allowed', 'service-not-allowed', 'language-not-supported', 'network', 'unavailable', 'upstream_error'].includes(err) ? 'That didn\'t connect. Tap the microphone once more.' : err === 'audio-capture' ? 'No microphone found. Check it\'s plugged in and switched on.' : err === 'rate_limited' ? 'The microphone\'s busy. Give it a moment, then tap again.' : 'I couldn\'t hear anything. Check your microphone isn\'t muted, then tap again.';
 function talked() { const d = day(); if (!S.days.includes(d)) S.days.push(d); save(); }
 
 // ---------- comparing what was heard with the line ----------
@@ -908,7 +911,7 @@ const A = {
     ear = w; stalled = false; try { localStorage.setItem('natter.ear', w); } catch {} dlg.close(); toast(`Natter will use ${w === 'own' ? 'its recordings' : w === 'claude' ? 'Claude\'s voice' : 'this device\'s voice'} here from now on.`); if (ses.view === 'steps') repanel();
   },
   heard0: () => { for (const k in tested) if (tested[k] === 'heard') tested[k] = 'played'; tested.none = true; checked(); soundCheck(`Check your sound isn't going to headphones or a speaker.${PHONEAPP ? ' If it isn\'t, open Natter in your phone\'s browser.' : ''} I've saved what happened.`); },
-  remic: () => { srOff = !SR; srQuiet = 0; dictOff = false; delete dictBad[S.lang]; if (hasMic()) { repanel(); A.mic(); } },
+  remic: () => { refused = ''; srOff = !SR; srQuiet = 0; dictOff = false; delete dictBad[S.lang]; if (hasMic()) { repanel(); A.mic(); } },
   mic: () => {
     if (rec || dictOn) return stopMic(); const b = $('#mic'), h = $('#heard'); b.classList.add('on'); h.textContent = 'Listening...'; mood('them', 'listen'); clearTimeout(nudgeT); waited(); const at = ses, was = ses.i;
     listen(t => { const e = $('#heard'); if (e) e.textContent = t; }, (text, err) => {
