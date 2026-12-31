@@ -123,7 +123,7 @@ let sample = null, asked = false, tts = null, dict = null, viewerStopped = false
 const use = async n => { try { return await window.claude?.use?.(n) ?? null; } catch { return null; } };
 use('sample').then(x => { sample = x; asked = true; if (ses.view === 'home') redraw(); else if (ses.view === 'scene' && ses.stage === 3) panel(); });
 use('tts').then(x => { tts = x; x?.onState?.(({ state, reason }) => { if (state === 'idle') viewerStopped = reason === 'viewer_stopped'; }); });
-use('dictation').then(x => { dict = x; });
+use('dictation').then(x => { const had = hasMic(); dict = x; if (x && !had && ses.view !== 'home' && !ses.draft) panel(); });
 Promise.all([use('db'), use('user')]).then(async ([db, user]) => {
   if (!db || !user) return;
   try {
@@ -266,27 +266,44 @@ function suitcase() {
   return `<section class="band case"><div class="in"><h2>Your suitcase</h2><p>${got.length ? `${got.length} of ${all} stickers. Finish all the lessons in a place to get its sticker.` : 'Finish all the lessons in a place and its sticker goes on here.'}</p><ul class="stickers">${got.map((p, i) => `<li>${sticker(p, i)}<span>${esc(p.title)}</span></li>`).join('')}${Array.from({ length: Math.max(0, slots - got.length) }, () => '<li class="gap"><i></i></li>').join('')}</ul></div></section>`;
 }
 
-// ---------- listening: the browser's recogniser in the right language, then dictation, then typing ----------
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let srOff = !SR, dictOff = false, rec = null, heardAt = 0, dictOn = null;
-const hasMic = () => !srOff || (dict && !dictOff);
-function stopMic() { if (rec) { try { rec.stop(); } catch {} } if (dictOn) dict?.stop?.()?.catch?.(() => {}); }
-function listen(onText, onEnd) {
-  hush(); heardAt = Date.now();
-  const end = (text, err) => { rec = null; dictOn = null; const s = (Date.now() - heardAt) / 1000; if (text) { mine().secs += Math.min(60, s); talked(); } onEnd(text.trim(), err); };
-  if (!srOff) {
-    let text = '', err = ''; rec = new SR(); rec.lang = cur().code; rec.interimResults = true; rec.maxAlternatives = 1;
-    rec.onresult = e => { text = [...e.results].map(r => r[0].transcript).join(' '); onText(text); };
+// ---------- listening: the browser's recogniser in the right language, then Claude's dictation, then the keyboard's own microphone ----------
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition, UA = navigator.userAgent;
+// The Claude apps don't pass the microphone to a page, so don't make people tap to find that out.
+const PHONEAPP = /AppleWebKit/.test(UA) && !/Safari\//.test(UA) || /; wv\)/.test(UA), DESKAPP = /Electron|Claude\//.test(UA);
+let srOff = !SR || PHONEAPP || DESKAPP, srQuiet = 0, dictOff = false, dictWired = false, rec = null, dictOn = null, heardAt = 0, bail = null;
+const dictBad = {}; // languages Claude's dictation doesn't know
+const hasDict = () => !!dict && !dictOff && !dictBad[S.lang], hasMic = () => !srOff || hasDict();
+const noMic = () => `${PHONEAPP ? 'The Claude phone app can\'t pass your voice to Natter.' : 'Natter can\'t use the microphone here.'} Tap the box and use the microphone on your keyboard, set to ${cur().name}.${PHONEAPP ? ' Or open Natter in your phone\'s browser.' : ''}`;
+function stopMic() { const b = bail; if (rec) { try { rec.stop(); } catch {} } if (dictOn) dict?.stop?.()?.catch?.(() => {}); if (b) setTimeout(b, 1500); }
+// score, when there's a line to compare with, picks the closest of the recogniser's guesses.
+function listen(onText, onEnd, score) {
+  hush(); heardAt = Date.now(); let text = '', err = '', done = false, timer; const way = !srOff && !(srQuiet > 1 && hasDict()) ? 'browser' : 'claude';
+  const end = e => {
+    if (done) return; done = true; clearTimeout(timer); rec = null; dictOn = null; bail = null; text = text.trim(); err ||= e || '';
+    if (way === 'browser') srQuiet = text ? 0 : err === 'network' ? 2 : srQuiet + 1;
+    S.mic = { at: Date.now(), way, err: text ? '' : err || 'silent', lang: S.lang, app: PHONEAPP ? 'phone app' : DESKAPP ? 'desktop app' : 'browser' }; save();
+    if (text) { mine().secs += Math.min(60, (Date.now() - heardAt) / 1000); talked(); } onEnd(text, err);
+  };
+  const quiet = ms => { clearTimeout(timer); timer = setTimeout(stopMic, ms); }; bail = () => { if (!done) { try { rec?.abort?.(); } catch {} end('silent'); } };
+  quiet(30000); // long enough to answer the permission question
+  if (way === 'browser') {
+    rec = new SR(); rec.lang = cur().code; rec.interimResults = true; rec.maxAlternatives = 5;
+    rec.onstart = () => quiet(9000);
+    rec.onresult = e => {
+      const all = Array.from(e.results, x => Array.from(x, a => a.transcript)); text = all.reduce((a, [t]) => t.trim().startsWith(a.trim()) ? t : `${a} ${t}`, '');
+      if (score && all.length === 1) text = all[0].reduce((a, t) => score(t) > score(a) ? t : a); onText(text); quiet(2500);
+    };
     rec.onerror = e => { err = e.error; if (['not-allowed', 'service-not-allowed', 'audio-capture', 'language-not-supported'].includes(err)) srOff = true; };
-    rec.onend = () => end(text, err);
-    try { rec.start(); } catch { srOff = true; end('', 'not-allowed'); } return;
+    rec.onend = () => end();
+    try { rec.start(); } catch { srOff = true; end('not-allowed'); } return;
   }
-  if (dict && !dictOff) {
-    let text = '', quiet; dictOn = { part: t => { onText(text + ' ' + t); clearTimeout(quiet); }, fin: t => { text += ' ' + t; onText(text); clearTimeout(quiet); quiet = setTimeout(stopMic, 1600); }, idle: () => { clearTimeout(quiet); end(text, ''); } };
-    if (!dict.wired) { try { dict.onPartial(({ text }) => dictOn?.part(text)); dict.onFinal(({ text }) => dictOn?.fin(text)); let live = false; dict.onState(({ state }) => { if (state === 'listening') live = true; else if (state === 'idle' && live) { live = false; dictOn?.idle(); } }); dict = Object.assign(Object.create(dict), { wired: 1 }); } catch {} }
-    Promise.resolve(dict.start()).catch(e => { if (e?.code !== 'dismissed') dictOff = true; if (dictOn) end('', e?.code === 'dismissed' ? 'dismissed' : 'not-allowed'); });
-  }
+  dictOn = { part: t => { if (t) { onText(`${text} ${t}`); quiet(3000); } }, fin: t => { text += t; onText(text); quiet(1600); }, live: () => quiet(9000), idle: why => end(['stopped', 'viewer_stopped'].includes(why) ? '' : why) };
+  if (!dictWired) { dictWired = true; let live = false; dict.onPartial(({ text }) => dictOn?.part(text)); dict.onFinal(({ text }) => dictOn?.fin(text)); dict.onState(({ state, reason }) => { if (state === 'listening') { live = true; dictOn?.live(); } else if (state === 'idle' && live) { live = false; dictOn?.idle(reason); } }); }
+  const my = dictOn; Promise.resolve(dict.start({ language: cur().code.slice(0, 2) })).catch(e => {
+    const c = e?.code || 'unavailable'; if (c === 'unavailable') dictBad[S.lang] = 1; else if (['not_granted', 'invalid_argument'].includes(c)) dictOff = true; if (dictOn === my) end(c);
+  });
 }
+const micSays = err => !hasMic() ? 'The microphone isn\'t available here.' : ['not-allowed', 'service-not-allowed', 'language-not-supported', 'network', 'unavailable', 'upstream_error'].includes(err) ? 'That didn\'t connect. Tap the microphone once more.' : err === 'audio-capture' ? 'No microphone found. Check it\'s plugged in and switched on.' : err === 'rate_limited' ? 'The microphone\'s busy. Give it a moment, then tap again.' : 'I couldn\'t hear anything. Check your microphone isn\'t muted, then tap again.';
 function talked() { const d = day(); if (!S.days.includes(d)) S.days.push(d); save(); }
 
 // ---------- comparing what was heard with the line ----------
@@ -428,8 +445,9 @@ function panel() {
 const repanel = () => { const p = $('#panel'), y = p.scrollTop; panel(); p.firstElementChild.classList.add('still'); p.scrollTop = y; };
 const go = (stage) => { hush(); stopMic(); clearTimeout(nudgeT); ses = { ...ses, stage, i: 0, round: 0, phase: '', heard: '', draft: '', tries: 0, result: null, sel: null, items: null, error: '' }; bubble('them', ''); bubble('you', ''); mood('them', 'idle'); mood('you', 'idle'); panel(); if (stage === 2) { cue(); } };
 const roman = x => x.r && S.roman ? `<span class="tiny">${esc(x.r)}</span>` : '';
-const talkbar = (ph = 'Type what you\'d say') => `<div class="talk">${hasMic() ? `<div class="miced"><button class="mic" id="mic" data-a="mic" aria-label="Speak">${MIC}</button><p id="heard" class="soft" dir="auto">${esc(ses.heard) || 'Tap and say it out loud.'}</p></div>` : '<p class="soft">There\'s no microphone here. Say it out loud anyway, then type it.</p>'}
-  <form class="typed" data-f="typed"><input id="typed" autocomplete="off" autocapitalize="off" lang="${cur().code}" dir="auto" placeholder="${ph}" aria-label="${ph}" value="${esc(ses.draft)}"><button class="btn ghost">Send</button></form></div>`;
+const typebox = (ph, go) => `<form class="typed" data-f="typed"><input id="typed" autocomplete="off" autocapitalize="off" lang="${cur().code}" dir="auto" placeholder="${ph}" aria-label="${ph}" value="${esc(ses.draft)}"><button class="btn ghost">${go}</button></form>`;
+const talkbar = (ph = 'Type what you\'d say') => `<div class="talk">${hasMic() ? `<div class="miced"><button class="mic" id="mic" data-a="mic" aria-label="Speak">${MIC}</button><p id="heard" class="soft" dir="auto">${esc(ses.heard) || 'Tap and say it out loud.'}</p></div>` : `<p class="soft">${noMic()}</p>`}
+  ${typebox(ph, 'Send')}</div>`;
 
 // ---------- 1. watch ----------
 function watch() {
@@ -674,7 +692,7 @@ const STEP = {
     return `${s.cue ? cueBox(s) : ''}<div class="meet">${s.x.word ? pic(s.x.en) : ''}<div><p class="soft">${s.cue && s.blind ? 'What do you say back?' : s.blind ? 'How do you say this?' : 'Now say it'}</p>${hid ? `<h2>${esc(cap(s.x.en))}</h2>` : `<div class="say" ${LN()}>${r && !s.x.word ? marked(s.x.t, r) : esc(s.x.t)}</div>${roman(s.x)}<p class="means">${esc(cap(s.x.en))}</p>`}</div></div>
     ${r ? `<div role="status">${good(ok ? (q.score >= .8 ? 'Clear as anything.' : 'Close enough to be understood.') : '').replace('<p class="yes" role="status"></p>', '<p class="near">I heard something else. Listen, then have another go.</p>')}<p class="soft" dir="auto">Heard: ${esc(r)}</p></div>` : ''}
     <div class="row">${hid ? '<button class="link" data-a="show1">Remind me</button>' : snd('<button class="btn ghost" data-a="play1">Hear it</button><button class="btn ghost" data-a="slow1">Slower</button>')}</div>
-    ${hasMic() ? (ok && r ? '' : `<div class="miced"><button class="mic" id="mic" data-a="mic" aria-label="Speak">${MIC}</button><p id="heard" class="soft" dir="auto">${esc(ses.error) || (r ? 'Tap to try again.' : 'Tap, then say it out loud.')}</p></div>`) : `<p class="soft">${hid ? 'Say it out loud, then check.' : 'Say it out loud, then carry on.'} This view can't listen, so you're the judge.</p>`}
+    ${hasMic() ? (ok && r ? '' : `<div class="miced"><button class="mic" id="mic" data-a="mic" aria-label="Speak">${MIC}</button><p id="heard" class="soft" dir="auto">${esc(ses.error) || (r ? 'Tap to try again.' : 'Tap, then say it out loud.')}</p></div>${srQuiet > 1 && !hasDict() ? `<p class="soft">Or tap the box and use the microphone on your keyboard, set to ${cur().name}.</p>${typebox('Say it here', 'Check')}` : ''}`) : `${ok && r ? '' : `<p class="soft">${noMic()}</p>${typebox('Say it here', 'Check')}<p class="soft">Or say it out loud and be your own judge.${SR || dict ? ' <button class="link" data-a="remic">Try the microphone again</button>' : ''}</p>`}`}
     ${ok && r ? foot() : !hasMic() ? (hid ? '<div class="foot"><button class="btn" data-a="show1">Check</button></div>' : foot('I\'ve said it')) : `<div class="row"><button class="link" data-a="step">${r ? 'I said it right, move on' : 'Skip this'}</button><button class="link" data-a="mode" data-v="talk">I can't talk right now</button></div>`}`; },
   spot: (s, q) => `<h2>Which word here means "${esc(s.w.en)}"?</h2>${msg(q)}${inter(s.x, { hide: !q.ok, on: q.ok ? s.n : -1, bad: q.bad })}${q.ok ? good(`${right()} The whole line means: ${esc(s.x.en)}`) + foot() : '<p class="soft">Tap it in the line.</p>'}`,
   line: s => `<p class="soft">${esc(ses.lesson < 11 ? 'This is what you\'d say' : 'Here it is again')}</p><h2>${esc(s.x.en)}</h2>${inter(s.x, { fresh: true })}<p class="soft">${chunks(s.x).some(c => c.en && !knownWord(c)) ? 'Words with a line under them are new. ' : ''}${M.sound ? 'Tap a word to hear it on its own.' : ''}</p>${ears()}${foot('Got it')}`,
@@ -702,7 +720,7 @@ function sayScore(text, x) {
   return Math.max(match(text, x.t), ...norm(text).split(' ').map(w => near(w, norm(x.t))), norm(text).replaceAll(' ', '').includes(norm(x.t).replaceAll(' ', '')) ? 1 : 0);
 }
 function stepSaid(text) {
-  const s = step(), q = ses.q; q.said = text; q.score = sayScore(text, s.x); q.ok = q.score >= .62; ses.error = '';
+  const s = step(), q = ses.q; q.said = text; ses.draft = ''; q.score = sayScore(text, s.x); q.ok = q.score >= .62; ses.error = '';
   bubble('you', esc(text)); note('say', { t: s.x.t, want: s.x.en, said: text, ok: q.ok, ...(s.blind ? { how: 'from memory' } : {}) }); if (!q.ok) ses.err[s.x.t] = (ses.err[s.x.t] || 0) + .5;
   mood('them', q.ok ? 'happy' : 'confused'); chime(q.ok); if (q.ok) reward(ses.err[s.x.t] || s.again ? 5 : s.blind && !q.shown ? 20 : 15); settle(); if (!q.ok) setTimeout(() => { if (step() === s && !rec && !dictOn) play1(); }, 900);
 }
@@ -803,13 +821,14 @@ const A = {
   reveal: () => { clearTimeout(nudgeT); hush(); const x = items()[ses.i]; note('reply', { want: x.want, t: x.t, said: '', ok: false }); ses.phase = 'shown'; ses.result = { ok: false, shown: true, said: '', note: '' }; keep({ t: x.t, r: x.r, en: x.en }, x.want, -1); panel(); speak(x, 'you'); },
   coach: () => coachUp(), next1: () => { const c = mine().coach; if (c?.next.place && getScene(c.next.place)) { if (ses.view !== 'home') ses = fresh(); return A.open(c.next.place); } if (c && sample && !ses.busy) build(c.next.brief, true); },
   missed: () => { const p = missed(); if (p.length) drill(p); },
+  remic: () => { srOff = !SR; srQuiet = 0; dictOff = false; delete dictBad[S.lang]; if (hasMic()) { repanel(); A.mic(); } },
   mic: () => {
     if (rec || dictOn) return stopMic(); const b = $('#mic'), h = $('#heard'); b.classList.add('on'); h.textContent = 'Listening...'; mood('them', 'listen'); clearTimeout(nudgeT); waited(); const at = ses, was = ses.i;
     listen(t => { const e = $('#heard'); if (e) e.textContent = t; }, (text, err) => {
       if (at !== ses && (at.view !== ses.view || at.scene !== ses.scene) || at.i !== was) return; $('#mic')?.classList.remove('on');
-      if (!text) { const m = err === 'not-allowed' || err === 'service-not-allowed' ? 'The microphone isn\'t available here.' : err === 'network' ? 'The speech service didn\'t respond. Try again, or type it.' : 'Didn\'t catch anything. Tap and try again.'; toast(m); if (!hasMic()) panel(); else if ($('#heard')) $('#heard').textContent = m; return; }
+      if (!text) { const m = micSays(err); toast(m); if (!hasMic()) panel(); else { if (srQuiet > 1 && ses.view === 'steps') repanel(); if ($('#heard')) $('#heard').textContent = m; } return; }
       said(text);
-    });
+    }, ses.view === 'steps' ? t => sayScore(t, step().x) : ses.stage === 2 ? t => match(t, items()[ses.i].t) : null);
   },
   begin: () => { ses.chat = []; ses.goals = []; ses.turns = 0; ses.picked = 0; ses.over = false; turn(); }, retry: turn, stuck: () => { if (!ses.stuck) note('stuck', { t: ses.chat.findLast(c => c.who === 'them')?.t || '' }); ses.stuck = true; ses.draft = $('#typed')?.value || ''; panel(); },
   en: () => { ses.help = true; ses.draft = $('#typed')?.value || ''; panel(); }, lasthear: () => speak(ses.chat.findLast(c => c.who === 'them'), 'them', { ours: false }), lastslow: () => { const x = ses.chat.findLast(c => c.who === 'them'); note('slow', { t: x.t }); speak(x, 'them', { slow: true, ours: false }); },
@@ -819,12 +838,13 @@ const A = {
   kit: v => { if (!M.sound) return toast('Sound is off. Switch it on at the top to hear this.'); hush(); voice(cur().lines[48 + +v].t); keep({ ...cur().lines[48 + +v], en: RESCUE[v] }, `Say: ${RESCUE[v]}`); },
   brush: () => { const d = due(); drill(d.length ? d : Object.values(mine().bank).sort((a, b) => a.due - b.due)); },
 };
+let sayT;
 function said(text) {
   if (ses.view === 'steps') return stepSaid(text);
   if (ses.stage === 3) return answer(text); judge(text);
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) A[b.dataset.a]?.(b.dataset.v); });
-document.addEventListener('input', e => { if (e.target.id === 'tell') ses.tell = e.target.value; if (e.target.id === 'typed') { waited(); ses.draft = e.target.value; clearTimeout(nudgeT); } if (e.target.id === 'know') { $('#knowsay').innerHTML = knowSay(+e.target.value); e.target.setAttribute('aria-valuetext', KNOW[e.target.value][0]); if (!dlg.open) ses.know = +e.target.value; } if (e.target.id === 'ownbox') ses.own = e.target.value; here(); });
+document.addEventListener('input', e => { if (e.target.id === 'tell') ses.tell = e.target.value; if (e.target.id === 'typed') { waited(); ses.draft = e.target.value; clearTimeout(nudgeT); clearTimeout(sayT); const at = step(); if (ses.view === 'steps' && at?.k === 'say') sayT = setTimeout(() => { const t = $('#typed')?.value.trim(); if (t && step() === at && !ses.q.ok && sayScore(t, at.x) >= .85) said(t); }, 1200); } if (e.target.id === 'know') { $('#knowsay').innerHTML = knowSay(+e.target.value); e.target.setAttribute('aria-valuetext', KNOW[e.target.value][0]); if (!dlg.open) ses.know = +e.target.value; } if (e.target.id === 'ownbox') ses.own = e.target.value; here(); });
 document.addEventListener('change', e => { if (e.target.id === 'lang') { A.lang(e.target.value); $('#lang')?.focus(); } });
 document.addEventListener('submit', e => {
   const f = e.target.dataset.f; if (f !== 'settings') e.preventDefault();

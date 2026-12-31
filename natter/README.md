@@ -16,7 +16,7 @@ A new word is always met on its own before it turns up in a line. Whatever you g
 
 Right answers earn points, more for saying it out loud and far less on a second go. There's a daily goal, a streak that forgives one missed day in seven, ranks (which need finished places as well as points), and a suitcase sticker for each finished place. Sounds and phone buzzing each have a switch in Settings.
 
-A coach reads what you missed, how long you took and where you asked for help, then adjusts. Sound and talking switch off separately: with talking off you pick or build your answers, with sound off everything is written out.
+A coach reads what you missed, how long you took and where you asked for help, then adjusts. Sound and talking switch off separately: with talking off you pick or build your answers, with sound off everything is written out. Listening tries the browser first, then Claude's dictation, then a box for the keyboard's own microphone, which is all the Claude phone app allows.
 
 - `GREEK-PATH.md`: the plan for taking Greek from here to fluent.
 - `advert/`: the advert (video, poster, the page they're made from, the voices, and the script that mixes the sound). The voices are computer ones made with free tools: Kokoro (Apache 2.0) for everything but French, which is Piper (trained on SIWIS, CC BY 4.0, so credit it if the advert is posted).
