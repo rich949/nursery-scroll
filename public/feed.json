@@ -1,11 +1,63 @@
 {
- "updated": "2026-12-30T22:29:54.057Z",
+ "updated": "2026-12-31T12:18:08.996Z",
  "search": {
   "at": 0,
   "half": 1,
   "deep": []
  },
  "clips": [
+  {
+   "id": "tma9IXc5BJM",
+   "site": "youtube",
+   "ref": "tma9IXc5BJM",
+   "url": "https://www.youtube.com/shorts/tma9IXc5BJM",
+   "title": "how do you show a child 9,000? 🧮",
+   "channel": "Edquisitive Montessori",
+   "date": "2026-12-31",
+   "topic": "teaching"
+  },
+  {
+   "id": "bazLJ0UTL10",
+   "site": "youtube",
+   "ref": "bazLJ0UTL10",
+   "url": "https://www.youtube.com/shorts/bazLJ0UTL10",
+   "title": "Little kids feel a lot of different feelings all day long",
+   "channel": "Child Mind Institute",
+   "date": "2026-12-31",
+   "topic": "feelings"
+  },
+  {
+   "id": "QK9oFWLq2Rw",
+   "site": "youtube",
+   "ref": "QK9oFWLq2Rw",
+   "url": "https://www.youtube.com/shorts/QK9oFWLq2Rw",
+   "title": "Does Your Picky Eater Want Snacks All Day Long? I PICKY EATER I SNACKS I PARENTING I DIETITIAN",
+   "channel": "Family Snack Nutritionist",
+   "date": "2026-12-31",
+   "topic": "food"
+  },
+  {
+   "id": "Sy51o-09rr4",
+   "site": "youtube",
+   "ref": "Sy51o-09rr4",
+   "url": "https://www.youtube.com/shorts/Sy51o-09rr4",
+   "title": "I can have six trays out at my preschool letter table and a child might do just one",
+   "channel": "Preschool Vibes",
+   "date": "2026-12-31",
+   "topic": "play",
+   "first": 1
+  },
+  {
+   "id": "37F3hCLCbNk",
+   "site": "youtube",
+   "ref": "37F3hCLCbNk",
+   "url": "https://www.youtube.com/shorts/37F3hCLCbNk",
+   "title": "I can check who’s able to sort by color while we’re all doing the same mitten activity",
+   "channel": "Preschool Vibes",
+   "date": "2026-12-31",
+   "topic": "play",
+   "first": 1
+  },
   {
    "id": "5zMcviGEY7I",
    "site": "youtube",
@@ -78,6 +130,38 @@
    "channel": "International Parenting Health Institute",
    "date": "2026-12-30",
    "topic": "feelings"
+  },
+  {
+   "id": "LxjeIVq6B0s",
+   "site": "youtube",
+   "ref": "LxjeIVq6B0s",
+   "url": "https://www.youtube.com/shorts/LxjeIVq6B0s",
+   "title": "Should You Push Your Kid to Keep Practicing?",
+   "channel": "Good Inside",
+   "date": "2026-12-30",
+   "topic": "feelings"
+  },
+  {
+   "id": "Wa0KSx537Ks",
+   "site": "youtube",
+   "ref": "Wa0KSx537Ks",
+   "url": "https://www.youtube.com/shorts/Wa0KSx537Ks",
+   "title": "A pink mitten with a heart belongs in three different groups during this preschool sorting activity",
+   "channel": "Preschool Vibes",
+   "date": "2026-12-30",
+   "topic": "play",
+   "first": 1
+  },
+  {
+   "id": "dsG9xlxZ8ZE",
+   "site": "youtube",
+   "ref": "dsG9xlxZ8ZE",
+   "url": "https://www.youtube.com/shorts/dsG9xlxZ8ZE",
+   "title": "We have 17 centers in our preschool classroom, and today we’re taking a closer look at our art easel",
+   "channel": "Preschool Vibes",
+   "date": "2026-12-30",
+   "topic": "teaching",
+   "first": 1
   },
   {
    "id": "POP3HAcG_iw",
