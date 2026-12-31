@@ -143,7 +143,7 @@ const PHONEAPP = /AppleWebKit/.test(UA) && !/Safari\//.test(UA) || /; wv\)/.test
 const IPHONE = /iPhone|iPad/.test(UA) || /Macintosh/.test(UA) && navigator.maxTouchPoints > 1;
 // Which voice this person can hear on this device, from the sound check.
 let ear = ''; try { ear = localStorage.getItem('natter.ear') || ''; } catch {}
-// An iPhone treats page speech as an extra and mutes it with the silent switch. A near-silent clip playing underneath makes it count as proper playback.
+// An iPhone can mute page speech with the silent switch. A near-silent clip playing underneath makes it count as proper playback.
 let under = null, underT;
 const wav = f => { const n = 8000, b = new Uint8Array(44 + n), d = new DataView(b.buffer), t = (at, s) => [...s].forEach((c, i) => { b[at + i] = c.charCodeAt(0); }); t(0, 'RIFF'); d.setUint32(4, 36 + n, true); t(8, 'WAVEfmt '); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true); d.setUint32(24, 8000, true); d.setUint32(28, 8000, true); d.setUint16(32, 1, true); d.setUint16(34, 8, true); t(36, 'data'); d.setUint32(40, n, true); for (let i = 0; i < n; i++) b[44 + i] = f(i); return URL.createObjectURL(new Blob([b], { type: 'audio/wav' })); };
 function loud(on) {
@@ -153,7 +153,7 @@ function loud(on) {
 }
 let run = 0, utter = null;
 const synth = window.speechSynthesis || null;
-const hush = () => { run++; loud(false); try { tts?.stop?.()?.catch?.(() => {}); } catch {} try { if (synth.speaking || synth.pending) synth.cancel(); } catch {} };
+const hush = () => { run++; loud(false); stopOwn?.(); try { tts?.stop?.()?.catch?.(() => {}); } catch {} try { if (synth.speaking || synth.pending) synth.cancel(); } catch {} };
 // In these places Claude's voice stays off until its own sound button is tapped, after every load. The device's voice doesn't, so it goes first.
 const TAPSOUND = (ua => /iPhone|iPad|Firefox\//.test(ua) || /AppleWebKit/.test(ua) && !/Chrome\//.test(ua))(UA);
 const deviceHas = code => { if (!synth) return null; const vs = synth.getVoices(); return vs.find(x => x.lang.replace('_', '-') === code) || vs.find(x => x.lang.slice(0, 2) === code.slice(0, 2)) || (vs.length ? null : 'unsure'); };
@@ -181,36 +181,61 @@ async function claudeVoice(text, code, { you, slow, ours }, wait) {
   } catch (e) { if (e?.code === 'slow') try { tts?.stop?.()?.catch?.(() => {}); } catch {} return viewerStopped ? '' : e?.code === 'stopped' && e.reason && !['interrupted', 'stopped'].includes(e.reason) ? '' : e?.code || 'unavailable'; } finally { clearTimeout(late); }
 }
 const where = () => ({ on: IPHONE ? 'iPhone or iPad' : /Android/.test(UA) ? 'Android' : 'computer', app: PHONEAPP ? 'phone app' : DESKAPP ? 'desktop app' : 'browser', claude: tts ? (TAPSOUND ? (soundOn ? 'button on' : 'button off') : 'yes') : 'no' });
-let told = 0, stalled = false;
+// In the Claude app on an iPhone the phone's own voice says it's speaking, but nothing comes out. Recordings do.
+const MUTE = IPHONE && PHONEAPP;
+let told = 0, stalled = false, told1 = false;
+
+// ---------- Natter's own recordings: one file of clips for each place, and a list of where each clip starts ----------
+const REC = {}, FILES = {}, CLIPS = {}; let player = null, stopOwn = null;
+const recs = lang => REC[lang] ??= fetch(`voices/${lang}.json`).then(x => x.ok ? x.json() : Promise.reject(x.status)).then(x => { const m = new Map(); for (const [place, list] of Object.entries(x)) for (const [t, from, size] of list) m.set(t, [place, from, size]); return m; }).catch(e => { if (e !== 404) delete REC[lang]; return null; });
+const clipFile = (lang, place) => FILES[`${lang}/${place}`] ??= fetch(`voices/${lang}/${place}.mp3`).then(x => x.ok ? x.arrayBuffer() : Promise.reject(x.status)).catch(() => { delete FILES[`${lang}/${place}`]; return null; });
+const ready = place => { if (M.sound && S.lang) recs(S.lang).then(m => m && [...m.values()].some(x => x[0] === place) && clipFile(S.lang, place)); };
+async function clip(text) {
+  const lang = S.lang, id = `${lang}:${text}`; if (CLIPS[id]) return CLIPS[id];
+  const at = (await recs(lang))?.get(text), file = at && await clipFile(lang, at[0]); return file ? CLIPS[id] = URL.createObjectURL(new Blob([file.slice(at[1], at[1] + at[2])], { type: 'audio/mpeg' })) : '';
+}
+// A phone lets a page play sound later on if the same player was started by a tap, so there's only one and the first tap starts it.
+const thePlayer = () => { if (!player) { player = new Audio(); player.setAttribute('playsinline', ''); player.preservesPitch = true; } return player; };
+document.addEventListener('click', () => { try { if (player?.src) return; const p = thePlayer(); p.src = wav(() => 128); p.play().catch(() => {}); } catch {} }, { once: true, capture: true });
+async function ownVoice(text, slow) {
+  const my = run, url = await clip(text); if (my !== run) return ''; if (!url) return 'no-clip';
+  const p = thePlayer();
+  return new Promise(done => {
+    const end = x => { clearTimeout(cap); p.onended = p.onerror = null; stopOwn = null; done(x); }, cap = setTimeout(() => end('silent'), 9000 + text.length * 200);
+    stopOwn = () => { try { p.pause(); } catch {} end(''); }; p.onended = () => end(''); p.onerror = () => end('broken');
+    p.src = url; p.playbackRate = p.defaultPlaybackRate = slow ? .7 : easy() ? .9 : 1; p.play().catch(e => { if (e.name !== 'AbortError') end(e.name === 'NotAllowedError' ? 'not-allowed' : 'broken'); });
+  });
+}
 
 // ---------- sound check: play each one, say which you heard ----------
-const EARS = { tone: 'A plain tone', device: 'This device\'s voice', claude: 'Claude\'s voice' };
+const EARS = { tone: 'A plain tone', own: 'Natter\'s recordings', device: 'This device\'s voice', claude: 'Claude\'s voice' };
 let tested = {}, toneEl = null;
 function soundCheck(say = '') {
-  const ways = ['tone', ...(deviceHas(cur().code) ? ['device'] : []), ...(tts ? ['claude'] : [])];
+  const ways = ['tone', 'own', ...(deviceHas(cur().code) ? ['device'] : []), ...(tts ? ['claude'] : [])];
   dlg.innerHTML = `<form method="dialog" data-f="ears"><h2>Can't hear it?</h2><p>Turn your volume up${IPHONE ? ' and silent mode off' : ''}, then play each one and tell me which you hear.</p>
   ${ways.map(w => `<div class="row"><button type="button" class="btn ghost" data-a="try1" data-v="${w}">Play</button><b>${EARS[w]}</b>${tested[w] ? `<button type="button" class="link" data-a="heard1" data-v="${w}">${tested[w] === 'heard' ? 'Heard' : 'I heard that'}</button>` : ''}</div>`).join('')}
   <p role="status">${esc(say)}</p><div class="row"><button type="button" class="link" data-a="heard0">I heard none of them</button><button class="btn">Close</button></div></form>`; if (!dlg.open) dlg.showModal();
 }
 async function try1(w) {
   hush(); tested[w] ??= 'played'; const line = cur().lines[1].t, my = run;
-  soundCheck(w === 'claude' && TAPSOUND && !soundOn ? 'Look for a sound button near the edge of the screen and tap it.' : 'Playing now.'); loud(true); let err = '';
+  soundCheck(w === 'claude' && TAPSOUND && !soundOn ? 'Look for a sound button near the edge of the screen and tap it.' : 'Playing now.'); if (['device', 'claude'].includes(w)) loud(true); let err = '';
   if (w === 'tone') { try { toneEl ??= new Audio(wav(i => 128 + 60 * Math.sin(i * .345) * Math.min(1, (8000 - i) / 2000))); toneEl.currentTime = 0; await toneEl.play(); await sleep(1000); } catch (e) { err = e.name; } }
-  else err = w === 'claude' ? await claudeVoice(line, cur().code, { ours: true }, 31000) : await deviceVoice(line, cur().code);
+  else err = w === 'own' ? await ownVoice(line) : w === 'claude' ? await claudeVoice(line, cur().code, { ours: true }, 31000) : await deviceVoice(line, cur().code);
   if (my !== run) return; loud(false); if (err && tested[w] !== 'heard') tested[w] = err; if (dlg.open && $('[data-f=ears]')) soundCheck(err ? 'That one wouldn\'t play here.' : 'Did you hear that?'); checked();
 }
 const checked = () => { S.check = { at: Date.now(), ...tested, ...where() }; save(); };
-async function voice(text, o = {}) { const my = run; if (M.sound) loud(true); try { return await aloud(text, o); } finally { if (my === run) loud(false); } }
+async function voice(text, o = {}) { const my = run; try { return await aloud(text, o); } finally { if (my === run) loud(false); } }
 async function aloud(text, { you, slow, ours = true } = {}) {
   const my = run, code = cur().code, read = () => sleep(Math.min(7000, 900 + text.length * 60)), over = () => my !== run || !M.sound;
   if (!M.sound) return read();
-  const mineFirst = (stalled || TAPSOUND && !soundOn) && !!deviceHas(code), ways = [], errs = {};
-  if (tts && (ear ? ear === 'claude' : S.voice === 'claude')) ways.push('claude'); ways.push('device'); if (mineFirst && ear !== 'claude') ways.reverse(); if (tts && ear === 'device') ways.push('claude');
+  const like = ear || S.speak || 'own', mineFirst = (stalled || TAPSOUND && !soundOn) && !!deviceHas(code), ways = [], errs = {};
+  if (tts) ways.push('claude'); ways.push('device'); if (mineFirst) ways.reverse(); ways.unshift('own'); if (like !== 'own') ways.sort((a, b) => (b === like) - (a === like));
   for (const way of ways) {
+    if (way !== 'own') loud(true);
     if (way === 'claude' && TAPSOUND && !soundOn) toast('Tap the sound button that\'s come up to hear this.');
-    const err = way === 'claude' ? await claudeVoice(text, code, { you, slow, ours }, TAPSOUND && !soundOn ? 31000 : 6000) : await deviceVoice(text, code, slow);
+    const err = way === 'own' ? await ownVoice(text, slow) : way === 'claude' ? await claudeVoice(text, code, { you, slow, ours }, TAPSOUND && !soundOn ? 31000 : 6000) : await deviceVoice(text, code, slow);
     if (!err) { if (S.snd?.way !== way || S.snd.err) { S.snd = { at: Date.now(), way, err: '', first: errs[ways[0]] || '', ...where() }; save(); } return; }
-    if (over()) return; errs[way] = err; if (err === 'slow') stalled = true; if (way === 'claude' && err === 'not_granted') tts = null;
+    if (over()) return; errs[way] = err; if (way === 'own' && MUTE && !told1) { told1 = true; toast(await recs(S.lang) ? 'The Claude phone app can\'t read new lines out, so read along here.' : `There are no ${cur().name} recordings yet, so the Claude phone app stays silent. Open Natter in your phone\'s browser to hear it.`, 7000); } if (err === 'slow') stalled = true; if (way === 'claude' && err === 'not_granted') tts = null;
   }
   S.snd = { at: Date.now(), way: '', err: errs, ...where() }; save();
   if (Date.now() - told > 60000) {
@@ -644,7 +669,7 @@ function settings() {
   dlg.innerHTML = `<form method="dialog" data-f="settings"><h2>Settings</h2><label>Your name, for introductions<input id="setname" maxlength="30" autocomplete="given-name" value="${esc(S.name)}" placeholder="Sam"></label>
   ${slider(know())}
   <label>What your coach knows about you<input id="setabout" maxlength="500" value="${esc(S.about)}" placeholder="Nothing yet"></label>
-  <label>Voice<select id="setvoice"><option value="claude" ${S.voice === 'claude' ? 'selected' : ''}>Claude's voice</option><option value="device" ${S.voice === 'device' ? 'selected' : ''}>This device's voice</option></select></label>
+  <label>Voice<select id="setvoice">${[['own', 'Natter\'s recordings'], ['claude', 'Claude\'s voice'], ['device', 'This device\'s voice']].map(([v, t]) => `<option value="${v}" ${(ear || S.speak || 'own') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
   <div><button type="button" class="link" data-a="ears">Can't hear anything? Check your sound</button></div>
   <label>Points to aim for each day<select id="setgoal">${[[150, '150, a quick go'], [300, '300, a lesson or two'], [600, '600, a proper session']].map(([v, t]) => `<option value="${v}" ${target() === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
   <label class="check"><input type="checkbox" id="setfx" ${M.fx ? 'checked' : ''}>Sounds when you get things right or wrong</label>
@@ -711,6 +736,7 @@ function plan(g, i) {
   return out;
 }
 function startLesson(scene, i) {
+  ready(scene === 'brush' ? '' : scene);
   stopMic(); clearTimeout(nudgeT); const g = getScene(scene); if (!g) return; mine().place = places().some(s => s.id === scene) ? scene : mine().place; save();
   ses = { ...fresh(), view: i < 11 ? 'steps' : 'scene', scene, lesson: i, stage: i === 12 ? 3 : 0 };
   if (i < 11) { ses.steps = plan(g, i); ses.focus = ses.steps.focus.map(x => x.t); ses.total = ses.steps.length; shell(); enter(); } else shell();
@@ -883,7 +909,7 @@ const A = {
   ears: () => { tested = {}; soundCheck(); }, try1,
   heard1: w => {
     tested[w] = 'heard'; checked(); if (w === 'tone') return soundCheck('Good, so sound gets through. Now try the voices.');
-    ear = w; stalled = false; try { localStorage.setItem('natter.ear', w); } catch {} dlg.close(); toast(`Natter will use ${w === 'claude' ? 'Claude\'s voice' : 'this device\'s voice'} here from now on.`); if (ses.view === 'steps') repanel();
+    ear = w; stalled = false; try { localStorage.setItem('natter.ear', w); } catch {} dlg.close(); toast(`Natter will use ${w === 'own' ? 'its recordings' : w === 'claude' ? 'Claude\'s voice' : 'this device\'s voice'} here from now on.`); if (ses.view === 'steps') repanel();
   },
   heard0: () => { for (const k in tested) if (tested[k] === 'heard') tested[k] = 'played'; tested.none = true; checked(); soundCheck(`Check your sound isn't going to headphones or a speaker.${PHONEAPP ? ' If it isn\'t, open Natter in your phone\'s browser.' : ''} I've saved what happened.`); },
   remic: () => { srOff = !SR; srQuiet = 0; dictOff = false; delete dictBad[S.lang]; if (hasMic()) { repanel(); A.mic(); } },
@@ -916,7 +942,7 @@ document.addEventListener('submit', e => {
   if (f === 'typed') { const t = $('#typed').value.trim(); if (t && !ses.busy) { talked(); said(t); } }
   if (f === 'own') { const t = $('#ownbox').value.trim(); if (t && !ses.busy) build(t); else $('#ownbox').focus(); }
   if (f === 'coach') { const t = $('#tell').value.trim(); if (t && !coaching) { ses.tell = t; coachUp(t); } else $('#tell').focus(); }
-  if (f === 'settings') { S.name = $('#setname').value.trim(); mine().know = +$('#know').value; S.about = $('#setabout').value.trim(); if (S.voice !== $('#setvoice').value) { S.voice = $('#setvoice').value; ear = ''; try { localStorage.removeItem('natter.ear'); } catch {} } S.goal = +$('#setgoal').value; M.fx = $('#setfx').checked; M.buzz = $('#setbuzz').checked; try { localStorage.setItem('natter.mode', JSON.stringify(M)); } catch {} S.roman = $('#setroman').checked; save(); if (ses.view === 'home') home(); }
+  if (f === 'settings') { S.name = $('#setname').value.trim(); mine().know = +$('#know').value; S.about = $('#setabout').value.trim(); if ((ear || S.speak || 'own') !== $('#setvoice').value) { S.speak = $('#setvoice').value; ear = ''; try { localStorage.removeItem('natter.ear'); } catch {} } S.goal = +$('#setgoal').value; M.fx = $('#setfx').checked; M.buzz = $('#setbuzz').checked; try { localStorage.setItem('natter.mode', JSON.stringify(M)); } catch {} S.roman = $('#setroman').checked; save(); if (ses.view === 'home') home(); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ses.view !== 'home' && !dlg.open) A.home(); });
 

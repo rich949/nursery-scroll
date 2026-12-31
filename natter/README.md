@@ -21,6 +21,7 @@ A coach reads what you missed, how long you took and where you asked for help, t
 - `GREEK-PATH.md`: the plan for taking Greek from here to fluent.
 - `advert/`: the advert (video, poster, the page they're made from, the voices, and the script that mixes the sound). The voices are computer ones made with free tools: Kokoro (Apache 2.0) for everything but French, which is Piper (trained on SIWIS, CC BY 4.0, so credit it if the advert is posted).
 - `langs.js`: the six main places in every language. Add a language by copying a block: 48 scene lines, then 7 for when you're stuck.
+- `voices/`: recordings of every line and word, one file per place, with a list of where each clip starts. Greek so far. They're needed because the Claude iPhone app won't play a phone's own voice. Made with Supertonic 3 (MIT); the scripts are in `voices/make/`.
 - `places/`: the other 31 places, one file per language, fetched when that language is opened. `places.js` reads them and explains the format.
 - `words.js`: what each word in those lines means, which words each place teaches, the short answers outside Greek, and the small pictures.
 - `greek.js`: the 31 extra Greek places, the Greek short answers, and how the places are grouped.
