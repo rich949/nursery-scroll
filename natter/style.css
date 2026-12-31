@@ -146,3 +146,4 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;heigh
 .ticks{display:inline-flex;gap:4px;flex:none;align-self:center}.ticks i{width:17px;height:17px;border:2px solid currentColor;border-radius:4px;opacity:.55;display:grid;place-items:center}.ticks i.on{opacity:1}.ticks svg{width:12px;height:12px;stroke-width:5}
 .cue{border-left:5px solid var(--pop);padding:2px 0 2px 14px;display:grid;gap:2px}.cue b{font:700 21px/1.25 Gabarito,Figtree,sans-serif}.cue .soft{font-size:15px}
 @keyframes draw{from{stroke-dashoffset:26}}
+.hero.hello{min-height:calc(100vh - 64px);min-height:calc(100dvh - 64px);display:flex;flex-direction:column}.hero.hello .txt{margin:0 auto;width:100%}.hello .parade{margin-top:auto}

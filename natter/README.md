@@ -4,7 +4,7 @@ A language app in 15 languages for getting by in real conversations. Original na
 
 It assumes you know nothing. A slider on the first screen lets you say otherwise, and moves your starting point.
 
-Greek has 37 places. The other languages have six. Each place is five levels, ticked off in order:
+Pick any of the 15 first; none is assumed. Every language has the same six places, and Greek has 31 more so far. Each place is five levels, ticked off in order:
 
 1. Words: two or three at a time, meaning first, then picking the right one, then saying it.
 2. Short answers: the least you can say back, taught with the question that prompts it.

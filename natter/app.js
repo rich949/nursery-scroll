@@ -11,7 +11,7 @@ const MIC = '<svg viewBox="0 0 24 24"><rect x="8.5" y="2" width="7" height="13" 
 let toastT; const toast = (m, ms = 4500) => { toastEl.textContent = m; toastEl.classList.add('up'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('up'), ms); };
 
 // ---------- saved progress: this browser straight away, the viewer's private store when it's there ----------
-const KEY = 'natter.v1', blank = () => ({ v: 1, at: 0, lang: 'el', name: '', level: 'auto', about: '', voice: 'claude', roman: true, days: [], by: {} });
+const KEY = 'natter.v1', blank = () => ({ v: 1, at: 0, lang: '', name: '', level: 'auto', about: '', voice: 'claude', roman: true, days: [], by: {} });
 let S = blank(), doc = null, docOK = false, saveT;
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch {}
 // Places used to have 7 longer lessons and now have 13 short ones in five levels, so older progress is moved across once.
@@ -21,7 +21,7 @@ function up(m) {
   for (const k in m.step) m.step[k] = WAS[m.step[k]] ?? 0; for (const k in m.star || {}) m.star[k] = m.star[k].flatMap(i => WASSTAR[i] || []);
   for (const k in m.step) if (m.step[k] >= LAST) (m.sticker ??= {})[k] ??= 1; m.v = 2; return m;
 }
-const mine = (id = S.lang) => { const m = S.by[id] ??= {}; m.pts ??= 0; m.star ??= {}; m.sticker ??= {}; m.done ??= {}; m.turns ??= 0; m.secs ??= 0; m.bank ??= {}; m.own ??= []; m.log ??= []; m.coach ??= null; m.quiet ??= {}; return up(m); };
+const mine = (id = S.lang || LANGS[0].id) => { const m = S.by[id] ??= {}; m.pts ??= 0; m.star ??= {}; m.sticker ??= {}; m.done ??= {}; m.turns ??= 0; m.secs ??= 0; m.bank ??= {}; m.own ??= []; m.log ??= []; m.coach ??= null; m.quiet ??= {}; return up(m); };
 function save() {
   S.at = Date.now();
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {}
@@ -324,7 +324,7 @@ function coachBand() {
   const m = mine(), c = m.coach, n = sinceCoach(), miss = missed();
   const note = c ? c.note : m.log.length ? 'I\'ve got a bit to go on now. Tell me why you\'re learning, or I can just look at how it\'s going.' : 'Tell me why you\'re learning and where you get stuck. I\'ll plan around that, then adjust as I hear you talk.';
   const act = coaching ? '<p class="soft" role="status">Looking through your practice<span class="dots"> <i></i><i></i><i></i></span></p>' : !sample ? '' : `${coachErr ? `<p role="alert">${esc(coachErr)}</p>` : ''}<div class="row">${c && (adv() || c.next.place) ? `<button class="btn" data-a="next1" ${ses.busy ? 'disabled' : ''}>${ses.busy ? 'Writing it...' : esc(getScene(c.next.place)?.title || c.next.title)}</button><span style="flex:1 1 240px">${esc(c.next.why)}</span>` : ''}${n >= (c ? 5 : 1) ? `<button class="btn ${c ? 'ghost' : ''}" data-a="coach">${c ? 'Look at my latest practice' : 'Have a look'}</button>` : ''}</div>
-    <form data-f="coach"><input id="tell" maxlength="400" aria-label="Tell your coach something" placeholder="${c ? 'Too easy? Trip coming up? Tell your coach' : 'I\'m off to Crete in May and I freeze when people answer me'}" value="${esc(ses.tell || '')}"><button class="btn ghost">Tell them</button></form>`;
+    <form data-f="coach"><input id="tell" maxlength="400" aria-label="Tell your coach something" placeholder="${c ? 'Too easy? Trip coming up? Tell your coach' : 'I\'m away in May and I freeze when people answer me'}" value="${esc(ses.tell || '')}"><button class="btn ghost">Tell them</button></form>`;
   return `<section class="band coach"><div class="in"><svg viewBox="0 0 210 240" aria-hidden="true">${actor('Toot', 0, 0, 1, 'toot')}</svg><div class="stack"><h2>Your coach</h2><p class="note">${esc(!sample && !c ? 'Your coach needs Claude, which isn\'t available in this view. Lines you miss still come round more often.' : note)}</p>
     ${c?.gaps.length ? `<ul class="gaps">${c.gaps.map(g => `<li class="${g.state}"><b>${esc(g.name)}</b><em>${STATE[g.state]}</em><span class="tiny" dir="auto">${esc(g.tip)}</span></li>`).join('')}</ul>` : ''}
     ${act}${miss.length ? `<div><button class="link" data-a="missed">Practise the ${miss.length === 1 ? 'line' : `${Math.min(miss.length, 10)} lines`} you miss most</button></div>` : ''}</div></div></section>`;
@@ -343,14 +343,15 @@ const who = () => getScene(ses.scene)?.who || 'Ring';
 let hiT;
 const adv = () => know() >= 2 || Object.values(mine().step).some(n => n >= 11);
 const place = () => { const m = mine(), all = inOrder(), p = all.find(s => s.id === (ses.place || m.place)); return p && (ses.place || !finished(p.id)) ? p : all.find(s => !finished(s.id)) || all[0]; };
-const topbar = pick => `<header class="top"><div class="word">Natter<i></i></div>${pick ? `<select id="lang" aria-label="Language">${LANGS.map(x => `<option value="${x.id}" ${x.id === S.lang ? 'selected' : ''}>${x.name}</option>`).join('')}</select>` : ''}${tog('sound')}${tog('talk')}${pick ? '<button class="link" data-a="settings">Settings</button>' : ''}<claude-comment></claude-comment><claude-share></claude-share></header>`;
+const AZ = [...LANGS].sort((a, b) => a.name.localeCompare(b.name));
+const topbar = pick => `<header class="top"><div class="word">Natter<i></i></div>${pick ? `<select id="lang" aria-label="Language">${AZ.map(x => `<option value="${x.id}" ${x.id === S.lang ? 'selected' : ''}>${x.name}</option>`).join('')}</select>` : ''}${tog('sound')}${tog('talk')}${pick ? '<button class="link" data-a="settings">Settings</button>' : ''}<claude-comment></claude-comment><claude-share></claude-share></header>`;
 const ticks = id => { const lv = levels(getScene(id)), n = lv.filter(x => x.done).length; return `<span class="ticks" role="img" aria-label="${n} of ${lv.length} levels">${lv.map(x => `<i class="${x.done ? 'on' : ''}">${x.done ? TICK : ''}</i>`).join('')}</span>`; };
 function groups(p) {
   const wide = innerWidth > 760, m = mine();
   return `<section class="grps" aria-label="All the places">${GROUPS.map(([name, who, back, ids]) => { const ps = ids.map(id => places().find(x => x.id === id)).filter(Boolean), n = ps.filter(x => finished(x.id)).length; return `<details class="grp" ${wide || ps.includes(p) ? 'open' : ''} style="--fl:${{ taverna: '#4a5e14', harbour: '#125a86', beach: '#0f6277' }[back] || BACK[back].fl}"><summary><span class="ga">${shopArt(back, who)}</span><span class="gt"><b>${name}</b><span>${n} of ${ps.length} done</span></span></summary><ul>${ps.map(x => { return `<li><button data-a="open" data-v="${x.id}" ${x === p ? 'aria-current="true"' : ''}><b>${esc(x.title)}</b>${ticks(x.id)}</button></li>`; }).join('')}</ul></details>`; }).join('')}</section>`;
 }
 function home() {
-  hush(); clearInterval(hiT); const l = cur(), m = mine(); if (m.know == null) return welcome();
+  hush(); clearInterval(hiT); if (!S.lang || mine().know == null) return welcome(); const l = cur(), m = mine();
   const p = place(), g = getScene(p.id), nx = nextOf(p.id), ls = lessons(g), now = ls.find(x => x.i >= nx) || ls.at(-1), lvs = levels(g), at = lvs.find(x => x.n === levelOf(now.i)), soft = !at.got && at.n ? shaky(g).length : 0, n = due().length, kept = Object.keys(m.bank).length, words = Object.values(m.bank).filter(b => b.word).length, over = nx >= LAST;
   const week = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return d; }), any = m.log.length > 0;
   app.innerHTML = `${topbar(true)}${any ? statusBar() : ''}
@@ -372,11 +373,12 @@ function home() {
     ${words >= 8 || know() ? `<div><h2>When you get stuck</h2><p class="soft" style="margin-top:8px">These keep a conversation going when you've lost the thread.</p>
     <ul class="kit">${RESCUE.map((en, i) => { const x = l.lines[48 + i]; return `<li>${M.sound ? `<button class="play" data-a="kit" data-v="${i}" aria-label="Hear: ${esc(en)}">${PLAY}</button>` : ''}<div><b lang="${l.code}" dir="auto">${esc(x.t)}</b>${roman(x)}<span class="tiny">${esc(en)}</span></div></li>`; }).join('')}</ul>${l.note ? `<p class="soft" style="margin-top:14px">${esc(l.note)}</p>` : ''}</div>` : ''}</div></section>` : ''}`;
 }
+// Nobody's language is assumed: the rest of the first screen waits until one's been picked.
 function welcome() {
-  const l = cur(), v = ses.know ?? 0;
-  app.innerHTML = `${topbar(false)}<section class="hero"><div class="txt"><h1>Learn to get by in ${esc(l.name)}</h1>
-    <div class="langs" role="group" aria-label="Language">${LANGS.map(x => `<button class="chip" data-a="lang" data-v="${x.id}" aria-pressed="${x.id === l.id}">${x.name}</button>`).join('')}</div>${slider(v)}
-    <div class="row"><button class="btn" data-a="begin0">Start</button></div></div>
+  const on = !!S.lang, l = on ? cur() : LANGS[Math.floor(Math.random() * LANGS.length)], v = ses.know ?? 0;
+  app.innerHTML = `${topbar(false)}<section class="hero hello"><div class="txt"><h1>Learn to get by in ${on ? esc(l.name) : 'a new language'}</h1>${on ? '' : '<p>Pick one to start.</p>'}
+    <div class="langs" role="group" aria-label="Language">${AZ.map(x => `<button class="chip" data-a="lang" data-v="${x.id}" aria-pressed="${on && x.id === l.id}">${x.name}</button>`).join('')}</div>${on ? `${slider(v)}
+    <div class="row"><button class="btn" data-a="begin0">Start</button></div>` : ''}</div>
     <div class="parade"><div class="hi" id="hi">${esc(l.hello)}</div><svg viewBox="0 0 1400 330" aria-hidden="true"><path d="M-1500 296h4400v40h-4400z" fill="#e8a712"/>${['Lumo', 'Fern', 'Milo', 'Moka', 'You', 'Obie', 'Dot', 'Ring'].map((c, i) => actor(c, -4 + i * 172, 68, 1, 'p' + i)).join('')}</svg></div></section>`;
   const order = [4, 1, 5, 3, 2, 6]; let k = 0;
   const hop = () => { const p = $('#p' + order[k % order.length]), hi = $('#hi'); if (!p || !hi) return clearInterval(hiT); const g = k ? LANGS[(LANGS.indexOf(l) + k) % LANGS.length] : l; hi.textContent = g.hello; hi.lang = g.code; hi.style.animation = 'none'; void hi.offsetWidth; hi.style.animation = ''; const b = p.getBoundingClientRect(), h = hi.parentElement.getBoundingClientRect(); hi.style.left = Math.max(80, Math.min(h.width - 80, b.left + b.width / 2 - h.left)) + 'px'; document.querySelectorAll('.parade .talking').forEach(e => e.classList.remove('talking')); p.classList.add('talking'); setTimeout(() => p.classList.remove('talking'), 1300); k++; };
@@ -639,7 +641,7 @@ const RIGHT = ['That\'s it.', 'Yes.', 'Got it.', 'Right.'], right = () => RIGHT[
 const STEP = {
   skim: s => `<h2>Know any of these?</h2><p>Tap the ones you know and you won't be taught them again. Leave the rest.</p><div class="picks">${s.ws.map((x, i) => `<button class="card2" data-a="skimt" data-v="${i}" aria-pressed="${ses.q.put.includes(i)}"><b ${LN()}>${esc(x.t)}</b>${roman(x)}</button>`).join('')}</div>${foot(ses.q.put.length ? 'Carry on' : 'None of them')}`,
   meet: s => `<div class="meet">${pic(s.x.en)}<div><p class="soft">New word</p>${big(s.x)}<p class="means">${esc(cap(s.x.en))}</p></div></div>${ears()}${foot('Got it')}`,
-  word: (s, q) => `<div class="ask">${pic(s.x.en)}<h2>${s.old ? 'Remember this one? ' : ''}Which one means "${esc(s.x.en)}"?</h2></div>${msg(q)}${optList(s, q)}${q.ok ? good(`${right()} ${s.k === 'word' && M.talk && !s.old ? 'Now say it.' : ''}`) + foot() : ''}`,
+  word: (s, q) => `<div class="ask">${pic(s.x.en)}<h2>${s.old ? 'Remember this one? ' : ''}Which one means "${esc(s.x.en)}"?</h2></div>${msg(q)}${optList(s, q)}${q.ok ? good(`${right()} ${ses.steps[ses.i + 1]?.k === 'say' && ses.steps[ses.i + 1].x?.t === s.x.t && M.talk ? 'Now say it.' : ''}`) + foot() : ''}`,
   mean: (s, q) => { const hid = s.ear && M.sound && !q.ok && !q.shown; return `<h2>${hid ? `What did ${esc(who())} say?` : 'What does this mean?'}</h2>${hid ? '' : big(s.x)}<div class="row">${snd('<button class="btn ghost" data-a="play1">Hear it</button>')}${hid ? '<button class="link" data-a="show1">Show me the word</button>' : ''}</div>${msg(q)}<div class="picks">${s.opts.map((o, i) => `<button class="card2 ${q.ok && o.t === s.x.t ? 'right' : q.bad.includes(i) ? 'wrong' : ''}" data-a="opt" data-v="${i}" ${q.ok || q.bad.includes(i) ? 'disabled' : ''}>${pic(o.en)}<b>${esc(cap(o.en))}</b></button>`).join('')}</div>${q.ok ? good(right()) + foot() : ''}`; },
   say: (s, q) => { const hid = s.blind && !q.shown && !q.said, r = q.said, ok = q.score >= .62;
     return `${s.cue ? cueBox(s) : ''}<div class="meet">${s.x.word ? pic(s.x.en) : ''}<div><p class="soft">${s.cue && s.blind ? 'What do you say back?' : s.blind ? 'How do you say this?' : 'Now say it'}</p>${hid ? `<h2>${esc(cap(s.x.en))}</h2>` : `<div class="say" ${LN()}>${r && !s.x.word ? marked(s.x.t, r) : esc(s.x.t)}</div>${roman(s.x)}<p class="means">${esc(cap(s.x.en))}</p>`}</div></div>
