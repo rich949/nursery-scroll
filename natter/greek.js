@@ -65,7 +65,7 @@ souvlaki|Milo|market|Get a souvlaki|order a souvlaki your way|a fast-talking sou
 bill|Milo|table|Ask for the bill|sort out the bill|a kind waiter at the end of a long evening//Say you enjoyed it/Ask for the bill/Point out a mistake//The card machine is broken, so ask if they have cash.//Say it was all very tasty./No dessert, you've eaten a lot. Ask for the bill./Together. But there's a mistake./No problem. Tell them to keep the change.
 Όλα=everything/καλά;=all right | Is everything all right?
 Ήταν=it was/όλα=all/πολύ=very/*νόστιμα.=tasty | It was all very tasty.
-Χαίρομαι!=I'm glad/Θέλετε=do you want/*επιδόρπιο;=dessert | I'm glad! Do you want dessert?
+Χαίρομαι!=I'm glad/Θέλετε=do you want/κάτι=something/*γλυκό;=sweet | I'm glad! Would you like something sweet?
 Όχι,=no/*έφαγα=I ate/πολύ.=a lot/Τον=the/*λογαριασμό,=bill/παρακαλώ.=please | No, I've eaten a lot. The bill, please.
 Μαζί=together/ή=or/*χωριστά;=separately | Together or separately?
 *Μαζί.=together/Αλλά=but/έχει=there's/ένα=a/*λάθος=mistake/εδώ.=here | Together. But there's a mistake here.
@@ -144,7 +144,7 @@ checkin|Kiki|hotel|Check in|check in to a hotel|a warm receptionist at a small f
 
 ask|Kiki|hotel|Ask for what you need|ask for things at a hotel|a helpful receptionist who also runs the pool//Ask for towels/Get online/Swap something in the room//The wifi is down until this afternoon.//Ask for two more towels./Ask for the internet password./You found it. The pillow is hard./Say thank you warmly. Ask when the pool closes.
 Καλημέρα!=good morning/Χρειάζεστε=do you need/κάτι;=something | Good morning! Do you need something?
-Μπορώ=can I/να έχω=have/δύο=two/*πετσέτες=towels/ακόμα;=more | Can I have two more towels?
+Θα ήθελα=I'd like/δύο=two/*πετσέτες=towels/ακόμα.=more | I'd like two more towels.
 Βεβαίως.=certainly/Κάτι=anything/άλλο;=else | Certainly. Anything else?
 Ποιος=what/είναι=is/ο=the/*κωδικός=password/για=for/το=the/*ίντερνετ;=internet | What's the password for the internet?
 Είναι=it's/πίσω από=behind/την=the/*πόρτα.=door | It's behind the door.
@@ -173,11 +173,11 @@ kiosk|Penny|way|Stop at a kiosk|get bits and pieces at a kiosk|a deadpan kiosk o
 Καλά,=all right/τον παίρνω.=I'll take it/Δεν έχω=I don't have/*ψιλά.=small change | All right, I'll take it. I don't have any change.
 
 supermarket|Penny|bakery|Find things in a supermarket|find what you need in a supermarket|a patient shop assistant stacking shelves//Ask where something is/Ask about something they don't have/Order at the cheese counter//The feta is on offer if they buy half a kilo.//Ask where the eggs are./Ask for lactose-free milk./That's a shame. You'd like some feta too./Two hundred grams.
-Μπορώ=can I/να βοηθήσω;=help | Can I help?
+Μπορώ=can I/να σας βοηθήσω;=help you | Can I help you?
 Πού=where/είναι=are/τα=the/*αυγά;=eggs | Where are the eggs?
 Στο βάθος,=at the back/δίπλα=next/στα=to the/*τυριά.=cheeses | At the back, next to the cheeses.
 Έχετε=do you have/γάλα=milk/*χωρίς=without/*λακτόζη;=lactose | Do you have lactose-free milk?
-*Τελείωσε.=it's run out/Αύριο=tomorrow/το=the/*πρωί.=morning | It's run out. Tomorrow morning.
+*Τελείωσε.=it's run out/Θα έχουμε=we'll have some/αύριο=tomorrow/το=the/*πρωί.=morning | It's run out. We'll have some tomorrow morning.
 *Κρίμα.=that's a shame/Θέλω=I want/και=also/λίγη=a bit of/φέτα.=feta | That's a shame. I'd like some feta too.
 Πόση=how much/θέλετε;=do you want | How much do you want?
 *Διακόσια γραμμάρια,=200 grams/παρακαλώ.=please | 200 grams, please.
@@ -209,7 +209,7 @@ work|Fern|meet|Say what you do|talk about work|a friendly guest at a party, usin
 Ναι,=yes/αλλά=but/είναι=it's/*κουραστικό.=tiring/Εσύ=you/τι=what/κάνεις;=do you do | Yes, but it's tiring. What do you do?
 Μαγειρεύω=I cook/σε=in/μια=a/ταβέρνα,=taverna/κάθε=every/βράδυ.=evening | I cook in a taverna, every evening.
 *Δύσκολο!=hard/Πότε=when/έχεις=do you have/*ρεπό;=a day off | That's hard! When's your day off?
-Μόνο=only/*τη Δευτέρα.=on Monday | Only on Mondays.
+Μόνο=only/*τη Δευτέρα.=on Mondays | Only on Mondays.
 Εγώ=I/έχω=have/το=the/*Σαββατοκύριακο.=weekend | I get the weekend.
 
 weather|Sunny|beach|Chat about the weather|make small talk about the weather|a sunburnt local on a bench, using the friendly you//Agree about the heat/Say what it's like at home/Say what you'll do later//A storm is coming tonight, so tell them.//Very! It's raining in London./You like the sun, but it burns./They're right. Ask if it's windy in the evening./Good. You'll go for a walk later.
@@ -222,7 +222,7 @@ weather|Sunny|beach|Chat about the weather|make small talk about the weather|a s
 Λίγο.=a bit/Δροσίζει.=it cools down | A bit. It cools down.
 Ωραία.=good/Θα πάω=I'll go/μια=a/*βόλτα=walk/μετά.=later | Good. I'll go for a walk later.
 
-plans|Lumo|way|Make plans|arrange to meet someone|a new friend with a busy week, using the friendly you//Suggest something to do/Agree where to meet/Change the time//It might rain, so suggest the cinema as a backup.//Nothing yet. Suggest a swim./Perfect. Ask where you'll meet./Ask if they can do a bit later./It's a deal. See you tomorrow.
+plans|Lumo|way|Make plans|arrange to meet someone|a new friend with a busy week, using the friendly you//Suggest something to do/Agree where to meet/Change the time//It might rain, so suggest the cinema as a backup.//Nothing yet. Suggest a swim./Perfect. Ask where you'll meet./Ask if they can do a bit later./Agree. See you tomorrow.
 Τι=what/θα κάνεις=will you do/αύριο;=tomorrow | What are you doing tomorrow?
 Τίποτα=nothing/ακόμα.=yet/Πάμε=shall we go/*για μπάνιο;=for a swim | Nothing yet. Shall we go for a swim?
 Το πρωί=in the morning/δουλεύω.=I work/*Το απόγευμα;=the afternoon | I'm working in the morning. The afternoon?
@@ -230,7 +230,7 @@ plans|Lumo|way|Make plans|arrange to meet someone|a new friend with a busy week,
 Στην=in the/*πλατεία,=square/στις πέντε.=at five | In the square, at five.
 Μπορείς=can you/λίγο=a bit/*αργότερα;=later | Can you do a bit later?
 *Στις έξι,=at six/τότε.=then | At six, then.
-*Έγινε!=it's a deal/*Τα λέμε=see you/αύριο.=tomorrow | It's a deal! See you tomorrow.
+*Έγινε!=great, done/*Τα λέμε=see you/αύριο.=tomorrow | Great! See you tomorrow.
 
 beach|Sunny|beach|Get sunbeds at the beach|sort yourself out at the beach|a barefoot beach attendant who knows everyone//Get sunbeds/Say where you'd like them/Ask about the sea//The wind has picked up and the red flag is out.//Two, and an umbrella. Ask how much they are./Good. At the front, by the sea./OK. Ask if the water's warm./Say thanks. Ask where the showers are.
 Καλημέρα!=good morning/Θέλετε=do you want/*ξαπλώστρες;=sunbeds | Good morning! Do you want sunbeds?
@@ -252,9 +252,9 @@ invite|Hettie|home|Get invited to dinner|say yes to an invitation|a generous nei
 *Κανένα πρόβλημα.=no problem/Ξέρεις=do you know/πού=where/μένουμε;=we live | No problem. Do you know where we live?
 Όχι.=no/Μου στέλνεις=will you send me/τη=the/*διεύθυνση;=address | No. Will you send me the address?
 
-guest|Hettie|home|Be a good guest|be a guest in someone's home|a host who won't let anyone leave hungry, using the friendly you//Give a present/Say something nice/Turn down more food politely//Offer a third helping and act a little hurt if they say no.//Say you're glad to be here. This is for them./What a lovely house. Offer to help./A bit. It smells wonderful./You can't eat any more, but it was very tasty.
+guest|Hettie|home|Be a good guest|be a guest in someone's home|a host who won't let anyone leave hungry, using the friendly you//Give a present/Say something nice/Turn down more food politely//Offer a third helping and act a little hurt if they say no.//Say you're glad to be here. You've brought a present./What a lovely house. Offer to help./A bit. It smells wonderful./You can't eat any more, but it was very tasty.
 Καλώς όρισες!=welcome/Πέρασε=come/μέσα.=in | Welcome! Come in.
-*Καλώς σας βρήκα!=glad to be here/Αυτό=this/είναι=is/*για εσάς.=for you | Glad to be here! This is for you.
+*Καλώς σε βρήκα!=glad to be here/Αυτό=this/είναι=is/*για σένα.=for you | Glad to be here! This is for you.
 Δεν ήταν ανάγκη!=you shouldn't have/Κάθισε.=sit down | You shouldn't have! Sit down.
 Τι=what/ωραίο=lovely/*σπίτι!=house/*Να βοηθήσω;=can I help | What a lovely house! Can I help?
 Όχι,=no/όχι.=no/*Πεινάς;=are you hungry | No, no. Are you hungry?
@@ -285,12 +285,12 @@ late|Ring|own|Say you're running late|ring someone when you're late|a friend wai
 lost|Lumo|way|Report a lost bag|report a lost bag|a methodical police officer filling in a form//Say what you lost/Say where and when/Describe it//Someone handed in a bag this morning, but it's green.//You lost your bag./On the train, an hour ago./Your wallet and your phone./Black and small. Ask them to ring if they find it.
 Καλημέρα.=good morning/Τι=what/έγινε;=happened | Good morning. What happened?
 *Έχασα=I lost/*την τσάντα μου.=my bag | I lost my bag.
-Πού=where/ήταν=was it/*τελευταία φορά;=last time | Where did you last have it?
+Πού=where/την είχατε=did you have it/*τελευταία φορά;=last time | Where did you last have it?
 Στο=on the/*τρένο,=train/πριν=before (ago)/μία=one/ώρα.=hour | On the train, an hour ago.
 Τι=what/είχε=did it have/μέσα;=inside | What was in it?
 *Το πορτοφόλι μου=my wallet/και=and/*το κινητό μου.=my phone | My wallet and my phone.
 *Τι χρώμα=what colour/είναι;=is it | What colour is it?
-*Μαύρη=black/και=and/μικρή.=small/Με παίρνετε=will you ring me/αν τη βρείτε;=if you find it | Black and small. Will you ring me if you find it?
+*Μαύρη=black/και=and/μικρή.=small/Θα με πάρετε τηλέφωνο=will you ring me/αν τη βρείτε;=if you find it | Black and small. Will you ring me if you find it?
 
 doctor|Dot|chemist|See a doctor|see a doctor|a calm doctor in a small island clinic//Say what's wrong/Mention an allergy/Ask what to do next//They want to do a quick blood test, just to be safe.//Your stomach has hurt since yesterday./Once. And you feel dizzy./No, but you're allergic to penicillin./Ask if you need to come back.
 Περάστε.=come in/Τι=what/έχετε;=do you have | Come in. What's the matter?
@@ -309,7 +309,7 @@ breakdown|Zip|road|Get help when you break down|get help when the car breaks dow
 Στον=on the/*δρόμο=road/για=to/την=the/*παραλία.=beach | On the road to the beach.
 Είναι=is it/*η μπαταρία;=the battery | Is it the battery?
 *Δεν ξέρω.=I don't know/Ακούω=I hear/έναν=a/*θόρυβο.=noise | I don't know. I can hear a noise.
-Έρχομαι=I'm coming/σε=in/*μισή ώρα.=half an hour | I'll be there in half an hour.
+Ερχόμαστε=we're coming/σε=in/*μισή ώρα.=half an hour | We'll be there in half an hour.
 Ευχαριστώ.=thank you/*Σας περιμένω=I'll wait for you/εδώ.=here | Thank you. I'll wait for you here.`;
 
 // How a word sounds, worked out from the spelling. Greek is regular enough for this to hold.
@@ -362,8 +362,8 @@ const BRIEF = `
 cafe#Έναν=a/καφέ,=coffee/παρακαλώ.=please|A coffee, please.#Εδώ,=here/παρακαλώ.=please|Here, please.#Όχι,=no/ευχαριστώ.=thank you|No, thank you.#Με=with/κάρτα;=card|By card?
 meet#Με λένε=my name is/{n}.={n}|My name's {n}.#Από=from/το Λονδίνο.=London|From London.#Ναι,=yes/πολύ!=very much|Yes, very much!#Όχι,=no/λίγες=a few/εβδομάδες.=weeks|No, a few weeks.
 way#Πού είναι=where is/ο σταθμός;=the station|Where's the station?#Είναι=is it/μακριά;=far|Is it far?#Ποιο=which/λεωφορείο;=bus|Which bus?#Τέλεια,=great/ευχαριστώ.=thank you|Great, thank you.
-market#Πόσο=how much/έχουν;=are they|How much are they?#Μισό=half/κιλό.=kilo|Half a kilo.#Πολύ=very/νόστιμη!=delicious|Very tasty!#Όχι,=no/ευχαριστώ.=thank you|No, thank you.
-table#Συγγνώμη,=sorry/δεν είναι=it isn't/αυτό.=this|Sorry, it isn't this.#Το=the/ψάρι.=fish|The fish.#Δεν=not/βιάζομαι.=I'm in a hurry|I'm in no hurry.#Λίγο=a little/νερό,=water/παρακαλώ.=please|Some water, please.
+market#Πόσο=how much/έχουν;=are they|How much are they?#Μισό=half/κιλό.=kilo|Half a kilo.#Πολύ=very/νόστιμη!=tasty|Very tasty!#Όχι,=no/ευχαριστώ.=thank you|No, thank you.
+table#Συγγνώμη,=sorry/δεν είναι=it isn't/δικό μου.=mine|Sorry, this isn't mine.#Το=the/ψάρι.=fish|The fish.#Δεν=not/βιάζομαι.=I'm in a hurry|I'm in no hurry.#Λίγο=a little/νερό,=water/παρακαλώ.=please|Some water, please.
 chemist#Πονάει=hurts/ο=the/λαιμός=throat/μου.=my|My throat hurts.#Από=since/χθες.=yesterday|Since yesterday.#Δεν=not/νομίζω.=I think|I don't think so.#Πιο=more/αργά,=slowly/παρακαλώ.=please|More slowly, please.
 bakery#Ένα=a/ψωμί,=bread/παρακαλώ.=please|A loaf of bread, please.#Μαύρο,=brown/παρακαλώ.=please|Brown, please.#Κομμένο,=sliced/παρακαλώ.=please|Sliced, please.#Κάτι=something/γλυκό.=sweet|Something sweet.
 taverna#Ένα=a/τραπέζι=table/για=for/δύο.=two|A table for two.#Έξω,=outside/παρακαλώ.=please|Outside, please.#Δεν πειράζει.=no problem|No problem.#Τον κατάλογο,=the menu/παρακαλώ.=please|The menu, please.
@@ -379,18 +379,18 @@ ferry#Δύο=two/εισιτήρια,=tickets/παρακαλώ.=please|Two ticket
 hire#Ένα=a/μικρό=small/αυτοκίνητο.=car|A small car.#Ορίστε.=here you are|Here you are.#Έχει=it has/μια=a/γρατζουνιά.=scratch|It has a scratch.#Τι=what/βενζίνη;=petrol|What petrol?
 petrol#Γεμίστε το,=fill it up/παρακαλώ.=please|Fill it up, please.#Όχι,=no/ευχαριστώ.=thank you|No, thank you.#Έχετε=do you have/τουαλέτα;=toilet|Do you have a toilet?#Πληρώνω=do I pay/μέσα;=inside|Do I pay inside?
 checkin#Ένα=a/δωμάτιο,=room/παρακαλώ.=please|A room, please.#Ορίστε.=here you are|Here you are.#Έχει=does it have/ασανσέρ;=lift|Is there a lift?#Τι ώρα=what time/είναι=is/το πρωινό;=breakfast|What time is breakfast?
-ask#Δύο=two/πετσέτες,=towels/παρακαλώ.=please|Two towels, please.#Ποιος είναι=what is/ο κωδικός;=the password|What's the password?#Είναι=it is/σκληρό.=hard|It's hard.#Πότε=when/κλείνει;=does it close|When does it close?
+ask#Δύο=two/πετσέτες,=towels/παρακαλώ.=please|Two towels, please.#Ποιος είναι=what is/ο κωδικός;=the password|What's the password?#Το μαξιλάρι=the pillow/είναι=is/σκληρό.=hard|The pillow is hard.#Πότε=when/κλείνει;=does it close|When does it close?
 aircon#Έχω=I have/ένα=a/πρόβλημα.=problem|I have a problem.#Στο=in/διακόσια τρία.=203|In 203.#Ευχαριστώ=thank you/πολύ.=very much|Thank you very much.#Ναι,=yes/αν γίνεται.=if possible|Yes, if possible.
 kiosk#Ένα=a/νερό,=water/παρακαλώ.=please|A water, please.#Ναι,=yes/κρύο.=cold|Yes, cold.#Είναι=it is/ακριβός.=expensive|It's expensive.#Τον παίρνω.=I'll take it|I'll take it.
 supermarket#Τα αυγά;=the eggs|The eggs?#Έχετε=do you have/γάλα;=milk|Do you have milk?#Κρίμα.=that's a shame|That's a shame.#Διακόσια γραμμάρια.=200 grams|200 grams.
 clothes#Ένα=a/πουκάμισο.=shirt|A shirt.#Μεσαίο.=medium|Medium.#Είναι=it is/στενό.=tight|It's tight.#Θα το πάρω.=I'll take it|I'll take it.
 family#Έναν=a/αδερφό.=brother|A brother.#Ναι,=yes/δύο.=two|Yes, two.#Πέντε=five/και=and/οκτώ.=eight|Five and eight.#Μένουν=do they live/κοντά;=nearby|Do they live nearby?
-work#Σε=in/ένα=a/σχολείο.=school|In a school.#Ναι,=yes/πολύ.=very much|Yes, very much.#Δύσκολο!=hard|That's hard!#Το Σαββατοκύριακο.=the weekend|The weekend.
+work#Σε=in/ένα=a/σχολείο.=school|In a school.#Ναι,=yes/πολύ.=very much|Yes, very much.#Δύσκολο!=hard|That's hard!#Εγώ=I (for me)/το Σαββατοκύριακο.=the weekend|Mine's the weekend.
 weather#Πολλή=a lot of/ζέστη!=heat|Very hot!#Μου αρέσει=I like/ο ήλιος.=the sun|I like the sun.#Έχεις δίκιο.=you're right|You're right.#Πάω=I'm going/βόλτα.=walk|I'm going for a walk.
-plans#Τίποτα.=nothing|Nothing.#Πού=where/βρισκόμαστε;=shall we meet|Where shall we meet?#Λίγο=a little/αργότερα;=later|A bit later?#Έγινε!=it's a deal|It's a deal!
+plans#Τίποτα.=nothing|Nothing.#Πού=where/βρισκόμαστε;=shall we meet|Where shall we meet?#Λίγο=a little/αργότερα;=later|A bit later?#Έγινε!=great, done|Great, done!
 beach#Δύο,=two/παρακαλώ.=please|Two, please.#Μπροστά,=in front/παρακαλώ.=please|At the front, please.#Εντάξει.=OK|OK.#Πού είναι=where are/τα ντους;=the showers|Where are the showers?
 invite#Πολύ ευχαρίστως!=I'd love to|I'd love to!#Τι ώρα;=what time|What time?#Δεν τρώω=I don't eat/κρέας.=meat|I don't eat meat.#Ποια είναι=what is/η διεύθυνση;=the address|What's the address?
-guest#Καλώς σας βρήκα!=glad to be here|Glad to be here!#Τι=what/ωραίο=lovely/σπίτι!=house|What a lovely house!#Λίγο.=a little|A little.#Δεν μπορώ=I can't/άλλο.=more|I can't eat any more.
+guest#Καλώς σε βρήκα!=glad to be here|Glad to be here!#Τι=what/ωραίο=lovely/σπίτι!=house|What a lovely house!#Λίγο.=a little|A little.#Δεν μπορώ=I can't/άλλο.=more|I can't eat any more.
 nameday#Χρόνια πολλά!=many happy returns|Many happy returns!#Λίγο=a little/κρασί.=wine|A little wine.#Τι=how/ωραία!=lovely|How lovely!#Τον Μάιο.=in May|In May.
 late#Θα αργήσω.=I'll be late|I'll be late.#Μισή ώρα.=half an hour|Half an hour.#Μια=a/μπίρα.=beer|A beer.#Φτάνω!=I'm arriving|I'm nearly there!
 lost#Έχασα=I lost/την τσάντα.=the bag|I lost my bag.#Στο=on the/τρένο.=train|On the train.#Το πορτοφόλι μου.=my wallet|My wallet.#Μαύρη.=black|Black.

@@ -1,3 +1,4 @@
+# Afterwards ffmpeg turns it up by 6 dB with a limiter, to about -15 LUFS for social media.
 # Makes the advert's music and sound effects from scratch, so there's nothing to license. python3 sound.py out.wav
 import sys, wave, numpy as np
 R = 44100; L = 27.2; mix = np.zeros(int(R * L) + R * 3); rng = np.random.default_rng(4)

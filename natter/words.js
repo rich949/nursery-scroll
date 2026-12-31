@@ -7,9 +7,9 @@ for/here/or/for/take away
 for/here/please
 something/to eat:2
 no/thank you/that's all
-three/euros/and/fifty
+three/euros/and/fifty/cents
 can I/pay:2/with/card
-hi/I think/not/we have/met/what are you called:3
+hi/I think/that/not/we have/met/what are you called:3
 my name is:2/{n}/nice to meet you
 from/where/are you
 I'm/from/London:2/and you
@@ -17,7 +17,7 @@ I/am/from/here/do you like:2/the/city
 yes/it/I love/the/food/is/very/good
 you speak/well/are you learning/a long time:2
 no/only/a few/weeks/I make/many/mistakes
-hello:2/can I/help:2
+hello:2/can I/help you:3
 yes/please/how/do I go/to the/station
 go/straight on/and/then/at the/second/side street/left
 at the/second/left/is it/far
@@ -41,13 +41,13 @@ of course/it/I'll change/right away
 thank you/not/I'm in a hurry
 shall I bring you:3/something/to drink:2/while/you wait
 yes/a little/water/please
-hello:2/how/can I/help:2
+hello:2/how/can I/help you:3
 hurts/the/throat/my/do you have/something/for it:2
 since/when/you/does it hurt
 since/yesterday/and/I have/a bit of/cough
 do you have/a fever
 not/I think
-take/this/three/times/a/day/after/the/food
+take it:3/three/times/a/day/after/the/food
 sorry/can you/say it:3/again/more/slowly`,
 es: `hello/what/shall I get you:2
 a/coffee/with/milk/please:2

@@ -46,9 +46,9 @@ L('el', 'el-GR', 'Greek', 'Ελληνικά', 'Γεια σου!', ['€3.50', '�
 Για εδώ, παρακαλώ. | Ya edó, parakaló.
 Κάτι να φάτε; | Káti na fáte?
 Όχι, ευχαριστώ, αυτά. | Óhi, efharistó, aftá.
-Τρία ευρώ και πενήντα. | Tría evró ke penínda.
+Τρία ευρώ και πενήντα λεπτά. | Tría evró ke penínda leptá.
 Μπορώ να πληρώσω με κάρτα; | Boró na pliróso me kárta?
-Γεια, νομίζω δεν έχουμε γνωριστεί. Πώς σε λένε; | Ya, nomízo den éhume ghnoristí. Pos se léne?
+Γεια, νομίζω ότι δεν έχουμε γνωριστεί. Πώς σε λένε; | Ya, nomízo óti den éhume ghnoristí. Pos se léne?
 Με λένε {n}. Χάρηκα! | Me léne {n}. Hárika!
 Από πού είσαι; | Apó pu íse?
 Είμαι από το Λονδίνο. Εσύ; | Íme apó to Londhíno. Esí?
@@ -56,7 +56,7 @@ L('el', 'el-GR', 'Greek', 'Ελληνικά', 'Γεια σου!', ['€3.50', '�
 Ναι, τη λατρεύω. Το φαγητό είναι πολύ καλό. | Ne, ti latrévo. To fayitó íne polí kaló.
 Μιλάς καλά! Μαθαίνεις πολύ καιρό; | Milás kalá! Mathénis polí keró?
 Όχι, μόνο λίγες εβδομάδες. Κάνω πολλά λάθη. | Óhi, móno líyes evdhomádhes. Káno polá láthi.
-Γεια σας, μπορώ να βοηθήσω; | Ya sas, boró na voithíso?
+Γεια σας, μπορώ να σας βοηθήσω; | Ya sas, boró na sas voithíso?
 Ναι, παρακαλώ. Πώς πάω στον σταθμό; | Ne, parakaló. Pos páo ston stathmó?
 Πηγαίνετε ευθεία και μετά στο δεύτερο στενό αριστερά. | Piyénete efthía ke metá sto dhéftero stenó aristerá.
 Στο δεύτερο αριστερά. Είναι μακριά; | Sto dhéftero aristerá. Íne makriá?
@@ -74,19 +74,19 @@ L('el', 'el-GR', 'Greek', 'Ελληνικά', 'Γεια σου!', ['€3.50', '�
 Όχι, έχω, ευχαριστώ. | Óhi, ého, efharistó.
 Όλα καλά; | Óla kalá?
 Συγγνώμη, δεν παρήγγειλα αυτό. | Signómi, den paríngila aftó.
-Ω, συγγνώμη. Τι είχατε παραγγείλει; | O, signómi. Ti íhate parangíli?
+Α, συγγνώμη. Τι είχατε παραγγείλει; | A, signómi. Ti íhate parangíli?
 Το ψάρι. Και έχω αλλεργία στους ξηρούς καρπούς. | To psári. Ke ého alleryía stus xirús karpús.
 Βεβαίως. Το αλλάζω αμέσως. | Vevéos. To allázo amésos.
 Ευχαριστώ. Δεν βιάζομαι. | Efharistó. Den viázome.
 Να σας φέρω κάτι να πιείτε όσο περιμένετε; | Na sas féro káti na pyíte óso periménete?
 Ναι, λίγο νερό, παρακαλώ. | Ne, lígho neró, parakaló.
-Γεια σας, πώς μπορώ να βοηθήσω; | Ya sas, pos boró na voithíso?
+Γεια σας, πώς μπορώ να σας βοηθήσω; | Ya sas, pos boró na sas voithíso?
 Πονάει ο λαιμός μου. Έχετε κάτι γι' αυτό; | Ponái o lemós mu. Éhete káti yi' aftó?
 Από πότε σας πονάει; | Apó póte sas ponái?
 Από χθες. Και έχω λίγο βήχα. | Apó hthes. Ke ého lígho víha.
 Έχετε πυρετό; | Éhete piretó?
 Δεν νομίζω. | Den nomízo.
-Πάρτε αυτό τρεις φορές την ημέρα, μετά το φαγητό. | Párte aftó tris forés tin iméra, metá to fayitó.
+Να το παίρνετε τρεις φορές την ημέρα, μετά το φαγητό. | Na to pérnete tris forés tin iméra, metá to fayitó.
 Συγγνώμη, μπορείτε να το πείτε ξανά πιο αργά; | Signómi, boríte na to píte xaná pio arghá?
 Συγγνώμη, μπορείτε να επαναλάβετε; | Signómi, boríte na epanalávete?
 Πιο αργά, παρακαλώ. | Pio arghá, parakaló.
