@@ -154,3 +154,4 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;heigh
 .row.foot{flex-wrap:nowrap}.row.foot .btn{flex:1 1 auto}.row.foot .ghost:not(:first-child){flex:0 1 auto;width:auto;min-width:0}
 .note2{font-weight:700}
 @media(max-width:760px){.foot .btn{width:100%}.fin .crew{height:150px}}
+#toast{pointer-events:none}

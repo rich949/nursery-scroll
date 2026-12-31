@@ -119,10 +119,10 @@ function selDone(ok, text) {
 }
 
 // ---------- what the page can use ----------
-let sample = null, asked = false, tts = null, dict = null, viewerStopped = false;
+let sample = null, asked = false, tts = null, dict = null, viewerStopped = false, ttsState = 'idle', soundOn = false;
 const use = async n => { try { return await window.claude?.use?.(n) ?? null; } catch { return null; } };
 use('sample').then(x => { sample = x; asked = true; if (ses.view === 'home') redraw(); else if (ses.view === 'scene' && ses.stage === 3) panel(); });
-use('tts').then(x => { tts = x; x?.onState?.(({ state, reason }) => { if (state === 'idle') viewerStopped = reason === 'viewer_stopped'; }); });
+use('tts').then(x => { tts = x; x?.onState?.(({ state, reason }) => { ttsState = state; if (state === 'idle') viewerStopped = reason === 'viewer_stopped'; }); x?.onSound?.(({ on }) => { soundOn = on; }); });
 use('dictation').then(x => { const had = hasMic(); dict = x; if (x && !had && ses.view !== 'home' && !ses.draft) panel(); });
 Promise.all([use('db'), use('user')]).then(async ([db, user]) => {
   if (!db || !user) return;
@@ -137,28 +137,56 @@ Promise.all([use('db'), use('user')]).then(async ([db, user]) => {
 });
 
 // ---------- talking out loud ----------
-let run = 0;
-const hush = () => { run++; try { tts?.stop?.()?.catch?.(() => {}); } catch {} try { speechSynthesis.cancel(); } catch {} };
-function deviceVoice(text, code, slow) {
-  return new Promise(done => {
-    const wait = () => sleep(Math.min(6000, 700 + text.length * 65)).then(done);
-    if (!window.speechSynthesis) return wait();
-    const vs = speechSynthesis.getVoices(), v = vs.find(x => x.lang.replace('_', '-') === code) || vs.find(x => x.lang.slice(0, 2) === code.slice(0, 2));
-    if (vs.length && !v) { if (!deviceVoice.told) { deviceVoice.told = 1; toast(`This device has no ${cur().name} voice, so read the words as they come up.`); } return wait(); }
-    const u = new SpeechSynthesisUtterance(text); u.lang = code; if (v) u.voice = v; u.rate = slow ? .6 : easy() ? .8 : .95;
-    const cap = setTimeout(done, 4000 + text.length * 170); u.onend = () => { clearTimeout(cap); done(); }; u.onerror = () => { clearTimeout(cap); wait(); };
-    speechSynthesis.speak(u);
+const UA = navigator.userAgent;
+// The Claude apps don't pass the microphone to a page, so don't make people tap to find that out.
+const PHONEAPP = /AppleWebKit/.test(UA) && !/Safari\//.test(UA) || /; wv\)/.test(UA), DESKAPP = /Electron|Claude\//.test(UA);
+let run = 0, utter = null;
+const synth = window.speechSynthesis || null;
+const hush = () => { run++; try { tts?.stop?.()?.catch?.(() => {}); } catch {} try { if (synth.speaking || synth.pending) synth.cancel(); } catch {} };
+// In these places Claude's voice stays off until its own sound button is tapped, after every load. The device's voice doesn't, so it goes first.
+const TAPSOUND = (ua => /iPhone|iPad|Firefox\//.test(ua) || /AppleWebKit/.test(ua) && !/Chrome\//.test(ua))(UA);
+const deviceHas = code => { if (!synth) return null; const vs = synth.getVoices(); return vs.find(x => x.lang.replace('_', '-') === code) || vs.find(x => x.lang.slice(0, 2) === code.slice(0, 2)) || (vs.length ? null : 'unsure'); };
+// Says it with the device's own voice. Gives back '' once it's been heard, or why it wasn't.
+async function deviceVoice(text, code, slow, again) {
+  const v = deviceHas(code), my = run; if (!v) return 'no-voice';
+  if (synth.speaking || synth.pending) { synth.cancel(); await sleep(80); if (my !== run) return ''; } // speaking straight after a cancel can be dropped
+  const out = await new Promise(done => {
+    const u = utter = new SpeechSynthesisUtterance(text); u.lang = code; if (v !== 'unsure') u.voice = v; u.rate = slow ? .6 : easy() ? .8 : .95; let began = false;
+    const late = setTimeout(() => { if (!began) done('silent'); }, 2500), cap = setTimeout(() => done(''), 6000 + text.length * 170), end = x => { clearTimeout(late); clearTimeout(cap); done(x); };
+    u.onstart = () => { began = true; }; u.onend = () => end(began ? '' : 'silent'); u.onerror = e => end(['interrupted', 'canceled'].includes(e.error) ? (my === run ? 'silent' : '') : e.error || 'silent');
+    try { synth.resume(); synth.speak(u); } catch { end('silent'); }
   });
+  if (out === 'silent' && !again && my === run) { synth.cancel(); await sleep(120); return my === run ? deviceVoice(text, code, slow, true) : ''; }
+  return out;
 }
+// Phones only let a page speak once a tap has started it off.
+document.addEventListener('click', () => { try { if (synth && !synth.speaking && !synth.pending) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } } catch {} }, { once: true, capture: true });
+async function claudeVoice(text, code, { you, slow, ours }, wait) {
+  let late; viewerStopped = false;
+  try {
+    const said = tts.speak(text, { voice: you ? 'airy' : 'rounded', rate: slow ? .7 : easy() ? .85 : 1, ...(ours ? { language: code } : {}) }); said.catch(() => {});
+    const slowly = new Promise((_, no) => { late = setTimeout(() => { if (tts?.onState && ttsState !== 'speaking') no({ code: 'slow' }); }, wait); });
+    await Promise.race([said, slowly]); return '';
+  } catch (e) { if (e?.code === 'slow') try { tts?.stop?.()?.catch?.(() => {}); } catch {} return viewerStopped ? '' : e?.code === 'stopped' && e.reason && !['interrupted', 'stopped'].includes(e.reason) ? '' : e?.code || 'unavailable'; } finally { clearTimeout(late); }
+}
+let told = 0, stalled = false;
 async function voice(text, { you, slow, ours = true } = {}) {
-  const my = run, code = cur().code, read = () => sleep(Math.min(7000, 900 + text.length * 60));
+  const my = run, code = cur().code, read = () => sleep(Math.min(7000, 900 + text.length * 60)), over = () => my !== run || !M.sound;
   if (!M.sound) return read();
-  if (tts && S.voice === 'claude') {
-    viewerStopped = false;
-    try { return await tts.speak(text, { voice: you ? 'airy' : 'rounded', rate: slow ? .7 : easy() ? .85 : 1, ...(ours ? { language: code } : {}) }); }
-    catch (e) { if (my !== run) return; if (!M.sound) return read(); if (viewerStopped) return; if (e?.code === 'not_granted') tts = null; }
+  const mineFirst = (stalled || TAPSOUND && !soundOn) && !!deviceHas(code), ways = [], errs = {};
+  if (tts && S.voice === 'claude') ways.push('claude'); ways.push('device'); if (mineFirst) ways.reverse();
+  for (const way of ways) {
+    if (way === 'claude' && TAPSOUND && !soundOn) toast('Tap the sound button that\'s come up to hear this.');
+    const err = way === 'claude' ? await claudeVoice(text, code, { you, slow, ours }, TAPSOUND && !soundOn ? 31000 : 6000) : await deviceVoice(text, code, slow);
+    if (!err) { if (S.snd?.way !== way || S.snd.err) { S.snd = { at: Date.now(), way, err: '', first: errs[ways[0]] || '' }; save(); } return; }
+    if (over()) return; errs[way] = err; if (err === 'slow') stalled = true; if (way === 'claude' && err === 'not_granted') tts = null;
   }
-  if (my === run) await deviceVoice(text, code, slow);
+  S.snd = { at: Date.now(), way: '', err: errs, app: PHONEAPP ? 'phone app' : DESKAPP ? 'desktop app' : 'browser' }; save();
+  if (Date.now() - told > 60000) {
+    told = Date.now(); const c = errs.claude, d = errs.device;
+    toast(c === 'no_gesture' || d === 'not-allowed' ? 'Tap Hear it to turn the sound on.' : d === 'no-voice' && c === 'rate_limited' ? `Claude's voice has hit its limit for now, and this device has no ${cur().name} voice. Try again later.` : d === 'no-voice' ? `This device has no ${cur().name} voice${PHONEAPP ? '. Try Natter in your phone\'s browser.' : ', so read the words as they come up.'}` : 'No sound came out. Check the volume, then tap Hear it.', 6000);
+  }
+  return read();
 }
 const mood = (who, m) => { const e = document.getElementById(who); if (e) { e.dataset.mood = 'idle'; void e.getBoundingClientRect(); e.dataset.mood = m; } };
 function bubble(who, html) { const a = $('.art'); if (!a) return; a.querySelector(`.bub.${who}`)?.remove(); if (html) a.insertAdjacentHTML('beforeend', `<div class="bub ${who}" dir="auto">${html}</div>`); }
@@ -267,9 +295,7 @@ function suitcase() {
 }
 
 // ---------- listening: the browser's recogniser in the right language, then Claude's dictation, then the keyboard's own microphone ----------
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition, UA = navigator.userAgent;
-// The Claude apps don't pass the microphone to a page, so don't make people tap to find that out.
-const PHONEAPP = /AppleWebKit/.test(UA) && !/Safari\//.test(UA) || /; wv\)/.test(UA), DESKAPP = /Electron|Claude\//.test(UA);
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let srOff = !SR || PHONEAPP || DESKAPP, srQuiet = 0, dictOff = false, dictWired = false, rec = null, dictOn = null, heardAt = 0, bail = null;
 const dictBad = {}; // languages Claude's dictation doesn't know
 const hasDict = () => !!dict && !dictOff && !dictBad[S.lang], hasMic = () => !srOff || hasDict();
