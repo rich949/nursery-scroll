@@ -1,10 +1,10 @@
 # Natter
 
-A language app in 15 languages for getting by in real conversations. Original name, characters and lesson format. It's separate from Nursery Scroll and isn't part of the site that repo publishes.
+A language app in 16 languages for getting by in real conversations. Original name, characters and lesson format. It's separate from Nursery Scroll and isn't part of the site that repo publishes.
 
 It assumes you know nothing. A slider on the first screen lets you say otherwise, and moves your starting point.
 
-Pick any of the 15 first; none is assumed. Every language has the same six places, and Greek has 31 more so far. Each place is five levels, ticked off in order:
+Pick any of the 16 first; none is assumed. Every language has 37 places. They follow the same plan, with the food, prices and customs of each country. Each place is five levels, ticked off in order:
 
 1. Words: two or three at a time, meaning first, then picking the right one, then saying it.
 2. Short answers: the least you can say back, taught with the question that prompts it.
@@ -12,15 +12,16 @@ Pick any of the 15 first; none is assumed. Every language has the same six place
 4. Their side: what the other person asks.
 5. Real conversation: the whole thing, then an open chat with no script.
 
-A new word is always met on its own before it turns up in a line. Whatever you get wrong comes back at the end of the lesson, again the next day, and before you start a new level. If you know a level already, you can tick it off by hand.
+A new word is always met on its own before it turns up in a line. Whatever you get wrong comes back at the end of the lesson and again the next day. Each day starts with a short warm-up of older words that are due. A level is ticked once you know it: if more than one thing slipped, you go over those first. If you know a level already, you can tick it off by hand.
 
-Right answers earn points, more for saying it out loud. There's a daily goal, a streak that forgives one missed day in seven, ranks, and a suitcase sticker for each finished place. Sounds and phone buzzing each have a switch in Settings.
+Right answers earn points, more for saying it out loud and far less on a second go. There's a daily goal, a streak that forgives one missed day in seven, ranks (which need finished places as well as points), and a suitcase sticker for each finished place. Sounds and phone buzzing each have a switch in Settings.
 
 A coach reads what you missed, how long you took and where you asked for help, then adjusts. Sound and talking switch off separately: with talking off you pick or build your answers, with sound off everything is written out.
 
 - `GREEK-PATH.md`: the plan for taking Greek from here to fluent.
-- `advert/`: the advert (video, poster, the page they're made from, and the script that makes the music).
-- `langs.js`: the six places and every phrase. Add a language by copying a block: 48 scene lines, then 7 for when you're stuck.
+- `advert/`: the advert (video, poster, the page they're made from, the voices, and the script that mixes the sound). The voices are computer ones made with free tools: Kokoro (Apache 2.0) for everything but French, which is Piper (trained on SIWIS, CC BY 4.0, so credit it if the advert is posted).
+- `langs.js`: the six main places in every language. Add a language by copying a block: 48 scene lines, then 7 for when you're stuck.
+- `places/`: the other 31 places, one file per language, fetched when that language is opened. `places.js` reads them and explains the format.
 - `words.js`: what each word in those lines means, which words each place teaches, the short answers outside Greek, and the small pictures.
 - `greek.js`: the 31 extra Greek places, the Greek short answers, and how the places are grouped.
 - `cast.js`: the characters and backdrops, drawn in SVG.

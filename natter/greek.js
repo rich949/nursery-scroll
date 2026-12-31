@@ -242,7 +242,7 @@ beach|Sunny|beach|Get sunbeds at the beach|sort yourself out at the beach|a bare
 Τέλειο!=perfect/Προσοχή=watch out/στους=for the/*αχινούς.=sea urchins | It's perfect! Watch out for sea urchins.
 Ευχαριστώ.=thank you/Πού=where/είναι=are/τα=the/*ντους;=showers | Thank you. Where are the showers?
 
-invite|Hettie|home|Get invited to dinner|say yes to an invitation|a generous neighbour who loves feeding people, using the friendly you//Say yes/Offer to bring something/Say what you don't eat//Their mother-in-law is coming and she only speaks fast Greek.//You'd love to. Ask what to bring./You'll bring a dessert. Ask what time./You don't eat meat, everything else is fine./No. Ask them to send you the address.
+invite|Hettie|home|Get invited to dinner|say yes to an invitation|a generous neighbour who loves feeding people, using the friendly you//Say yes/Offer to bring something/Say what you don't eat//Your mother-in-law is coming and she only speaks fast Greek.//You'd love to. Ask what to bring./You'll bring a dessert. Ask what time./You don't eat meat, everything else is fine./No. Ask them to send you the address.
 Έρχεσαι=will you come/για=for/φαγητό=food/*το Σάββατο;=on Saturday | Will you come for dinner on Saturday?
 *Πολύ ευχαρίστως!=I'd love to/Τι=what/*να φέρω;=shall I bring | I'd love to! What shall I bring?
 Τίποτα,=nothing/μόνο=only/την όρεξή σου!=your appetite | Nothing, just your appetite!
@@ -302,7 +302,7 @@ doctor|Dot|chemist|See a doctor|see a doctor|a calm doctor in a small island cli
 *Ξεκουραστείτε=rest/και=and/πιείτε=drink/νερό.=water | Rest and drink water.
 *Πρέπει=do I have to/*να ξαναέρθω;=come back | Do I have to come back?
 
-breakdown|Zip|road|Get help when you break down|get help when the car breaks down|a calm breakdown operator on the phone//Say what's wrong/Say where you are/Find out how long//Their van is on the other side of the island, so ask if they're somewhere safe.//Your car won't start./On the road to the beach./You don't know. You can hear a noise./Say thanks. You'll wait for them here.
+breakdown|Zip|road|Get help when you break down|get help when the car breaks down|a calm breakdown operator on the phone//Say what's wrong/Say where you are/Find out how long//Your van is on the other side of the island, so ask if they're somewhere safe.//Your car won't start./On the road to the beach./You don't know. You can hear a noise./Say thanks. You'll wait for them here.
 Οδική βοήθεια,=breakdown service/λέγετε.=go ahead | Breakdown service, hello.
 Το αυτοκίνητό μου=my car/*δεν παίρνει μπρος.=won't start | My car won't start.
 Πού=where/είστε;=are you | Where are you?
@@ -345,7 +345,7 @@ function sounds(text) {
 // Built only when Greek is open.
 const MORE = { el: null };
 function morePlaces(lang) {
-  if (lang !== 'el') return [];
+  if (lang !== 'el') return MORE[lang] || []; // the other languages come from places/
   return MORE.el ??= GREEK.trim().split(/\n\s*\n/).map(b => {
     const [head, ...rows] = b.split('\n'), [top, goals, twist, want] = head.split('//'), [id, who, back, title, can, role] = top.split('|'), stars = [];
     const lines = rows.map((row, j) => {

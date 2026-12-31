@@ -109,7 +109,7 @@ Me llamo {n}. Mucho gusto.
 ¿De dónde eres?
 Soy de Londres. ¿Y tú?
 Yo soy de aquí. ¿Te gusta la ciudad?
-Sí, me encanta. La comida está muy buena.
+Sí, me encanta. La comida es muy buena.
 ¡Hablas muy bien! ¿Llevas mucho tiempo aprendiendo?
 No, solo unas semanas. Cometo muchos errores.
 Hola, ¿te puedo ayudar?
@@ -167,7 +167,7 @@ Je viens de Londres. Et toi ?
 Moi, je suis d'ici. Tu aimes la ville ?
 Oui, j'adore. On mange vraiment bien ici.
 Tu parles bien ! Tu apprends depuis longtemps ?
-Non, seulement quelques semaines. Je fais beaucoup d'erreurs.
+Non, depuis quelques semaines seulement. Je fais beaucoup d'erreurs.
 Bonjour, je peux vous aider ?
 Oui, s'il vous plaît. Comment je vais à la gare ?
 Allez tout droit, puis prenez la deuxième à gauche.
@@ -243,7 +243,7 @@ No, ce l'ho già, grazie.
 Tutto bene?
 Scusa, non è quello che ho ordinato.
 Oh, mi dispiace. Cosa avevi ordinato?
-Il pesce. E ho un'allergia alla frutta secca.
+Il pesce. E ho un'allergia alla frutta a guscio.
 Certo. Te lo cambio subito.
 Grazie. Non c'è fretta.
 Ti porto qualcosa da bere mentre aspetti?
@@ -286,7 +286,7 @@ Gehen Sie geradeaus, dann die zweite links.
 Die zweite links. Ist es weit?
 Zehn Minuten zu Fuß. Oder Sie nehmen den Bus.
 Welchen Bus nehme ich?
-Die Zwölf. Der hält gleich da drüben.
+Die Zwölf. Die hält gleich da drüben.
 Super, danke für Ihre Hilfe.
 Guten Morgen! Was darf's sein?
 Was kosten die Tomaten?
@@ -300,7 +300,7 @@ Ist alles in Ordnung?
 Entschuldigung, das habe ich nicht bestellt.
 Oh, das tut mir leid. Was hatten Sie bestellt?
 Den Fisch. Und ich habe eine Nussallergie.
-Natürlich. Ich tausche das sofort um.
+Natürlich. Ich bringe Ihnen sofort das Richtige.
 Danke. Keine Eile.
 Soll ich Ihnen solange etwas zu trinken bringen?
 Ja, ein Wasser, bitte.
@@ -319,6 +319,62 @@ Was bedeutet das?
 Das verstehe ich nicht.
 Moment, ich muss kurz überlegen.
 Ich lerne noch.`),
+L('cy', 'cy-GB', 'Welsh', 'Cymraeg', 'Shwmae!', ['£3.50', '£2'], 'This is how people talk in south Wales. In the north you\'ll hear "gen i" for "gyda fi" and "llefrith" for "llaeth". The first letter of a word can change after another word, so "dinas" (city) turns into "y ddinas" (the city).', `
+Helo! Beth gymrwch chi?
+Coffi gyda llaeth, os gwelwch yn dda.
+Yma neu i fynd?
+Yma, os gwelwch yn dda.
+Rhywbeth i'w fwyta?
+Dim diolch, dyna'r cwbl.
+Dyna dair punt pum deg.
+Ga i dalu â cherdyn?
+Haia, dw i ddim yn meddwl ein bod ni wedi cwrdd. Beth yw dy enw di?
+{n} dw i. Braf cwrdd â ti.
+O ble wyt ti'n dod?
+Dw i'n dod o Lundain. A ti?
+Dw i'n dod o fan hyn. Wyt ti'n hoffi'r ddinas?
+Ydw, dw i'n dwlu arni. Mae'r bwyd yn dda iawn.
+Rwyt ti'n siarad yn dda! Wyt ti wedi bod yn dysgu ers amser hir?
+Nac ydw, dim ond ychydig wythnosau. Dw i'n gwneud llawer o gamgymeriadau.
+Helo, alla i helpu?
+Gallwch, os gwelwch yn dda. Sut mae mynd i'r orsaf?
+Ewch yn syth ymlaen, yna cymerwch yr ail ar y chwith.
+Yr ail ar y chwith. Ydy e'n bell?
+Deg munud ar droed. Neu gallwch chi fynd ar y bws.
+Pa fws ddylwn i gymryd?
+Rhif deuddeg. Mae'n stopio fan yna.
+Gwych, diolch am eich help.
+Bore da! Beth gymrwch chi?
+Faint yw'r tomatos?
+Dwy bunt y cilo.
+Hanner cilo, os gwelwch yn dda.
+Blaswch un! Maen nhw'n felys iawn.
+Mmm, blasus. Cymera i gilo yn lle hynny.
+Dych chi eisiau bag?
+Dim diolch, mae un gyda fi.
+Ydy popeth yn iawn?
+Sori, dim hwn archebes i.
+O, mae'n flin gyda fi. Beth archeboch chi?
+Y pysgod. A dw i'n alergaidd i gnau.
+Wrth gwrs. Newidia i fe ar unwaith.
+Diolch. Does dim brys.
+Hoffech chi rywbeth i'w yfed wrth aros?
+Hoffwn, dŵr, os gwelwch yn dda.
+Helo, sut alla i helpu?
+Mae llwnc tost gyda fi. Oes rhywbeth gyda chi ato fe?
+Ers pryd mae'n dost?
+Ers ddoe. Ac mae tipyn bach o beswch gyda fi.
+Oes gwres gyda chi?
+Dw i ddim yn meddwl.
+Cymerwch hwn dair gwaith y dydd, ar ôl bwyd.
+Sori, allwch chi ddweud hynny eto, yn arafach?
+Sori, allwch chi ddweud hynny eto?
+Yn arafach, os gwelwch yn dda.
+Sut mae dweud hyn?
+Beth mae hynny'n feddwl?
+Dw i ddim yn deall.
+Rhowch eiliad i fi feddwl.
+Dw i'n dal i ddysgu.`),
 L('pt', 'pt-PT', 'Portuguese', 'Português', 'Olá!', ['€3.50', '€2'], 'This is Portuguese from Portugal. Women say "obrigada" where you see "obrigado".', `
 Olá! O que vai ser?
 Um café com leite, por favor.
@@ -407,15 +463,15 @@ Een halve kilo, alsjeblieft.
 Proef er maar een! Ze zijn heel zoet.
 Mmm, lekker. Doe toch maar een kilo.
 Heb je een tasje nodig?
-Nee, ik heb er een, dank je.
+Nee, ik heb er al een, dank je.
 Is alles naar wens?
 Sorry, dit heb ik niet besteld.
 O, het spijt me. Wat had je besteld?
 De vis. En ik heb een notenallergie.
-Natuurlijk. Ik ruil het meteen om.
+Natuurlijk. Ik breng meteen het juiste.
 Dank je. Geen haast.
 Zal ik iets te drinken brengen terwijl je wacht?
-Ja, een beetje water, alsjeblieft.
+Ja, een glaasje water, alsjeblieft.
 Hallo, waarmee kan ik je helpen?
 Ik heb keelpijn. Heb je daar iets voor?
 Hoe lang heb je dat al?
@@ -446,7 +502,7 @@ Var kommer du ifrån?
 Jag kommer från London. Och du?
 Jag är härifrån. Gillar du stan?
 Ja, jag älskar den. Maten är jättegod.
-Du pratar bra! Har du lärt dig länge?
+Du pratar bra! Har du läst svenska länge?
 Nej, bara några veckor. Jag gör många fel.
 Hej, kan jag hjälpa dig?
 Ja, tack. Hur kommer jag till stationen?
@@ -505,7 +561,7 @@ Tak, bardzo. Jedzenie jest naprawdę dobre.
 Dobrze mówisz! Długo się uczysz?
 Nie, dopiero kilka tygodni. Robię dużo błędów.
 Dzień dobry, mogę w czymś pomóc?
-Tak, poproszę. Jak dojść do dworca?
+Tak, proszę. Jak dojść do dworca?
 Proszę iść prosto, a potem w drugą ulicę w lewo.
 W drugą w lewo. Czy to daleko?
 Dziesięć minut pieszo. Albo można pojechać autobusem.
@@ -522,7 +578,7 @@ Podać torbę?
 Nie, dziękuję, mam swoją.
 Czy wszystko w porządku?
 Przepraszam, to nie jest moje zamówienie.
-Och, bardzo przepraszam. A co miało być?
+Oj, bardzo przepraszam. A co miało być?
 Ryba. I mam alergię na orzechy.
 Oczywiście. Już wymieniam.
 Dziękuję. Nie ma pośpiechu.
@@ -557,7 +613,7 @@ Ben {n}. Memnun oldum.
 Nerelisin?
 Londralıyım. Ya sen?
 Ben buralıyım. Şehri beğendin mi?
-Evet, çok seviyorum. Yemekler gerçekten güzel.
+Evet, çok beğendim. Yemekler gerçekten güzel.
 İyi konuşuyorsun! Uzun zamandır mı öğreniyorsun?
 Hayır, sadece birkaç haftadır. Çok hata yapıyorum.
 Merhaba, yardımcı olabilir miyim?
@@ -611,10 +667,10 @@ L('ja', 'ja-JP', 'Japanese', '日本語', 'こんにちは！', ['¥450', '¥600
 こんにちは、はじめましてですよね。お名前は？ | Konnichiwa, hajimemashite desu yo ne. O-namae wa?
 {n}です。よろしくお願いします。 | {n} desu. Yoroshiku onegai shimasu.
 どちらから来ましたか？ | Dochira kara kimashita ka?
-ロンドンから来ました。どちらの出身ですか？ | Rondon kara kimashita. Dochira no shusshin desu ka?
+ロンドンから来ました。ご出身はどちらですか？ | Rondon kara kimashita. Go-shusshin wa dochira desu ka?
 私はここの出身です。この街は好きですか？ | Watashi wa koko no shusshin desu. Kono machi wa suki desu ka?
 はい、大好きです。食べ物が本当においしいです。 | Hai, daisuki desu. Tabemono ga hontō ni oishii desu.
-お上手ですね！長く勉強していますか？ | O-jōzu desu ne! Nagaku benkyō shite imasu ka?
+お上手ですね！長く勉強しているんですか？ | O-jōzu desu ne! Nagaku benkyō shite irun desu ka?
 いいえ、まだ数週間です。よく間違えます。 | Iie, mada sūshūkan desu. Yoku machigaemasu.
 こんにちは、何かお手伝いしましょうか？ | Konnichiwa, nanika o-tetsudai shimashō ka?
 はい、お願いします。駅へはどう行けばいいですか？ | Hai, onegai shimasu. Eki e wa dō ikeba ii desu ka?
@@ -688,7 +744,7 @@ L('zh', 'zh-CN', 'Mandarin', '中文', '你好！', ['¥28', '¥12'], '', `
 嗯，真好吃。那来一公斤吧。 | Ǹg, zhēn hǎochī. Nà lái yì gōngjīn ba.
 要袋子吗？ | Yào dàizi ma?
 不用，我有，谢谢。 | Bú yòng, wǒ yǒu, xièxie.
-一切都好吗？ | Yíqiè dōu hǎo ma?
+菜还可以吗？ | Cài hái kěyǐ ma?
 不好意思，这不是我点的。 | Bù hǎoyìsi, zhè bú shì wǒ diǎn de.
 哎呀，对不起。您点的是什么？ | Āiyā, duìbuqǐ. Nín diǎn de shì shénme?
 我点的是鱼。还有，我对坚果过敏。 | Wǒ diǎn de shì yú. Háiyǒu, wǒ duì jiānguǒ guòmǐn.
@@ -726,7 +782,7 @@ L('ko', 'ko-KR', 'Korean', '한국어', '안녕하세요!', ['₩4,500', '₩6,0
 런던에서 왔어요. 어디 분이세요? | Reondeon-eseo wasseoyo. Eodi bun-iseyo?
 저는 여기 사람이에요. 이 도시 좋아하세요? | Jeoneun yeogi saram-ieyo. I dosi joahaseyo?
 네, 정말 좋아요. 음식이 진짜 맛있어요. | Ne, jeongmal joayo. Eumsigi jinjja masisseoyo.
-말 잘하시네요! 오래 배우셨어요? | Mal jalhasineyo! Orae baeusyeosseoyo?
+한국말 잘하시네요! 오래 배우셨어요? | Hangungmal jalhasineyo! Orae baeusyeosseoyo?
 아니요, 몇 주밖에 안 됐어요. 많이 틀려요. | Aniyo, myeot ju-bakke an dwaesseoyo. Mani teullyeoyo.
 안녕하세요, 도와드릴까요? | Annyeonghaseyo, dowadeurilkkayo?
 네, 부탁드려요. 역에 어떻게 가요? | Ne, butakdeuryeoyo. Yeoge eotteoke gayo?
@@ -744,7 +800,7 @@ L('ko', 'ko-KR', 'Korean', '한국어', '안녕하세요!', ['₩4,500', '₩6,0
 음, 맛있어요. 그냥 일 킬로 주세요. | Eum, masisseoyo. Geunyang il killo juseyo.
 봉투 필요하세요? | Bongtu piryohaseyo?
 아니요, 있어요. 감사합니다. | Aniyo, isseoyo. Gamsahamnida.
-다 괜찮으세요? | Da gwaenchaneuseyo?
+음식은 괜찮으세요? | Eumsigeun gwaenchaneuseyo?
 죄송한데, 제가 시킨 게 아니에요. | Joesonghande, jega sikin ge anieyo.
 아, 죄송합니다. 뭐 시키셨어요? | A, joesonghamnida. Mwo sikisyeosseoyo?
 생선이요. 그리고 견과류 알레르기가 있어요. | Saengseon-iyo. Geurigo gyeongwaryu allereugiga isseoyo.
@@ -813,8 +869,8 @@ L('ar', 'ar-EG', 'Arabic (Egyptian)', 'العربية', 'أهلاً!', ['60 poun
 بيوجعك من إمتى؟ | Byewgaʿak min emta?
 من امبارح. وعندي كحة شوية. | Min embareh. Wʿandi kohha shwayya.
 عندك سخونية؟ | ʿAndak sokhoneyya?
-ما أظنش. | Ma zonnesh.
-ده تلات مرات في اليوم، بعد الأكل. | Da talat marrat fi el-yom, baʿd el-akl.
+ما أظنش. | Ma azonnesh.
+خد ده تلات مرات في اليوم، بعد الأكل. | Khod da talat marrat fi el-yom, baʿd el-akl.
 معلش، ممكن تاني بس بالراحة؟ | Maʿlesh, mumkin tani bass bel-raha?
 معلش، ممكن تاني؟ | Maʿlesh, mumkin tani?
 بالراحة شوية، لو سمحت. | Bel-raha shwayya, law samaht.
@@ -825,7 +881,7 @@ L('ar', 'ar-EG', 'Arabic (Egyptian)', 'العربية', 'أهلاً!', ['60 poun
 لسه بتعلم. | Lessa batʿallem.`),
 L('hi', 'hi-IN', 'Hindi', 'हिन्दी', 'नमस्ते!', ['₹80', '₹40'], 'Women say "seekh rahi hoon" for "I\'m learning". The rest works for everyone.', `
 नमस्ते! क्या लेंगे आप? | Namaste! Kya lenge aap?
-दूध वाली एक कॉफ़ी दीजिए। | Doodh vaali ek coffee deejiye.
+एक दूध वाली कॉफ़ी दीजिए। | Ek doodh vaali coffee deejiye.
 यहीं पिएँगे या पैक कर दूँ? | Yaheen piyenge ya pack kar doon?
 यहीं, प्लीज़। | Yaheen, please.
 कुछ खाने के लिए? | Kuchh khaane ke liye?

@@ -97,6 +97,54 @@ do you have/a fever
 I think:2/not
 take/this/three/times/a/day/after:2/eating
 sorry/can you/repeat it/more/slowly`,
+cy: `hello/what/will you have:2
+coffee/with/milk/please:4
+here/or/to take away:2
+here/please:4
+something/to eat:2
+no/thanks/that's all:2
+that's/three pounds:2/fifty:2
+can I:2/pay/by card:2
+hi/I don't think:5/that we've met:5/what's:2/your name:3
+{n}/I'm:2/nice to meet you:4
+from where:2/do you come:3
+I come:3/from London:2/and you:2
+I come:3/from here:3/do you like:3/the city
+yes/I love it:4/is the/food/really good:3
+you speak:3/well:2/have you been:4/learning:2/for a long time:3
+no:2/only:2/a few/weeks/I make:3/lots of:2/mistakes
+hello/can I:2/help
+yes/please:4/how do I get:3/to the/station
+go/straight on:3/then/take/the second:2/on the left:3
+the second:2/on the left:3/is it:2/far
+ten/minutes/on foot:2/or/you can go:3/on the bus:3
+which bus:2/should I:2/take
+number/twelve/it stops:2/right there:2
+great/thanks/for/your/help
+good morning:2/what/will you have:2
+how much/are the/tomatoes
+two pounds:2/a kilo:2
+half/a kilo/please:4
+taste/one/they're:2/sweet/very
+mmm/delicious/I'll take:2/a kilo/instead:3
+do you want:3/a bag
+no/thanks/I have one:4
+is/everything/all right:2
+sorry/not/this/I ordered:2
+oh/I'm sorry:4/what/did you order:2
+the/fish/and/I'm:2/allergic/to/nuts
+of course:2/I'll change it:3/right away:2
+thank you/there's no:2/hurry
+would you like:2/something/to drink:2/while you wait:2
+yes/water/please:4
+hello/how/can I:2/help
+there's/throat/sore/with me:2/is there/something/with you:2/for it:2
+since when:2/is it sore:2
+since/yesterday/and/there's/a bit of:3/cough/with me:2
+is there/fever/with you:2
+I don't:3/think so:2
+take/this/three times:2/a/day/after:2/food
+sorry/can you:2/say/that/again/slower:2`,
 fr: `hello/what:2/can I get you:3
 a/coffee/with/milk/please:3
 to have here:2/or/to take away:2
@@ -112,7 +160,7 @@ I/come/from/London/and you:2
 me/I/am/from here/you/like/the/city
 yes/I love it/people/eat/really/well/here
 you/speak/well/you/learn/for/a long time
-no/only/a few/weeks/I/make/lots/of mistakes
+no/for/a few/weeks/only/I/make/lots/of mistakes
 hello/I/can/you/help
 yes/please:3/how/I/go/to the:2/station
 go/straight on:2/then/take/the/second/on the left:2
@@ -180,7 +228,7 @@ no/I have one:2/already/thank you
 everything/good
 sorry/it isn't:2/what:2/I've/ordered
 oh/I'm sorry:2/what/had you/ordered
-the/fish/and/I have/an allergy/to/nuts:2
+the/fish/and/I have/an allergy/to/nuts:3
 of course/for you/it/I'll change/right away
 thank you/there's no:2/rush
 shall I bring you:2/something/to drink:2/while/you wait
@@ -229,7 +277,7 @@ is/everything/all right:2
 sorry/that/have/I/not/ordered
 oh/I'm sorry:4/what/had/you/ordered
 the/fish/and/I/have/a/nut allergy
-of course/I/swap/that/right away/over
+of course/I/bring/you/right away/the right one:2
 thank you/no/rush
 should/I/you/meanwhile/something/to drink:2/bring
 yes/a/water/please
@@ -320,15 +368,15 @@ a/half/kilo/please
 try one:4/they/are/very/sweet
 mmm/delicious/make it:3/a/kilo
 do you:2/a/bag/need
-no/I/have/one:2/thank you:2
+no/I/have/one already:3/thank you:2
 is/everything/all right:2
 sorry/this/have/I/not/ordered
 oh/I'm sorry:3/what/had/you/ordered
 the/fish/and/I/have/a/nut allergy
-of course/I/swap/it/right away/over
+of course/I/bring/right away/the right one:2
 thank you:2/no/rush
 shall/I/something/to drink:2/bring/while/you/wait
-yes/a bit of:2/water/please
+yes/a glass of:2/water/please
 hello/with what/can/I/you/help
 I/have/a sore throat/do you have:2/that/something/for
 how long:2/have/you/that/already
@@ -351,7 +399,7 @@ where/do you come:2/from
 I/come/from/London/and you:2
 I/am/from here/do you like:2/the city
 yes/I/love/it/the food/is/really good
-you/speak/well/have/you/been learning:2/long
+you/speak/well/have/you/studied/Swedish/long
 no/only/a few/weeks/I/make/many/mistakes
 hello/can/I/help/you
 yes/please/how/get/I/to/the station
@@ -446,7 +494,7 @@ I'm/{n}/nice to meet you:2
 where are you from
 I'm from London/and you:2
 I/am from here/the city/do you like:2
-yes/a lot/I love it/the food/really/good
+yes/a lot/I like it/the food/really/good
 well/you speak/for a long time:3/are you learning
 no/only/a few/weeks/many/mistakes/I make
 hello/can I help:3
@@ -495,7 +543,7 @@ from where/did you come
 from London/I came/where/are you from
 I/here/am a person/this/city/do you like
 yes/really/I like it/the food/really/is tasty
-speech/you do well/for long/have you learned
+Korean/you speak well/for long/have you learned
 no/a few/weeks only/it's been:2/a lot/I make mistakes
 hello/shall I help you
 yes/please/to the station/how/do I go
@@ -513,7 +561,7 @@ one/try:2/really/they're sweet
 mmm/it's delicious/just/one/kilo/please give me
 a bag/do you need
 no/I have one/thank you
-everything/is it all right
+the food/is it all right
 sorry, but/I/ordered/the thing/it isn't
 oh/I'm sorry/what/did you order
 fish/and/nut/allergy/I have
@@ -575,10 +623,10 @@ does it hurt you/since/when
 since/yesterday/and I have/a cough/a bit
 do you have/a fever
 I don't think so:2
-this/three/times/in/the day/after/food
+take/this/three/times/in/the day/after/food
 sorry/could you/again/but/slowly`,
 hi: `hello/what/will have/you
-milk/with/a/coffee/please give me
+a/milk/with/coffee/please give me
 right here/will you drink/or/shall I pack it to take away:3
 right here/please
 something/to eat:3
@@ -636,10 +684,10 @@ ja: `いらっしゃいませ=irasshaimase=welcome/ご注文は=go-chūmon wa=yo
 こんにちは=konnichiwa=hello/はじめまして=hajimemashite=first meeting/ですよね=desu yo ne=isn't it?/お名前は=o-namae wa=your name?
 {n}=\${n}={n}/です=desu=I'm/よろしくお願いします=yoroshiku onegai shimasu=nice to meet you
 どちらから=dochira kara=from where/来ましたか=kimashita ka=did you come?
-ロンドンから=Rondon kara=from London/来ました=kimashita=I came/どちらの=dochira no=and you, where/出身ですか=shusshin desu ka=are you from?
+ロンドンから=Rondon kara=from London/来ました=kimashita=I came/ご出身は=go-shusshin wa=and your home town/どちらですか=dochira desu ka=where is it?
 私は=watashi wa=I/ここの=koko no=here/出身です=shusshin desu=am from/この=kono=this/街は=machi wa=city/好きですか=suki desu ka=do you like?
 はい=hai=yes/大好きです=daisuki desu=I love it/食べ物が=tabemono ga=the food/本当に=hontō ni=really/おいしいです=oishii desu=is tasty
-お上手ですね=o-jōzu desu ne=you're good/長く=nagaku=for long/勉強していますか=benkyō shite imasu ka=have you studied?
+お上手ですね=o-jōzu desu ne=you're good/長く=nagaku=for long/勉強しているんですか=benkyō shite irun desu ka=have you studied?
 いいえ=iie=no/まだ=mada=only/数週間です=sūshūkan desu=a few weeks/よく=yoku=often/間違えます=machigaemasu=I make mistakes
 こんにちは=konnichiwa=hello/何か=nanika=somehow/お手伝いしましょうか=o-tetsudai shimashō ka=shall I help?
 はい=hai=yes/お願いします=onegai shimasu=please/駅へは=eki e wa=to the station/どう=dō=how/行けばいいですか=ikeba ii desu ka=should I go?
@@ -705,7 +753,7 @@ zh: `你好=nǐ hǎo=hello/想=xiǎng=would you like/喝=hē=to drink/点什么=
 嗯=ǹg=mmm/真好吃=zhēn hǎochī=delicious/那=nà=then/来=lái=give me/一=yì=a/公斤=gōngjīn=kilo/吧=ba=(suggestion)
 要=yào=do you want/袋子=dàizi=a bag/吗=ma=(question)
 不用=bú yòng=no need/我有=wǒ yǒu=I have one/谢谢=xièxie=thank you
-一切=yíqiè=everything/都好=dōu hǎo=is all good/吗=ma=(question)
+菜=cài=the food/还可以=hái kěyǐ=is all right/吗=ma=(question)
 不好意思=bù hǎoyìsi=sorry/这=zhè=this/不是=bú shì=isn't/我点的=wǒ diǎn de=what I ordered
 哎呀=āiyā=oh no/对不起=duìbuqǐ=I'm sorry/您点的=nín diǎn de=what you ordered/是什么=shì shénme=was what
 我点的=wǒ diǎn de=what I ordered/是=shì=was/鱼=yú=fish/还有=háiyǒu=also/我=wǒ=I/对=duì=to/坚果=jiānguǒ=nuts/过敏=guòmǐn=am allergic
@@ -731,7 +779,7 @@ const TEACH = {
   way: [/station/, /left/, /straight/, /bus/, /\bfar/, /^ten\b/, /minutes/, /twelve/],
   market: [/tomato/, /^(a )?kilo$/, /^half/, /how much|cost/, /bag/, /sweet/, /delicious|^good$/, /good morning/],
   table: [/fish/, /water/, /nut/, /^sorry|I'm sorry/, /drink/, /allerg/, /^this$|^that$/, /right away/],
-  chemist: [/throat/, /hurt|^pain/, /cough/, /fever/, /yesterday/, /^(a |the )?day$/, /^three/, /slow/],
+  chemist: [/throat/, /hurt|^pain|^sore/, /cough/, /fever/, /yesterday/, /^(a |the )?day$/, /^three/, /slow/],
 };
 const bareWord = s => s.includes('{n}') ? s.replace(/[.,!?;:]+$/, '') : s.replace(/^[\p{P}\p{S}]+|[\p{P}\p{S}]+$/gu, '');
 function chunksOf(l, i) {
@@ -759,7 +807,8 @@ function teachWords(l, id, lines, rest) {
 const CUT_EN = ['A coffee, please.', 'Here, please.', 'No, thank you.', 'By card?', 'I\'m {n}.', 'I\'m from London.', 'Yes, I love it.', 'No, a few weeks.', 'To the station?', 'Is it far?', 'Which bus?', 'Great, thank you.', 'How much?', 'Half a kilo.', 'Mmm, delicious.', 'No, thank you.', '', 'The fish.', 'There\'s no rush.', 'Water, please.', 'My throat hurts.', 'Since yesterday.', 'I don\'t think so.', 'Sorry, more slowly?'];
 const CUTS = {
   es: '0 1, 4|2, 3|0, 1|2 3|0 1|0 1 2|0, 1|0, 2 3|4 5|4 5|0 1|0, 1|0|0 1|0, 1 2|0, 4|-|0 1|1 2|2, 3|0 1 2 3|0 1|0 1|0, 3 4',
-  fr: '0 1, 4|0, 1|0, 1|3 4|1 2|0 1 2 3|0, 1|0, 2 3|5 6|3 4|2 3|0, 1|2|0 1|0, 1|0, 1|-|0 1|1|1 2, 3|0 1 2 3|0 1|0 1|0, 4 5',
+  cy: '0, 3|0, 1|0 1, 2|2|0 1|0 1|0, 1|0, 1 2 3|3 4|2 3|0|0, 1|0|0 1|0, 1|0, 1|-|0 1|1 2|1, 2|0 1 2 3|0 1|0 1|0, 5',
+  fr: '0 1, 4|0, 1|0, 1|3 4|1 2|0 1 2 3|0, 1|0, 1 2 3|5 6|3 4|2 3|0, 1|2|0 1|0, 1|0, 1|-|0 1|1|1 2, 3|0 1 2 3|0 1|0 1|0, 4 5',
   it: '0 1, 4|0, 1|0, 1|2 3 4|0 1|0 1 2|0, 1 2|0, 2 3 4|4 5|3 4|0 1|0, 1|0|0 1|0, 1 2|0, 3|-|0 1|1 2|1 2, 3|0 1 2 3|0 1|0|0, 3 4',
   de: '0 1, 4|0 1, 2|0, 1|2 3|0 1 2|0 1 2 3|0, 1|0, 3 4|5 6|3 4 5|0 1|0, 1|0 1 2|0 1 2|0, 1|0, 1|-|0 1|1 2|1 2, 3|0 1 2|0 1|0 1 2|0, 5',
   pt: '0 1, 4|3, 4|0, 1|2 3|0 1|0 1 2|0, 1|0, 3 4|4 5|4 5|0 1|0, 1|0|0 1|0, 1 2|0, 3|-|0 1|1 2|2, 3|0 1 2|0 1|0 1|0, 3 4',
@@ -771,7 +820,7 @@ const CUTS = {
   zh: '1 3, 4|0 1|0, 1|1 2|0 1|0 1|0, 1|0, 2 3|3|3 4|1 2|0, 1|1|1 2|0, 1|0, 2|-|2|1 2|1 2, 4|0 1 2|0 1 2|0 1|0, 2',
   ko: '0 3|0|0, 1|-|0 1 2|0 1|0, 1 2|-|2 3 4|2|0 1 2|0, 2|1|0 1 2|0, 1|0, 2|-|0|1|1 3|0 1|0|0 1|0, 1 3',
   ar: '0, 2|0, 1|0, 1|2|0 1|0 1 2|0, 1|0, 1 2 3|3|2 3|1 2|0, 1|1|0 1|0, 1|0, 3|-|0|1 2|2, 3|0 1|0 1|0|0, 4',
-  hi: '2 3 4|0, 1|0, 1|1 2|0 1 2 3|0 1 2 3|0, 1 2|1 2 3|1|4|0 1|0, 3|1|0 1|0, 1 2|0, 2|-|0|1 2 3|2 3|0 1 2 3 4|0 1|0 1 2|0, 2',
+  hi: '0 3 4|0, 1|0, 1|1 2|0 1 2 3|0 1 2 3|0, 1 2|1 2 3|1|4|0 1|0, 3|1|0 1|0, 1 2|0, 2|-|0|1 2 3|2 3|0 1 2 3 4|0 1|0 1 2|0, 2',
 };
 const CUT_ALSO = { ja11: 'Thank you.', hi7: 'A few weeks.', nl8: 'The station?', ko0: 'A milky coffee, please.', ko8: 'How do I get to the station?', ko13: '500 grams, please.', ko23: 'Sorry, say it slowly, please.', pl19: 'Some water, please.', it19: 'Some water, please.', pl6: 'Yes, very much.', de6: 'Yes, totally.', nl6: 'Yes, it\'s great.' };
 function shortsOf(l, i, rows) {
