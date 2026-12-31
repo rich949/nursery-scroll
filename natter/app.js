@@ -180,7 +180,7 @@ let told = 0, stalled = false;
 
 // ---------- Natter's own recordings: one file of clips for each place, and a list of where each clip starts ----------
 // They come as script files, the same way as the places, because that's known to work in the Claude phone app.
-const VER = '31 Dec b', GOT = {}, CLIPS = {}; let player = null, stopOwn = null;
+const VER = '31 Dec c', GOT = {}, CLIPS = {}; let player = null, stopOwn = null;
 window.VOICES = {};
 const script = src => new Promise(done => { const e = document.createElement('script'), t = setTimeout(() => done(false), 15000), end = ok => { clearTimeout(t); done(ok); }; e.src = src; e.onload = () => end(true); e.onerror = () => { e.remove(); end(false); }; document.head.append(e); });
 const got = name => VOICES[name] ? Promise.resolve(VOICES[name]) : GOT[name] ??= script(`voices/${name}.js`).then(() => { if (!VOICES[name]) setTimeout(() => { delete GOT[name]; }, 20000); return VOICES[name] || null; });
@@ -255,7 +255,7 @@ let ac;
 function notes(list, type = 'triangle', vol = .1) {
   if (!M.sound || !M.fx) return;
   try {
-    ac ??= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+    ac ??= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume();
     list.forEach(([f, at, len = .2, slide]) => {
       const t = ac.currentTime + at, g = ac.createGain(), o = ac.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + len);
       g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len + .02);
@@ -355,28 +355,47 @@ const hasDict = () => !!dict && !dictOff && !dictBad[S.lang], hasMic = () => !sr
 const BROWSER = /CriOS/.test(UA) ? 'Chrome' : /FxiOS|Firefox/.test(UA) ? 'Firefox' : /EdgiOS|Edg\//.test(UA) ? 'Edge' : /GSA\//.test(UA) ? 'the Google app' : /Chrome\//.test(UA) ? 'Chrome' : 'Safari';
 let refused = '';
 const noMic = () => IPHONE && !PHONEAPP && refused === 'service-not-allowed' ? `${BROWSER === 'Safari' ? 'Your iPhone blocked speech recognition. In Settings, General, Keyboard, check that Enable Dictation is on. If Safari asks about speech recognition, tap Allow.' : `Your iPhone won't let ${BROWSER} recognise speech. Open Natter in Safari, with Enable Dictation switched on in Settings, General, Keyboard.`} Then tap "Try the microphone again" below.` : IPHONE && !PHONEAPP && refused === 'not-allowed' ? `${BROWSER} isn't letting Natter use the microphone. Allow it for claude.ai in ${BROWSER}'s settings, then tap "Try the microphone again" below.` : `${PHONEAPP ? 'The Claude phone app can\'t pass your voice to Natter.' : 'Natter can\'t use the microphone here.'} Tap the box and use the microphone on your keyboard, set to ${cur().name}.${PHONEAPP ? ' Or open Natter in your phone\'s browser.' : ''}`;
-function stopMic() { const b = bail; if (rec) { try { rec.stop(); } catch {} } if (dictOn) dict?.stop?.()?.catch?.(() => {}); if (b) setTimeout(b, 1500); }
+// Safari on an iPhone can go deaf after a page has played sound: it takes the request and nothing happens. So let go of every sound first.
+function letGo() {
+  if (!IPHONE) return; try { if (player) { player.pause(); player.removeAttribute('src'); player.load(); } } catch {}
+  try { toneEl?.pause(); toneEl = null; } catch {} try { if (ac?.state === 'running') ac.suspend(); } catch {}
+}
+function stopMic() { const b = bail; if (rec) { rec.over = true; try { rec.stop(); } catch {} } if (dictOn) dict?.stop?.()?.catch?.(() => {}); if (b) setTimeout(b, 1500); }
 // score, when there's a line to compare with, picks the closest of the recogniser's guesses.
 function listen(onText, onEnd, score) {
-  hush(); heardAt = Date.now(); let text = '', err = '', done = false, timer; const way = !srOff && !(srQuiet > 1 && hasDict()) ? 'browser' : 'claude';
+  hush(); heardAt = Date.now(); let text = '', err = '', done = false, timer, wait; const trail = [], mark = x => { if (trail.length < 24) trail.push(`${x} ${((Date.now() - heardAt) / 1000).toFixed(1)}`); }; const way = !srOff && !(srQuiet > 1 && hasDict()) ? 'browser' : 'claude';
   const end = e => {
-    if (done) return; done = true; clearTimeout(timer); rec = null; dictOn = null; bail = null; text = text.trim(); err ||= e || '';
-    if (way === 'browser') srQuiet = text ? 0 : err === 'network' ? 2 : srQuiet + 1;
-    S.mic = { at: Date.now(), way, err: text ? '' : err || 'silent', lang: S.lang, app: PHONEAPP ? 'phone app' : DESKAPP ? 'desktop app' : BROWSER, on: IPHONE ? 'iPhone or iPad' : /Android/.test(UA) ? 'Android' : 'computer' }; refused = text ? '' : err; save();
+    if (done) return; done = true; clearTimeout(timer); clearTimeout(wait); rec = null; dictOn = null; bail = null; text = text.trim(); err ||= e || '';
+    if (way === 'browser') srQuiet = text ? 0 : ['network', 'no-start'].includes(err) ? 2 : srQuiet + 1;
+    S.mic = { at: Date.now(), way, err: text ? '' : err || 'silent', lang: S.lang, app: PHONEAPP ? 'phone app' : DESKAPP ? 'desktop app' : BROWSER, on: IPHONE ? 'iPhone or iPad' : /Android/.test(UA) ? 'Android' : 'computer', ver: VER, trail }; refused = text ? '' : err; save();
     if (text) { mine().secs += Math.min(60, (Date.now() - heardAt) / 1000); talked(); } onEnd(text, err);
   };
   const quiet = ms => { clearTimeout(timer); timer = setTimeout(stopMic, ms); }; bail = () => { if (!done) { try { rec?.abort?.(); } catch {} end('silent'); } };
   quiet(30000); // long enough to answer the permission question
   if (way === 'browser') {
-    rec = new SR(); rec.lang = cur().code; rec.interimResults = true; rec.maxAlternatives = 5;
-    rec.onstart = () => quiet(9000);
-    rec.onresult = e => {
-      const all = Array.from(e.results, x => Array.from(x, a => a.transcript)); text = all.reduce((a, [t]) => t.trim().startsWith(a.trim()) ? t : `${a} ${t}`, '');
-      if (score && all.length === 1) text = all[0].reduce((a, t) => score(t) > score(a) ? t : a); onText(text); quiet(2500);
+    let patience = IPHONE ? 12000 : 0; // time to answer the permission question; if it's already answered there's no need to wait
+    try { navigator.permissions?.query({ name: 'microphone' }).then(p => { mark(`allowed:${p.state}`); if (p.state === 'granted') patience &&= 4000; }, () => {}); } catch {}
+    const go = async n => {
+      const r = rec = new SR(), mine = () => rec === r && !done; let on = false; r.lang = cur().code; r.interimResults = true; r.maxAlternatives = 5;
+      const again = why => { if (!mine()) return; clearTimeout(wait); mark(why); r.over = true; try { r.abort(); } catch {} if (n < 2) go(n + 1); else end('no-start'); };
+      const live = () => { if (!mine() || on) return; on = true; clearTimeout(wait); mark('live'); quiet(9000); onText('Listening...'); };
+      r.onstart = () => { mark('start'); live(); }; r.onaudiostart = () => { mark('audio'); live(); }; r.onspeechstart = () => mark('speech');
+      r.onresult = e => {
+        if (!mine()) return; live(); const all = Array.from(e.results, x => Array.from(x, a => a.transcript)); text = all.reduce((a, [t]) => t.trim().startsWith(a.trim()) ? t : `${a} ${t}`, '');
+        if (score && all.length === 1) text = all[0].reduce((a, t) => score(t) > score(a) ? t : a); onText(text); quiet(2500);
+      };
+      r.onerror = e => { if (!mine()) return; mark(e.error); err = e.error; if (['not-allowed', 'service-not-allowed', 'audio-capture', 'language-not-supported'].includes(err)) srOff = true; };
+      r.onend = () => { if (!mine()) return; mark('end'); if (IPHONE && !text && err === 'aborted' && !r.over && n < 2) { err = ''; return again('retry'); } end(); };
+      if (IPHONE) {
+        letGo();
+        // Second go: open the microphone directly for a moment, which can wake Safari up.
+        if (n > 1) { try { const m = await Promise.race([navigator.mediaDevices.getUserMedia({ audio: true }), sleep(5000)]); mark(m ? 'opened' : 'no answer'); m?.getTracks().forEach(t => t.stop()); } catch (e) { mark(e.name); } }
+        await sleep(300); if (!mine()) return; if (r.over) return end('silent');
+        const at = Date.now(), look = () => { if (on || !mine()) return; if (Date.now() - at >= patience) again('stalled'); else wait = setTimeout(look, 250); }; wait = setTimeout(look, 250);
+      }
+      mark(`try${n}`); try { r.start(); } catch (e) { mark(e.name); srOff = true; end('not-allowed'); }
     };
-    rec.onerror = e => { err = e.error; if (['not-allowed', 'service-not-allowed', 'audio-capture', 'language-not-supported'].includes(err)) srOff = true; };
-    rec.onend = () => end();
-    try { rec.start(); } catch { srOff = true; end('not-allowed'); } return;
+    go(1); return;
   }
   dictOn = { part: t => { if (t) { onText(`${text} ${t}`); quiet(3000); } }, fin: t => { text += t; onText(text); quiet(1600); }, live: () => quiet(9000), idle: why => end(['stopped', 'viewer_stopped'].includes(why) ? '' : why) };
   if (!dictWired) { dictWired = true; let live = false; dict.onPartial(({ text }) => dictOn?.part(text)); dict.onFinal(({ text }) => dictOn?.fin(text)); dict.onState(({ state, reason }) => { if (state === 'listening') { live = true; dictOn?.live(); } else if (state === 'idle' && live) { live = false; dictOn?.idle(reason); } }); }
@@ -384,7 +403,7 @@ function listen(onText, onEnd, score) {
     const c = e?.code || 'unavailable'; if (c === 'unavailable') dictBad[S.lang] = 1; else if (['not_granted', 'invalid_argument'].includes(c)) dictOff = true; if (dictOn === my) end(c);
   });
 }
-const micSays = err => !hasMic() ? 'The microphone didn\'t start. Here\'s what to try.' : ['not-allowed', 'service-not-allowed', 'language-not-supported', 'network', 'unavailable', 'upstream_error'].includes(err) ? 'That didn\'t connect. Tap the microphone once more.' : err === 'audio-capture' ? 'No microphone found. Check it\'s plugged in and switched on.' : err === 'rate_limited' ? 'The microphone\'s busy. Give it a moment, then tap again.' : 'I couldn\'t hear anything. Check your microphone isn\'t muted, then tap again.';
+const micSays = err => err === 'no-start' ? `${BROWSER} didn't start listening. Tap the box and use the microphone on your keyboard instead.` : !hasMic() ? 'The microphone didn\'t start. Here\'s what to try.' : ['not-allowed', 'service-not-allowed', 'language-not-supported', 'network', 'unavailable', 'upstream_error'].includes(err) ? 'That didn\'t connect. Tap the microphone once more.' : err === 'audio-capture' ? 'No microphone found. Check it\'s plugged in and switched on.' : err === 'rate_limited' ? 'The microphone\'s busy. Give it a moment, then tap again.' : 'I couldn\'t hear anything. Check your microphone isn\'t muted, then tap again.';
 function talked() { const d = day(); if (!S.days.includes(d)) S.days.push(d); save(); }
 
 // ---------- comparing what was heard with the line ----------
@@ -913,7 +932,7 @@ const A = {
   heard0: () => { for (const k in tested) if (tested[k] === 'heard') tested[k] = 'played'; tested.none = true; checked(); soundCheck(`Check your sound isn't going to headphones or a speaker.${PHONEAPP ? ' If it isn\'t, open Natter in your phone\'s browser.' : ''} I've saved what happened.`); },
   remic: () => { refused = ''; srOff = !SR; srQuiet = 0; dictOff = false; delete dictBad[S.lang]; if (hasMic()) { repanel(); A.mic(); } },
   mic: () => {
-    if (rec || dictOn) return stopMic(); const b = $('#mic'), h = $('#heard'); b.classList.add('on'); h.textContent = 'Listening...'; mood('them', 'listen'); clearTimeout(nudgeT); waited(); const at = ses, was = ses.i;
+    if (rec || dictOn) return stopMic(); const b = $('#mic'), h = $('#heard'); b.classList.add('on'); h.textContent = IPHONE ? 'Getting the microphone ready...' : 'Listening...'; mood('them', 'listen'); clearTimeout(nudgeT); waited(); const at = ses, was = ses.i;
     listen(t => { const e = $('#heard'); if (e) e.textContent = t; }, (text, err) => {
       if (at !== ses && (at.view !== ses.view || at.scene !== ses.scene) || at.i !== was) return; $('#mic')?.classList.remove('on');
       if (!text) { const m = micSays(err); toast(m); if (!hasMic()) panel(); else { if (srQuiet > 1 && ses.view === 'steps') repanel(); if ($('#heard')) $('#heard').textContent = m; } return; }
