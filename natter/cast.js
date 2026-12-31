@@ -6,7 +6,7 @@ const face = (x, y, k = 1, c = INK) => `<g transform="translate(${x} ${y}) scale
 <path class="brow bl" d="M-28 -18q9 -6 17 -1" /><path class="brow br" d="M28 -18q-9 -6 -17 -1" />
 <ellipse cx="-33" cy="13" rx="7" ry="4.5" fill="#ff5a43" opacity=".35"/><ellipse cx="33" cy="13" rx="7" ry="4.5" fill="#ff5a43" opacity=".35"/>
 <path class="m rest" d="M-11 15q11 10 22 0"/><path class="m hmm" d="M-11 20q5 -7 11 0t11 -1"/>
-<path class="m grin" d="M-15 13h30q-2 18 -15 18t-15 -18z" fill="${c}"/><g class="m chat"><ellipse cx="0" cy="20" rx="10" ry="9" fill="${c}"/><ellipse cx="0" cy="25" rx="6" ry="3.5" fill="#ff5a43"/></g></g>`;
+<path class="m grin" d="M-15 13h30q-2 18 -15 18t-15 -18z" style="fill:${c}"/><g class="m chat"><ellipse cx="0" cy="20" rx="10" ry="9" fill="${c}"/><ellipse cx="0" cy="25" rx="6" ry="3.5" fill="#ff5a43"/></g></g>`;
 const arm = (x, y, d, side) => `<path class="limb arm ${side}" d="M${x} ${y}${d}"/>`;
 const legs = (a, b, y, h = 34) => `<path class="limb" d="M${a} ${y}v${h}h-11M${b} ${y}v${h}h11"/>`;
 

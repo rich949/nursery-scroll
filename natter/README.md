@@ -19,6 +19,7 @@ Right answers earn points, more for saying it out loud. There's a daily goal, a 
 A coach reads what you missed, how long you took and where you asked for help, then adjusts. Sound and talking switch off separately: with talking off you pick or build your answers, with sound off everything is written out.
 
 - `GREEK-PATH.md`: the plan for taking Greek from here to fluent.
+- `advert/`: the advert (video, poster, the page they're made from, and the script that makes the music).
 - `langs.js`: the six places and every phrase. Add a language by copying a block: 48 scene lines, then 7 for when you're stuck.
 - `words.js`: what each word in those lines means, which words each place teaches, the short answers outside Greek, and the small pictures.
 - `greek.js`: the 31 extra Greek places, the Greek short answers, and how the places are grouped.
