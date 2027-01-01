@@ -1,11 +1,12 @@
 // The Walk: wander, meet something, read about it, wander on. There are no points and nothing to finish. It gets dark and you go home.
 import { finds, byId, feelings, windows, seasonNow } from './finds.js';
+import { HINT, LINE, aboutLines, factLines, whereLines, findLine } from './words.js';
 import { pic } from './art.js';
 import { world, plan, GATE, WIDE, DEEP } from './world.js';
 import { looks, child } from './child.js';
 import { closer } from './closer.js';
 import { tone } from './palette.js';
-import { wake, setOn, say, again, hush, canSpeak, step, stride, air, leaves, call, calls } from './sound.js';
+import { wake, setOn, say, again, hush, ready, step, stride, air, leaves, call, calls } from './sound.js';
 
 const $ = s => document.querySelector(s), KEY = 'the-walk-1', calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const MINUTES = 10; // how long it takes to get dark
@@ -16,7 +17,7 @@ try { save = { ...save, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } ca
 if (save.walk?.v !== 2) save.walk = null; // walks from the first version don't fit this park
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {} };
 const season = () => save.season || seasonNow(), look = () => looks[save.look] || looks[0], night = () => save.last === day(), going = () => save.walk && save.walk.day === day() && save.walk.season === season();
-const real = id => !!save.found[id]?.real?.length, met = () => finds.filter(f => save.found[f.id]), where = f => (f.look + (f.lookBy ? ' ' + f.lookBy[season()] : '')).trim();
+const real = id => !!save.found[id]?.real?.length, met = () => finds.filter(f => save.found[f.id]), where = f => whereLines(f, season()).join(' ');
 
 const W = world($('#land')); let mode = 'title', walk = null, t = 0, game = null, helpT, hintT, lift = .56;
 const me = { ...GATE, dir: 1, phase: 0, swing: 0, sitting: false }, keys = new Set(), cam = { x: 0, y: 0 }; let aim = null, finger = null, still = 0, strolled = 0;
@@ -44,7 +45,7 @@ $('#go').onclick = () => { if (night()) return book(); if (!going() && met().som
 function setOff() {
   const back = going(); if (!back) { save.walk = { v: 2, day: day(), season: season(), seed: Math.floor(Math.random() * 1e6), ...GATE, t: 0, met: [], told: {} }; save.last = ''; }
   walk = save.walk; keep(); W.start(plan(walk.season, walk.seed)); me.x = walk.x; me.y = walk.y; t = walk.t; still = 0; mode = 'walk'; lift = .56; show(''); $('#title').hidden = true; $('#hud').hidden = $('#homeb').hidden = false; $('#look').hidden = true;
-  hint(back ? 'Off we go again.' : 'Touch the ground to walk. Your feet play the music.');
+  hint(back ? HINT.back : HINT.first); ready([HINT.shy, HINT.touch]);
 }
 const once = (name, words) => { if (walk.told[name]) return false; walk.told[name] = 1; hint(words); return true; };
 
@@ -58,11 +59,11 @@ function page(f, from, quiet) {
   const seenLine = r ? `You saw one on ${new Date(r.day + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}.${r.felt ? ` You said it was ${r.felt.toLowerCase()}.` : ''}` : '';
   el.innerHTML = `<button class="round back" aria-label="${from === 'park' ? 'Back to the park' : 'Back to my notebook'}">${X}</button><div class="big">${pic(f.id)}</div><div class="words"><div class="name"><h2 tabindex="-1">${f.name}</h2>${speaker}</div><div class="row">${from === 'park' && f.closer ? `<button class="main" id="pc">${f.closer}</button>` : ''}${f.call ? '<button class="soft" id="ph">Hear it</button>' : ''}${from === 'book' ? r ? '<button class="plain" id="pu">I haven\'t really seen it</button>' : '<button class="main" id="ps">I saw a real one</button>' : ''}</div>
     ${f.facts.map(([a, b]) => `<button class="fact"><b>${a}</b><span>${b}</span></button>`).join('')}<button class="fact outside"><b>To find a real one</b><span>${where(f)}</span></button>${seenLine ? `<p class="saw">${seenLine}</p>` : ''}</div>`;
-  const leave = () => { hush(); if (from === 'park') { mode = 'walk'; show(''); still = 0; } else book(); }, all = `${f.name}. ${f.facts.map(([a, b]) => `${a}${/\?$/.test(a) || /^Its? /.test(a) ? '' : ':'} ${b}`).join(' ')}`;
-  el.querySelector('.back').onclick = leave; el.querySelectorAll('.fact').forEach(b => { b.onclick = () => say(b.querySelector('b').textContent + ': ' + b.querySelector('span').textContent); });
+  const leave = () => { hush(); if (from === 'park') { mode = 'walk'; show(''); still = 0; } else book(); };
+  el.querySelector('.back').onclick = leave; el.querySelectorAll('.fact').forEach((b, i) => { b.onclick = () => say(f.facts[i] ? factLines(f.facts[i]) : [LINE.find, ...whereLines(f, season())]); });
   if ($('#pc')) $('#pc').onclick = () => closerLook(f); if ($('#ph')) $('#ph').onclick = () => { hush(); call(f.call, 1); };
   if ($('#ps')) $('#ps').onclick = () => saw(f); if ($('#pu')) $('#pu').onclick = () => { save.found[f.id].real = []; keep(); page(f, from, true); };
-  show('page'); page.leave = leave; if (!quiet) say(all);
+  show('page'); page.leave = leave; if (!quiet) say(aboutLines(f));
 }
 function closerLook(f) {
   mode = 'close'; show('close'); $('#help').hidden = true; clearTimeout(helpT); helpT = setTimeout(() => { $('#help').hidden = false; }, 14000);
@@ -75,15 +76,15 @@ addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (mode === 
 // ---- home ----
 function home() {
   const got = walk.met.map(id => byId[id]), want = got.find(f => !real(f.id)) || got[0]; mode = 'home'; $('#hint').textContent = ''; save.last = day(); save.walk = null; keep(); W.start([]); air(.2, 0);
-  const h = t > .8 ? 'Home, just as it gets dark' : 'Home again', line = want ? `Next time you're outside, can you find ${want.id === 'mallard' || want.tree ? want.a : want.a.replace(/^an? /, 'a real ')}?` : 'The park will be there another day.', out = windows[new Date().getDate() % windows.length];
-  const el = $('#card'); el.innerHTML = `<div class="sheet">${want ? `<div class="pic">${pic(want.id, real(want.id) ? '' : 'pencil')}</div>` : ''}<h2>${h}</h2><p>${line}</p><div class="out"><p>${want ? where(want) : 'Look up, look down, and go slowly.'}</p></div><p>${out}</p><div class="row">${speaker}<button class="main">The end</button></div></div>`;
-  el.querySelector('.main').onclick = title; show('card'); say(`${h}. ${line} ${want ? where(want) : ''} ${out}`);
+  const h = t > .8 ? LINE.dark : LINE.home, line = want ? findLine(want) : LINE.none, out = windows[new Date().getDate() % windows.length];
+  const el = $('#card'); el.innerHTML = `<div class="sheet">${want ? `<div class="pic">${pic(want.id, real(want.id) ? '' : 'pencil')}</div>` : ''}<h2>${h}</h2><p>${line}</p><div class="out"><p>${want ? where(want) : LINE.look}</p></div><p>${out}</p><div class="row">${speaker}<button class="main">The end</button></div></div>`;
+  el.querySelector('.main').onclick = title; show('card'); say([h, line, ...(want ? whereLines(want, season()) : [LINE.look]), out]);
 }
-let sure = 0; $('#homeb').onclick = () => { if (mode !== 'walk') return; if (performance.now() - sure < 7000) return home(); sure = performance.now(); hint('Ready to go home? Press the house again.'); };
+let sure = 0; $('#homeb').onclick = () => { if (mode !== 'walk') return; if (performance.now() - sure < 7000) return home(); sure = performance.now(); hint(HINT.home); };
 
 // ---- the notebook: only ever what they've met, with no gaps to fill ----
 function book(asking = false) {
-  if (walk && !asking) book.from = 'walk'; else if (!walk) book.from = 'title'; mode = 'book'; const list = asking ? met().filter(f => !real(f.id)) : met(), el = $('#book'), ask = 'Have you seen any of these outside? Touch the ones you have.';
+  if (walk && !asking) book.from = 'walk'; else if (!walk) book.from = 'title'; mode = 'book'; const list = asking ? met().filter(f => !real(f.id)) : met(), el = $('#book'), ask = LINE.ask;
   el.innerHTML = `<div class="top"><h2>${asking ? 'Before we go' : 'My notebook'}</h2><button class="plain">${asking ? 'Not yet' : 'Close'}</button></div><p class="ask">${asking ? ask : list.length ? 'These are pencil sketches. When you see the real thing outside, come back and colour it in.' : 'Nothing here yet. Whatever you meet in the park gets drawn in here.'}</p><div class="pages">${list.map(f => `<button data-id="${f.id}">${pic(f.id, real(f.id) ? '' : 'pencil')}<span>${f.name}</span></button>`).join('')}</div>`;
   el.querySelector('.top button').onclick = () => { hush(); if (asking) return setOff(); if (book.from === 'walk') { mode = 'walk'; show(''); } else title(); };
   el.querySelector('.pages').onclick = e => { const id = e.target.closest('[data-id]')?.dataset.id; if (id) asking ? saw(byId[id], () => met().some(f => !real(f.id)) ? book(true) : setOff()) : page(byId[id], 'book'); };
@@ -92,7 +93,7 @@ function book(asking = false) {
 function saw(f, next = () => page(f, 'book', true)) { // colour comes from outside
   const got = save.found[f.id]; got.real.push({ day: day(), felt: '' }); keep(); mode = 'card'; const el = $('#card');
   el.innerHTML = `<div class="sheet"><div class="pic">${pic(f.id, 'pencil')}<div class="flood">${pic(f.id)}</div></div><h2>What was it like?</h2><div class="feel">${feelings.map(w => `<button>${w}</button>`).join('')}</div><div class="row">${speaker}<button class="plain" id="no">Oh, I haven't seen one</button></div></div>`;
-  el.querySelector('.feel').onclick = e => { const b = e.target.closest('button'); if (!b) return; got.real.at(-1).felt = b.textContent; keep(); next(); }; $('#no').onclick = () => { got.real.pop(); keep(); book(); }; show('card'); say(`What was it like? ${feelings.join('? ')}?`);
+  el.querySelector('.feel').onclick = e => { const b = e.target.closest('button'); if (!b) return; got.real.at(-1).felt = b.textContent; keep(); next(); }; $('#no').onclick = () => { got.real.pop(); keep(); book(); }; show('card'); say(LINE.like);
 }
 $('#bookb').onclick = () => { if (mode === 'walk' || mode === 'title') { $('#hint').textContent = ''; book(); } };
 const sounds = () => { setOn({ sound: save.sound, music: save.music, voice: save.voice }); $('#soundb').setAttribute('aria-pressed', save.sound); };
@@ -121,9 +122,9 @@ function adult() {
     <select id="season"><option value="">Match today</option>${['winter', 'spring', 'summer', 'autumn'].map(s => `<option value="${s}">${s[0].toUpperCase() + s.slice(1)}</option>`).join('')}</select>
     <h3>What it keeps</h3>
     <p>There are no accounts or adverts, and nothing to buy. The notebook is saved in this browser on this device and isn't sent anywhere.</p>
-    <p id="voice"></p>
+    <p>The voice is a computer one, recorded in advance. The music and the bird calls are made on the device.</p>
     <button class="plain" id="wipe">Empty the notebook</button></div>`;
-  $('#season').value = save.season; $('#voice').textContent = canSpeak() ? 'The words are read out by the voice built into this device, so they\'ll sound different on other phones.' : 'This device doesn\'t have a built-in English voice, so you\'ll need to read the words out.';
+  $('#season').value = save.season;
   for (const [id, n] of [['m1', 'music'], ['m2', 'voice']]) { $('#' + id).checked = save[n]; $('#' + id).onchange = e => { save[n] = e.target.checked; keep(); sounds(); }; }
   $('#ax').onclick = title; $('#season').onchange = e => { save.season = e.target.value; save.walk = null; keep(); W.size(season()); faces(); };
   $('#gate').onsubmit = e => { e.preventDefault(); if ($('#sum').value.trim() === '56') { save.last = ''; save.walk = null; keep(); title(); } else $('#gatemsg').textContent = 'That\'s not it. Have another go.'; };
@@ -151,8 +152,8 @@ function wander(dt, now) {
   // standing still is when the park speaks up
   chirp -= dt; if (still > 2 && chirp <= 0) { chirp = 5 + Math.random() * 5; const near = W.day.filter(a => W.seen(a) && byId[a.id].call).map(a => [Math.hypot(a.x - me.x, a.y - me.y), a]).filter(q => q[0] < 1000); if (near.length) { const [d, a] = near[Math.floor(Math.random() * near.length)]; call(byId[a.id].call, Math.max(.12, .7 - d / 1400)); } else if (t < .8) { const c = Math.random() < .5 ? 'pigeon' : 'sparrow'; call(c, calls[c] ? .2 : 0); } }
   W.settle(me, t, dt, still);
-  const hidden = W.day.find(a => a.shy && a.shown < .1 && t >= a.from && Math.hypot(a.x - me.x, a.y - me.y) < 300); if (hidden && strolled > 6 && !walk.told[hidden.id]) { walk.told[hidden.id] = 1; leaves(); if (!once('shy', 'Something rustled. Stop, and keep really still.')) hint('Something rustled.', 4000); }
-  if (strolled > 9) once('touch', 'If you see an animal, touch it.'); if (t > .5) once('dusk', 'The light is changing. The evening animals are waking up.'); if (t > .93) once('late', 'It\'s nearly dark. We\'ll head home soon.');
+  const hidden = W.day.find(a => a.shy && a.shown < .1 && t >= a.from && Math.hypot(a.x - me.x, a.y - me.y) < 300); if (hidden && strolled > 6 && !walk.told[hidden.id]) { walk.told[hidden.id] = 1; leaves(); if (!once('shy', HINT.shy)) hint(HINT.rustle, 4000); }
+  if (strolled > 9) once('touch', HINT.touch); if (t > .5) once('dusk', HINT.dusk); if (t > .93) once('late', HINT.late);
   const a = button(), word = a && still > .25 ? byId[a.id].tree ? 'What\'s this tree?' : 'Who\'s this?' : ''; if ($('#look').textContent !== word) { $('#look').textContent = word; $('#look').hidden = !word; }
   if (now - kept > 2000) { kept = now; walk.x = Math.round(me.x); walk.y = Math.round(me.y); walk.t = t; keep(); air(.5 + t * .3, W.nearPond(me.x, me.y)); }
   if (t >= 1) home();

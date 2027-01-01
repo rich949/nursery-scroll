@@ -71,9 +71,10 @@ The aim is to help a child notice more when they're really outside. They wander 
 
 The child's footsteps play the music: Bach's Prelude in C by day and the opening of Satie's first Gymnopedie in the evening. When they stop, it stops. Both pieces are out of copyright and the piano is made in code, so there's no recording to license.
 
-- `finds.js` has all the names, facts and places to look. Change the wording there.
+- `finds.js` has all the names, facts and places to look, and `words.js` the other spoken lines. Change the wording there.
 - `palette.js` sets how strong the colours are allowed to be. Every drawing goes through it.
 - `art.js` has the animals, `scenery.js` the trees and houses, `child.js` the six children, `closer.js` the ten activities, `sound.js` the music and calls, `world.js` the park and `main.js` the rest.
 - How long it takes to get dark is `MINUTES` at the top of `main.js`.
 - The park and what turns up in it follow the real season. You can switch season, or turn off the music or the reading, in the For grown-ups page.
-- There are no accounts or adverts, and nothing leaves the device. Words are read out by the device's own voice. The bird calls are rough copies made in code, so they're worth swapping for real recordings.
+- The voice is recorded in advance, one small file per line in `voice/`, so it sounds the same on every device. It's made with Kokoro, a free computer voice (Apache 2.0 licence). If you change any spoken words, run `tools/walk-voice/record.sh` and it records the lines that are missing. Until you do, the new line is silent. To change the voice itself, edit the top of `tools/walk-voice/record.py` and run it with `--all`.
+- There are no accounts or adverts, and nothing leaves the device. The bird calls are rough copies made in code, so they're worth swapping for real recordings.
