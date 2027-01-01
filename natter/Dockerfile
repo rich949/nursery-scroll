@@ -1,6 +1,5 @@
 # Natter as a web app. From this folder: docker build -t natter . && docker run -p 8080:8080 natter
-FROM node:22-bookworm-slim AS make
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl bzip2 && rm -rf /var/lib/apt/lists/*
+FROM node:22-bookworm AS make
 WORKDIR /natter/server
 COPY server/models.sh .
 RUN sh models.sh /models

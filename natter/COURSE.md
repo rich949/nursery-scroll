@@ -1,24 +1,23 @@
-# Getting from here to fluent in Greek
+# The full course
 
-What's in the app now is stage 1 of five. This is the plan for the other four: what each one is for, how you move up, and what has to be built.
+Every language has stage 1. Greek and Welsh have all five. This is what each stage is for, how you move up, and how the lessons are made. The examples are Greek, but nothing here depends on it except the patterns. `course/SYLLABUS.md` lists every unit and `course/FORMAT.md` explains how to write one, so another language can have the same.
 
-## Where you are now
+## What stage 1 leaves out
 
-I counted what the 37 places teach. There are about 525 different Greek word forms, 345 of them in lines you say. Your lines average five words. That's enough to get fed, get about and be polite.
+I counted what the 37 Greek places teach. There are about 525 different word forms, 345 of them in lines you say. Your lines average five words. That's enough to get fed, get about and be polite.
 
-What's missing is the part that lets you say something nobody wrote for you:
+What's missing is the part that lets you say something nobody wrote for you, and that's what stages 2 to 5 are for:
 
 - 331 of those 525 words turn up once and never come back, so they won't stick.
 - "But" is the only joining word you use regularly. "Because" isn't in there at all.
 - Around 10 of your 148 lines are about the past, and none of them say what you used to do or were in the middle of doing.
 - You give an opinion about twice.
-- The Greek letters are never taught. You can lean on our spelling the whole way through, which won't help with a menu or a road sign.
 
 ## The five stages
 
 The levels in brackets are the usual European ones, matched roughly. The word counts are my working targets.
 
-| Stage | You can | New in the Greek | Words |
+| Stage | You can | What's new | Words |
 |---|---|---|---|
 | 1. Get by (A1) | Handle a set situation that goes to plan | Set phrases, the alphabet | 500 |
 | 2. Make your own sentences (A2) | Say what you want, need, did and will do, in words you chose | Swapping parts of lines you know, common verbs, past and future | 1,000 |
@@ -26,11 +25,13 @@ The levels in brackets are the usual European ones, matched roughly. The word co
 | 4. Hold your own (B2) | Disagree, sort out a landlord by phone, follow two Greeks talking to each other | Would and should, opinions, softening, normal speed and dropped sounds | 4,000 |
 | 5. Say it your way (C1) | Joke, argue, change tone, and talk about anything without planning it first | Idioms, register, humour, news and politics | 6,000 and up |
 
-By fluent I mean stage 5: a long, relaxed conversation at normal speed, where you're thinking about the subject and not the Greek.
+The word counts are what you'd need to know by then, not what the app teaches. Stages 2 to 5 teach 352 new words in each language on top of stage 1, picked because the patterns need them. The rest has to come from the open chats, lessons made for your own situation, and real people.
 
-## How new Greek arrives
+By fluent I mean stage 5: a long, relaxed conversation at normal speed, where you're thinking about the subject and not the language.
 
-Every pattern comes from lines you can already say. Nothing gets explained until you've used it at least three times without knowing its name. Stage 1 has already planted most of stage 2:
+## How new patterns arrive
+
+Every pattern comes from lines you can already say. You see three lines side by side before anything gets explained. Stage 1 has already planted most of stage 2:
 
 | Pattern | Lines you'll already know | What it opens up |
 |---|---|---|
@@ -54,17 +55,17 @@ From stage 3 there's a second kind of lesson, the story. You listen to a short o
 
 - One new pattern at a time, and never in the same lesson as new words.
 - A new word has to come back in at least three later places. Anything that can't is probably not worth teaching yet.
-- About a quarter of each session is new. The rest is old Greek in new situations.
+- About a quarter of each session is new. The rest is old lines in new situations.
 - Two slips on the same pattern and the next lesson goes back to it.
 
 The help also fades, a bit at a time:
 
-| | Stage 1 | Stage 2 | Stage 3 | Stage 4 | Stage 5 |
-|---|---|---|---|---|---|
-| Our spelling | Shown | On tap | Gone | Gone | Gone |
-| English meaning | Shown | New words only | On tap | On tap, explained in Greek first | Explained in Greek |
-| Their speed | Slow | Steady | Nearly normal | Normal | Normal, with noise and slang |
-| Their replies | One line | One or two | A few sentences | Whatever they'd really say | Several people at once |
+| | Stage 1 | Stage 2 | Stages 3 to 5 |
+|---|---|---|---|
+| Our spelling (Greek) | Shown | New words only | Gone |
+| English under what they say | Shown | Shown | On tap |
+| Stories | None | Read along | Listen first, then read, then retell it |
+| Open chats | One line at a time | One or two sentences, steady speed | Longer and faster each stage |
 
 ## Moving up a stage
 
@@ -78,7 +79,7 @@ Finishing lessons doesn't move you up. A conversation does. Each stage ends with
 | 4 | Fifteen minutes, a disagreement or a complaint by phone | You change their mind, or explain why you disagree |
 | 5 | Half an hour on something you care about | They stop making allowances for you |
 
-If you don't pass, the coach names the one or two things that stopped you and builds the next few lessons around them. The pass marks are first guesses, so expect to adjust them once you've tried a few.
+If you don't pass, you're told the one or two things that stopped you, and the coach sees them too. Without Claude linked, the test is ten things to say from anywhere in the stage with nothing to copy, and you need eight. The pass marks are first guesses, so expect to adjust them once you've tried a few.
 
 You could sit any of these early. If you pass, you skip ahead.
 
@@ -88,24 +89,12 @@ It's a long road. The US State Department puts its "hard languages" at about 1,1
 
 The app can do most of stages 1 and 2. From stage 3 you also need real people, even half an hour a week. By stage 4 the app is mostly there to prepare you for them and pick up what went wrong afterwards.
 
-## What to build, in order
+## What's still to do
 
-1. Get a Greek speaker to check the 37 places. Everything later is built from these lines, so a mistake here gets copied upwards.
-2. Teach the letters, using words you already know (καφέ, νερό, ταξί). A few minutes at the start of a session, all inside stage 1.
-3. Bring the once-only words back, in the open chats and in new versions of old places.
-4. Build the pattern lesson and the first three patterns: να, θα, then the past. Try those before writing any more.
-5. Add the stage 1 test and show the five stages on the home screen.
-6. Write the rest of stage 2: about twelve patterns and twelve new places that need them.
-7. Add stories, and start stage 3.
-
-I wouldn't write stages 4 and 5 as fixed lessons. By then the conversations should be about your life, so Claude makes them as you go and this plan sets what they have to practise.
-
-## Notes for building it
-
-- Each place gets a `stage` and a list of the patterns it uses. Each pattern has an id, the lines it's drawn from, its swaps and the patterns it needs first. The app only offers what you're ready for.
-- The coach already logs slips by line. It needs to log them by pattern too, or it can't say "you keep missing the past".
-- The current five levels, points, streak and stickers all carry on. A stage passed is worth more than a rank, so it should be the biggest moment in the app.
-- The other 14 languages can use the same stages later. Nothing here depends on Greek except the patterns.
+1. Get a Greek speaker and a Welsh speaker to check every line. Claude wrote them, a second pass of Claude's corrected 48, and no person has checked them.
+2. Log slips by pattern as well as by line. The coach can see which units are slipping, but it works the pattern out for itself.
+3. Bring the once-only words back in new versions of old places.
+4. Write stages 2 to 5 for the other 14 languages.
 
 ## Where the numbers come from
 
