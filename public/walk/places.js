@@ -4,14 +4,16 @@
 //     woods --- park --- playground
 // Everything here is laid out by hand. x runs left to right and y runs from far away to near. world.js draws it.
 // finds: where each thing can turn up. One of each pair is picked for the day. exits: walk into one and you're in the next place.
-export const START = { place: 'street', x: 1600, y: 215, face: Math.PI / 2 };
+export const START = { place: 'street', x: 1610, y: 262, face: Math.PI / 2 };
 export const places = {
   street: { name: 'Our street', the: 'our street', wide: 3200, deep: 1000, box: [100, 165, 3100, 940], lift: .72, back: 'houses', tune: 'bach', seed: 11,
-    exits: [{ to: 'canal', side: 'left', x: 40, y: 480 }, { to: 'park', side: 'down', x: 1300, y: 985 }, { to: 'playground', side: 'down', x: 2640, y: 985 }],
+    exits: [{ to: 'canal', side: 'left', x: 40, y: 236 }, { to: 'park', side: 'down', x: 1300, y: 985 }, { to: 'playground', side: 'down', x: 2640, y: 985 }],
     puddles: [[1460, 880, 110, 36], [2230, 870, 92, 30], [640, 880, 84, 28]], lamps: [[700, 230], [1760, 230], [2820, 230], [1560, 810], [460, 810]],
     trees: [[2000, 800, 'plane', .95], [1020, 800, 'rowan', 1], [340, 810, 'plane', .8], [2960, 810, 'plane', .8], [1480, 236, 'rowan', .9], [2300, 236, 'plane', .78], [1180, 236, 'holly', .72]], hedges: [[740, 118, .5], [2276, 118, .5], [932, 112, .4], [2660, 112, .42], [164, 112, .42]],
-    things: [{ kind: 'sign', x: 250, y: 420, r: 30 }, { kind: 'cone', x: 210, y: 560, r: 12 }, { kind: 'cone', x: 210, y: 320, r: 12 }, { kind: 'cone', x: 2980, y: 330, r: 12 }, { kind: 'cone', x: 2980, y: 560, r: 12 }, { kind: 'bench', x: 1780, y: 800, r: 60 }],
-    finds: { pigeon: [[900, 520], [2100, 470]], sparrow: [[740, 176], [2276, 176]], spider: [[2400, 968], [960, 968]], snail: [[2852, 158], [548, 158]], moss: [[1324, 158], [1892, 158]], dandelion: [[1560, 742], [720, 742]], plane: [[2000, 800]], rowan: [[1020, 800]], puddle: [[1460, 880]], ants: [[1860, 900], [840, 900]], holly: [[1180, 236]], bramble: [[1650, 166]], stagbeetle: [[2080, 905], [200, 900]], fox: [[2760, 430], [560, 560]], blackbird: [[2560, 890], [1660, 890]] } },
+    // The only two ways over the road. road.js has the rules.
+    crossings: [{ x: 1330, is: 'lights' }, { x: 2560, is: 'zebra' }],
+    things: [{ kind: 'bench', x: 1780, y: 800, r: 60 }],
+    finds: { pigeon: [[880, 250], [2120, 262]], sparrow: [[740, 176], [2276, 176]], spider: [[2400, 968], [960, 968]], snail: [[2852, 158], [548, 158]], moss: [[1324, 158], [1892, 158]], dandelion: [[1560, 742], [720, 742]], plane: [[2000, 800]], rowan: [[1020, 800]], puddle: [[1460, 880]], ants: [[1860, 900], [840, 900]], holly: [[1180, 236]], bramble: [[1650, 166]], stagbeetle: [[2080, 905], [200, 900]], fox: [[2800, 790], [560, 256]], blackbird: [[2560, 890], [1660, 890]] } },
 
   park: { name: 'The park', the: 'the park', wide: 3400, deep: 2500, box: [90, 100, 3310, 2460], lift: .56, back: 'houses', rail: true, tune: 'bach', seed: 412,
     exits: [{ to: 'street', side: 'up', x: 1700, y: 60 }, { to: 'woods', side: 'left', x: 40, y: 1150 }, { to: 'playground', side: 'right', x: 3360, y: 1480 }],

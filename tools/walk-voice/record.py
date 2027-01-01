@@ -1,4 +1,4 @@
-"""Records every spoken line in The Walk. Run it through record.sh. To change the voice, change VOICE or TEMPO."""
+"""Records every spoken line in The Nature Walk. Run it through record.sh. To change the voice, change VOICE or TEMPO."""
 import json, os, re, subprocess, sys, tempfile
 import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro

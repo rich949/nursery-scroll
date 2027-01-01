@@ -63,13 +63,15 @@ Clips are chosen by channel and title. Nobody has watched them all, so some will
 
 Likes, saved clips and quiz answers stay on each person's own phone. The app has no accounts and doesn't record who watches what. YouTube, TikTok and Instagram see their own players being used, as they would on any website.
 
-## The Walk
+## The Nature Walk
 
 A separate game for children of about 5 to 7, in `public/walk/`. It doesn't share anything with the feed. Once it's on the main branch it's at the same address with `/walk/` on the end. On your own computer, that's http://localhost:4321/walk/
 
 **Not for parents yet.** It was checked in January 2027 and changed a lot afterwards. It needs Rich's yes before it goes on the main branch.
 
-The aim is to help a child notice more when they're really outside. They pick a hunting list and walk between five places: a street, a park, a playground, a canal and some woods, with a grown-up following behind. Touching an animal, bug, tree, mushroom or berry fills the screen with its name, one fact and how to find a real one, read aloud. Most things have something to do as well, like lifting the log or finding out what floats, and every one of those ends by sending them outside. They tick things off the list themselves, and "Take me there" walks them to anything they can't find.
+The aim is to help a child notice more when they're really outside. They pick a hunting list and walk between five places: a street, a park, a playground, a canal and some woods, with a grown-up always close by. Touching an animal, bug, tree, mushroom or berry fills the screen with its name, one fact and how to find a real one, read aloud. Most things have something to do as well, like lifting the log or finding out what floats, and every one of those ends by sending them outside. They tick things off the list themselves, and "Take me there" walks them to anything they can't find.
+
+On the street they never walk in the road. They stay on the pavement, holding their grown-up's hand, and only cross in two places: at the lights, on the green man, and at the zebra, once the cars have stopped. Near water they hold hands too. The rules are in `road.js`.
 
 There are no points, prizes or streaks. It gets dark after 15 minutes (or 20 or 30, a grown-up can choose) and they go home. There's one walk a day unless a grown-up starts another. Any list can be printed to take outside, from the last page of the walk or the For grown-ups page.
 
@@ -77,9 +79,10 @@ The music is off to start with. If it's turned on, the child's footsteps play it
 
 - `finds.js` has all the names, facts, sizes and where to look outside, and `words.js` most of the other spoken lines. Change the wording there. What's said during an activity is in `closer.js` and `more.js`.
 - `kinds.js` and `lists.js` have the hunting lists, and `places.js` the five places: what's in each, and which ways out lead where.
-- `palette.js` sets how strong the colours are allowed to be. Every drawing goes through it.
+- It's made to look like a hand-cut block print. `palette.js` does that: it has the 32 inks, and turns every curve into knife cuts. Every drawing goes through it, so a new one will match.
+- The lettering is ours too. `tools/walk-font/cut.py` draws every letter and makes the three files in `fonts/`. It needs Python with fonttools, brotli and shapely: `python tools/walk-font/cut.py public/walk/fonts`.
 - `art.js` and `art2.js` have the drawings, `scenery.js` the trees and houses, `child.js` the eight children and their grown-up, `closer.js` and `more.js` the 45 activities, `sound.js` the sounds and music, `world.js` draws the places and `main.js` does the rest.
 - The places and what turns up in them follow the real season. You can switch season, or turn off the reading, the splashes or the music, in the For grown-ups page.
-- Everything can be done by tapping, by dragging or with a keyboard (arrow keys, Enter and space). It hasn't been tested with real children, a screen reader, a switch or eye gaze.
+- It's made for a phone or tablet first: drag a finger to walk, or tap where you want to go. A keyboard works for everything too (arrow keys, Enter and space), but the game only mentions it once a key is pressed. It hasn't been tested with real children, a screen reader, a switch or eye gaze.
 - The voice is recorded in advance, in `voice/`, so it sounds the same on every device. Each find's page has one file, and `voice.js` says where each line starts in it. It's made with Kokoro, a free computer voice (Apache 2.0 licence). If you change any spoken words, run `tools/walk-voice/record.sh` and it records the lines that are missing. Until you do, the new line is silent. To change the voice itself, edit the top of `tools/walk-voice/record.py` and run it with `--all`.
 - There are no accounts or adverts. The notebook and settings are saved in the browser and the game doesn't send them anywhere. Whoever hosts the page can still see the internet address of any device that opens it, as with any website. The For grown-ups page says so.

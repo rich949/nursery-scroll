@@ -1,5 +1,5 @@
 #!/bin/sh
-# Records any line in The Walk that doesn't have a recording yet. Add --all to redo the lot, say after changing the voice.
+# Records any line in The Nature Walk that doesn't have a recording yet. Add --all to redo the lot, say after changing the voice.
 # Needs Python 3, Node and ffmpeg. The first run downloads the Kokoro voice model (about 350 MB, Apache 2.0 licence).
 set -e
 here=$(cd "$(dirname "$0")" && pwd); m=${VOICE_MODELS:-$HOME/.cache/walk-voice}; mkdir -p "$m"

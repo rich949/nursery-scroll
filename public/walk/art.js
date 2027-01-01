@@ -1,6 +1,6 @@
 // The drawings. Each creature is one 200 by 200 picture. As a pencil sketch, style.css strips the colour and leaves the lines.
 // class "sh" is shading (faint in pencil), "dk" stays dark in pencil (eyes and so on).
-import { soft } from './palette.js';
+import { soft, carve } from './palette.js';
 import { P, L, C, E, eye } from './pen.js';
 import { more } from './art2.js';
 
@@ -131,7 +131,7 @@ const winter = {
   chestnut: L('M30 200C60 150 92 120 104 74', '#7d6152', 15) + P('M104 78C80 66 82 32 104 10C128 32 128 66 104 78Z', '#7a3d1c') + L('M84 52Q104 64 124 52M88 34Q104 44 120 34', '#4d220d', 3, 'class="sh"') + L('M82 128C104 124 128 122 142 108M70 142C56 130 40 120 32 112', '#7d6152', 9) + P('M142 116C128 104 134 82 148 74C160 90 158 108 142 116Z', '#7a3d1c') + P('M34 120C18 112 18 92 28 82C44 92 46 112 34 120Z', '#7a3d1c') + conker(152, 172, 22),
   willow: art.willow.replace(/<path d="M10 84C6 34[^>]+>/, '').replace(/#9fb562|#b3c476|#a3b56a/g, '#a58c58'),
 };
-export const pic = (id, cls = '') => svg(soft((today === 'winter' && winter[id] || art[id]).replace(/"(pt|bb)"/g, `"$1${++n}"`).replace(/#(pt|bb)\)/g, `#$1${n})`)), 200, 200, `class="${cls}" aria-hidden="true"`);
+export const pic = (id, cls = '') => svg(soft(carve((today === 'winter' && winter[id] || art[id]).replace(/"(pt|bb)"/g, `"$1${++n}"`).replace(/#(pt|bb)\)/g, `#$1${n})`))), 200, 200, `class="${cls}" aria-hidden="true"`);
 
 // Things standing beside the path that give each find away. Bottom middle sits on the ground.
 const logArt = P('M12 60C10 40 20 26 36 26H214C228 28 236 44 234 60C232 72 224 78 214 78H34C20 78 13 72 12 60Z', '#7b5a43') + P('M20 66C60 74 180 74 230 66C226 74 220 78 214 78H34C26 78 22 74 20 66Z', '#543b2c') + L('M50 40H130M150 48H204M62 56H112', '#5d4231', 4)
@@ -150,4 +150,4 @@ export const props = {
   chestnut: { w: 260, h: 420, s: P('M22 420C44 300 40 180 34 0H84C80 180 84 300 108 420Z', '#5f4a4a') + P('M22 420C44 300 40 180 34 0H48C56 200 58 300 44 420Z', '#806767') + L('M70 150C130 130 180 190 236 268', '#5f4a4a', 12) + L('M176 198C196 196 214 190 230 180', '#5f4a4a', 7) },
   sit: { w: 246, h: 84, s: logArt },
 };
-export const mum = id => svg(soft(her[id]), 200, 200, 'aria-hidden="true"');
+export const mum = id => svg(soft(carve(her[id])), 200, 200, 'aria-hidden="true"');

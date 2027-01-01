@@ -2,14 +2,14 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>The Walk</title>
-<meta name="claude:search" content="A calm nature game for children aged about 5 to 7. A child picks a hunting list and walks between a London street, a park, a playground, a canal and the woods. They find birds, minibeasts, trees, mushrooms and berries, tick them off a clipboard, splash in puddles, squelch in mud and listen to the rain. Facts are read aloud. No points, prizes or streaks. Printable lists for outside. Also known as a nature walk, bug hunt or scavenger hunt game.">
+<title>The Nature Walk</title>
+<meta name="claude:search" content="A calm nature game for children aged about 5 to 7. A child picks a hunting list and walks between a London street, a park, a playground, a canal and the woods. They find birds, minibeasts, trees, mushrooms and berries, tick them off a clipboard, splash in puddles, squelch in mud and listen to the rain. Facts are read aloud. No points, prizes or streaks. Printable lists for outside. It looks like a hand-made block print. Also known as The Walk, a bug hunt or scavenger hunt game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#dfe3da">
+<meta name="theme-color" content="#e6e0cb">
 <meta name="robots" content="noindex">
 <meta name="description" content="A quiet wander outdoors, and a reason to go on a real one.">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="The Walk">
+<meta name="apple-mobile-web-app-title" content="The Nature Walk">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,7 +20,7 @@
     <div id="acts"><button id="play" class="main second" hidden></button><button id="look" class="main" hidden></button></div>
     <div id="hintbox" hidden><p id="hint" role="status"></p><button class="round again" aria-label="Say it again"><svg viewBox="0 0 24 24"><path d="M20 12A8 8 0 1 1 17.500 6.200M17.800 2.500V6.500H13.800"/></svg></button></div>
     <div id="paths" role="group" aria-label="Ways to go"></div>
-    <p class="keys">Arrow keys to walk. Enter to look. Space to splash.</p>
+    <p class="keys">Arrow keys to walk. Enter to look. Space to splash, or to cross the road.</p>
   </div>
   <div id="tools">
     <button id="homeb" class="round" aria-label="Go home" hidden><svg viewBox="0 0 24 24"><path d="M3.5 11.5L12 4L20.5 11.5M6 10V20H18V10M10 20V14.5H14V20"/></svg></button>
@@ -30,7 +30,7 @@
 
   <div id="veil" aria-hidden="true"></div>
   <section id="title" hidden>
-    <h1>The Walk</h1>
+    <h1><span>The</span> Nature Walk<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#90a452" d="M8 94L20 62L15 40L32 26L44 9L60 14L88 6L82 32L90 50L74 62L62 82L38 80Z"/><path stroke="#22323a" stroke-width="4.500" fill="none" d="M8 94L82 14M28 73L27 46M28 73L54 74M44 55L42 24M44 55L74 54M60 38L58 18M60 38L80 36"/></svg></h1>
     <p id="today"></p>
     <div id="who" role="radiogroup" aria-label="Who is going out?"></div>
     <button id="go" class="main"></button>
@@ -40,19 +40,19 @@
 <button id="soundb" class="round" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5V14.5H8L13 19V5L8 9.5Z"/><path class="waves" d="M16 9Q18 12 16 15M18.5 6.5Q22 12 18.5 17.5"/><path class="off" d="M16.5 9.5L21.5 14.5M21.5 9.5L16.5 14.5"/></svg></button>
 <p id="live" role="status"></p>
 
-<section id="close" class="over" hidden aria-label="Looking closer">
+<section id="close" class="over" role="dialog" aria-label="Looking closer" hidden>
   <div class="say"><p id="task" role="status"></p><button class="round again" aria-label="Say it again"><svg viewBox="0 0 24 24"><path d="M20 12A8 8 0 1 1 17.500 6.200M17.800 2.500V6.500H13.800"/></svg></button></div>
   <div id="stage" tabindex="0" role="group" aria-label="Press Enter for the next bit"></div>
   <div class="foot"><button id="leave" class="plain">Leave it</button><p class="keys">Press Enter for the next bit.</p><button id="help" class="plain">Help me</button></div>
 </section>
-<section id="page" class="over" hidden></section>
-<section id="kit" class="over" hidden></section>
-<section id="list" class="over" hidden></section>
-<section id="card" class="over" hidden></section>
-<section id="book" class="over" hidden></section>
-<section id="adult" class="over" hidden></section>
+<section id="page" class="over" role="dialog" aria-label="What you found" hidden></section>
+<section id="kit" class="over" role="dialog" aria-label="Getting ready" hidden></section>
+<section id="list" class="over" role="dialog" aria-label="My hunting list" hidden></section>
+<section id="card" class="over" role="dialog" aria-label="The walk" hidden></section>
+<section id="book" class="over" role="dialog" aria-label="My notebook" hidden></section>
+<section id="adult" class="over" role="dialog" aria-label="For grown-ups" hidden></section>
 <div id="print"></div>
-<noscript>The Walk needs JavaScript switched on.</noscript>
+<noscript>The Nature Walk needs JavaScript switched on.</noscript>
 <script type="module" src="main.js"></script>
 </body>
 </html>

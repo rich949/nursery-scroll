@@ -10,7 +10,7 @@ export const finds = [
   { id: 'blackbird', size: 'A bit shorter than a school ruler.', her: 'Is brown all over, with a brown beak.', out: 'Watch one on the grass. Can you see it tug?', group: 'Birds', closer: 'Help it pull', name: 'Blackbird', a: 'a blackbird', seasons: ALL, call: 'blackbird', facts: [
     ['It eats', 'Worms, insects and berries.'], ['It lives', 'In bushes and hedges. It looks for food on the grass.'], ['Did you know?', 'Only the father birds are black. The mothers are brown.']],
     look: 'On the grass, early in the morning. Watch for it tugging at a worm.' },
-  { id: 'greattit', size: 'About as long as your hand.', out: 'Listen for it outside. Tea-cher, tea-cher.', group: 'Birds', name: 'Great tit', a: 'a great tit', seasons: ALL, closer: 'Listen for it', call: 'greattit', facts: [
+  { id: 'greattit', size: 'About as long as your hand.', out: 'In spring, listen for it outside. Tea-cher, tea-cher.', group: 'Birds', name: 'Great tit', a: 'a great tit', seasons: ALL, closer: 'Listen for it', call: 'greattit', facts: [
     ['It eats', 'Caterpillars, seeds and nuts.'], ['It lives', 'In holes in trees, and in nest boxes.'], ['Did you know?', 'In spring it sounds as if it is saying teacher, teacher, teacher.']],
     look: 'In trees and on bird feeders. Look for a yellow tummy with a black stripe.' },
   { id: 'parakeet', size: 'Longer than a school ruler. Half of it is tail.', group: 'Birds', name: 'Parakeet', a: 'a parakeet', seasons: ALL, call: 'parakeet', facts: [
@@ -34,19 +34,19 @@ export const finds = [
   { id: 'fox', size: 'About as big as a small dog.', out: 'Look for footprints in real mud.', group: 'Animals', name: 'Fox', a: 'a fox', seasons: ALL, shy: true, from: .3, closer: 'Look at its footprints', facts: [
     ['It eats', 'Nearly anything. Mice, worms, berries and leftovers.'], ['It lives', 'In a den called an earth. In London that can be under a shed.'], ['Did you know?', 'A fox curls its bushy tail round itself to keep warm.']],
     look: 'With your grown-up, when it\'s getting dark. Or look for its footprints in soft mud.' },
-  { id: 'hedgehog', size: 'Nearly as big as a football.', out: 'Outside, leave a pile of leaves in a quiet corner.', group: 'Animals', closer: 'Leave it some leaves', doIn: 'autumn', name: 'Hedgehog', a: 'a hedgehog', seasons: 'spring summer autumn', shy: true, from: .45, facts: [
+  { id: 'hedgehog', size: 'A bit shorter than a school ruler.', out: 'Outside, leave a pile of leaves in a quiet corner.', group: 'Animals', closer: 'Leave it some leaves', doIn: 'autumn', name: 'Hedgehog', a: 'a hedgehog', seasons: 'spring summer autumn', not: [3], shy: true, from: .45, facts: [
     ['It eats', 'Beetles, worms and caterpillars.'], ['It lives', 'Under hedges and piles of leaves. It sleeps for most of the winter.'], ['Did you know?', 'It has thousands of spines. If it\'s scared, it rolls into a prickly ball.']],
     look: 'With your grown-up, just as it gets dark. Look, and let it walk by.' },
   { id: 'woodlouse', size: 'About as long as your fingernail.', out: 'Lift a small log with your grown-up. Then put it back, and wash your hands.', group: 'Bugs', name: 'Woodlouse', a: 'a woodlouse', seasons: ALL, closer: 'Lift the log', facts: [
     ['It eats', 'Old leaves and rotten wood.'], ['It lives', 'Anywhere dark and damp, like under a log.'], ['Did you know?', 'It has 14 legs, and it\'s a cousin of crabs.']],
     look: 'Under a small log or a plant pot. Lift it with a grown-up, put it back gently, and wash your hands.' },
-  { id: 'worm', size: 'Often as long as a pencil.', out: 'Pat the real ground after rain. Then wash your hands.', group: 'Bugs', closer: 'Tap like the rain', name: 'Earthworm', a: 'an earthworm', seasons: ALL, facts: [
+  { id: 'worm', size: 'Some are as long as a pencil.', out: 'Pat the real ground after rain. Then wash your hands.', group: 'Bugs', closer: 'Tap like the rain', name: 'Earthworm', a: 'an earthworm', seasons: ALL, facts: [
     ['It eats', 'Dead leaves, and bits in the soil.'], ['It lives', 'In tunnels under the ground. They let air and rain into the soil.'], ['Did you know?', 'A worm has no eyes, but its skin can feel the light.']],
     look: 'On the ground after rain. If you pick one up, be gentle. Then put it back, and wash your hands.' },
   { id: 'snail', size: 'Its shell is about as big as a two pound coin.', group: 'Bugs', name: 'Snail', a: 'a snail', seasons: 'spring summer autumn', facts: [
     ['It eats', 'Leaves, and old rotting plants.'], ['It lives', 'In damp, shady places. In winter it shuts itself in its shell.'], ['Did you know?', 'A snail makes its own slimy path to slide along.']],
     look: 'On walls and under leaves, after it has rained.' },
-  { id: 'ladybird', size: 'Smaller than your little fingernail.', out: 'Find a real one, and count its spots.', group: 'Bugs', name: 'Seven-spot ladybird', a: 'a ladybird', seasons: 'spring summer autumn', closer: 'Count its spots', facts: [
+  { id: 'ladybird', size: 'About as big as your little fingernail.', out: 'Find a real one, and count its spots.', group: 'Bugs', name: 'Seven-spot ladybird', a: 'a ladybird', seasons: 'spring summer autumn', closer: 'Count its spots', facts: [
     ['It eats', 'Greenfly. Lots and lots of them.'], ['It lives', 'On plants. In winter, ladybirds huddle together and rest.'], ['Did you know?', 'The spots don\'t tell you how old it is. Once it\'s grown up, it always has seven.']],
     look: 'On leaves, on a sunny day. Use your eyes and not your hands near nettles.' },
   { id: 'bumblebee', size: 'About as big as the end of your finger.', out: 'Watch a real bee. How many flowers does it visit?', group: 'Bugs', closer: 'Visit the flowers', name: 'Bumblebee', a: 'a bumblebee', seasons: 'spring summer autumn', call: 'bumblebee', facts: [
@@ -57,12 +57,12 @@ export const finds = [
     look: 'Along streets and in parks. Look for patchy bark, then look up for bobbles.' },
   { id: 'chestnut', size: 'Much taller than a house.', out: 'Look really closely at a tree next time you\'re out.', group: 'Trees', name: 'Horse chestnut tree', a: 'a horse chestnut tree', seasons: ALL, closer: 'Look at a branch', facts: [
     ['What it is', 'The tree that conkers come from. A conker is its seed.'], ['Its leaves', 'Are shaped like a big hand, often with seven fingers.'], ['Did you know?', 'When a leaf falls off, it leaves a mark on the twig like a horseshoe. Conkers are for playing with, not for eating.']],
-    look: '', lookBy: { winter: 'In winter, look for twigs with big, sticky, brown buds.', spring: 'In spring, look for flowers that stand up like candles.', summer: 'In summer, look for leaves like big hands.', autumn: 'In autumn, look on the ground for shiny conkers.' } },
+    look: '', lookBy: { winter: 'In winter, look for twigs with big, sticky, brown buds.', spring: 'In April and May, look for flowers that stand up like candles.', summer: 'In summer, look for leaves like big hands.', autumn: 'In autumn, look on the ground for shiny conkers.' } },
   // ---- the street ----
   { id: 'pigeon', size: 'About as long as a school ruler.', out: 'Look at a real pigeon\'s neck when the sun is out.', group: 'Birds', name: 'Pigeon', a: 'a pigeon', seasons: ALL, closer: 'Look at its neck', call: 'coo', facts: [
     ['It eats', 'Seeds, and crumbs that people drop.'], ['It lives', 'On ledges and under bridges. Long ago, its family lived on cliffs by the sea.'], ['Did you know?', 'A pigeon can find its way home from a very long way off.']],
     look: 'On nearly any street. Watch how its head bobs when it walks.' },
-  { id: 'sparrow', size: 'About as long as your hand.', her: 'Is a plain, pale brown.', out: 'Stand by a real hedge and listen. How many can you hear?', group: 'Birds', name: 'House sparrow', a: 'a house sparrow', seasons: ALL, closer: 'Listen to the hedge', call: 'sparrow', facts: [
+  { id: 'sparrow', size: 'About as long as your hand.', her: 'Is a plain, pale brown.', out: 'Stand back from a real hedge, and listen. How many can you hear?', group: 'Birds', name: 'House sparrow', a: 'a house sparrow', seasons: ALL, closer: 'Listen to the hedge', call: 'sparrow', facts: [
     ['It eats', 'Seeds and insects.'], ['It lives', 'Close to people, in hedges and under roofs.'], ['Did you know?', 'Sparrows like a dust bath. They wriggle in dry soil to keep their feathers clean.']],
     look: 'In a thick hedge. Stand back and listen for lots of them chatting.' },
   { id: 'spider', size: 'Its body is about as big as your fingernail.', out: 'Look for a real web on a misty morning, and leave it where it is.', group: 'Bugs', name: 'Garden spider', a: 'a garden spider', seasons: 'summer autumn', closer: 'Help spin the web', facts: [
@@ -74,10 +74,10 @@ export const finds = [
   { id: 'moss', size: 'Most of it is shorter than your little finger.', out: 'Find some dry moss outside, and give it a drink.', group: 'Plants', name: 'Moss', a: 'some moss', seasons: ALL, closer: 'Give it a drink', facts: [
     ['What it is', 'A tiny plant with no flowers and no proper roots.'], ['It grows', 'On damp walls, roofs and trees.'], ['Did you know?', 'Moss can dry right out and look dead. When it rains, it turns green again.']],
     look: 'On top of an old wall. Get really close. It looks like a tiny forest.' },
-  { id: 'rowan', size: 'Each berry is about as big as a pea.', out: 'Look for birds in a real berry tree.', group: 'Berries', name: 'Rowan berries', a: 'a rowan tree with berries', many: 'some rowan berries', seasons: 'summer autumn', closer: 'See who eats them', facts: [
+  { id: 'rowan', size: 'Each berry is about as big as a pea.', out: 'Look for birds in a real berry tree.', group: 'Berries', name: 'Rowan berries', a: 'a rowan tree with berries', many: 'some rowan berries', seasons: 'summer autumn', not: [6, 7], closer: 'See who eats them', facts: [
     ['What it is', 'A small tree with big bunches of red berries.'], ['It grows', 'On streets, in parks and high up on mountains.'], ['Did you know?', 'Birds love the berries. They\'d give us a bad tummy, so leave them for the birds.']],
     look: 'On small trees along the street. Look up for bunches of red or orange.' },
-  { id: 'puddle', size: 'Any size you like.', out: 'Try it in a real puddle. What else floats? Then wash your hands.', group: 'Mud and rain', name: 'Puddle', a: 'a puddle', seasons: ALL, closer: 'Drop things in', facts: [
+  { id: 'puddle', size: 'Any size you like.', out: 'Ask your grown-up to pick a real puddle, and try it. Then wash your hands.', group: 'Mud and rain', name: 'Puddle', a: 'a puddle', seasons: ALL, closer: 'Drop things in', facts: [
     ['What it is', 'Rain that hasn\'t found anywhere to go yet.'], ['It goes', 'Down into the ground, or up into the air when the sun comes out.'], ['Did you know?', 'Birds drink from puddles, and have a bath in them.']],
     look: 'Anywhere, after it has rained. Ask your grown-up which puddle you can splash in.' },
   // ---- the park ----
@@ -98,13 +98,13 @@ export const finds = [
     ['What it is', 'A small white flower with a yellow middle.'], ['It grows', 'In short grass, where there\'s plenty of sun.'], ['Did you know?', 'A daisy shuts when it gets dark, and opens again in the morning.']],
     look: 'On the grass. Find one in the day, then go back at bedtime. Has it shut?' },
   { id: 'magpie', size: 'Longer than a school ruler. About half of it is tail.', out: 'Watch a real one. What does it pick up?', group: 'Birds', name: 'Magpie', a: 'a magpie', seasons: ALL, closer: 'What will it choose?', call: 'magpie', facts: [
-    ['It eats', 'Beetles, worms, berries and scraps.'], ['It lives', 'In a big round nest of sticks, with a roof on top.'], ['Did you know?', 'It looks black and white. In the sun, its tail shines blue and green.']],
+    ['It eats', 'Beetles, worms, berries and scraps.'], ['It lives', 'In parks, gardens and streets. In spring it builds a big round nest with a roof on top.'], ['Did you know?', 'It looks black and white. In the sun, its tail shines blue and green.']],
     look: 'On the grass or up on a roof. Listen for a rattle, like a box of matches.' },
   { id: 'masonbee', size: 'About as long as your fingernail.', out: 'Look for little holes in a wall, filled with mud.', group: 'Bugs', name: 'Red mason bee', a: 'a mason bee', seasons: 'spring', closer: 'Help it build', facts: [
     ['It eats', 'Nectar and pollen.'], ['It lives', 'On its own, in a hole in a wall or a bug hotel.'], ['Did you know?', 'The mother bee carries mud, and uses it to shut the door on her eggs.']],
     look: 'Around a bug hotel in spring. Look for holes that have been filled with mud.' },
-  { id: 'sycamore', size: 'Each wing is about as long as your little finger.', out: 'Find a real one, and throw it up high.', group: 'Trees', name: 'Sycamore seeds', a: 'a sycamore tree', many: 'some sycamore seeds', seasons: 'autumn winter', closer: 'Let one fly', facts: [
-    ['What it is', 'A big tree. Its seeds have wings and come in pairs.'], ['The seeds', 'Spin as they fall, like little helicopters.'], ['Did you know?', 'Spinning makes them fall slowly, so the wind can carry them away.']],
+  { id: 'sycamore', size: 'Each wing is about as long as your little finger.', out: 'Find a real one, and throw it up high.', group: 'Trees', name: 'Sycamore seeds', a: 'a sycamore seed', many: 'some sycamore seeds', seasons: 'autumn winter', closer: 'Let one fly', facts: [
+    ['What it is', 'A big tree. Its seeds have wings and come in pairs.'], ['The seeds', 'Spin as they fall, like little helicopters.'], ['Did you know?', 'Spinning makes it fall slowly, so the wind can carry it away.']],
     look: 'On the ground under big trees. Throw one up high and watch it come down.' },
   // ---- the canal ----
   { id: 'coot', size: 'A bit longer than a school ruler.', group: 'Birds', name: 'Coot', a: 'a coot', seasons: ALL, call: 'coot', facts: [
@@ -125,16 +125,16 @@ export const finds = [
   { id: 'willow', size: 'Taller than a house.', out: 'Look for a real one from the path, with your grown-up.', group: 'Trees', name: 'Weeping willow', a: 'a weeping willow', seasons: ALL, closer: 'Look behind the curtain', facts: [
     ['What it is', 'A big tree with long branches that hang right down.'], ['It grows', 'Near water. It\'s a very thirsty tree.'], ['Did you know?', 'The thin twigs are bendy enough to weave into a basket.']],
     look: 'Hold a grown-up\'s hand near water, and look at it from the path.' },
-  { id: 'bat', size: 'Its body is about as long as your thumb.', out: 'Look up after sunset, with your grown-up.', group: 'Animals', name: 'Pipistrelle bat', a: 'a bat', seasons: 'spring summer autumn', from: .55, closer: 'Listen like a bat', facts: [
+  { id: 'bat', size: 'Its body is about as long as your thumb.', out: 'Look up after sunset, with your grown-up.', group: 'Animals', name: 'Pipistrelle bat', a: 'a bat', seasons: 'spring summer autumn', not: [3, 11], from: .55, closer: 'Listen like a bat', facts: [
     ['It eats', 'Hundreds of tiny flies in one night.'], ['It lives', 'In buildings and old trees. It sleeps upside down.'], ['Did you know?', 'It\'s so small it can fit in a matchbox.']],
     look: 'With your grown-up, just after sunset. Look up between the trees, and never touch a bat.' },
   // ---- the woods ----
-  { id: 'oak', size: 'Much taller than a house.', out: 'Find a real acorn, and plant it.', group: 'Trees', name: 'Oak tree', a: 'an oak tree', seasons: ALL, closer: 'Plant an acorn', facts: [
-    ['What it is', 'A strong, slow tree that grows from an acorn.'], ['It feeds', 'More than 2,000 kinds of living thing, from beetles to jays.'], ['Did you know?', 'Some oak trees have been growing for over 500 years.']],
+  { id: 'oak', size: 'Much taller than a house.', out: 'In autumn, find a real acorn and plant it.', group: 'Trees', name: 'Oak tree', a: 'an oak tree', seasons: ALL, closer: 'Plant an acorn', facts: [
+    ['What it is', 'A strong, slow tree that grows from an acorn.'], ['It helps', 'More than 2,000 kinds of living thing, from beetles to jays.'], ['Did you know?', 'Some oak trees have been growing for over 500 years.']],
     look: '', lookBy: { winter: 'Look for a big tree with wiggly branches. Some old brown leaves might still be there.', spring: 'Look for new leaves with wavy edges, like clouds.', summer: 'Look for leaves with wavy edges, like clouds.', autumn: 'Look on the ground for acorns with little hats on. They\'re not for eating.' } },
   { id: 'holly', size: 'A leaf is about as long as your finger.', out: 'Look for smooth leaves, high up on a real one.', group: 'Berries', name: 'Holly', a: 'a holly tree', many: 'some holly', seasons: 'autumn winter', closer: 'Look up the tree', facts: [
-    ['What it is', 'A tree that stays green all winter.'], ['It feeds', 'Hungry birds. They eat the red berries when it\'s cold. They\'re poisonous for us.'], ['Did you know?', 'Only the girl trees have berries.']],
-    look: 'In woods, parks and hedges. Look for shiny, dark green leaves with spikes.' },
+    ['What it is', 'A tree that stays green all winter.'], ['It feeds', 'Hungry birds. They eat the red berries when it\'s cold. The berries are poisonous for us.'], ['Did you know?', 'Only the girl trees have berries.']],
+    look: 'In woods, parks and hedges. Look for shiny, spiky leaves, and leave the berries. They\'re poisonous for us.' },
   { id: 'flyagaric', size: 'The top can be as wide as a saucer.', out: 'Look for mushrooms in autumn. Look, and don\'t touch.', group: 'Mushrooms', name: 'Fly agaric', a: 'a fly agaric', seasons: 'autumn', closer: 'Watch it grow', facts: [
     ['What it is', 'A red mushroom with white spots. It\'s poisonous.'], ['It grows', 'Near birch trees, most of the time. It shares food with their roots.'], ['Did you know?', 'The white spots can wash off in the rain.']],
     look: 'Near birch trees in autumn. Some mushrooms can make you very ill. Look, and don\'t touch.' },

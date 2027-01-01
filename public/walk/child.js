@@ -2,26 +2,27 @@
 // Every part has a place on the body: how far forward it is and how far to the side. Turning the body (face, in radians)
 // moves each part round, so the child can face any way at all and turns smoothly in between.
 // 0 is facing right, a quarter turn is facing you, half a turn is facing left, three quarters is walking away.
-import { tone } from './palette.js';
+import { tone, blade } from './palette.js';
 const TAU = Math.PI * 2, MUD = tone('#6b4a34'), METAL = tone('#3b3d46'), GLASS = tone('#c9e0e6'), WOOD = tone('#a06a38');
 export const looks = [
   { name: 'Yellow coat, red hat', skin: '#8a5a3c', hair: '#211512', style: 'puffs', coat: '#ffc62e', dark: '#dd9a14', hat: '#e0483e', boots: '#e0483e', bag: '#2f7a78' },
-  { name: 'Red coat, blue hat, glasses', glasses: 1, skin: '#f3c9a5', hair: '#a3502a', style: 'short', coat: '#e0483e', dark: '#b52f2c', hat: '#2f6fae', boots: '#ffc62e', bag: '#37506f' },
-  { name: 'Blue coat, yellow hat', skin: '#c98f63', hair: '#1f1716', style: 'long', coat: '#3c86c8', dark: '#2865a0', hat: '#ffc62e', boots: '#e0483e', bag: '#8b4a8f' },
+  { name: 'Red coat, blue hat, glasses', glasses: 1, skin: '#eebf98', hair: '#a3502a', style: 'short', coat: '#e0483e', dark: '#b52f2c', hat: '#2f6fae', boots: '#ffc62e', bag: '#37506f' },
+  { name: 'Blue coat, yellow hat', skin: '#c48a5e', hair: '#1f1716', style: 'long', coat: '#3c86c8', dark: '#2865a0', hat: '#ffc62e', boots: '#e0483e', bag: '#8b4a8f' },
   { name: 'Orange coat, green hat, hearing aid', aid: '#8ec5e8', skin: '#5d3a28', hair: '#171010', style: 'short', coat: '#f0802c', dark: '#c85e17', hat: '#3a9a8a', boots: '#2f6fae', bag: '#4a3a6a' },
-  { name: 'Purple coat, orange hat', skin: '#f5d3b8', hair: '#e2b457', style: 'long', coat: '#8f5bb0', dark: '#6f4190', hat: '#f0802c', boots: '#3a9a8a', bag: '#2f6fae' },
-  { name: 'Green coat, pink hat, wheelchair', wheels: 1, skin: '#e0ad84', hair: '#3a2419', style: 'bob', coat: '#35a08c', dark: '#21796a', hat: '#f3a6b8', boots: '#8f5bb0', bag: '#c84f3c' },
-  { name: 'Red coat, purple headscarf', scarf: '#8f5bb0', skin: '#b87f55', hair: '#1f1716', style: 'scarf', coat: '#d8553f', dark: '#b03c2c', hat: '#8f5bb0', boots: '#2f6fae', bag: '#2f7a78' },
+  { name: 'Purple coat, orange hat', skin: '#f2cdb0', hair: '#e2b457', style: 'long', coat: '#8f5bb0', dark: '#6f4190', hat: '#f0802c', boots: '#3a9a8a', bag: '#2f6fae' },
+  { name: 'Green coat, pink hat, wheelchair', wheels: 1, skin: '#dba67c', hair: '#3a2419', style: 'bob', coat: '#35a08c', dark: '#21796a', hat: '#f3a6b8', boots: '#8f5bb0', bag: '#c84f3c' },
+  { name: 'Red coat, purple headscarf', scarf: '#8f5bb0', skin: '#b37a50', hair: '#1f1716', style: 'scarf', coat: '#d8553f', dark: '#b03c2c', hat: '#8f5bb0', boots: '#2f6fae', bag: '#2f7a78' },
   { name: 'Green coat, yellow hat, glasses', glasses: 1, skin: '#6e4630', hair: '#171010', style: 'puffs', coat: '#5b8f4a', dark: '#457236', hat: '#ffc62e', boots: '#8f5bb0', bag: '#a8452f' },
-].map(l => Object.fromEntries(Object.entries(l).map(([k, v]) => [k, k !== 'name' && v[0] === '#' ? tone(v) : v])));
+].map((l, i) => ({ ...l, pat: i % 4 })).map(l => Object.fromEntries(Object.entries(l).map(([k, v]) => [k, k !== 'name' && k !== 'skin' && v[0] === '#' ? tone(v) : v])));
 
 // Their grown-up: the same skin and hair, a long coat, longer legs.
-export const grownUp = K => ({ ...K, grown: 1, wheels: 0, glasses: 0, aid: '', style: K.scarf ? 'scarf' : K.style === 'short' ? 'short' : 'bob', coat: tone('#6b7f8c'), dark: tone('#566874'), hat: tone('#c9b07a'), boots: tone('#4f4a46'), bag: tone('#7a5a42') });
+export const grownUp = K => ({ ...K, grown: 1, pat: 2, wheels: 0, glasses: 0, aid: '', style: K.scarf ? 'scarf' : K.style === 'short' ? 'short' : 'bob', coat: tone('#6b7f8c'), dark: tone('#566874'), hat: tone('#c9b07a'), boots: tone('#4f4a46'), bag: tone('#7a5a42') });
 
-export function child(c, K, { phase = 0, swing = 0, face = 0, sit = false, hold = '', cold = true, hood = false, mud = 0 } = {}) {
+export function child(c, K, { phase = 0, swing = 0, face = 0, sit = false, hold = '', cold = true, hood = false, mud = 0, hand = null } = {}) {
+  blade(c);
   const co = Math.cos(face), si = Math.sin(face), flat = Math.abs(si), TILT = .34;
   const at = (f, r) => [f * co - r * si, (f * si + r * co)]; // [across the screen, towards you]
-  const line = (pts, w, col) => { c.strokeStyle = col; c.lineWidth = w; c.lineCap = c.lineJoin = 'round'; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.stroke(); };
+  const line = (pts, w, col) => { c.strokeStyle = col; c.lineWidth = w; c.lineCap = w > 6 ? 'round' : 'butt'; c.lineJoin = 'bevel'; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.stroke(); };
   const disc = (x, y, a, b, col) => { c.fillStyle = col; c.beginPath(); c.ellipse(x, y, a, b ?? a, 0, 0, TAU); c.fill(); };
   const chair = K.wheels, tall = K.grown ? 34 : 0; if (chair) sit = true; const push = chair ? Math.sin(phase * .6) * 11 * swing : 0;
   const bob = sit ? 0 : Math.abs(Math.sin(phase)) * 3 * swing, drop = sit ? 9 : -bob - tall, stride = s => Math.sin(phase + (s > 0 ? 0 : Math.PI)) * .85 * swing;
@@ -30,7 +31,9 @@ export function child(c, K, { phase = 0, swing = 0, face = 0, sit = false, hold 
     line([[hx, (sit ? -32 : -42 - tall) + hd * TILT], [kx, (sit ? -32 : -24 - tall * .5) + kd * TILT - up * .6], [x, y - (sit ? 4 : 0)]], 12, far ? '#4a5066' : '#565d76'); if (mud > .3) for (const [q, w, z] of [[-3, -12, 3], [3, -18, 2.4], [0, -25, 2]]) { c.globalAlpha = Math.min(1, mud * 1.2); disc(x * .8 + kx * .2 + q, y + w, z, z, MUD); c.globalAlpha = 1; }
     const boot = col => { c.fillStyle = col; c.beginPath(); c.roundRect(x - 8, y - 12, 15.5, 17, 4); c.fill(); disc(x + co * 6, y + 3 + si * 3.4, 8.5 + Math.abs(co) * 4, 6.2, col); }; boot(K.boots); if (far) { c.globalAlpha = .2; boot('#33303f'); c.globalAlpha = 1; }
     if (mud > .02) { c.save(); c.beginPath(); c.rect(x - 22, y + 9 - mud * 18, 44, 30); c.clip(); boot(MUD); c.restore(); } };
-  const arm = s => { const r = s * (13.5 + flat * 2.5), a = stride(-s), up = hold === 'eyes' || (hold === 'lens' && s > 0), far = at(0, r)[1] < -3, [sx, sd] = at(0, r * .86), [hx, hd] = up ? at(hold === 'eyes' ? 17 : 25, hold === 'eyes' ? s * 7 : 9) : chair ? at(push, s * 19) : at(sit ? 15 : Math.sin(a) * 20, r * 1.3), y0 = -76 + sd * .1 + drop, y1 = (up ? hold === 'eyes' ? -99 : -66 : -49 + Math.abs(a) * 3) + hd * .16 + drop;
+  // hand: where the hand they're holding is, from their own feet. The arm on that side reaches for it.
+  const hs = hand && (Math.abs(si) < .2 ? near1() : -si * hand[0] > 0 ? 1 : -1); function near1() { return at(0, 1)[1] > 0 ? 1 : -1; }
+  const arm = s => { if (s === hs) { const [x, d] = at(0, s * 12), y = -76 + d * .1 + drop; line([[x, y], hand], 11.5, K.coat); disc(hand[0], hand[1], 5.4, 5.4, K.skin); return; } const r = s * (13.5 + flat * 2.5), a = stride(-s), up = hold === 'eyes' || (hold === 'lens' && s > 0), far = at(0, r)[1] < -3, [sx, sd] = at(0, r * .86), [hx, hd] = up ? at(hold === 'eyes' ? 17 : 25, hold === 'eyes' ? s * 7 : 9) : chair ? at(push, s * 19) : at(sit ? 15 : Math.sin(a) * 20, r * 1.3), y0 = -76 + sd * .1 + drop, y1 = (up ? hold === 'eyes' ? -99 : -66 : -49 + Math.abs(a) * 3) + hd * .16 + drop;
     if (flat > .5 && !up) line([[sx, y0 + 4], [hx, y1]], 14, K.dark); line([[sx, y0], ...(up ? [[(sx + hx) / 2 - si * s * 5, Math.max(y0, y1) + 7]] : []), [hx, y1]], 11.5, far ? K.dark : K.coat); disc(hx, y1 + (up ? -2 : 5), 5.4, 5.4, K.skin);
     if (up && hold === 'lens') { const [lx, ld] = at(34, 9), y = y1 - 14 + ld * .1; line([[hx, y1 - 2], [lx, y]], 4.5, WOOD); c.globalAlpha = .75; disc(lx, y - 9, 6 + flat * 6, 12, GLASS); c.globalAlpha = 1; c.strokeStyle = METAL; c.lineWidth = 3; c.beginPath(); c.ellipse(lx, y - 9, 6 + flat * 6, 12, 0, 0, TAU); c.stroke(); } };
   const bag = () => { const [x, d] = at(-19.5, 0), w = 10 + flat * 6; c.fillStyle = K.bag; c.beginPath(); c.roundRect(x - w, -83 + d * .08 + drop, w * 2, 41, 8); c.fill(); c.fillStyle = 'rgba(30,24,40,.16)'; c.fillRect(x - w, -61 + d * .08 + drop, w * 2, 4); if (si < -.3) { c.beginPath(); c.roundRect(x - 8, -56 + drop, 16, 10, 3); c.fill(); } };
@@ -43,9 +46,10 @@ export function child(c, K, { phase = 0, swing = 0, face = 0, sit = false, hold 
   const parts = [[at(0, 5.5)[1], () => leg(1)], [at(0, -5.5)[1], () => leg(-1)]].sort((a, b) => a[0] - b[0]); parts.forEach(p => p[1]());
   const body = [...(K.grown ? [] : [[at(-19, 0)[1], bag]]), [at(hold ? 8 : 0, 13.5)[1] + flat, () => arm(1)], [at(hold === 'eyes' ? 8 : 0, -13.5)[1] + flat, () => arm(-1)], [0, coat]].sort((a, b) => a[0] - b[0]);
   if (si > -.35) longHair(); body.forEach(p => p[1]()); if (chair && !(flat > .9 && si < 0)) wheel(near);
-  function coat() { const w = flat * 1.5, y = drop; c.fillStyle = K.coat; c.beginPath(); c.moveTo(-13 - w, -84 + y); c.quadraticCurveTo(0, -90 + y, 13 + w, -84 + y); const hem = -36 + y + tall * .45; c.quadraticCurveTo(19 + w, -60 + y, 23 + w, hem); c.quadraticCurveTo(0, hem + 6, -23 - w, hem); c.quadraticCurveTo(-19 - w, -62 + y, -13 - w, -84 + y); c.fill();
-    c.save(); c.clip(); c.fillStyle = K.dark; c.beginPath(); c.moveTo(-32, -44 + y); c.quadraticCurveTo(0, -37 + y, 32, -44 + y); c.lineTo(32, -20 + y); c.lineTo(-32, -20 + y); c.fill(); if (mud > .5) { c.globalAlpha = (mud - .5) * 2; for (const [x, b, r] of [[-9, -42, 4], [8, -48, 3], [2, -38, 4.5], [13, -58, 2.4]]) disc(x, b + y, r, r, MUD); c.globalAlpha = 1; } c.restore();
-    if (si > -.3) { const x = 11 * co; line([[x, -81 + y], [x * 1.5, -40 + y]], 2, K.dark); for (const b of [-72, -60, -48]) disc(x * (1 + (b + 81) * .012) - 2.6 * co + (flat > .5 ? 4 : 0), b + y, 1.9, 1.9, '#f6f2ea'); if (flat > .5 && si > 0) for (const s of [-1, 1]) line([[s * 11 * si, -84 + y], [s * 12 * si, -58 + y]], 4, K.bag); } }
+  function coat() { const w = flat * 1.5, y = drop, hem = -35 + y + tall * .45; c.fillStyle = K.coat; c.beginPath(); [[-11 - w, -87 + y], [12 + w, -86 + y], [18 + w, -66 + y], [27 + w, hem - 1], [11, hem + 5], [-8, hem + 2], [-26 - w, hem + 1], [-19 - w, -64 + y]].forEach(([a, b], i) => c[i ? 'lineTo' : 'moveTo'](a, b)); c.fill();
+    // each coat is printed with its own pattern, and it slides round as they turn
+    c.save(); c.clip(); c.fillStyle = K.dark; c.beginPath(); [[-34, hem - 9], [0, hem - 5], [34, hem - 10], [34, hem + 12], [-34, hem + 12]].forEach(([a, b], i) => c[i ? 'lineTo' : 'moveTo'](a, b)); c.fill(); c.fillStyle = 'rgba(247,241,226,.78)'; c.beginPath(); const off = ((face / TAU * 72) % 9 + 9) % 9; for (let r = 0, q = -72 + y; q < hem - 12; q += K.pat === 2 ? 8 : 12, r++) for (let x = -36 + off + (r % 2) * 4.5; x < 36; x += 9) { const g = K.pat === 0 ? [[0, 3], [4.5, -2], [9, 3], [9, 6], [4.5, 1], [0, 6]] : K.pat === 1 ? [[0, 5], [1, 0], [6, -3], [5, 3]] : K.pat === 2 ? [[0, 0], [6.5, -.6], [6.5, 1.8], [0, 1.4]] : [[3, -3], [6, 1], [3, 5], [0, 1]]; g.forEach(([a, b], i) => c[i ? 'lineTo' : 'moveTo'](x + a, q + b)); c.closePath(); } c.fill(); if (mud > .5) { c.globalAlpha = (mud - .5) * 2; for (const [x, b, r] of [[-9, -42, 4], [8, -48, 3], [2, -38, 4.5], [13, -58, 2.4]]) disc(x, b + y, r, r, MUD); c.globalAlpha = 1; } c.restore();
+    if (flat > .5 && si > 0) for (const s of [-1, 1]) line([[s * 11 * si, -84 + y], [s * 12 * si, -58 + y]], 4, K.bag); }
 
   // a headscarf goes round the face and down over the shoulders
   if (K.scarf && !hood) { c.fillStyle = K.scarf; c.beginPath(); c.moveTo(-15, -96 + drop); c.quadraticCurveTo(-20, -74 + drop, 0, -70 + drop); c.quadraticCurveTo(20, -74 + drop, 15, -96 + drop); c.fill(); }
@@ -55,9 +59,9 @@ export function child(c, K, { phase = 0, swing = 0, face = 0, sit = false, hold 
   if (!hood && !K.scarf) for (const s of [-1, 1]) { const [x, d] = on(s * 1.75, 19); if (d > -.3) { disc(x, hy + 3, 4.4, 4.4, K.skin); if (K.aid) { c.strokeStyle = K.aid; c.lineWidth = 3.4; c.lineCap = 'round'; c.beginPath(); c.arc(x, hy + 2, 6, Math.PI * .75, Math.PI * 1.9); c.stroke(); } } }
   if (si > -.8) { c.save(); c.beginPath(); c.arc(hx, hy, hood || K.scarf ? 18 : 20.2, 0, TAU); c.clip(); const off = si < 0 ? 9 + -si * 17 : 9; if (hood) disc(hx, hy, 18, 18, si > -.35 ? K.hair : K.coat); disc(hx + off * co, hy + 6 + si * 1.5, 17.5, 17.5, K.skin); c.restore();
     if (si > -.45) { disc(hx + 20 * co, hy + 3 + si * 2.5, flat > .6 ? 2.6 : 3.8, flat > .6 ? 2.2 : 3.8, K.skin); if (flat > .6) { c.globalAlpha = .16; disc(hx + 20 * co, hy + 5.5, 2.8, 1.8, '#5a2420'); c.globalAlpha = 1; } }
-    for (const s of [-1, 1]) { const [x, d] = on(s * .48, 14); if (d > -.02) disc(x, hy - 1, 2.6, sit ? 3.4 : 2.8, '#2a2029'); const [bx, bd] = on(s * .85, 14); if (bd > .1) disc(bx, hy + 7, 4, 3.6, 'rgba(222,110,96,.3)'); }
+    for (const s of [-1, 1]) { const [x, d] = on(s * .48, 14); if (d > -.02) line([[x, hy - 4], [x, hy + 2]], 3.8, '#22323a'); }
     if (K.glasses) { const pts = []; for (const s of [-1, 1]) { const [x, d] = on(s * .48, 15); if (d > -.1) { c.globalAlpha = .35; disc(x, hy - 1, 5.6, 6, '#ffffff'); c.globalAlpha = 1; c.strokeStyle = '#3a3442'; c.lineWidth = 2; c.beginPath(); c.ellipse(x, hy - 1, 3.4 + flat * 2.6, 6, 0, 0, TAU); c.stroke(); pts.push(x); } const [ex, ed] = on(s * 1.5, 19.5); if (ed > -.2 && d > -.1) line([[x + Math.sign(ex - x) * 4, hy - 2], [ex, hy]], 1.8, '#3a3442'); } if (pts.length === 2 && flat > .4) line([[Math.min(...pts) + 5, hy - 1.5], [Math.max(...pts) - 5, hy - 1.5]], 1.8, '#3a3442'); }
-    if (si > -.3) { const [mx] = on(0, 15), w = 2.6 + flat * 2.4; line([[mx - w, hy + 9.6], [mx, hy + 11.4], [mx + w, hy + 9.4]], 1.8, '#7a4038'); } }
+    if (si > -.3) { const [mx] = on(0, 15), w = 2.6 + flat * 2.4; line([[mx - w, hy + 9.4], [mx + w * .2, hy + 11.2], [mx + w, hy + 8.8]], 2, '#22323a'); } }
   if (si <= -.35 && !hood) longHair();
   if (hood) { c.strokeStyle = K.dark; c.lineWidth = 2.4; if (si > -.7) { c.beginPath(); c.arc(hx, hy, 18.6, 0, TAU); c.stroke(); } }
   else if (cold && !K.scarf && !K.grown) { c.fillStyle = K.hat; c.beginPath(); c.moveTo(hx - 21, hy - 6); c.bezierCurveTo(hx - 23, hy - 32, hx + 23, hy - 32, hx + 21, hy - 6); c.fill(); c.fillStyle = '#f6f2ea'; c.beginPath(); c.roundRect(hx - 22.5, hy - 12, 45, 9, 4.5); c.fill(); disc(hx - co * 2, hy - 29, 7.5, 7.5, '#f6f2ea'); }

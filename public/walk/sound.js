@@ -65,6 +65,6 @@ export const nope = () => note(262, 0, .35, .1);
 export const buzz = () => { for (let i = 0; i < 3; i++) note(165, i * .8, .9, .09, 150 + i * 12, 'triangle'); };
 // A tune to match a row of dots: the higher the dot, the higher the note.
 export const hum = dots => dots.forEach(([, y], i) => note(980 - y * 11, i * .22, .2, .16));
-// Bird calls are only ever real recordings. There's no point teaching a child to listen for a made-up one. See calls.js for who recorded them.
+// Bird calls are only ever real recordings. There's no point teaching a child to listen for a made-up one. There aren't any yet. To add one, put it here under its bird, and say who recorded it in credits() in main.js.
 export const calls = {};
 export const call = (id, vol = 1) => { level = vol; calls[id]?.(); level = 1; };
