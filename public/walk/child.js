@@ -18,7 +18,7 @@ export const looks = [
 // Their grown-up: the same skin and hair, a long coat, longer legs.
 export const grownUp = K => ({ ...K, grown: 1, pat: 2, wheels: 0, glasses: 0, aid: '', style: K.scarf ? 'scarf' : K.style === 'short' ? 'short' : 'bob', coat: tone('#6b7f8c'), dark: tone('#566874'), hat: tone('#c9b07a'), boots: tone('#4f4a46'), bag: tone('#7a5a42') });
 
-export function child(c, K, { phase = 0, swing = 0, face = 0, sit = false, hold = '', cold = true, hood = false, mud = 0, hand = null } = {}) {
+export function child(c, K, { phase = 0, swing = 0, face = 0, sit = false, hold = '', cold = true, sun = false, hood = false, mud = 0, hand = null } = {}) {
   blade(c);
   const co = Math.cos(face), si = Math.sin(face), flat = Math.abs(si), TILT = .34;
   const at = (f, r) => [f * co - r * si, (f * si + r * co)]; // [across the screen, towards you]
@@ -65,6 +65,7 @@ export function child(c, K, { phase = 0, swing = 0, face = 0, sit = false, hold 
   if (si <= -.35 && !hood) longHair();
   if (hood) { c.strokeStyle = K.dark; c.lineWidth = 2.4; if (si > -.7) { c.beginPath(); c.arc(hx, hy, 18.6, 0, TAU); c.stroke(); } }
   else if (cold && !K.scarf && !K.grown) { c.fillStyle = K.hat; c.beginPath(); c.moveTo(hx - 21, hy - 6); c.bezierCurveTo(hx - 23, hy - 32, hx + 23, hy - 32, hx + 21, hy - 6); c.fill(); c.fillStyle = '#f6f2ea'; c.beginPath(); c.roundRect(hx - 22.5, hy - 12, 45, 9, 4.5); c.fill(); disc(hx - co * 2, hy - 29, 7.5, 7.5, '#f6f2ea'); }
+  else if (sun && !K.scarf) { c.fillStyle = K.hat; c.beginPath(); c.moveTo(hx - 19, hy - 8); c.bezierCurveTo(hx - 20, hy - 31, hx + 20, hy - 31, hx + 19, hy - 8); c.fill(); disc(hx + co * 3, hy - 8 + si * 1.5, 30, 6.5 + flat * 1.5, K.hat); c.fillStyle = '#f6f2ea'; c.beginPath(); c.roundRect(hx - 19, hy - 15, 38, 4.5, 2); c.fill(); }
   if (cold && !hood && !K.scarf) { line([[-12, -84 + drop], [0, -82 + drop], [13, -84 + drop]], 8, K.hat); const [tx, td] = at(-9, 9); if (td > -6) line([[tx, -82 + drop], [tx - co * 5, -66 + drop]], 7, K.hat); }
   if (hold === 'eyes' && si > -.5) for (const s of [-1, 1]) { const [x, d] = at(23, s * 6.5); disc(x, hy + d * .05, 5 + flat * 1.5, 6.5, METAL); if (si > .3) disc(x, hy, 4, 4, GLASS); }
 }

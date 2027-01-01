@@ -36,6 +36,13 @@ jobs:
           git config user.email github-actions@users.noreply.github.com
           git add public/feed.json
           git diff --cached --quiet || (git commit -m "New clips" && git pull --rebase && git push)
+      # Today's weather for The Nature Walk. It needs WALK_WEATHER_CONTACT in the repository's variables, because the weather service asks who's calling.
+      # Without it, or if this fails, the game uses the weather that's usual for the time of year.
+      - name: Fetch the weather
+        continue-on-error: true
+        run: node tools/walk-weather/fetch.mjs
+        env:
+          WALK_WEATHER_CONTACT: ${{ vars.WALK_WEATHER_CONTACT }}
       - name: Stamp the version, so phones fetch the new one
         run: |
           v=$(git rev-parse --short=10 HEAD)
