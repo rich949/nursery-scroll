@@ -1,0 +1,14 @@
+{
+  "name": "natter-server",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node server.mjs" },
+  "dependencies": {
+    "@breezystack/lamejs": "^1.2.7",
+    "sherpa-onnx-node": "2.0.4"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "esbuild": "^0.25.0"
+  }
+}

@@ -155,3 +155,5 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;heigh
 .note2{font-weight:700}
 @media(max-width:760px){.foot .btn{width:100%}.fin .crew{height:150px}}
 #toast{pointer-events:none}
+textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:6px;background:transparent;color:inherit;resize:vertical;overflow-wrap:anywhere}
+.mic.busy{opacity:.55}.mic.busy::before{display:none}

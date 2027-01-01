@@ -1,0 +1,7 @@
+advert
+voices/make
+server/node_modules
+server/welsh/node_modules
+server/models
+server/app
+*.md

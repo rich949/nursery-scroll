@@ -42,7 +42,7 @@ function merge(a, b) {
     by[id] = { v: 3, floor: Math.max(x.floor || 0, y.floor || 0), hold: x.hold || y.hold || {}, warm: x.warm || y.warm || '', done, step, star, sticker: { ...y.sticker, ...x.sticker }, pts: Math.max(x.pts || 0, y.pts || 0), know: x.know ?? y.know, place: x.place ?? y.place, turns: Math.max(x.turns, y.turns), secs: Math.max(x.secs, y.secs), bank: { ...y.bank, ...x.bank }, own: x.own.length >= y.own.length ? x.own : y.own, log: (x.log.at(-1)?.at || 0) >= (y.log.at(-1)?.at || 0) ? x.log : y.log, quiet: x.quiet || y.quiet || {}, coach: (x.coach?.at || 0) >= (y.coach?.at || 0) ? x.coach : y.coach };
   }
   const daily = { ...o.daily }; for (const k in n.daily || {}) daily[k] = Math.max(daily[k] || 0, n.daily[k]);
-  return { ...o, ...n, by, daily, days: [...new Set([...(o.days || []), ...(n.days || [])])].sort().slice(-400) };
+  return { ...o, ...n, name: n.name || o.name || '', about: n.about || o.about || '', lang: n.lang || o.lang, by, daily, days: [...new Set([...(o.days || []), ...(n.days || [])])].sort().slice(-400) };
 }
 const cur = () => LANGS.find(l => l.id === S.lang) || LANGS[0];
 const nm = s => s.replaceAll('{n}', S.name.trim() || 'Sam');
@@ -121,9 +121,9 @@ function selDone(ok, text) {
 // ---------- what the page can use ----------
 let sample = null, asked = false, tts = null, dict = null, viewerStopped = false, ttsState = 'idle', soundOn = false;
 const use = async n => { try { return await window.claude?.use?.(n) ?? null; } catch { return null; } };
-use('sample').then(x => { sample = x; asked = true; if (ses.view === 'home') redraw(); else if (ses.view === 'scene' && ses.stage === 3) panel(); });
-use('tts').then(x => { tts = x; x?.onState?.(({ state, reason }) => { ttsState = state; if (state === 'idle') viewerStopped = reason === 'viewer_stopped'; }); x?.onSound?.(({ on }) => { soundOn = on; }); });
-use('dictation').then(x => { const had = hasMic(); dict = x; if (x && !had && ses.view !== 'home' && !ses.draft) panel(); });
+if (!window.NATTER) use('sample').then(x => { sample = x; asked = true; if (ses.view === 'home') redraw(); else if (ses.view === 'scene' && ses.stage === 3) panel(); });
+if (!window.NATTER) use('tts').then(x => { tts = x; x?.onState?.(({ state, reason }) => { ttsState = state; if (state === 'idle') viewerStopped = reason === 'viewer_stopped'; }); x?.onSound?.(({ on }) => { soundOn = on; }); });
+if (!window.NATTER) use('dictation').then(x => { const had = hasMic(); dict = x; if (x && !had && ses.view !== 'home' && !ses.draft) panel(); });
 Promise.all([use('db'), use('user')]).then(async ([db, user]) => {
   if (!db || !user) return;
   try {
@@ -139,7 +139,13 @@ Promise.all([use('db'), use('user')]).then(async ([db, user]) => {
 // ---------- talking out loud ----------
 const UA = navigator.userAgent;
 // The Claude apps don't pass the microphone to a page, so don't make people tap to find that out.
-const PHONEAPP = /AppleWebKit/.test(UA) && !/Safari\//.test(UA) || /; wv\)/.test(UA), DESKAPP = /Electron|Claude\//.test(UA);
+// Natter's own app, added to a phone's home screen from a web page (see site/). On an iPhone it looks just like the Claude app, so it says so itself.
+const OWN = window.NATTER || null;
+if (OWN) { asked = true; OWN.onclaude = x => { sample = x; if (!x) coaching = false; if (ses.view === 'scene' && ses.stage === 3) { if (!ses.busy) panel(); } else redraw(); }; }
+// A problem with somebody's own Claude account comes with what to do about it.
+const sorry = (e, or, soon = 'You\'ve hit your Claude limit for now. Give it a minute, then try again.') => e?.say || (e?.code === 'rate_limited' ? soon : or);
+const invite = (why = 'Link your own Claude and you get a coach who plans around your slips, chats with no script and lessons for whatever you\'ve got coming up.') => !OWN || sample ? '' : `<p>${OWN.stale() ? 'Claude stopped accepting your key, so the coach and chats are off. Link it again to get them back.' : why}</p><div><button class="btn ghost" data-a="link">Link your Claude</button></div>`;
+const PHONEAPP = !OWN && /AppleWebKit/.test(UA) && !/Safari\//.test(UA) || !OWN && /; wv\)/.test(UA), DESKAPP = !OWN && /Electron|Claude\//.test(UA);
 const IPHONE = /iPhone|iPad/.test(UA) || /Macintosh/.test(UA) && navigator.maxTouchPoints > 1;
 // Which voice this person can hear on this device, from the sound check.
 let ear = ''; try { ear = localStorage.getItem('natter.ear') || ''; } catch {}
@@ -184,18 +190,18 @@ const VER = '31 Dec c', GOT = {}, CLIPS = {}; let player = null, stopOwn = null;
 window.VOICES = {};
 const script = src => new Promise(done => { const e = document.createElement('script'), t = setTimeout(() => done(false), 15000), end = ok => { clearTimeout(t); done(ok); }; e.src = src; e.onload = () => end(true); e.onerror = () => { e.remove(); end(false); }; document.head.append(e); });
 const got = name => VOICES[name] ? Promise.resolve(VOICES[name]) : GOT[name] ??= script(`voices/${name}.js`).then(() => { if (!VOICES[name]) setTimeout(() => { delete GOT[name]; }, 20000); return VOICES[name] || null; });
-const RECORDED = ['el'], recs = async lang => RECORDED.includes(lang) ? got(lang) : null;
-const ready = place => { if (M.sound && S.lang) recs(S.lang).then(m => { if (m && Object.values(m).includes(place)) got(`${S.lang}/${place}`); }); };
-async function clip(text) {
-  const lang = S.lang, id = `${lang}:${text}`; if (CLIPS[id]) return CLIPS[id];
-  const list = await recs(lang); if (!list) return { why: 'no-list' }; const place = list[text]; if (!place) return { why: 'not-recorded' };
-  const b = (await got(`${lang}/${place}`))?.[text]; return b ? CLIPS[id] = { url: URL.createObjectURL(new Blob([Uint8Array.from(atob(b), c => c.charCodeAt(0))], { type: 'audio/mpeg' })) } : { why: 'no-file' };
+const RECORDED = ['el'], recs = async lang => RECORDED.includes(lang) ? (OWN?.pack(lang), got(lang)) : null;
+const ready = place => { if (OWN && S.lang) OWN.warm(S.lang); if (M.sound && S.lang) recs(S.lang).then(m => { if (m && Object.values(m).includes(place)) got(`${S.lang}/${place}`); }); };
+async function clip(text, you) {
+  const lang = S.lang, id = `${lang}:${text}`; if (CLIPS[id]) return CLIPS[id]; const served = why => OWN ? OWN.say(text, lang, you) : { why };
+  const list = await recs(lang); if (!list) return served('no-list'); const place = list[text]; if (!place) return served('not-recorded');
+  const b = (await got(`${lang}/${place}`))?.[text]; return b ? CLIPS[id] = { url: URL.createObjectURL(new Blob([Uint8Array.from(atob(b), c => c.charCodeAt(0))], { type: 'audio/mpeg' })) } : served('no-file');
 }
 // A phone lets a page play sound later on if the same player was started by a tap, so there's only one and the first tap starts it.
 const thePlayer = () => { if (!player) { player = new Audio(); player.setAttribute('playsinline', ''); player.preservesPitch = true; } return player; };
 document.addEventListener('click', () => { try { if (player?.src) return; const p = thePlayer(); p.src = wav(() => 128); p.play().catch(() => {}); } catch {} }, { once: true, capture: true });
-async function ownVoice(text, slow) {
-  const my = run, { url, why } = await clip(text); if (my !== run) return ''; if (!url) return why;
+async function ownVoice(text, slow, you) {
+  const my = run, { url, why } = await clip(text, you); if (my !== run) return ''; if (!url) return why;
   const p = thePlayer();
   return new Promise(done => {
     const end = x => { clearTimeout(cap); p.onended = p.onerror = null; stopOwn = null; done(x); }, cap = setTimeout(() => end('silent'), 9000 + text.length * 200);
@@ -205,7 +211,7 @@ async function ownVoice(text, slow) {
 }
 
 // ---------- sound check: play each one, say which you heard ----------
-const EARS = { tone: 'A beep', own: 'Natter\'s recordings', device: 'This device\'s voice', claude: 'Claude\'s voice' };
+const EARS = { tone: 'A beep', own: window.NATTER ? 'Natter\'s voice' : 'Natter\'s recordings', device: 'This device\'s voice', claude: 'Claude\'s voice' };
 let tested = {}, toneEl = null;
 function soundCheck(say = '') {
   const ways = ['tone', 'own', ...(deviceHas(cur().code) ? ['device'] : []), ...(tts ? ['claude'] : [])];
@@ -228,7 +234,7 @@ async function voice(text, { you, slow, ours = true } = {}) {
   if (tts) ways.push('claude'); if (!MUTE || ear === 'device') ways.push('device'); if (mineFirst) ways.reverse(); ways.unshift('own'); if (like !== 'own') ways.sort((a, b) => (b === like) - (a === like));
   for (const way of ways) {
     if (way === 'claude' && TAPSOUND && !soundOn) toast('Tap the sound button that\'s come up to hear this.');
-    const err = way === 'own' ? await ownVoice(text, slow) : way === 'claude' ? await claudeVoice(text, code, { you, slow, ours }, TAPSOUND && !soundOn ? 31000 : 6000) : await deviceVoice(text, code, slow);
+    const err = way === 'own' ? await ownVoice(text, slow, you) : way === 'claude' ? await claudeVoice(text, code, { you, slow, ours }, TAPSOUND && !soundOn ? 31000 : 6000) : await deviceVoice(text, code, slow);
     if (!err) { if (S.snd?.way !== way || S.snd.err || S.snd.ver !== VER) { S.snd = { at: Date.now(), way, err: '', first: errs[ways[0]] || '', ...where() }; save(); } return; }
     if (over()) return; errs[way] = err; if (err === 'slow') stalled = true; if (way === 'claude' && err === 'not_granted') tts = null;
   }
@@ -236,6 +242,7 @@ async function voice(text, { you, slow, ours = true } = {}) {
   if (Date.now() - told > 60000) {
     told = Date.now(); const c = errs.claude, d = errs.device;
     if (MUTE) return toast(errs.own === 'not-recorded' ? 'There\'s no recording of that one, and the Claude phone app can\'t read it out. Read along here.' : errs.own === 'no-list' && !RECORDED.includes(S.lang) ? `There are no ${cur().name} recordings yet, so the Claude phone app stays silent. Open Natter in your phone\'s browser to hear it.` : `The recording didn't play (${errs.own}). Tap Hear it to try again.`, 7000), read();
+    if (OWN && errs.own && errs.own !== 'not-allowed') return toast(errs.own === 'too-fast' ? 'That\'s a lot of lines at once. Give it a minute.' : navigator.onLine === false ? 'You\'re offline, and that one isn\'t on your phone yet.' : 'Natter couldn\'t fetch the voice for that one. Tap Hear it to try again.', 6000), read();
     toast(c === 'no_gesture' || d === 'not-allowed' ? 'Tap Hear it to turn the sound on.' : d === 'no-voice' && c === 'rate_limited' ? `Claude's voice has hit its limit for now, and this device has no ${cur().name} voice. Try again later.` : d === 'no-voice' ? `This device has no ${cur().name} voice${PHONEAPP ? '. Try Natter in your phone\'s browser.' : ', so read the words as they come up.'}` : 'No sound came out. Check the volume, then tap Hear it.', 6000);
   }
   return read();
@@ -350,20 +357,22 @@ function suitcase() {
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let srOff = !SR || PHONEAPP || DESKAPP, srQuiet = 0, dictOff = false, dictWired = false, rec = null, dictOn = null, heardAt = 0, bail = null;
 const dictBad = {}; // languages Claude's dictation doesn't know
-const hasDict = () => !!dict && !dictOff && !dictBad[S.lang], hasMic = () => !srOff || hasDict();
+let earOff = false, earBad = 0; // Natter's own ear: off if they've said no to the microphone, rested if the server keeps failing
+const hasEar = () => !!OWN?.canListen() && !earOff && !(earBad > 1 && !srOff);
+const hasDict = () => !!dict && !dictOff && !dictBad[S.lang], hasMic = () => hasEar() || !srOff || hasDict();
 // On an iPhone every browser borrows Apple's speech recognition. It says no when Dictation is off, or when the browser isn't allowed it.
 const BROWSER = /CriOS/.test(UA) ? 'Chrome' : /FxiOS|Firefox/.test(UA) ? 'Firefox' : /EdgiOS|Edg\//.test(UA) ? 'Edge' : /GSA\//.test(UA) ? 'the Google app' : /Chrome\//.test(UA) ? 'Chrome' : 'Safari';
 let refused = '';
-const noMic = () => IPHONE && !PHONEAPP && refused === 'service-not-allowed' ? `${BROWSER === 'Safari' ? 'Your iPhone blocked speech recognition. In Settings, General, Keyboard, check that Enable Dictation is on. If Safari asks about speech recognition, tap Allow.' : `Your iPhone won't let ${BROWSER} recognise speech. Open Natter in Safari, with Enable Dictation switched on in Settings, General, Keyboard.`} Then tap "Try the microphone again" below.` : IPHONE && !PHONEAPP && refused === 'not-allowed' ? `${BROWSER} isn't letting Natter use the microphone. Allow it for claude.ai in ${BROWSER}'s settings, then tap "Try the microphone again" below.` : `${PHONEAPP ? 'The Claude phone app can\'t pass your voice to Natter.' : 'Natter can\'t use the microphone here.'} Tap the box and use the microphone on your keyboard, set to ${cur().name}.${PHONEAPP ? ' Or open Natter in your phone\'s browser.' : ''}`;
+const noMic = () => OWN && earOff ? `Natter isn't allowed to use the microphone. ${IPHONE ? 'In your iPhone\'s Settings, look for Safari or Natter under Apps and allow the microphone' : 'Allow it in your browser\'s settings for this page'}, then tap "Try the microphone again" below.` : IPHONE && !PHONEAPP && refused === 'service-not-allowed' ? `${BROWSER === 'Safari' ? 'Your iPhone blocked speech recognition. In Settings, General, Keyboard, check that Enable Dictation is on. If Safari asks about speech recognition, tap Allow.' : `Your iPhone won't let ${BROWSER} recognise speech. Open Natter in Safari, with Enable Dictation switched on in Settings, General, Keyboard.`} Then tap "Try the microphone again" below.` : IPHONE && !PHONEAPP && refused === 'not-allowed' ? `${BROWSER} isn't letting Natter use the microphone. Allow it for claude.ai in ${BROWSER}'s settings, then tap "Try the microphone again" below.` : `${PHONEAPP ? 'The Claude phone app can\'t pass your voice to Natter.' : 'Natter can\'t use the microphone here.'} Tap the box and use the microphone on your keyboard, set to ${cur().name}.${PHONEAPP ? ' Or open Natter in your phone\'s browser.' : ''}`;
 // Safari on an iPhone can go deaf after a page has played sound: it takes the request and nothing happens. So let go of every sound first.
 function letGo() {
   if (!IPHONE) return; try { if (player) { player.pause(); player.removeAttribute('src'); player.load(); } } catch {}
   try { toneEl?.pause(); toneEl = null; } catch {} try { if (ac?.state === 'running') ac.suspend(); } catch {}
 }
-function stopMic() { const b = bail; if (rec) { rec.over = true; try { rec.stop(); } catch {} } if (dictOn) dict?.stop?.()?.catch?.(() => {}); if (b) setTimeout(b, 1500); }
+function stopMic() { const b = rec?.own ? null : bail; if (rec) { rec.over = true; try { rec.stop(); } catch {} } if (dictOn) dict?.stop?.()?.catch?.(() => {}); if (b) setTimeout(b, 1500); }
 // score, when there's a line to compare with, picks the closest of the recogniser's guesses.
 function listen(onText, onEnd, score) {
-  hush(); heardAt = Date.now(); let text = '', err = '', done = false, timer, wait; const trail = [], mark = x => { if (trail.length < 24) trail.push(`${x} ${((Date.now() - heardAt) / 1000).toFixed(1)}`); }; const way = !srOff && !(srQuiet > 1 && hasDict()) ? 'browser' : 'claude';
+  hush(); heardAt = Date.now(); let text = '', err = '', done = false, timer, wait; const trail = [], mark = x => { if (trail.length < 24) trail.push(`${x} ${((Date.now() - heardAt) / 1000).toFixed(1)}`); }; const way = hasEar() ? 'own' : !srOff && !(srQuiet > 1 && hasDict()) ? 'browser' : 'claude';
   const end = e => {
     if (done) return; done = true; clearTimeout(timer); clearTimeout(wait); rec = null; dictOn = null; bail = null; text = text.trim(); err ||= e || '';
     if (way === 'browser') srQuiet = text ? 0 : ['network', 'no-start'].includes(err) ? 2 : srQuiet + 1;
@@ -371,6 +380,11 @@ function listen(onText, onEnd, score) {
     if (text) { mine().secs += Math.min(60, (Date.now() - heardAt) / 1000); talked(); } onEnd(text, err);
   };
   const quiet = ms => { clearTimeout(timer); timer = setTimeout(stopMic, ms); }; bail = () => { if (!done) { try { rec?.abort?.(); } catch {} end('silent'); } };
+  if (way === 'own') {
+    letGo(); const r = rec = OWN.listen({ lang: S.lang, mark, pause: score ? 1000 : 1700, live: () => { if (rec === r && !done) onText('Listening...'); }, think: () => { if (rec === r && !done) onText('Working out what you said...'); } }); r.own = true;
+    timer = setTimeout(() => { r.abort(); end('silent'); }, 75000);
+    return void r.done.then(all => { earBad = 0; text = (score ? [...all].sort((a, b) => score(b) - score(a)) : all)[0] || ''; end(); }, e => { if (['not-allowed', 'audio-capture'].includes(e.code)) earOff = true; else earBad++; end(e.code || 'network'); });
+  }
   quiet(30000); // long enough to answer the permission question
   if (way === 'browser') {
     let patience = IPHONE ? 12000 : 0; // time to answer the permission question; if it's already answered there's no need to wait
@@ -456,12 +470,16 @@ Plain British English, warm but straight. No gushing, no grammar jargon, no dash
     const st = s => ['working', 'nearly', 'sorted'].includes(s) ? s : 'working', str = (x, n) => String(x || '').slice(0, n);
     mine(id).coach = { at: Date.now(), note: str(v.note, 400), level: LEVEL[v.level] ? v.level : 'new', pace: v.pace === 'slower' ? 'slower' : 'normal', steer: str(v.steer, 300), gaps: (Array.isArray(v.gaps) ? v.gaps : []).slice(0, 4).filter(g => g?.name).map(g => ({ name: str(g.name, 80), state: st(g.state), tip: str(g.tip, 220) })), next: { title: str(v.next.title, 60), why: str(v.next.why, 160), brief: str(v.next.brief, 300), place: places().some(p => p.id === v.next.place) ? v.next.place : '' } };
     if (v.about) S.about = str(v.about, 500); if (message) ses.tell = ''; save();
-  } catch (e) { if (e?.code === 'not_granted') sample = null; else coachErr = e?.code === 'rate_limited' ? 'You\'ve hit your Claude limit for now. Your coach will catch up later.' : 'Your coach didn\'t get back to you. Your practice is saved, so try again in a moment.'; }
+  } catch (e) { if (e?.code === 'not_granted') sample = null; else coachErr = sorry(e, 'Your coach didn\'t get back to you. Your practice is saved, so try again in a moment.', 'You\'ve hit your Claude limit for now. Your coach will catch up later.'); }
   coaching = false; redraw();
 }
 const redraw = () => { if (ses.view === 'home') { const y = scrollY; home(); window.scrollTo(0, y); } else if (ses.view === 'end') { const c = $('#endcoach'); if (c) c.innerHTML = endCoach(); } };
 const STATE = { working: 'Working on it', nearly: 'Nearly there', sorted: 'Sorted' };
 function coachBand() {
+  if (OWN && !sample) {
+    const miss = missed(), p = place(); return `<section class="band coach"><div class="in"><svg viewBox="0 0 210 240" aria-hidden="true">${actor('Toot', 0, 0, 1, 'toot')}</svg><div class="stack"><h2>What to work on</h2><p class="note">${miss.length ? 'These are the ones you get wrong most. They\'ll keep coming back until they stick, or you can go over them now.' : `Nothing's tripping you up at the moment. Carry on with ${esc(lcf(p.title))}.`}</p>
+    ${miss.length ? `<ul class="gaps">${miss.slice(0, 4).map(x => `<li><b lang="${cur().code}" dir="auto">${esc(x.t)}</b><span class="tiny">${esc(x.en)}</span></li>`).join('')}</ul><div class="row"><button class="btn" data-a="missed">Go over ${miss.length === 1 ? 'it' : 'them'}</button></div>` : ''}${invite()}</div></div></section>`;
+  }
   const m = mine(), c = m.coach, n = sinceCoach(), miss = missed();
   const note = c ? c.note : m.log.length ? 'I\'ve got a bit to go on now. Tell me why you\'re learning, or I can just look at how it\'s going.' : 'Tell me why you\'re learning and where you get stuck. I\'ll plan around that, then adjust as I hear you talk.';
   const act = coaching ? '<p class="soft" role="status">Looking through your practice<span class="dots"> <i></i><i></i><i></i></span></p>' : !sample ? '' : `${coachErr ? `<p role="alert">${esc(coachErr)}</p>` : ''}<div class="row">${c && (adv() || c.next.place) ? `<button class="btn" data-a="next1" ${ses.busy ? 'disabled' : ''}>${ses.busy ? 'Writing it...' : esc(getScene(c.next.place)?.title || c.next.title)}</button><span style="flex:1 1 240px">${esc(c.next.why)}</span>` : ''}${n >= (c ? 5 : 1) ? `<button class="btn ${c ? 'ghost' : ''}" data-a="coach">${c ? 'Look at my latest practice' : 'Have a look'}</button>` : ''}</div>
@@ -495,7 +513,7 @@ function home() {
   hush(); clearInterval(hiT); if (!S.lang || mine().know == null) return welcome(); const l = cur(), m = mine();
   const p = place(), g = getScene(p.id), nx = nextOf(p.id), ls = lessons(g), now = ls.find(x => x.i >= nx) || ls.at(-1), lvs = levels(g), at = lvs.find(x => x.n === levelOf(now.i)), hold = held(g), soft = hold == null ? 0 : slipped(g, hold).length, n = due().length, warm = !soft && n >= 3 && m.warm !== day(), kept = Object.keys(m.bank).length, words = Object.values(m.bank).filter(b => b.word).length, over = nx >= LAST;
   const week = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return d; }), any = m.log.length > 0;
-  app.innerHTML = `${topbar(true)}${any ? statusBar() : ''}
+  app.innerHTML = `${topbar(true)}${OWN?.hint() || ''}${any ? statusBar() : ''}
   <section class="hero now"><div class="in"><div class="txt"><h1>${esc(p.title)}</h1><p>${over ? 'All five levels ticked off. Have the chat again, or pick somewhere else.' : now.i < 3 ? `${now.i ? 'A few more' : 'First, a few'} words: ${esc(lcf(now.title))}.` : now.i < 5 ? `The shortest thing you can say back, and when to say it.` : now.i < 9 ? 'You know the short answer. Now the whole line, one at a time.' : now.i < 11 ? 'Now what they\'ll say to you, and what to say back.' : now.i === 11 ? 'You know the lines. Time to use them all in one go.' : `Now ${esc(p.who)} goes off script.`}</p>
     ${soft ? `<p class="note2">${soft} things slipped in level ${hold + 1}. Go over them and it's ticked off.</p>` : warm ? '<p class="note2">First, a minute on what you\'re about to forget.</p>' : ''}
     <div class="row">${soft ? `<button class="btn" data-a="firm" data-v="${g.id}">Go over ${soft} for level ${hold + 1}</button>` : warm ? `<button class="btn" data-a="warm">Warm up with ${Math.min(n, 10)}</button>` : ''}<button class="btn ${soft || warm ? 'ghost' : ''}" data-a="lesson" data-v="${now.i}">${over ? 'Chat again' : !m.step[p.id] ? 'Start' : at.got ? 'Next lesson' : `Start level ${at.n + 1}`}</button>${n && !soft && !warm ? `<button class="btn ghost" data-a="warm">Go over ${Math.min(n, 10)} due today</button>` : ''}</div>
@@ -505,7 +523,7 @@ function home() {
   ${places().length > 6 ? groups(p) : `<section class="shops" aria-label="Other places">${places().map(s => { return `<button class="shop" style="--fl:${BACK[s.id].fl}" data-a="open" data-v="${s.id}" ${s.id === p.id ? 'aria-current="true"' : ''}><div><h3>${s.title}</h3>${ticks(s.id)}</div>${shopArt(s.id, s.who)}</button>`; }).join('')}</section><p class="quiet">There are 31 more places, but they didn't load. <button class="link" data-a="places">Try again</button></p>`}
   ${any ? suitcase() : ''}
   ${any ? coachBand() : ''}
-  ${adv() || m.own.length ? `<section class="band own"><div class="in"><div><h2>Got something coming up?</h2><p style="margin-top:10px">Say what it is and Ring will build lessons for it, so you can have the conversation here first.</p>
+  ${(sample || !OWN) && adv() || m.own.length ? `<section class="band own"><div class="in"><div><h2>Got something coming up?</h2><p style="margin-top:10px">Say what it is and Ring will build lessons for it, so you can have the conversation here first.</p>
     ${sample ? `<form data-f="own"><input id="ownbox" maxlength="160" placeholder="Picking up a hire car with a scratch on it" aria-label="Your situation" value="${esc(ses.own || '')}"><button class="btn" ${ses.busy ? 'disabled' : ''}>${ses.busy ? 'Writing it...' : 'Build it'}</button></form>${ses.error ? `<p>${esc(ses.error)}</p>` : ''}` : '<p style="margin:16px 0">This needs Claude, which isn\'t available in this view. The places above all work without it.</p>'}
     ${m.own.length ? `<div class="row">${m.own.map(o => `<button class="link" data-a="ownopen" data-v="${o.id}">${esc(o.title)}</button>`).join('')}</div>` : ''}</div>
     <svg class="ring" viewBox="0 20 200 220" aria-hidden="true">${actor('Ring', 0, 0, 1)}</svg></div></section>` : ''}
@@ -518,7 +536,7 @@ function home() {
 // Nobody's language is assumed: the rest of the first screen waits until one's been picked.
 function welcome() {
   const on = !!S.lang, l = on ? cur() : LANGS[Math.floor(Math.random() * LANGS.length)], v = ses.know ?? 0;
-  app.innerHTML = `${topbar(false)}<section class="hero hello"><div class="txt"><h1>Learn to get by in ${on ? esc(l.name) : 'a new language'}</h1>${on ? '' : '<p>Pick one to start.</p>'}
+  app.innerHTML = `${topbar(false)}${OWN?.hint() || ''}<section class="hero hello"><div class="txt"><h1>Learn to get by in ${on ? esc(l.name) : 'a new language'}</h1>${on ? '' : '<p>Pick one to start.</p>'}
     <div class="langs" role="group" aria-label="Language">${AZ.map(x => `<button class="chip" data-a="lang" data-v="${x.id}" aria-pressed="${on && x.id === l.id}">${x.name}</button>`).join('')}</div>${on ? `${slider(v)}
     <div class="row"><button class="btn" data-a="begin0">Start</button></div>` : ''}</div>
     <div class="parade"><div class="hi" id="hi">${esc(l.hello)}</div><svg viewBox="0 0 1400 330" aria-hidden="true"><path d="M-1500 296h4400v40h-4400z" fill="#e8a712"/>${['Lumo', 'Fern', 'Milo', 'Moka', 'You', 'Obie', 'Dot', 'Ring'].map((c, i) => actor(c, -4 + i * 172, 68, 1, 'p' + i)).join('')}</svg></div></section>`;
@@ -613,6 +631,7 @@ Reply with JSON only: {"ok": boolean, "note": string}. note is one plain British
 function chat() {
   const s = getScene(ses.scene), last = [...ses.chat].reverse().find(c => c.who === 'them');
   if (!sample && !asked) return `<p class="soft" role="status">Getting ${esc(s.who)}<span class="dots"> <i></i><i></i><i></i></span></p>`;
+  if (!sample && OWN) return `<h2>${esc(s.who)} can't go off script yet</h2>${invite(`Chats with no script need Claude to play ${esc(s.who)}, using your own Claude account.`)}<div class="row"><button class="btn ghost" data-a="home">Back to the street</button></div>`;
   if (!sample) return `<h2>The open chat isn't available here</h2><p>It needs Claude to play ${esc(s.who)}, and this view can't reach it. Another quick round of replies is the next best thing.</p><div class="row"><button class="btn" data-a="stage" data-v="2">Do another round</button><button class="btn ghost" data-a="home">Back to the street</button></div>`;
   if (!ses.chat.length && !ses.busy && !ses.error) return `<h2>Now have the real thing</h2><p>${esc(s.who)} won't stick to the script this time, and you don't have to either. Get these done however you like:</p><ul class="goals">${s.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ul><div class="row foot"><button class="btn" data-a="begin">${M.talk ? 'Start talking' : 'Start the chat'}</button></div>`;
   return `<ul class="goals">${s.goals.map((g, i) => `<li class="${ses.goals[i] ? 'done' : ''}">${esc(g)}</li>`).join('')}</ul>
@@ -637,7 +656,7 @@ Reply with JSON only: {"t": your line in the normal script, "r": ${l.lines[0].r 
     ses.chat.push(line); ses.over = v.over === true; ses.busy = false; panel(); mood('them', ['happy', 'confused'].includes(v.mood) ? v.mood : 'idle');
     if (await speak(line, 'them', { ours: false })) { if (v.mood !== 'confused') mood('them', 'listen'); }
   } catch (e) {
-    ses.busy = false; bubble('them', ''); if (e?.code === 'not_granted') { sample = null; ses.chat = []; } else ses.error = e?.code === 'rate_limited' ? 'You\'ve hit your Claude limit for now. Give it a minute, then try again.' : `${s.who} didn't answer that time. Your side of the chat is safe.`; panel();
+    ses.busy = false; bubble('them', ''); if (e?.code === 'not_granted') { sample = null; ses.chat = []; } else ses.error = sorry(e, `${s.who} didn't answer that time. Your side of the chat is safe.`); panel();
   }
 }
 function answer(said, picked) { if (ses.busy) return; note('chat', { ...(picked ? { how: 'chosen from three' } : {}), said, to: ses.chat.at(-1)?.t || '' }); ses.chat.push({ who: 'you', t: said, ...(picked ? { picked: true } : {}) }); ses.turns++; earn(picked ? 10 : 20); FX.tap(); if (picked) ses.picked++; mine().turns++; ses.draft = ''; ses.heard = ''; talked(); hush(); bubble('you', esc(said)); mood('you', 'idle'); turn(); }
@@ -649,7 +668,7 @@ async function wrap() {
 Lines chosen from options weren't written by them, so only give a fix for one of those if it didn't suit what was said to them.
 Reply with JSON only: {"worked": one plain sentence naming something specific they said that did its job, "fixes": up to 3 items, most useful for being understood first, each {"said": their words exactly, "t": what a local would say, "r": ${l.lines[0].r ? 'how it sounds in Latin letters' : '""'}, "en": English meaning, "why": at most 14 plain words}}. Leave fixes empty if nothing needs changing. British English, friendly, no gushing, no grammar jargon, no dashes.`), v => ({ worked: String(v.worked || ''), fixes: (Array.isArray(v.fixes) ? v.fixes : []).slice(0, 3).filter(f => f?.t).map(f => ({ said: String(f.said || ''), t: String(f.t), r: String(f.r || ''), en: String(f.en || ''), why: String(f.why || '') })) }));
     ses.report.fixes.forEach(f => note('fix', { said: f.said, t: f.t })); ses.report.fixes.forEach(f => keep({ t: f.t, r: f.r, en: f.en }, `Say: ${f.en}`));
-  } catch (e) { ses.error = 'The notes on this chat didn\'t come through.'; }
+  } catch (e) { ses.error = sorry(e, 'The notes on this chat didn\'t come through.'); }
   ses.busy = false; if (ses.view === 'end') go2end(true); coachUp();
 }
 function go2end(again) {
@@ -679,27 +698,43 @@ If it isn't a situation someone would talk their way through, or it's harmful, r
     if (!Array.isArray(v.lines) || v.lines.length < 8 || !Array.isArray(v.want) || v.want.length < 4 || !Array.isArray(v.goals)) throw new Error('shape');
     const o = { id: 'own' + Date.now(), title: String(v.title || text).slice(0, 60), can: String(v.can || 'handle this'), who: 'Ring', role: String(v.role || 'the other person'), goals: v.goals.slice(0, 3).map(String), twist: String(v.twist || ''), want: v.want.slice(0, 4).map(String), teach: words(v.teach).slice(0, 8).map(x => ({ ...x, word: 1 })), short: (Array.isArray(v.short) ? v.short : []).slice(0, 4).map((x, j) => ({ j, ...cutUp(x) })).filter(x => x.t && x.en), lines: v.lines.slice(0, 8).map(x => cutUp(x)) };
     mine().own = [o, ...mine().own].slice(0, 10); save(); if (!['home', 'end'].includes(ses.view)) return; startLesson(o.id, nextOf(o.id));
-  } catch (e) { ses.busy = false; ses.error = e?.say || (e?.code === 'rate_limited' ? 'You\'ve hit your Claude limit for now. Try again in a minute.' : 'That one didn\'t come together. Try again, or put it another way.'); if (e?.code === 'not_granted') sample = null; if (coached) { coachErr = ses.error; ses.error = ''; } redraw(); }
+  } catch (e) { ses.busy = false; ses.error = sorry(e, 'That one didn\'t come together. Try again, or put it another way.'); if (e?.code === 'not_granted') sample = null; if (coached) { coachErr = ses.error; ses.error = ''; } redraw(); }
 }
 
 // ---------- settings ----------
 function settings() {
   dlg.innerHTML = `<form method="dialog" data-f="settings"><h2>Settings</h2><label>Your name, for introductions<input id="setname" maxlength="30" autocomplete="given-name" value="${esc(S.name)}" placeholder="Sam"></label>
   ${slider(know())}
-  <label>What your coach knows about you<input id="setabout" maxlength="500" value="${esc(S.about)}" placeholder="Nothing yet"></label>
-  <label>Voice<select id="setvoice">${[['own', 'Natter\'s recordings'], ['claude', 'Claude\'s voice'], ['device', 'This device\'s voice']].map(([v, t]) => `<option value="${v}" ${(ear || S.speak || 'own') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+  ${OWN ? (sample ? '<div><button type="button" class="link" data-a="link">Your linked Claude</button></div>' : invite()) : ''}
+  <div><button type="button" class="link" data-a="move">Move your progress to or from another phone</button></div>
+  ${OWN && !sample ? '' : `<label>What your coach knows about you<input id="setabout" maxlength="500" value="${esc(S.about)}" placeholder="Nothing yet"></label>`}
+  <label>Voice<select id="setvoice">${[['own', OWN ? 'Natter\'s voice' : 'Natter\'s recordings'], ...(OWN ? [] : [['claude', 'Claude\'s voice']]), ['device', 'This device\'s voice']].map(([v, t]) => `<option value="${v}" ${(ear || S.speak || 'own') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
   <div><button type="button" class="link" data-a="ears">Can't hear anything? Check your sound</button></div>
   <label>Points to aim for each day<select id="setgoal">${[[150, '150, a quick go'], [300, '300, a lesson or two'], [600, '600, a proper session']].map(([v, t]) => `<option value="${v}" ${target() === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
   <label class="check"><input type="checkbox" id="setfx" ${M.fx ? 'checked' : ''}>Sounds when you get things right or wrong</label>
   <label class="check"><input type="checkbox" id="setbuzz" ${M.buzz ? 'checked' : ''}>Buzz the phone too</label>
   <label class="check"><input type="checkbox" id="setroman" ${S.roman ? 'checked' : ''}>Show how it sounds in our letters</label>
-  <p class="soft">The phrases were written by Claude and haven't been checked by native speakers.</p><div class="row"><button class="btn">Save</button></div></form>`; dlg.showModal();
+  <p class="soft">The phrases were written by Claude and haven't been checked by native speakers.${OWN ? ' When you use the microphone, the recording goes to Natter\'s server to be turned into words, and it isn\'t kept.' : ''}</p><div class="row"><button class="btn">Save</button></div></form>`; dlg.showModal();
+}
+
+// Everything you've done, as text you can send yourself. It never includes a Claude key.
+const squash = async (bytes, S2) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new S2('deflate-raw'))).arrayBuffer());
+async function packUp() {
+  let b = new TextEncoder().encode(JSON.stringify(S)), v = 'A'; if (window.CompressionStream) try { b = await squash(b, CompressionStream); v = 'B'; } catch {} let t = ''; for (let i = 0; i < b.length; i += 8192) t += String.fromCharCode(...b.subarray(i, i + 8192)); return `NATTER${v}${btoa(t)}`;
+}
+async function unpack(text) {
+  const m = text.replace(/\s+/g, '').match(/^NATTER([AB])([A-Za-z0-9+/=]+)$/); if (!m) throw new Error('shape'); let b = Uint8Array.from(atob(m[2]), c => c.charCodeAt(0)); if (m[1] === 'B') b = await squash(b, DecompressionStream); const o = JSON.parse(new TextDecoder().decode(b));
+  if (!o || typeof o !== 'object' || typeof o.by !== 'object' || !o.by || !Object.keys(o.by).every(k => LANGS.some(l => l.id === k))) throw new Error('shape'); return { ...blank(), ...o };
+}
+async function move(say = '') {
+  dlg.innerHTML = `<form data-f="move"><h2>Move your progress</h2><p>On the phone that has your progress, copy this and send it to yourself.</p><textarea id="mine" rows="3" readonly aria-label="Your progress">${await packUp()}</textarea><div class="row"><button type="button" class="btn ghost" data-a="copyme">Copy it</button></div>
+  <label>On the other phone, paste it here<textarea id="theirs" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></label><p class="soft">It adds to what's already there and keeps the best of both.</p><p role="status">${esc(say)}</p><div class="row"><button class="btn">Bring it in</button><button type="button" class="link" data-a="shut">Close</button></div></form>`; if (!dlg.open) dlg.showModal();
 }
 
 // ---------- from zero: what each lesson is made of ----------
 // Five levels in every place, each ticked off before the next: words, the shortest useful answer, the full line, what they ask, then a real conversation.
-const KNOW = [['Nothing yet', 'You\'ll start with three words: what they mean, then how to say them.'], ['A few words', 'Same start, but you can skip any words you know.'], ['Simple phrases', 'You\'ll skip the single words and start with short answers.'], ['I can get by', 'You\'ll start with what people are going to ask you.'], ['I can chat', 'You\'ll go straight into open chats.']];
-const BASE = [0, 0, 3, 9, 12], know = () => mine().know ?? 0, WORDS = [[0, 3], [3, 6], [6, 8]];
+const KNOW = [['Nothing yet', 'You\'ll start with three words: what they mean, then how to say them.'], ['A few words', 'Same start, but you can skip any words you know.'], ['Simple phrases', 'You\'ll skip the single words and start with short answers.'], ['I can get by', 'You\'ll start with what people are going to ask you.'], ['I can chat', OWN ? 'You\'ll go straight into whole conversations.' : 'You\'ll go straight into open chats.']];
+const BASE = [0, 0, 3, 9, OWN ? 11 : 12], know = () => mine().know ?? 0, WORDS = [[0, 3], [3, 6], [6, 8]];
 const LEVELS = [['Words', 0, 2], ['Short answers', 3, 4], ['Full lines', 5, 8], ['Their side', 9, 10], ['Real conversation', 11, 12]], levelOf = i => LEVELS.findIndex(([, a, b]) => i >= a && i <= b);
 const slider = v => `<div class="slide"><label for="know">How much ${esc(cur().name)} do you know already?</label><input type="range" id="know" min="0" max="4" step="1" value="${v}" aria-valuetext="${KNOW[v][0]}"><div class="ends" aria-hidden="true"><span>Nothing</span><span>Plenty</span></div><p id="knowsay" aria-live="polite">${knowSay(v)}</p></div>`;
 const knowSay = v => `<b>${KNOW[v][0]}.</b> ${KNOW[v][1]}`;
@@ -709,12 +744,12 @@ const cap = s => s[0].toUpperCase() + s.slice(1);
 function lessons(g) {
   const w = g.teach || [], sh = g.short || [], list = a => cap(a.map(x => x.en).join(', ')), out = [];
   WORDS.forEach(([a, b], i) => w.length > a && out.push([i, list(w.slice(a, b))])); [0, 1].forEach(k => sh[k * 2] && out.push([3 + k, sh.slice(k * 2, k * 2 + 2).map(x => x.en).join(' ')]));
-  [1, 3, 5, 7].forEach((j, k) => out.push([5 + k, g.lines[j].en])); out.push([9, 'What they\'ll ask first'], [10, 'What they\'ll ask next'], [11, 'The whole conversation'], [12, `Talk to ${g.who}, no script`]);
+  [1, 3, 5, 7].forEach((j, k) => out.push([5 + k, g.lines[j].en])); out.push([9, 'What they\'ll ask first'], [10, 'What they\'ll ask next'], [11, 'The whole conversation']); if (sample || !OWN) out.push([12, `Talk to ${g.who}, no script`]);
   return out.map(([i, title]) => ({ i, title, kind: LEVELS[levelOf(i)][0] }));
 }
 function levels(g, nx = nextOf(g.id)) {
   const all = lessons(g), star = mine().star[g.id] || [], over = nx >= (sample || !asked ? LAST : LAST - 1);
-  const say = [() => cap(g.teach.slice(0, 3).map(x => x.en).join(', ')) + (g.teach.length > 3 ? ' and more' : ''), () => `"${g.short[0].en}"`, () => `"${g.lines[1].en}"`, () => `"${g.lines[2].en}"`, () => `You and ${g.who}, no script`];
+  const say = [() => cap(g.teach.slice(0, 3).map(x => x.en).join(', ')) + (g.teach.length > 3 ? ' and more' : ''), () => `"${g.short[0].en}"`, () => `"${g.lines[1].en}"`, () => `"${g.lines[2].en}"`, () => sample || !OWN ? `You and ${g.who}, no script` : `You and ${g.who}, start to finish`];
   return LEVELS.map(([name, a, b], n) => { const ls = all.filter(x => x.i >= a && x.i <= b); return ls.length && { n, name, ls, end: b + 1, open: ls[0].i <= nx, got: ls.filter(x => x.i < nx).length, held: nx > b && !!mine().hold[g.id]?.includes(n), done: (nx > b || (n === 4 && over)) && !mine().hold[g.id]?.includes(n), gold: n < 4 && ls.every(x => star.includes(x.i)), say: say[n]() }; }).filter(Boolean);
 }
 // One slip is fine. More than that and the level waits, unticked, until they've been gone over.
@@ -768,7 +803,7 @@ function enter() {
   hush(); stopMic(); const s = step(); if (!s) return finish(); const k = kind(s); if (k === 'skip') { ses.i++; return enter(); }
   ses.q = { bad: [], put: [], ok: false, msg: '' }; ses.heard = ''; ses.error = ''; ses.draft = ''; bubble('you', ''); bubble('them', ''); mood('you', 'idle'); mood('them', 'idle');
   if (k === 'build') ses.q.tiles = shuffle(chunks(s.x).map((_, i) => i));
-  panel(); play1();
+  panel(); play1(); if (OWN && M.sound) ses.steps.slice(ses.i, ses.i + 4).forEach(n => { if (n.cue) clip(n.cue.t); if (n.x?.t) clip(n.x.t, !['mean', 'hear', 'meet'].includes(kind(n))); });
 }
 function play1(slow) {
   const s = step(), k = kind(s), q = ses.q; if (['skim', 'word', 'build'].includes(k) && !q.ok) return;
@@ -795,7 +830,7 @@ const STEP = {
     return `${s.cue ? cueBox(s) : ''}<div class="meet">${s.x.word ? pic(s.x.en) : ''}<div><p class="soft">${s.cue && s.blind ? 'What do you say back?' : s.blind ? 'How do you say this?' : 'Now say it'}</p>${hid ? `<h2>${esc(cap(s.x.en))}</h2>` : `<div class="say" ${LN()}>${r && !s.x.word ? marked(s.x.t, r) : esc(s.x.t)}</div>${roman(s.x)}<p class="means">${esc(cap(s.x.en))}</p>`}</div></div>
     ${r ? `<div role="status">${good(ok ? (q.score >= .8 ? 'Clear as anything.' : 'Close enough to be understood.') : '').replace('<p class="yes" role="status"></p>', '<p class="near">I heard something else. Listen, then have another go.</p>')}<p class="soft" dir="auto">Heard: ${esc(r)}</p></div>` : ''}
     <div class="row">${hid ? '<button class="link" data-a="show1">Remind me</button>' : snd('<button class="btn ghost" data-a="play1">Hear it</button><button class="btn ghost" data-a="slow1">Slower</button>' + noEar())}</div>
-    ${hasMic() ? (ok && r ? '' : `<div class="miced"><button class="mic" id="mic" data-a="mic" aria-label="Speak">${MIC}</button><p id="heard" class="soft" dir="auto">${esc(ses.error) || (r ? 'Tap to try again.' : 'Tap, then say it out loud.')}</p></div>${srQuiet > 1 && !hasDict() ? `<p class="soft">Or tap the box and use the microphone on your keyboard, set to ${cur().name}.</p>${typebox('Say it here', 'Check')}` : ''}`) : `${ok && r ? '' : `<p class="soft">${noMic()}</p>${typebox('Say it here', 'Check')}<p class="soft">Or say it out loud and be your own judge.${SR || dict ? ' <button class="link" data-a="remic">Try the microphone again</button>' : ''}</p>`}`}
+    ${hasMic() ? (ok && r ? '' : `<div class="miced"><button class="mic" id="mic" data-a="mic" aria-label="Speak">${MIC}</button><p id="heard" class="soft" dir="auto">${esc(ses.error) || (r ? 'Tap to try again.' : 'Tap, then say it out loud.')}</p></div>${srQuiet > 1 && !hasDict() ? `<p class="soft">Or tap the box and use the microphone on your keyboard, set to ${cur().name}.</p>${typebox('Say it here', 'Check')}` : ''}`) : `${ok && r ? '' : `<p class="soft">${noMic()}</p>${typebox('Say it here', 'Check')}<p class="soft">Or say it out loud and be your own judge.${SR || dict || OWN ? ' <button class="link" data-a="remic">Try the microphone again</button>' : ''}</p>`}`}
     ${ok && r ? foot() : !hasMic() ? (hid ? '<div class="foot"><button class="btn" data-a="show1">Check</button></div>' : foot('I\'ve said it')) : `<div class="row"><button class="link" data-a="step">${r ? 'I said it right, move on' : 'Skip this'}</button><button class="link" data-a="mode" data-v="talk">I can't talk right now</button></div>`}`; },
   spot: (s, q) => `<h2>Which word here means "${esc(s.w.en)}"?</h2>${msg(q)}${inter(s.x, { hide: !q.ok, on: q.ok ? s.n : -1, bad: q.bad })}${q.ok ? good(`${right()} The whole line means: ${esc(s.x.en)}`) + foot() : '<p class="soft">Tap it in the line.</p>'}`,
   line: s => `<p class="soft">${esc(ses.lesson < 11 ? 'This is what you\'d say' : 'Here it is again')}</p><h2>${esc(s.x.en)}</h2>${inter(s.x, { fresh: true })}<p class="soft">${chunks(s.x).some(c => c.en && !knownWord(c)) ? 'Words with a line under them are new. ' : ''}${M.sound ? 'Tap a word to hear it on its own.' : ''}</p>${ears()}${foot('Got it')}`,
@@ -924,17 +959,19 @@ const A = {
   reveal: () => { clearTimeout(nudgeT); hush(); const x = items()[ses.i]; note('reply', { want: x.want, t: x.t, said: '', ok: false }); ses.phase = 'shown'; ses.result = { ok: false, shown: true, said: '', note: '' }; keep({ t: x.t, r: x.r, en: x.en }, x.want, -1); panel(); speak(x, 'you'); },
   coach: () => coachUp(), next1: () => { const c = mine().coach; if (c?.next.place && getScene(c.next.place)) { if (ses.view !== 'home') ses = fresh(); return A.open(c.next.place); } if (c && sample && !ses.busy) build(c.next.brief, true); },
   missed: () => { const p = missed(); if (p.length) drill(p); },
+  move: () => move(), shut: () => dlg.close(),
+  copyme: async () => { const t = $('#mine'); t.select(); try { await navigator.clipboard.writeText(t.value); } catch { document.execCommand('copy'); } toast('Copied. Now send it to yourself.'); },
   ears: () => { tested = {}; soundCheck(); }, try1,
   heard1: w => {
     tested[w] = 'heard'; checked(); if (w === 'tone') return soundCheck('Good, so sound gets through. Now try the voices.');
     ear = w; stalled = false; try { localStorage.setItem('natter.ear', w); } catch {} dlg.close(); toast(`Natter will use ${w === 'own' ? 'its recordings' : w === 'claude' ? 'Claude\'s voice' : 'this device\'s voice'} here from now on.`); if (ses.view === 'steps') repanel();
   },
   heard0: () => { for (const k in tested) if (tested[k] === 'heard') tested[k] = 'played'; tested.none = true; checked(); soundCheck(`Check your sound isn't going to headphones or a speaker.${PHONEAPP ? ' If it isn\'t, open Natter in your phone\'s browser.' : ''} I've saved what happened.`); },
-  remic: () => { refused = ''; srOff = !SR; srQuiet = 0; dictOff = false; delete dictBad[S.lang]; if (hasMic()) { repanel(); A.mic(); } },
+  link: () => OWN?.link(), remic: () => { refused = ''; earOff = false; earBad = 0; srOff = !SR; srQuiet = 0; dictOff = false; delete dictBad[S.lang]; if (hasMic()) { repanel(); A.mic(); } },
   mic: () => {
     if (rec || dictOn) return stopMic(); const b = $('#mic'), h = $('#heard'); b.classList.add('on'); h.textContent = IPHONE ? 'Getting the microphone ready...' : 'Listening...'; mood('them', 'listen'); clearTimeout(nudgeT); waited(); const at = ses, was = ses.i;
-    listen(t => { const e = $('#heard'); if (e) e.textContent = t; }, (text, err) => {
-      if (at !== ses && (at.view !== ses.view || at.scene !== ses.scene) || at.i !== was) return; $('#mic')?.classList.remove('on');
+    listen(t => { const e = $('#heard'); if (e) e.textContent = t; $('#mic')?.classList.toggle('busy', /^Working out/.test(t)); }, (text, err) => {
+      if (at !== ses && (at.view !== ses.view || at.scene !== ses.scene) || at.i !== was) return; $('#mic')?.classList.remove('on', 'busy');
       if (!text) { const m = micSays(err); toast(m); if (!hasMic()) panel(); else { if (srQuiet > 1 && ses.view === 'steps') repanel(); if ($('#heard')) $('#heard').textContent = m; } return; }
       said(text);
     }, ses.view === 'steps' ? t => sayScore(t, step().x) : ses.stage === 2 ? t => match(t, items()[ses.i].t) : null);
@@ -956,11 +993,12 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-a]')
 document.addEventListener('input', e => { if (e.target.id === 'tell') ses.tell = e.target.value; if (e.target.id === 'typed') { waited(); ses.draft = e.target.value; clearTimeout(nudgeT); clearTimeout(sayT); const at = step(); if (ses.view === 'steps' && at?.k === 'say') sayT = setTimeout(() => { const t = $('#typed')?.value.trim(); if (t && step() === at && !ses.q.ok && sayScore(t, at.x) >= .85) said(t); }, 1200); } if (e.target.id === 'know') { $('#knowsay').innerHTML = knowSay(+e.target.value); e.target.setAttribute('aria-valuetext', KNOW[e.target.value][0]); if (!dlg.open) ses.know = +e.target.value; } if (e.target.id === 'ownbox') ses.own = e.target.value; here(); });
 document.addEventListener('change', e => { if (e.target.id === 'lang') { A.lang(e.target.value); $('#lang')?.focus(); } });
 document.addEventListener('submit', e => {
-  const f = e.target.dataset.f; if (f !== 'settings') e.preventDefault();
+  const f = e.target.dataset.f; if (e.target.method !== 'dialog') e.preventDefault();
   if (f === 'typed') { const t = $('#typed').value.trim(); if (t && !ses.busy) { talked(); said(t); } }
   if (f === 'own') { const t = $('#ownbox').value.trim(); if (t && !ses.busy) build(t); else $('#ownbox').focus(); }
   if (f === 'coach') { const t = $('#tell').value.trim(); if (t && !coaching) { ses.tell = t; coachUp(t); } else $('#tell').focus(); }
-  if (f === 'settings') { S.name = $('#setname').value.trim(); mine().know = +$('#know').value; S.about = $('#setabout').value.trim(); if ((ear || S.speak || 'own') !== $('#setvoice').value) { S.speak = $('#setvoice').value; ear = ''; try { localStorage.removeItem('natter.ear'); } catch {} } S.goal = +$('#setgoal').value; M.fx = $('#setfx').checked; M.buzz = $('#setbuzz').checked; try { localStorage.setItem('natter.mode', JSON.stringify(M)); } catch {} S.roman = $('#setroman').checked; save(); if (ses.view === 'home') home(); }
+  if (f === 'move') unpack($('#theirs').value).then(o => { S = merge(S, o); save(); dlg.close(); toast('Your progress is here.'); ses = fresh(); withPlaces(home); }, () => move('That doesn\'t look like all of it. Copy the whole thing and try again.'));
+  if (f === 'settings') { S.name = $('#setname').value.trim(); mine().know = +$('#know').value; S.about = $('#setabout')?.value.trim() ?? S.about; if ((ear || S.speak || 'own') !== $('#setvoice').value) { S.speak = $('#setvoice').value; ear = ''; try { localStorage.removeItem('natter.ear'); } catch {} } S.goal = +$('#setgoal').value; M.fx = $('#setfx').checked; M.buzz = $('#setbuzz').checked; try { localStorage.setItem('natter.mode', JSON.stringify(M)); } catch {} S.roman = $('#setroman').checked; save(); if (ses.view === 'home') home(); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ses.view !== 'home' && !dlg.open) A.home(); });
 
@@ -976,6 +1014,6 @@ const boot = d => {
   if (ses.stage === 3 && ses.chat.at(-1)?.who === 'you') ses.error = 'That got interrupted. Pick up where you left off.';
   shell();
 };
-const start0 = d => withPlaces(() => boot(d));
+const start0 = d => withPlaces(() => { boot(d); OWN?.begin(); });
 if (window.claude?.hot?.ready) window.claude.hot.ready(start0); else start0(window.claude?.hot?.data);
 }
