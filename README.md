@@ -67,9 +67,13 @@ Likes, saved clips and quiz answers stay on each person's own phone. The app has
 
 A separate game for children of about 5 to 7, in `public/walk/`. It doesn't share anything with the feed. Once it's on the main branch it's at the same address with `/walk/` on the end. On your own computer, that's http://localhost:4321/walk/
 
-A child walks through a London park, stops to look closer at four things, sketches them and gets home as it goes dark. The sketches only turn to colour when the child says they've seen the real one outside. There's one walk a day unless a grown-up starts another.
+The aim is to help a child notice more when they're really outside. They wander round a London park wherever they like, and touching an animal, bug or tree fills the screen with its name and facts, read aloud. There are no points, prizes or timers. It gets dark after about ten minutes and they go home. There's one walk a day unless a grown-up starts another.
 
-- `finds.js` has all the facts, clues and places to look. Change the wording there.
-- `art.js` has the drawings, `closer.js` the ten activities, `world.js` the park and `main.js` the rest.
-- The park and what turns up in it follow the real season. You can switch season in the For grown-ups page.
+The child's footsteps play the music: Bach's Prelude in C by day and the opening of Satie's first Gymnopedie in the evening. When they stop, it stops. Both pieces are out of copyright and the piano is made in code, so there's no recording to license.
+
+- `finds.js` has all the names, facts and places to look. Change the wording there.
+- `palette.js` sets how strong the colours are allowed to be. Every drawing goes through it.
+- `art.js` has the animals, `scenery.js` the trees and houses, `child.js` the six children, `closer.js` the ten activities, `sound.js` the music and calls, `world.js` the park and `main.js` the rest.
+- How long it takes to get dark is `MINUTES` at the top of `main.js`.
+- The park and what turns up in it follow the real season. You can switch season, or turn off the music or the reading, in the For grown-ups page.
 - There are no accounts or adverts, and nothing leaves the device. Words are read out by the device's own voice. The bird calls are rough copies made in code, so they're worth swapping for real recordings.

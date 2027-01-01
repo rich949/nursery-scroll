@@ -1,0 +1,23 @@
+// Trees, bushes and houses, each drawn once and then reused.
+import { svg } from './art.js';
+import { soft } from './palette.js';
+export const rng = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const TAU = Math.PI * 2;
+export function sheet(w, h, k, f) { const e = document.createElement('canvas'); e.width = Math.ceil(w * k); e.height = Math.ceil(h * k); const c = e.getContext('2d'); c.scale(k, k); f(c); return { e, w, h }; }
+export function tree(seed, h, k, col, light, leaf) {
+  const r = rng(seed), W = h * 1.7, segs = [], tips = [];
+  (function grow(x, y, a, l, w, d) { const b = a + (r() - .5) * .25, x1 = x + Math.cos(b) * l, y1 = y + Math.sin(b) * l, cx = x + Math.cos(a) * l * .5, cy = y + Math.sin(a) * l * .5; segs.push([x, y, cx, cy, x1, y1, w]); if (d >= 4) tips.push([x1, y1]); if (d >= 7 || w < .7) return;
+    const n = d === 0 ? 3 : r() < .3 ? 3 : 2; for (let i = 0; i < n; i++) grow(x1, y1, b + ((i - (n - 1) / 2) * (.62 + r() * .3)) + (-Math.PI / 2 - b) * .1, l * (.66 + r() * .18), w * (.56 + r() * .12), d + 1); })(W / 2, h, -Math.PI / 2, h * .27, h * .052, 0);
+  const over = Math.max(0, -Math.min(...tips.map(p => p[1]))) + (leaf ? h * .1 : 4); // room for twigs above
+  return sheet(W, h + over, k, c => { c.translate(0, over); c.lineCap = 'round'; const draw = (colr, dx, f, min) => { c.strokeStyle = colr; for (const [x, y, cx, cy, a, b, w] of segs) { if (w < min) continue; c.lineWidth = w * f; c.beginPath(); c.moveTo(x + w * dx, y); c.quadraticCurveTo(cx + w * dx, cy, a + w * dx * .6, b); c.stroke(); } };
+    const blobs = (colr, R, dx, dy, keep) => { c.fillStyle = colr; for (const [x, y] of tips) { if (r() > keep) continue; c.beginPath(); c.arc(x + dx * R + (r() - .5) * R, y + dy * R + (r() - .5) * R, R * (.6 + r() * .5), 0, TAU); c.fill(); } };
+    if (leaf) blobs(leaf[0], h * .06, .25, .35, .8); draw(col, 0, 1, 0); draw(light, -.26, .3, 5);
+    c.fillStyle = col; c.beginPath(); c.moveTo(W / 2 - h * .026, h * .9); c.quadraticCurveTo(W / 2 - h * .03, h * .98, W / 2 - h * .06, h); c.lineTo(W / 2 + h * .06, h); c.quadraticCurveTo(W / 2 + h * .03, h * .98, W / 2 + h * .026, h * .9); c.fill();
+    if (leaf) { blobs(leaf[1], h * .048, 0, 0, .6); blobs(leaf[2], h * .032, -.7, -.9, .4); } });
+}
+export const bush = (seed, w, h, k, cs) => { const r = rng(seed); return sheet(w, h, k, c => cs.forEach((col, j) => { c.fillStyle = col; for (let i = 0; i < 16 - j * 3; i++) { const u = r(), R = h * (.36 - j * .08) * (.7 + r() * .5); c.beginPath(); c.arc(w * (.16 + u * .68) - j * w * .03, h - Math.sin(u * Math.PI) * h * .42 * (.5 + r() * .5) - j * h * .1 + h * .05, R, 0, TAU); c.fill(); } })); };
+const house = (x, door, lit) => { const B = '#b5624a', D = '#8f4838', win = (a, b, w, h) => `<rect x="${a - 7}" y="${b - 12}" width="${w + 14}" height="${h + 22}" rx="2" fill="#efe6da"/><rect x="${a}" y="${b}" width="${w}" height="${h}" fill="${lit ? '#ffd873' : '#5d7288'}"/><path d="M${a + w / 2} ${b}V${b + h}M${a} ${b + h / 2}H${a + w}" stroke="#efe6da" stroke-width="5"/>`;
+  return `<g transform="translate(${x} 0)"><path d="M150 26H190V90H150Z" fill="${D}"/><path d="M156 12H166V28H156ZM174 12H184V28H174Z" fill="#c98a5a"/><path d="M0 96L20 44H220L240 96Z" fill="#5a5a72"/><rect y="94" width="240" height="346" fill="${B}"/><rect x="212" y="94" width="28" height="346" fill="${D}"/><rect y="90" width="240" height="12" fill="#efe6da"/>${[130, 170, 210, 250, 290, 330, 370, 410].map((y, i) => `<path d="M${10 + i % 2 * 24} ${y}h22M${190 - i % 2 * 30} ${y + 14}h22" stroke="${D}" stroke-width="4" opacity=".6"/>`).join('')}${win(34, 146, 62, 78)}${win(146, 146, 54, 78)}<path d="M12 286H122V440H12Z" fill="#efe6da"/><path d="M6 274H128L120 290H14Z" fill="#5a5a72"/>${win(28, 306, 78, 84)}<path d="M146 290Q176 262 206 290V440H146Z" fill="#efe6da"/><rect x="154" y="298" width="44" height="142" fill="${door}"/><path d="M154 298Q176 278 198 298Z" fill="${lit ? '#ffd873' : '#5d7288'}"/><rect x="162" y="312" width="28" height="44" fill="#0002"/><rect x="162" y="368" width="28" height="44" fill="#0002"/><circle cx="191" cy="366" r="3.5" fill="#f4d27a"/></g>`; };
+export const terrace = lit => house(0, '#2f6f8f', lit) + house(240, '#e0483e', lit) + house(480, '#2f7a5a', lit) + house(720, '#e8a72e', lit);
+export const load = (s, w, h, k, kind = 'scene') => { const i = new Image(); i.src = 'data:image/svg+xml,' + encodeURIComponent(svg(soft(s, kind), w, h, `width="${Math.round(w * k)}" height="${Math.round(h * k)}"`)); return { e: i, w, h }; };
+
