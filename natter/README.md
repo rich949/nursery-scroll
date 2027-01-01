@@ -4,7 +4,7 @@ A language app in 16 languages for getting by in real conversations. Original na
 
 It assumes you know nothing. A slider on the first screen lets you say otherwise, and moves your starting point.
 
-Pick any of the 16 first; none is assumed. Every language has 37 places. They follow the same plan, with the food, prices and customs of each country. Each place is five levels, ticked off in order:
+Pick any of the 16 first; none is assumed. Every language has 37 places. They follow the same plan, with the food, prices and customs of each country. Each place is five levels. They're meant to go in this order, but nothing's locked, so you can open any of them:
 
 1. Words: two or three at a time, meaning first, then picking the right one, then saying it.
 2. Short answers: the least you can say back, taught with the question that prompts it.
@@ -14,7 +14,7 @@ Pick any of the 16 first; none is assumed. Every language has 37 places. They fo
 
 Greek and Welsh go on from there to fluent, in four more stages with 44 units each. `COURSE.md` explains the stages. A unit teaches one pattern ("I want to...", "if I'd known...") in the same five levels: three lines side by side, then swapping a bit, then saying things with nothing to copy, then listening and a short story, then a conversation. Each stage ends with a test you pass on two different days. Greek also has six short lessons on the letters, and Welsh has them on its sounds.
 
-A new word is always met on its own before it turns up in a line. Whatever you get wrong comes back at the end of the lesson and again the next day. Each day starts with a short warm-up of older words that are due. A level is ticked once you know it: if more than one thing slipped, you go over those first. If you know a level already, you can tick it off by hand.
+A new word is always met on its own before it turns up in a line. Whatever you get wrong comes back at the end of the lesson and again the next day. Each day starts with a short warm-up of older words that are due. A level is ticked once you know it: if more than one thing slipped, you go over those first. You can tick any level off by hand if you know it already, and untick it if you want it back.
 
 Right answers earn points, more for saying it out loud and far less on a second go. There's a daily goal, a streak that forgives one missed day in seven, ranks (which need finished places as well as points), and a suitcase sticker for each finished place. Sounds and phone buzzing each have a switch in Settings.
 
