@@ -8,3 +8,4 @@ from=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v
 [ -f "$m/voices.bin" ] || { curl -fL -o "$m/v.part" $from/voices-v1.0.bin && mv "$m/v.part" "$m/voices.bin"; }
 [ -d "$m/env" ] || { python3 -m venv "$m/env" && "$m/env/bin/pip" install -q kokoro-onnx soundfile; }
 "$m/env/bin/python" "$here/record.py" "$m" "$@"
+[ -n "$PARTS" ] || node "$here/pack.mjs" # if you split the job with PART and PARTS, run pack.mjs yourself when they've all finished

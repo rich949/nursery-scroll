@@ -15,7 +15,7 @@ def trim(a):
     b = a[max(0, on[0] * h - 700):on[-1] * h + 1500].copy(); b[-1200:] *= np.linspace(1, 0, 1200); return b
 for l in lines[part::parts]:
     f = f"{walk}/{l['file']}"
-    if os.path.exists(f) and not force: continue
+    if (os.path.exists(f) or l.get('packed')) and not force: continue
     say = l['text'].replace('Tea-cher, tea-cher.', 'Teacher, teacher.'); out = []
     for s in re.split(r'(?<=[.?!])\s+', say):
         a, sr = k.create(s, voice=style, speed=1.0, lang='en-gb'); out += [trim(a), np.zeros(int(sr * GAP * TEMPO), np.float32)]
@@ -23,6 +23,6 @@ for l in lines[part::parts]:
         sf.write(t.name, np.concatenate(out[:-1]), sr)
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', t.name, '-af', f'rubberband=tempo={TEMPO}:formant=preserved,highpass=f=70,treble=g=-2.5:f=5000,loudnorm=I=-20:TP=-3', '-ar', '24000', '-ac', '1', '-b:a', '48k', '-map_metadata', '-1', f], check=True)
 if part == 0:
-    want = {os.path.basename(l['file']) for l in lines}; old = [f for f in os.listdir(f'{walk}/voice') if f.endswith('.mp3') and f not in want]
+    want = {os.path.basename(l['file']) for l in lines}; old = [f for f in os.listdir(f'{walk}/voice') if re.fullmatch(r'[0-9a-f]{8}\.mp3', f) and f not in want]
     for f in old: os.remove(f'{walk}/voice/{f}')
     print(len(lines), 'lines,', len(old), 'old recordings cleared out')

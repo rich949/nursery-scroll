@@ -1,5 +1,6 @@
 // Reading aloud, the music and the sounds of the park. The voice is recordings in voice/. Everything else is made on the device, and nothing is sent anywhere.
 import { clip } from './words.js';
+import { packs } from './voice.js';
 let rainbed, ctx, out, music, wild, wind, water, talk, on = { sound: true, music: true, voice: true };
 
 const noise = (sec, f) => { const b = ctx.createBuffer(1, ctx.sampleRate * sec, ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * f(i / d.length); return b; };
@@ -15,7 +16,8 @@ export function air(windy, pond) { if (!out) return; glide(wind, windy * .05, 1)
 
 // ---- reading aloud: the music drops right down while somebody is talking ----
 const tapes = new Map(); let last = [], turn = 0, playing = null;
-const tape = text => { const u = clip(text); if (!tapes.has(u)) tapes.set(u, fetch(u).then(r => r.ok ? r.arrayBuffer() : Promise.reject(u)).then(b => ctx.decodeAudioData(b)).catch(() => { tapes.delete(u); return null; })); return tapes.get(u); };
+const files = new Map(), load = u => { if (!files.has(u)) files.set(u, fetch(u).then(r => r.ok ? r.arrayBuffer() : Promise.reject(u)).catch(e => { files.delete(u); throw e; })); return files.get(u); };
+const tape = text => { const u = clip(text), [f, from, size] = packs[u] || [u, 0]; if (!tapes.has(u)) tapes.set(u, load(f).then(b => ctx.decodeAudioData(b.slice(from, size ? from + size : undefined))).catch(() => { tapes.delete(u); return null; })); return tapes.get(u); };
 export const ready = lines => { if (ctx) lines.forEach(tape); }; // fetch ahead, so there's no wait
 export const hush = () => { turn++; if (playing) { const { n, g } = playing; playing = null; g.gain.setTargetAtTime(0, ctx.currentTime, .05); n.stop(ctx.currentTime + .3); } if (out) glide(music, on.music ? 1 : 0, .8); };
 async function speak(lines, force) {
