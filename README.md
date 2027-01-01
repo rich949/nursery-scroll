@@ -62,3 +62,14 @@ In Google Cloud, make a project, switch on "YouTube Data API v3" and create an A
 Clips are chosen by channel and title. Nobody has watched them all, so some will be off the mark, and advice from abroad won't always match the EYFS or your own policies. Hide takes a clip out for one person. The `block` list takes it out for everyone at the next refresh.
 
 Likes, saved clips and quiz answers stay on each person's own phone. The app has no accounts and doesn't record who watches what. YouTube, TikTok and Instagram see their own players being used, as they would on any website.
+
+## The Walk
+
+A separate game for children of about 5 to 7, in `public/walk/`. It doesn't share anything with the feed. Once it's on the main branch it's at the same address with `/walk/` on the end. On your own computer, that's http://localhost:4321/walk/
+
+A child walks through a London park, stops to look closer at four things, sketches them and gets home as it goes dark. The sketches only turn to colour when the child says they've seen the real one outside. There's one walk a day unless a grown-up starts another.
+
+- `finds.js` has all the facts, clues and places to look. Change the wording there.
+- `art.js` has the drawings, `closer.js` the ten activities, `world.js` the park and `main.js` the rest.
+- The park and what turns up in it follow the real season. You can switch season in the For grown-ups page.
+- There are no accounts or adverts, and nothing leaves the device. Words are read out by the device's own voice. The bird calls are rough copies made in code, so they're worth swapping for real recordings.

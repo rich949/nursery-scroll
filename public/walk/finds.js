@@ -1,0 +1,53 @@
+// Every word the children hear about each find. Change the wording here and nowhere else.
+// seasons: when it can turn up on a walk. clue: said on the path. look: where to find a real one.
+export const finds = [
+  { id: 'robin', name: 'Robin', a: 'a robin', seasons: 'winter spring summer autumn',
+    clue: 'Someone has left a garden fork out. Is anything near it?',
+    facts: ['Robins sing all through the winter, when most other birds go quiet.', 'Robins follow people who are digging. They want the worms.'],
+    look: 'Look near hedges, or where someone is digging. Then stand very still and wait.' },
+  { id: 'woodlouse', name: 'Woodlouse', a: 'a woodlouse', seasons: 'winter spring summer autumn',
+    clue: 'There is an old log here. What do you think lives under it?',
+    facts: ['A woodlouse has 14 legs. It is a cousin of crabs, not a beetle.', 'Woodlice eat old leaves and rotten wood. They help turn them into soil.'],
+    look: 'Look under a log, a stone or a plant pot. Lift it gently, then put it back.' },
+  { id: 'plane', name: 'London plane tree', a: 'a London plane tree', seasons: 'winter spring summer autumn',
+    clue: 'This tree has very patchy bark. Shall we look?',
+    facts: ['The bark of a plane tree falls off in patches, like bits of a jigsaw.', 'Plane tree seeds hang in little bobbles, even in the winter.'],
+    look: 'Look along streets and in parks for a tall tree with patchy bark. Can you find bobbles too?' },
+  { id: 'fox', name: 'Fox', a: 'a fox footprint', seasons: 'winter spring summer autumn',
+    clue: 'Somebody has walked through this mud. Who was it?',
+    facts: ['A fox print is longer and thinner than most dog prints.', 'Foxes are out and about mostly when it is getting dark, and at night.'],
+    look: 'Look in soft mud, or in snow. Early in the morning is best.' },
+  { id: 'squirrel', name: 'Grey squirrel', a: 'a grey squirrel', seasons: 'winter spring summer autumn',
+    clue: 'Look at that tail. What has it got in its mouth?',
+    facts: ['Squirrels can sniff out nuts they buried weeks ago.', 'Sometimes a squirrel only pretends to bury its nut, to trick anyone who is watching.'],
+    look: 'Look in a park with big trees. If you see one digging, stop and watch.' },
+  { id: 'parakeet', name: 'Parakeet', a: 'a parakeet', seasons: 'winter spring summer autumn',
+    clue: 'Screech! Something noisy is up in that tree.',
+    facts: ['London\'s parakeets come from pet birds that got out, or were let go.', 'Parakeets make their nests in holes in trees.'],
+    look: 'Listen for loud screeching, high up. Then look for a green bird with a very long tail.' },
+  { id: 'greattit', name: 'Great tit', a: 'a great tit', seasons: 'winter spring',
+    clue: 'Listen. Is somebody calling tea-cher, tea-cher?',
+    facts: ['A great tit sounds like it is saying tea-cher, tea-cher, tea-cher.', 'A great tit has a yellow tummy with a black stripe down the middle.'],
+    look: 'Listen in parks and gardens on a bright morning. Tea-cher, tea-cher!' },
+  { id: 'snail', name: 'Snail', a: 'a snail', seasons: 'spring summer autumn',
+    clue: 'There is a silvery line on this wall. Who made that?',
+    facts: ['A snail makes its own slimy path to slide along.', 'In the winter a snail shuts itself inside its shell and rests until spring.'],
+    look: 'Look on walls and under leaves after it has rained.' },
+  { id: 'ladybird', name: 'Seven-spot ladybird', a: 'a ladybird', seasons: 'spring summer autumn',
+    clue: 'Stinging nettles! We don\'t touch those. But what is that red dot?',
+    facts: ['A seven-spot ladybird has three spots on each side, and one they share in the middle.', 'Ladybirds eat greenfly. Gardeners love them.'],
+    look: 'Look on leaves and plant stems on a sunny day. Use your eyes, not your hands, near nettles.' },
+  { id: 'chestnut', name: 'Horse chestnut tree', a: 'a horse chestnut tree', seasons: 'winter spring summer autumn',
+    clue: 'This branch hangs low enough to look at. What can you see on it?',
+    facts: ['When a leaf falls off, it leaves a mark on the twig like a horseshoe.', 'Conkers are the seeds of this tree. They are for playing with, not for eating.'],
+    look: 'Look in a big park.',
+    lookBy: { winter: 'In winter, look for twigs with big, sticky, brown buds.', spring: 'In spring, look for flowers that stand up like candles.',
+      summer: 'In summer, look for big leaves shaped like a hand.', autumn: 'In autumn, look on the ground for shiny conkers.' } },
+];
+export const byId = Object.fromEntries(finds.map(f => [f.id, f]));
+export const feelings = ['Beautiful', 'Funny', 'Surprising', 'A bit creepy'];
+export const sitting = ['Sit quietly for a minute. Take a big, slow breath.', 'Now listen to the real room you are in. What can you hear?',
+  'Can you hear something far away?', 'And something very close to you?'];
+export const windows = ['Now look out of a real window. What is the sky doing?', 'Now look out of a real window. Can you see a tree?',
+  'Now look out of a real window. Is the wind blowing?', 'Now look out of a real window. Can you spot a bird?'];
+export const seasonNow = (d = new Date()) => ['winter', 'spring', 'summer', 'autumn'][Math.floor((d.getMonth() + 1) % 12 / 3)];
