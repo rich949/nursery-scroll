@@ -2,8 +2,8 @@
 import json, os, re, subprocess, sys, tempfile
 import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
-VOICE = {'bf_emma': .65, 'af_nicole': .35}  # a British voice, softened with a breathier one
-TEMPO, GAP = .85, .5                        # slower than normal talking, with a rest between sentences. Slowed down after
+VOICE = {'bf_emma': .35, 'af_nicole': .65}  # a British voice, softened with a much breathier one
+TEMPO, GAP = .88, .5                        # slower than normal talking, with a rest between sentences. Slowed down after
 # recording: asking the model itself to talk slowly turns "fox" into "foxy".
 here = os.path.dirname(os.path.abspath(__file__)); walk = os.path.join(here, '../../public/walk')
 models, force = sys.argv[1], '--all' in sys.argv
