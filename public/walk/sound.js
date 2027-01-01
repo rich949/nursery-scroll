@@ -10,8 +10,18 @@ function build() {
   const room = ctx.createConvolver(), wet = gain(.28, out), warm = ctx.createBiquadFilter(); room.buffer = noise(2.6, q => (1 - q) ** 3.2); room.connect(wet); warm.type = 'lowpass'; warm.frequency.value = 1900; music = gain(on.music ? 1 : 0, warm); warm.connect(out); warm.connect(room); talk = gain(1, out); wild = gain(on.effects ? 1 : 0, out); wild.connect(room);
   const bed = (type, f) => { const n = ctx.createBufferSource(), q = ctx.createBiquadFilter(), g = gain(0, out); n.buffer = noise(5, () => 1); n.loop = true; q.type = type; q.frequency.value = f; n.connect(q).connect(g); n.start(); return g; }; wind = bed('lowpass', 320); water = bed('bandpass', 760);
 }
-export function wake() { try { ctx ||= new AudioContext(); if (ctx.state === 'suspended') ctx.resume(); if (!out) build(); } catch { ctx = null; } } // phones only allow sound after a tap
-export function setOn(next) { on = { ...on, ...next }; if (out) { glide(out, on.sound ? .8 : 0, .05); glide(music, on.music ? 1 : 0, .2); glide(wild, on.effects ? 1 : 0, .05); if (!on.effects) { air(0, 0); rainfall(0); } } if (!on.sound || !on.voice) hush(); }
+// Phones only allow sound after a tap. An iPhone's silent switch also mutes a web page's sound, unless the page says it's for listening to, the way a video is. So it says so, and our own button is the only switch that matters.
+// Before iOS 16.4 there was no way to say it. There, a silent recording playing on a loop does the same job.
+let quiet; function aloud() {
+  try { if (navigator.audioSession) { navigator.audioSession.type = on.sound ? 'playback' : 'auto'; return; } } catch { /* the old way, then */ }
+  if (!/iP(hone|ad|od)/.test(navigator.userAgent) && !(navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return;
+  if (!quiet) { const n = 4000, b = new DataView(new ArrayBuffer(44 + n)), s = (at, w) => [...w].forEach((q, i) => b.setUint8(at + i, q.charCodeAt(0))); s(0, 'RIFF'); b.setUint32(4, 36 + n, true); s(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, 8000, true); b.setUint32(28, 8000, true); b.setUint16(32, 1, true); b.setUint16(34, 8, true); s(36, 'data'); b.setUint32(40, n, true); for (let i = 0; i < n; i++) b.setUint8(44 + i, 128); quiet = new Audio(URL.createObjectURL(new Blob([b], { type: 'audio/wav' }))); quiet.loop = true; quiet.setAttribute('playsinline', ''); quiet.setAttribute('x-webkit-airplay', 'deny'); }
+  if (on.sound && !document.hidden) quiet.play()?.catch(() => {}); else quiet.pause();
+}
+export function wake() { try { aloud(); ctx ||= new AudioContext(); if (ctx.state !== 'running' && on.sound) ctx.resume(); if (!out) build(); } catch { ctx = null; } }
+// Nothing carries on playing once the page is out of sight.
+document.addEventListener('visibilitychange', () => { aloud(); if (!ctx) return; if (document.hidden) ctx.suspend(); else if (on.sound) ctx.resume(); });
+export function setOn(next) { on = { ...on, ...next }; if (out) { glide(out, on.sound ? .8 : 0, .05); glide(music, on.music ? 1 : 0, .2); glide(wild, on.effects ? 1 : 0, .05); if (!on.effects) { air(0, 0); rainfall(0); } } if (!on.sound || !on.voice) hush(); aloud(); if (ctx && !document.hidden) { if (on.sound) ctx.resume(); else setTimeout(() => !on.sound && ctx.suspend(), 250); } }
 export function air(windy, pond) { if (!out) return; if (!on.effects) windy = pond = 0; glide(wind, windy * .05, 1); glide(water, pond * .02, 1); }
 
 // ---- reading aloud: the music drops right down while somebody is talking ----
