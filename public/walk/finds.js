@@ -125,7 +125,7 @@ export const finds = [
     ['What it is', 'A big tree with long branches that hang right down.'], ['It grows', 'Near water. It\'s a very thirsty tree.'], ['Did you know?', 'The thin twigs are bendy enough to weave into a basket.']],
     look: 'Hold a grown-up\'s hand near water, and look at it from the path.' },
   { id: 'bat', size: 'Its body is about as long as your thumb.', out: 'Look up after sunset, with your grown-up.', group: 'Animals', name: 'Pipistrelle bat', a: 'a bat', from: .55, closer: 'Listen like a bat', facts: [
-    ['It eats', 'Hundreds of tiny flies in one night.'], ['It lives', 'In buildings and old trees. It sleeps upside down.'], ['Did you know?', 'It\'s so small it can fit in a matchbox.']],
+    ['It eats', 'Hundreds of tiny flies and small moths in one night.'], ['It lives', 'In buildings and old trees. It sleeps upside down.'], ['Did you know?', 'It\'s so small it can fit in a matchbox.']],
     look: 'With your grown-up, just after sunset. Look up between the trees, and never touch a bat.' },
   // ---- the woods ----
   { id: 'oak', size: 'Much taller than a house.', out: 'In autumn, find a real acorn and plant it.', group: 'Trees', name: 'Oak tree', a: 'an oak tree', closer: 'Plant an acorn', facts: [

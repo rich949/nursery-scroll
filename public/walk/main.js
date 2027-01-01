@@ -52,8 +52,11 @@ function weatherNow() {
 // Location is off until a grown-up says yes. Then it's asked for once each time the page is opened, used on the device to pick the nearest place, and forgotten.
 const nearby = async ask => { const how = await locate(ask); save.near = ask && how === 'no' ? 'no' : 'yes'; keep(); if (mode === 'title') weatherNow(); return how; };
 $('#nearyes').onclick = () => nearby(true); $('#nearno').onclick = () => { save.near = 'no'; keep(); weatherNow(); $('#go').focus({ preventScroll: true }); };
+// However a walk was left, nobody is ever put back down in the road, and no crossing carries on from last time.
+const onPath = y => walk?.place === 'street' && inRoad(y) ? (y < 490 ? KERB[0] - 14 : KERB[1] + 14) : y;
+function stopCrossing() { zig.stage = ''; zig.i = null; zig.push = 0; W.let(null); }
 function title() {
-  mode = 'title'; hush(); show(''); mark(''); walk = null; dress(season()); const dark = night(); $('#hud').hidden = $('#homeb').hidden = $('#listb').hidden = true; $('#title').hidden = false; $('#title').classList.toggle('night', dark); $('#who').hidden = $('#go').hidden = dark; air(.3, 0); rainfall(0); leap = trip = null; wet = 0;
+  stopCrossing(); mode = 'title'; hush(); show(''); mark(''); walk = null; dress(season()); const dark = night(); $('#hud').hidden = $('#homeb').hidden = $('#listb').hidden = true; $('#title').hidden = false; $('#title').classList.toggle('night', dark); $('#who').hidden = $('#go').hidden = dark; air(.3, 0); rainfall(0); leap = trip = null; wet = 0;
   Object.assign(me, START, { want: START.face, swing: 0, sitting: false, mud: 0, air: 0, hold: '', hood: false }); beside(); t = dark ? 1 : going() ? save.walk.t : 0; weatherNow();
   $('#go').innerHTML = icon('go') + (going() ? 'Carry on' : 'Go for a walk'); stand();
 }
@@ -62,7 +65,7 @@ const beside = () => { const a = me.want; Object.assign(big, { x: me.x - Math.co
 function follow(dt) {
   big.near = walk?.place === 'street' || W.wetness(me.x, me.y) > (big.near ? .2 : .3);
   if (big.near) {
-    const side = big.x <= me.x ? -1 : 1, tx = me.x + side * 48, ty = me.y - 3, gx = tx - big.x, gy = ty - big.y, far = Math.hypot(gx, gy), go = Math.min(far, 330 * dt); if (far > .5) [big.x, big.y] = W.bump(big.x + gx / far * go, big.y + gy / far * go);
+    const side = big.x <= me.x ? -1 : 1, tx = me.x + side * 48, ty = me.y - 3, gx = tx - big.x, gy = ty - big.y, far = Math.hypot(gx, gy), go = Math.min(far, 330 * dt); if (far > .5) { const x = big.x + gx / far * go, y = big.y + gy / far * go; [big.x, big.y] = walk?.place === 'street' ? [x, y] : W.bump(x, y); }
     const close = Math.hypot(tx - big.x, ty - big.y) < 24, walking = close ? me.swing : 1; big.hold = close && !me.air ? side : 0; big.swing += (walking - big.swing) * Math.min(1, dt * 9); if (walking > .1) big.phase += dt * (2.6 + (close ? me.v || 0 : 150) * .034);
     let q = ((close ? me.face : Math.atan2(gy, gx)) - big.face) % (Math.PI * 2); if (q > Math.PI) q -= Math.PI * 2; if (q < -Math.PI) q += Math.PI * 2; big.face += q * Math.min(1, dt * 7); return;
   } big.hold = 0;
@@ -100,7 +103,7 @@ function kit(change, next = walk) {
   $('#off').onclick = () => off(chosen); $('#nolist').onclick = () => off(''); kit.leave = change ? out : () => sortOfDay(next); $('#kback').onclick = kit.leave; show('kit'); say(LIST.pick);
 }
 function setOff(isNew) {
-  walk = save.walk; walk.teach = !!isNew; strolled = 0; doing = null; setSky(walk.sky ||= now_.is, now_.warn); W.size(walk.season, sky.is); wet = sky.is === 'rainy' ? .6 : 0; dress(walk.season); keep(); me.x = walk.x; me.y = walk.y; me.face = me.want = walk.face ?? START.face; me.mud = walk.mud || 0; t = walk.t; still = 0; mode = 'walk'; show(''); $('#title').hidden = true; $('#hud').hidden = $('#homeb').hidden = false; hideActs(); enter(walk.place); if (!walk.been.includes(walk.place)) walk.been.push(walk.place); beside();
+  walk = save.walk; walk.teach = !!isNew; strolled = 0; doing = null; setSky(walk.sky ||= now_.is, now_.warn); W.size(walk.season, sky.is); wet = sky.is === 'rainy' ? .6 : 0; dress(walk.season); keep(); stopCrossing(); me.x = walk.x; me.y = walk.y = onPath(walk.y); me.face = me.want = walk.face ?? START.face; me.mud = walk.mud || 0; t = walk.t; still = 0; mode = 'walk'; show(''); $('#title').hidden = true; $('#hud').hidden = $('#homeb').hidden = false; hideActs(); enter(walk.place); if (!walk.been.includes(walk.place)) walk.been.push(walk.place); beside();
   hint(walk.place === 'canal' ? [HINT.back, PLACE.canal] : walk.place !== 'street' ? HINT.back : isNew ? [PLACE.street, HINT.road, HINT.first] : [HINT.back, HINT.road], 14000); ready([HINT.shy, HINT.touch, HINT.puddle]); clip();
 }
 const hideActs = () => { for (const q of ['#look', '#play']) { $(q).hidden = true; $(q).dataset.w = ''; } };
@@ -129,9 +132,9 @@ $('#paths').onclick = e => { const b = e.target.closest('button'); if (!b || mod
 const BACK = { robin: '#c3d3cf', blackbird: '#d6d2bb', greattit: '#c6d6dd', parakeet: '#cbdbd9', owl: '#a9afc4', mallard: '#b7d0d4', heron: '#c9d8d6', frog: '#c9d6ba', squirrel: '#d9d3bf', fox: '#cfcfbd', hedgehog: '#d6cbb4', woodlouse: '#d5cabb', worm: '#dccdb9', snail: '#d3d9c2', ladybird: '#cddcc0', bumblebee: '#dad6ea', plane: '#d3dcd6', chestnut: '#dde0c6', pigeon: '#d6d3cc', sparrow: '#ccd6c3', magpie: '#ccd8c8', coot: '#c6d9dd', kingfisher: '#d3ddcb', woodpecker: '#cfdac0', spider: '#a9b8b2', ants: '#dccfb8', masonbee: '#d9dccb', dragonfly: '#cbdcd2', pondskater: '#c6dbe0', stagbeetle: '#d9cfae', butterfly: '#cfdcc2', bat: '#aab0c6', dandelion: '#c4d6dd', daisy: '#c9dcd6', bluebell: '#d3dfc4', moss: '#d9d6cc', oak: '#d6deca', sycamore: '#d2dfe2', rowan: '#d3dfe0', bramble: '#dadfcb', holly: '#dcdcd2', willow: '#cbdde0', flyagaric: '#cfd9bf', puffball: '#c6cca8', turkeytail: '#cdd4b8', puddle: '#cfd6d2', mud: '#cfd8b8', rain: '#dfe4e6' };
 const button = () => { if (mode !== 'walk' || going_ || leap || aim || finger || trip) return null; const a = sought && W.day.find(q => q.id === sought); if (a && W.seen(a) && Math.hypot(a.x - me.x, a.y - me.y) < 420) return a; if (a && !W.seen(a) && a.shy && still < 5) return null; return W.closest(me.x, me.y, 190, clockNow()) || (wet > .6 && still > 1.2 ? { id: 'rain' } : null); };
 $('#look').onclick = () => { const a = button(); if (a) meet(a.id); };
-function meet(id) { const got = save.found[id] ||= { n: 0, real: [] }; got.n++; if (!walk.met.includes(id)) walk.met.push(id); walk.x = me.x; walk.y = me.y; keep(); clip(); page(byId[id], 'park'); }
+function meet(id) { if (zig.stage === 'go') return; const got = save.found[id] ||= { n: 0, real: [] }; got.n++; if (!walk.met.includes(id)) walk.met.push(id); walk.x = me.x; walk.y = onPath(me.y); keep(); clip(); page(byId[id], 'park'); }
 function page(f, from, quiet) {
-  mode = 'page'; mark(''); const el = $('#page'), r = save.found[f.id]?.real?.at(-1), sub = 'living', heard = f.call && calls[f.call]; el.style.setProperty('--back', tone(BACK[f.id], sub));
+  mode = 'page'; mark(''); const el = $('#page'), r = save.found[f.id]?.real?.at(-1), sub = 'living', heard = f.call && calls[f.call]; el.style.setProperty('--back', tone(BACK[f.id], sub)); document.body.classList.toggle('pale', /^#f/i.test(tone(BACK[f.id], sub)));
   const seenLine = r ? `You saw one on ${new Date(r.day + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}.${r.felt ? ` You said it was ${r.felt.toLowerCase()}.` : ''}` : '', todo = from === 'park' && suits(f, walk.season), dayLine = today(f, season()), away = from === 'book' && !about(f, season());
   el.innerHTML = `<button class="round back" aria-label="${from === 'park' ? 'Back to the walk' : 'Back to my notebook'}">${X}</button><div class="big">${pic(f.id)}</div><div class="words"><div class="name"><h2 tabindex="-1">${f.name}</h2>${speaker}</div><div class="row">${from === 'park' && toTick().some(i => i.id === f.id) ? `<button class="main tickit" id="pt">${icon('tick')}Tick it off</button>` : ''}${todo ? `<button class="main" id="pc">${icon('hand')}${f.closer}</button>` : ''}${heard ? `<button class="soft" id="ph">${icon('ear')}Hear it</button>` : ''}${from === 'book' ? r ? '<button class="plain" id="pu">I haven\'t really seen it</button>' : `<button class="main" id="ps">${icon('out')}I saw a real one</button>` : ''}</div>
     ${dayLine && (from === 'park' || away) ? `<button class="fact" data-k="today"><b>${away ? 'Not out today' : 'On a day like this'}</b><span>${dayLine}</span></button>` : ''}<button class="fact outside" data-k="find"><b>To find a real one</b><span>${where(f)}</span></button><button class="fact" data-k="size"><b>How big?</b><span>${f.size}</span></button>${f.facts.map(([a, b], i) => `<button class="fact" data-k="${i}"><b>${a}</b><span>${b}</span></button>`).join('')}${f.her ? `<button class="fact mum" data-k="her"><b>The mothers</b><span>${f.her.replace(/^(Is|Has)/, m => ({ Is: 'She\'s', Has: 'She has' })[m])}</span>${mum(f.id)}</button>` : ''}${seenLine ? `<p class="saw">${seenLine}</p>` : ''}</div>`;
@@ -161,16 +164,17 @@ function clipboard(leave, fresh_) {
   el.querySelector('ol').onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = l.items.find(q => q.id === b.dataset.id), name = itemLine(i); if (on(i)) return tell(name); [...el.querySelectorAll('li button')].forEach(q => q.classList.toggle('chosen', q === b));
     if (got(i)) { walk.ticks.push(i.id); keep(); tick(); b.className = 'done fresh'; b.setAttribute('aria-label', label(i)); b.querySelector('small')?.remove(); b.querySelector('svg.pencil')?.classList.remove('pencil'); tell(name); $('#lgo').hidden = true; setTimeout(over, 1500); return; }
     $('#lgo').hidden = true; if (i.any) return tell([name, i.id === 'tracks' ? LIST.walking : LIST.still]); const f = byId[i.id], to = nearest(i); if (i.id === 'rain') return tell([name, t > .88 ? LIST.dried : LIST.wet]); if (i.id === 'wash' && me.mud <= .1) { const mud = item('squelch'), at = nearest(mud); tell([name, LIST.boots]); if (at) offer(icon('go') + 'Take me there', () => { hush(); mode = 'walk'; show(''); hint(HINT.lead, 4000); lead(at, mud); }); return; } const off = f && !i.does && gone(i.id, t, wet); if (off) return tell([name, LIST[off]]); if (!i.does && f?.from && t < f.from) return tell([name, LIST.dark]); if (!to) return tell(name);
-    tell([name, LIST[to]]); offer(icon('go') + 'Take me there', () => { hush(); mode = 'walk'; show(''); hint(HINT.lead, 4000); lead(to, i); }); };
+    tell([name, to === walk.place ? LIST.here : LIST[to]]); offer(icon('go') + 'Take me there', () => { hush(); mode = 'walk'; show(''); hint(HINT.lead, 4000); lead(to, i); }); };
   show('list'); if (fresh_ || toTick().length) tell(LIST.tick); else over();
 }
 $('#listb').onclick = () => { if (mode === 'walk' && !going_) clipboard(() => { mode = 'walk'; show(''); still = 0; }); };
 
 // ---- home ----
 function print(l, seasonIs) { // a real hunting list, on real paper
-  $('#print').innerHTML = `<h1>${l.name}</h1><p>A hunting list for outside. Take a pencil, go slowly, and tick what you see.</p><ol>${l.items.map(i => `<li><i></i>${pic(i.pic, 'pencil')}<div><b>${i.name}</b><span>${i.does ? '' : whereLines(byId[i.id], seasonIs).join(' ')}</span></div></li>`).join('')}</ol><p>Something that isn't on the list:</p><p class="line"></p><p class="small">Look closely and be gentle. Put logs back how you found them. Leave mushrooms and berries where they are. On the street, stay on the pavement and hold hands. Wash your hands after.</p>`; window.print();
+  $('#print').innerHTML = `<p class="small">The Nature Walk</p><h1>${l.name}</h1><p>A hunting list for outside. Take a pencil, go slowly, and tick what you see.</p><ol>${l.items.map(i => `<li><i></i>${pic(i.pic, 'pencil')}<div><b>${i.name}</b><span>${i.does ? '' : whereLines(byId[i.id], seasonIs).join(' ')}</span></div></li>`).join('')}</ol><p>Something that isn't on the list:</p><p class="line"></p><p class="small">Look closely and be gentle. Put logs back how you found them. Leave mushrooms and berries where they are. On the street, stay on the pavement and hold hands. Wash your hands after.</p>`; window.print();
 }
 function home() {
+  stopCrossing();
   const listed = mine(), easy = walk.met.filter(id => EASY.includes(id)).map(id => byId[id]), other = walk.met.map(id => byId[id]).filter(f => !/Mushrooms|Berries/.test(f.group) && !f.from), pool = easy.length ? easy : other, want = pool.filter(f => !real(f.id)).at(-1) || pool.at(-1), its = walk.season, its_ = walk.day; mode = 'home'; mark(''); save.last = its_; save.ask = want && !real(want.id) ? want.id : ''; save.walk = null; save.spent = null; keep(); W.go(START.place, []); air(.2, 0); rainfall(0); $('#listb').hidden = true;
   const h = t > .8 ? LINE.dark : LINE.home, line = want ? findLine(want) : LINE.none, out = WARN[sky.warn] || (want ? '' : windows[new Date().getDate() % windows.length]);
   const el = $('#card'); el.innerHTML = `<div class="sheet">${want ? `<div class="pic">${pic(want.id, real(want.id) ? '' : 'pencil')}</div>` : ''}<h2 tabindex="-1">${h}</h2><p>${line}</p><div class="out"><p>${out || where(want)}</p></div><div class="row">${speaker}<button class="main">The end</button>${listed && self === top ? '<button class="soft" id="pr">Print my list, for outside</button>' : ''}</div></div>`; if ($('#pr')) $('#pr').onclick = () => print(listed, its);
@@ -179,7 +183,7 @@ function home() {
 $('#homeb').onclick = () => { // it always asks. In the first few minutes, going home keeps the walk for later
   if (mode !== 'walk' || going_) return; const early = walk.secs < EARLY, line = early ? LINE.early : LINE.sure, el = $('#card'); mode = 'sure'; mark('');
   el.innerHTML = `<div class="sheet"><h2 tabindex="-1">${line}</h2><div class="row">${speaker}<button class="${early ? 'main' : 'soft'}" id="stay">${icon('go')}Keep walking</button><button class="${early ? 'soft' : 'main'}" id="leaveit">${icon('home')}Go home</button></div><div class="row"><button class="plain" id="settings">For grown-ups</button></div></div>`; $('#settings').onclick = () => { hush(); gate(); };
-  $('#stay').onclick = () => { hush(); mode = 'walk'; show(''); still = 0; }; $('#leaveit').onclick = () => { if (!early) return home(); Object.assign(walk, { x: Math.round(me.x), y: Math.round(me.y), t }); keep(); title(); }; show('card'); say(line);
+  $('#stay').onclick = () => { hush(); mode = 'walk'; show(''); still = 0; }; $('#leaveit').onclick = () => { if (!early) return home(); Object.assign(walk, { x: Math.round(me.x), y: Math.round(onPath(me.y)), t }); keep(); title(); }; show('card'); say(line);
 };
 
 // ---- the notebook: only ever what they've met, with no gaps to fill ----
@@ -296,29 +300,31 @@ const cars = traffic(places.street.crossings, places.street.wide), zig = { stage
 const atKerb = () => walk.place !== 'street' || zig.stage ? -1 : places.street.crossings.findIndex(q => Math.abs(q.x - me.x) < 115 && (Math.abs(me.y - KERB[0]) < 62 || Math.abs(me.y - KERB[1]) < 62));
 function askCars(i, dragging) { // dragging: they got here by pulling towards the road, so let them keep hold
   const c = places.street.crossings[i]; zig.stage = 'wait'; zig.i = i; zig.at = 0; zig.side = me.y < 490 ? 0 : 1; zig.push = 0; aim = null; if (!dragging) { finger = null; keys.clear(); } me.sitting = false; me.want = zig.side ? -Math.PI / 2 : Math.PI / 2; tick(); hint(c.is === 'lights' ? HINT.red : HINT.zebra, 9000); }
-function stepOut() { if (zig.stage !== 'ready') return; zig.stage = 'go'; zig.at = 0; W.let(zig.i); }
+// Nobody steps out until "Look both ways, and listen" has been said, whichever way they asked to cross.
+const looked = () => zig.stage === 'ready' && zig.at > voiceLength(places.street.crossings[zig.i].is === 'lights' ? HINT.green : HINT.stopped);
+function stepOut() { if (!looked()) return; zig.stage = 'go'; zig.at = 0; W.let(zig.i); hint(HINT.mid, 3600); }
 function road(dt) { // comes back true while the crossing is doing the walking
   if (walk.place !== 'street') { if (zig.stage) { zig.stage = ''; zig.i = null; W.let(null); } return false; }
   const clear = cars.update(dt, zig.i, calm, W.view().W), c = places.street.crossings[zig.i]; zig.at += dt; zig.told -= dt;
   if (!zig.stage) { if (trip?.way.length && inRoad(trip.way[0][1])) { const i = atKerb(); if (i >= 0) askCars(i); } return false; }
   me.hold = ''; const x = c.x + (big.x <= me.x ? 24 : -24), want = finger ? spot(finger) : aim || (keys.size ? { x: me.x + (keys.has('ArrowRight') - keys.has('ArrowLeft')) * 90, y: me.y + (keys.has('ArrowDown') - keys.has('ArrowUp')) * 90 } : null); aim = null;
   // While they wait: pointing over the road means go, if it's safe. Pointing along the pavement means they've changed their mind.
-  if (want && !trip && zig.stage !== 'go') { const over = zig.side ? want.y < KERB[1] - 6 : want.y > KERB[0] + 6; if (!over && Math.hypot(want.x - me.x, want.y - me.y) > 40) { zig.stage = ''; zig.i = null; aim = want; return false; } if (over && zig.stage === 'ready' && zig.at > .6) stepOut(); }
+  if (want && !trip && zig.stage !== 'go') { const over = zig.side ? want.y < KERB[1] - 6 : want.y > KERB[0] + 6; if (!over && Math.hypot(want.x - me.x, want.y - me.y) > 40) { zig.stage = ''; zig.i = null; aim = want; return false; } if (over) stepOut(); }
   if (zig.stage === 'wait') { if (clear && zig.at > 2.4) { zig.stage = 'ready'; zig.at = 0; hint(c.is === 'lights' ? HINT.green : HINT.stopped, 12000); } }
-  if (zig.stage === 'ready') { if (trip && zig.at > (voiceLength(c.is === 'lights' ? HINT.green : HINT.stopped))) stepOut(); else if (zig.at > 25) { zig.stage = ''; zig.i = null; } }
+  if (zig.stage === 'ready') { if (trip) stepOut(); if (zig.stage === 'ready' && zig.at > 25) { zig.stage = ''; zig.i = null; } }
   const to = zig.stage === 'go' ? KERB[zig.side ? 0 : 1] + (zig.side ? -14 : 14) : KERB[zig.side], dx = x - me.x, dy = (zig.stage === 'go' && Math.abs(dx) > 6 && Math.abs(me.y - KERB[zig.side]) < 8 ? KERB[zig.side] : to) - me.y, d = Math.hypot(dx, dy), go = Math.min(d, 125 * dt);
   if (d > 1) { me.x += dx / d * go; me.y += dy / d * go; me.want = zig.stage === 'go' || d < 8 ? (zig.side ? -Math.PI / 2 : Math.PI / 2) : Math.atan2(dy, dx); me.phase += dt * 9.2; me.swing += (1 - me.swing) * Math.min(1, dt * 10); foot -= dt; if (foot <= 0) { foot = .36; step(); } } else { me.swing *= 1 - Math.min(1, dt * 9); me.want = zig.side ? -Math.PI / 2 : Math.PI / 2; }
   let turn = (me.want - me.face) % (Math.PI * 2); if (turn > Math.PI) turn -= Math.PI * 2; if (turn < -Math.PI) turn += Math.PI * 2; me.face += turn * Math.min(1, dt * (calm ? 30 : 9));
   if (zig.stage === 'go' && d < 3) { zig.stage = ''; zig.i = null; W.let(null); still = 0; zig.rest = performance.now() + 5000; if (trip) while (trip.way.length > 1 && (inRoad(trip.way[0][1]) || (trip.way[0][1] < 490) !== (me.y < 490))) trip.way.shift(); if (!walk.told.over) once('over', HINT.over); else if (!trip) $('#hintbox').hidden = true; }
   return !!zig.stage;
 }
-const voiceLength = s => calm ? 1.5 : 1.2 + s.length * .065;
+const voiceLength = s => 1.2 + s.length * .065;
 
 let then = 0, foot = 0, beat = 0, chirp = 0, stuck = 0, kept = 0, drawn = false, side = 1, on = '';
 // The second button: splashing, and the road.
 function acts() {
-  const i = atKerb(), c = places.street.crossings[i >= 0 ? i : zig.i ?? -1], fun = going_ ? '' : zig.stage === 'ready' ? 'Cross now' : zig.stage === 'wait' ? '' : walk.place === 'street' && i >= 0 && !trip && performance.now() > (zig.rest || 0) ? c.is === 'lights' ? 'Press the button' : 'Wait for the cars' : { puddle: 'Splash!', mud: 'Squelch!', leaves: 'Swish!' }[on] || ($('#look').hidden || !walk.did[DOING[sky.is]?.[0]] ? offers() : ''), P = $('#play'); if (zig.stage && !$('#look').hidden) { $('#look').hidden = true; $('#look').dataset.w = ''; }
-  if ((P.dataset.w || '') !== fun) { if (!fun && document.activeElement === P) $('main').focus({ preventScroll: true }); P.dataset.w = P.textContent = fun; P.hidden = !fun; if (fun === 'Press the button' || fun === 'Wait for the cars') once('kerb' + i, c.is === 'lights' ? HINT.press : HINT.zebra); }
+  const i = atKerb(), c = places.street.crossings[i >= 0 ? i : zig.i ?? -1], fun = going_ ? '' : looked() ? 'Cross now' : zig.stage ? '' : walk.place === 'street' && i >= 0 && !trip && performance.now() > (zig.rest || 0) ? c.is === 'lights' ? 'Press the button' : 'Wait for the cars' : { puddle: 'Splash!', mud: 'Squelch!', leaves: 'Swish!' }[on] || ($('#look').hidden || !walk.did[DOING[sky.is]?.[0]] ? offers() : ''), P = $('#play'); if (zig.stage && !$('#look').hidden) { $('#look').hidden = true; $('#look').dataset.w = ''; }
+  if ((P.dataset.w || '') !== fun) { if (!fun && document.activeElement === P) $('main').focus({ preventScroll: true }); P.dataset.w = P.textContent = fun; P.hidden = !fun; $('#acts').classList.toggle('stack', fun === 'Press the button' || fun === 'Wait for the cars'); if (fun === 'Press the button' || fun === 'Wait for the cars') once('kerb' + i, c.is === 'lights' ? HINT.press : HINT.zebra); }
 }
 const PACE = 118, NEAR = 42; // how far they stroll in a second, and how close a finger has to be for them to stop
 function wander(dt, now) {
@@ -343,7 +349,7 @@ function wander(dt, now) {
   const a = button(), word = a && still > .25 ? a.id === 'rain' ? 'Listen to the rain' : /Birds|Animals|Bugs/.test(byId[a.id].group) ? 'Who\'s this?' : 'What\'s this?' : '', L = $('#look'); if ((L.dataset.w || '') !== word) { if (!word && document.activeElement === L) $('main').focus({ preventScroll: true }); L.dataset.w = word; L.innerHTML = word && icon(a.id === 'rain' ? 'ear' : 'look') + word; L.hidden = !word; if (word) loud(a.id === 'rain' ? 'It\'s raining. Press Enter to listen.' : 'You\'re next to something. Press Enter to look.'); }
   if (a && word && a.id !== 'rain' && !me.sitting) { me.want = Math.atan2(a.y - me.y, a.x - me.x); me.hold = on ? '' : byId[a.id].group === 'Birds' ? 'eyes' : /Bugs|Plants|Mushrooms|Berries/.test(byId[a.id].group) ? 'lens' : ''; } else if (!word) me.hold = '';
   acts(now);
-  if (now - kept > 1900) { Object.assign(walk, { x: Math.round(me.x), y: Math.round(me.y), face: +me.want.toFixed(2), t }); keep(); air(sky.is === 'windy' ? 1.9 + (me.gust || 0) : sky.is === 'snowy' || sky.is === 'foggy' ? .15 : .5 + t * .3, W.wetness(me.x, me.y)); rainfall(wet); }
+  if (now - kept > 1900) { Object.assign(walk, { x: Math.round(me.x), y: Math.round(onPath(me.y)), face: +me.want.toFixed(2), t }); keep(); air(sky.is === 'windy' ? 1.9 + (me.gust || 0) : sky.is === 'snowy' || sky.is === 'foggy' ? .15 : .5 + t * .3, W.wetness(me.x, me.y)); rainfall(wet); }
   const exit = !leap && leaving(walk.place, me.x, me.y); if (exit && moved > .05 && (!trip || trip.next === exit.to)) { const d = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }[exit.side]; if (Math.cos(me.want) * d[0] + Math.sin(me.want) * d[1] > .3) travel(exit.to); }
   if (t >= 1 && !going_) home();
 }

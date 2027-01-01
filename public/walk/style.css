@@ -23,7 +23,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 .main:active{transform:translateY(5px);box-shadow:0 1px 0 var(--sunlow)}
 .round{width:54px;height:54px;border-radius:50%;background:var(--paper);display:grid;place-items:center;flex:none;box-shadow:0 4px 0 #2a203033}
 .round svg{width:30px;height:30px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.plain{min-height:48px;padding:8px 18px;border-radius:24px;font-weight:700;font-size:18px}
+.plain{min-height:50px;padding:8px 18px;border-radius:24px;font-weight:700;font-size:18px}
 
 #title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(var(--t) + clamp(20px,7vh,76px)) 16px calc(var(--b) + 14px);text-align:center;color:var(--ink);overflow-y:auto;touch-action:pan-y pinch-zoom}#title>*{flex:none;max-width:100%}
 #title.night h1{color:#f3f0e4}#title h1{font-size:clamp(58px,min(19vw,17vh),132px);line-height:.92;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
@@ -179,3 +179,5 @@ h1,h2,.main,#stage text{font-weight:900!important;letter-spacing:.005em!importan
 #near{margin-top:8px;max-width:24em;padding:8px 14px;border-image:var(--s-paper) 16 fill/12px/2px;font-size:16px;line-height:1.35}
 #near{--slab:var(--s-paper)}#near button{--slab:var(--s-mint);margin:6px 6px 0;font-size:16px;min-height:44px;padding:6px 14px}
 @media (max-height:620px){#near:not([hidden])~#who{display:none}}
+.stack{flex-direction:column;align-items:center}
+.pale #page .back,.pale .fact.outside,.pale #page .plain,.pale #soundb{--slab:var(--s-mint)}
