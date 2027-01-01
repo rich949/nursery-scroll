@@ -65,7 +65,7 @@ const beside = () => { const a = me.want; Object.assign(big, { x: me.x - Math.co
 function follow(dt) {
   big.near = walk?.place === 'street' || W.wetness(me.x, me.y) > (big.near ? .2 : .3);
   if (big.near) {
-    const side = big.x <= me.x ? -1 : 1, tx = me.x + side * 48, ty = me.y - 3, gx = tx - big.x, gy = ty - big.y, far = Math.hypot(gx, gy), go = Math.min(far, 330 * dt); if (far > .5) { const x = big.x + gx / far * go, y = big.y + gy / far * go; [big.x, big.y] = walk?.place === 'street' ? [x, y] : W.bump(x, y); }
+    const side = big.x <= me.x ? -1 : 1, tx = me.x + side * 48, ty = me.y - 3, gx = tx - big.x, gy = ty - big.y, far = Math.hypot(gx, gy), go = Math.min(far, 330 * dt); if (far > .5) [big.x, big.y] = W.bump(big.x + gx / far * go, big.y + gy / far * go);
     const close = Math.hypot(tx - big.x, ty - big.y) < 24, walking = close ? me.swing : 1; big.hold = close && !me.air ? side : 0; big.swing += (walking - big.swing) * Math.min(1, dt * 9); if (walking > .1) big.phase += dt * (2.6 + (close ? me.v || 0 : 150) * .034);
     let q = ((close ? me.face : Math.atan2(gy, gx)) - big.face) % (Math.PI * 2); if (q > Math.PI) q -= Math.PI * 2; if (q < -Math.PI) q += Math.PI * 2; big.face += q * Math.min(1, dt * 7); return;
   } big.hold = 0;
