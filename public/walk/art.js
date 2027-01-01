@@ -16,7 +16,7 @@ const robin = L('M92 156L88 184M88 184L74 187M88 184L101 188M114 156L116 184M116
   + eye(143, 72, 6.5) + P('M166 71L188 78L166 85Z', '#4a3626');
 
 const louseLegs = (() => { let s = ''; for (let i = 0; i < 7; i++) { const x = 62 + i * 13, a = (i - 3) * 3; s += `M${x} 72L${x - a - 3} 50L${x - a * 2 - 6} 40M${x} 128L${x - a - 3} 150L${x - a * 2 - 6} 160`; } return L(s, '#4b4652', 4); })();
-const woodlouse = louseLegs + L('M150 88L170 76L178 58M150 112L170 124L178 142', '#4b4652', 4) + L('M44 92L26 84M44 108L26 116', '#4b4652', 5)
+const woodlouse = louseLegs + L('M150 88L170 76L178 58M150 112L170 124L178 142', '#4b4652', 4) + L('M43 96L35 94M43 104L35 106', '#4b4652', 3.4)
   + P('M40 100C40 74 66 60 100 60C136 60 158 80 158 100C158 120 136 140 100 140C66 140 40 126 40 100Z', '#77717f')
   + P('M42 108C58 122 130 124 157 106C152 126 132 140 100 140C66 140 44 126 42 108Z', '#5b5564', 'class="sh"')
   + [56, 70, 84, 98, 112, 126].map(x => L(`M${x} ${66 + Math.abs(x - 98) * .2}Q${x - 9} 100 ${x} ${134 - Math.abs(x - 98) * .2}`, '#4a4553', 3)).join('')
@@ -104,7 +104,7 @@ const bumblebee = L('M70 138L62 158M92 144L90 166M114 142L120 162', '#2b2428', 4
   + `<defs><clipPath id="bb"><path d="M34 112C32 86 62 72 98 72C138 72 164 90 164 112C164 134 136 148 98 148C60 148 36 136 34 112Z"/></clipPath></defs><g clip-path="url(#bb)"><rect x="20" y="60" width="160" height="100" fill="#2f282c"/><rect x="20" y="60" width="32" height="100" fill="#efe9dd"/><path d="M70 60Q60 110 70 160H92Q84 110 92 60Z" fill="#dda83a"/><path d="M122 60Q116 110 122 160H140Q136 110 140 60Z" fill="#dda83a"/></g>` + P('M34 112C32 86 62 72 98 72C138 72 164 90 164 112C164 134 136 148 98 148C60 148 36 136 34 112Z', 'none', 'stroke="#2f282c" stroke-width="2"') + C(160, 110, 17, '#2f282c') + eye(166, 106, 4.5) + L('M168 98L180 84M172 102L188 94', '#2f282c', 3.5);
 const hedgehog = P('M30 146C14 98 52 54 100 54C140 54 158 84 154 122L138 152H40Z', '#7b6350') + (() => { let s = ''; for (let r = 0; r < 4; r++) for (let i = 0; i < 9 - r; i++) { const a = Math.PI * (1.03 + (i + r * .4) / (9.6 - r) * .78), R = 84 - r * 17, x = 96 + Math.cos(a) * R * .78, y = 142 + Math.sin(a) * R * .96; s += `M${(x - Math.cos(a) * 15).toFixed()} ${(y - Math.sin(a) * 15).toFixed()}L${(x + Math.cos(a) * 9).toFixed()} ${(y + Math.sin(a) * 9).toFixed()}`; } return L(s, '#4f3d31', 4.5) + L(s, '#cdb79c', 1.6, 'class="sh"'); })()
   + P('M118 152C112 126 124 104 142 104C158 106 172 124 188 134C186 146 168 152 152 154Z', '#cbb093') + C(188, 134, 6.5, '#2b2226', 'class="dk"') + eye(156, 124, 4.6) + P('M128 108C122 98 134 90 142 98L140 110Z', '#b39478') + P('M50 148H78C78 160 50 160 50 148ZM122 150H148C148 162 122 162 122 150Z', '#b39478');
-const frog = P('M26 158C18 140 34 124 54 132L70 158C64 168 34 168 26 158Z', '#6f8a45') + P('M174 158C182 140 166 124 146 132L130 158C136 168 166 168 174 158Z', '#6f8a45') + P('M46 148C38 104 62 74 100 74C138 74 162 104 154 148C148 166 52 166 46 148Z', '#8aa55a') + P('M62 150C62 126 80 118 100 118C120 118 138 126 138 150C130 162 70 162 62 150Z', '#dfe0b6') + C(72, 70, 18, '#8aa55a') + C(128, 70, 18, '#8aa55a') + C(72, 68, 12, '#e2b84c') + C(128, 68, 12, '#e2b84c') + E(72, 68, 8, 5, '#1c1512', 'class="dk"') + E(128, 68, 8, 5, '#1c1512', 'class="dk"') + L('M68 102Q100 122 132 102', '#4f6530', 3.5) + E(56, 116, 5, 7, '#6f8a45', 'class="sh"') + E(146, 118, 5, 7, '#6f8a45', 'class="sh"') + P('M66 152L50 176H62L70 166L76 176H88L82 150ZM134 152L150 176H138L130 166L124 176H112L118 150Z', '#7c974e');
+const frog = P('M26 158C18 140 34 124 54 132L70 158C64 168 34 168 26 158Z', '#7c6a42') + P('M174 158C182 140 166 124 146 132L130 158C136 168 166 168 174 158Z', '#7c6a42') + P('M46 148C38 104 62 74 100 74C138 74 162 104 154 148C148 166 52 166 46 148Z', '#9b8653') + P('M62 150C62 126 80 118 100 118C120 118 138 126 138 150C130 162 70 162 62 150Z', '#dfe0b6') + C(72, 70, 18, '#9b8653') + C(128, 70, 18, '#9b8653') + C(72, 68, 12, '#e2b84c') + C(128, 68, 12, '#e2b84c') + E(72, 68, 8, 5, '#1c1512', 'class="dk"') + E(128, 68, 8, 5, '#1c1512', 'class="dk"') + P('M50 82C44 92 46 108 54 116C60 104 62 92 60 84ZM150 82C156 92 154 108 146 116C140 104 138 92 140 84Z', '#4f3c28') + L('M68 102Q100 122 132 102', '#4f4329', 3.5) + E(56, 116, 5, 7, '#7c6a42', 'class="sh"') + E(146, 118, 5, 7, '#7c6a42', 'class="sh"') + P('M66 152L50 176H62L70 166L76 176H88L82 150ZM134 152L150 176H138L130 166L124 176H112L118 150Z', '#8a774a');
 const owl = L('M14 176C60 168 130 182 188 172', '#6b4f3c', 10) + P('M54 120C48 64 66 26 100 26C134 26 152 64 146 120C144 154 126 176 100 176C74 176 56 154 54 120Z', '#8c6a4b') + P('M70 106C74 92 126 92 130 106C134 142 120 170 100 170C80 170 66 142 70 106Z', '#d9c3a2') + L('M84 114V128M100 110V126M116 114V128M78 138V150M92 134V148M108 134V148M122 138V150M100 156V166', '#7b5a3e', 4.5) + P('M54 120C50 92 58 76 68 74C76 100 76 138 72 162C60 152 55 138 54 120Z', '#6f5139') + P('M146 120C150 92 142 76 132 74C124 100 124 138 128 162C140 152 145 138 146 120Z', '#6f5139')
   + P('M100 50C88 34 62 42 62 66C62 86 82 92 100 82C118 92 138 86 138 66C138 42 112 34 100 50Z', '#cdb08a') + C(80, 66, 13, '#241a17', 'class="dk"') + C(120, 66, 13, '#241a17', 'class="dk"') + C(84, 61, 3.6, '#fff', 'class="hi"') + C(124, 61, 3.6, '#fff', 'class="hi"') + P('M94 74H106L100 90Z', '#dba94a') + L('M86 174V180M94 175V181M106 175V181M114 174V180', '#b89456', 5);
 const worm = P('M10 156C40 134 80 148 110 140S170 138 190 156V186H10Z', '#6b4b37') + L('M44 152C40 118 66 104 84 118C102 132 108 92 92 76C80 62 96 40 118 46C142 52 146 78 166 74', '#c98a7d', 17) + L('M44 152C40 118 66 104 84 118C102 132 108 92 92 76C80 62 96 40 118 46C142 52 146 78 166 74', '#a96b60', 17, 'stroke-dasharray="1.5 9" class="sh"') + L('M88 118C98 120 102 110 102 100', '#dca899', 19) + P('M22 164C50 150 76 158 100 152S160 152 180 166V186H22Z', '#573b2b') + C(60, 174, 4, '#7c5a44', 'class="sh"') + C(128, 170, 5, '#7c5a44', 'class="sh"');
@@ -114,7 +114,24 @@ export const art = { robin, woodlouse, plane, fox, squirrel, parakeet, greattit,
 export const svg = (inner, w = 200, h = 200, attrs = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" ${attrs}>${inner}</svg>`;
 // The plane tree's clip path needs a fresh id each time it is drawn on a page.
 let n = 0;
-export const pic = (id, cls = '') => svg(soft(art[id].replace(/"(pt|bb)"/g, `"$1${++n}"`).replace(/#(pt|bb)\)/g, `#$1${n})`)), 200, 200, `class="${cls}" aria-hidden="true"`);
+// The mothers, where they look different. Each is the father with other colours on.
+const paint = (d, map) => d.replace(/#[0-9a-f]{6}/g, h => map[h] || h);
+export const her = {
+  mallard: paint(mallard, { '#b9b1a6': '#a98a63', '#3a3a40': '#7d6244', '#8d8479': '#8a6c49', '#7a4630': '#a07f58', '#2f7a56': '#94754f', '#e0b23c': '#b5793f', '#f4f4f2': '#d8c6a4' }).replace(/<path d="M130 97Q146 106 160 97"[^>]+>/, ''),
+  blackbird: paint(blackbird, { '#2a2830': '#5f4a38', '#33313a': '#74593f', '#26242c': '#5b4633', '#4d4a56': '#8f7556', '#e3a63a': '#8a6a45' }),
+  sparrow: paint(more.sparrow, { '#a5683f': '#b09a7c', '#8b9198': '#a8906f', '#2f2a2a': '#cbbca4', '#9a6a42': '#a07f5b' }),
+  woodpecker: more.woodpecker.replace(/<path d="M82 54C78 44[^>]+>/, ''),
+  stagbeetle: `<g transform="translate(22 30) scale(.78)">${more.stagbeetle.slice(0, more.stagbeetle.lastIndexOf('<path', more.stagbeetle.indexOf('M72 46')))}${P('M78 62C76 48 88 42 100 42C112 42 124 48 122 62Z', '#2e2426')}${L('M90 45L86 34L94 37M110 45L114 34L106 37', '#2e2426', 5)}</g>`,
+};
+// Trees on their own pages look the way they do today. In winter that's buds, bare twigs and a few brown leaves.
+let today = ''; export const dress = season => { today = season; };
+const winter = {
+  oak: paint(art.oak, { '#8fae52': '#a9764a', '#9dba5c': '#b5834f', '#7f9f48': '#9a6a42', '#5f7a38': '#7a5233', '#7f8a4a': '#6f5a4a' }),
+  plane: plane.replace(planeLeaf(156, 146, .78, 16, '#c98a2e', '#8a5a18'), ''),
+  chestnut: L('M30 200C60 150 92 120 104 74', '#7d6152', 15) + P('M104 78C80 66 82 32 104 10C128 32 128 66 104 78Z', '#7a3d1c') + L('M84 52Q104 64 124 52M88 34Q104 44 120 34', '#4d220d', 3, 'class="sh"') + L('M82 128C104 124 128 122 142 108M70 142C56 130 40 120 32 112', '#7d6152', 9) + P('M142 116C128 104 134 82 148 74C160 90 158 108 142 116Z', '#7a3d1c') + P('M34 120C18 112 18 92 28 82C44 92 46 112 34 120Z', '#7a3d1c') + conker(152, 172, 22),
+  willow: art.willow.replace(/<path d="M10 84C6 34[^>]+>/, '').replace(/#9fb562|#b3c476|#a3b56a/g, '#a58c58'),
+};
+export const pic = (id, cls = '') => svg(soft((today === 'winter' && winter[id] || art[id]).replace(/"(pt|bb)"/g, `"$1${++n}"`).replace(/#(pt|bb)\)/g, `#$1${n})`)), 200, 200, `class="${cls}" aria-hidden="true"`);
 
 // Things standing beside the path that give each find away. Bottom middle sits on the ground.
 const logArt = P('M12 60C10 40 20 26 36 26H214C228 28 236 44 234 60C232 72 224 78 214 78H34C20 78 13 72 12 60Z', '#7b5a43') + P('M20 66C60 74 180 74 230 66C226 74 220 78 214 78H34C26 78 22 74 20 66Z', '#543b2c') + L('M50 40H130M150 48H204M62 56H112', '#5d4231', 4)
@@ -133,3 +150,4 @@ export const props = {
   chestnut: { w: 260, h: 420, s: P('M22 420C44 300 40 180 34 0H84C80 180 84 300 108 420Z', '#5f4a4a') + P('M22 420C44 300 40 180 34 0H48C56 200 58 300 44 420Z', '#806767') + L('M70 150C130 130 180 190 236 268', '#5f4a4a', 12) + L('M176 198C196 196 214 190 230 180', '#5f4a4a', 7) },
   sit: { w: 246, h: 84, s: logArt },
 };
+export const mum = id => svg(soft(her[id]), 200, 200, 'aria-hidden="true"');

@@ -1,9 +1,9 @@
 // The Walk: pick a hunting list, wander between five places, and get your hands on things. There are no points. It gets dark and you go home.
 import { finds, byId, feelings, windows, seasonNow } from './finds.js';
-import { HINT, LINE, LIST, PLACE, aboutLines, factLines, whereLines, findLine } from './words.js';
-import { pic } from './art.js';
+import { HINT, LINE, LIST, PLACE, SIGN, aboutLines, factLines, whereLines, findLine, askLine, itemLine, kindLine, herLine } from './words.js';
+import { pic, mum, dress } from './art.js';
 import { world, plan } from './world.js';
-import { places, START, arrive, leaving } from './places.js';
+import { places, START, arrive, leaving, towards } from './places.js';
 import { lists, item, whereNow } from './lists.js';
 import { looks, child } from './child.js';
 import { closer } from './closer.js';
@@ -11,98 +11,130 @@ import { tone } from './palette.js';
 import { wake, setOn, say, again, hush, ready, step, stride, air, leaves, call, calls, place as tune, plop, squelch, patter, rainfall, tick } from './sound.js';
 
 const $ = s => document.querySelector(s), KEY = 'the-walk-1', calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const MINUTES = 15; // how long it takes to get dark
+const EARLY = 5 * 60; // going home before this many seconds doesn't use up the day
 const day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 // Saved on this device only. found: { robin: { n: times met, real: [{ day, felt }] } }
-let save = { look: 0, sound: true, music: true, voice: true, found: {}, walk: null, last: '', season: '' };
+const NEW = { v: 4, look: 0, sound: true, music: false, voice: true, effects: true, minutes: 15, found: {}, walk: null, last: '', season: '', ask: '', spent: null }; let save = { ...NEW, v: 0 };
 try { save = { ...save, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch {}
-if (save.walk?.v !== 3) save.walk = null; // walks from before there were five places
+if (save.v !== 4) Object.assign(save, { v: 4, music: false, walk: null }); // the music starts switched off now. Anyone who likes it can turn it back on
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {} };
 const season = () => save.season || seasonNow(), look = () => looks[save.look] || looks[0], night = () => save.last === day(), going = () => save.walk && save.walk.day === day() && save.walk.season === season();
 const real = id => !!save.found[id]?.real?.length, met = () => finds.filter(f => save.found[f.id]), where = f => whereLines(f, season()).join(' ');
 
 const W = world($('#land')); let mode = 'title', walk = null, t = 0, game = null, helpT, hintT, lift = .56;
-const me = { ...START, want: START.face, phase: 0, swing: 0, sitting: false, mud: 0, tread: 0, air: 0, hold: '', hood: false }, keys = new Set(), cam = { x: 0, y: 0 }; let aim = null, finger = null, still = 0, strolled = 0, toy = null, leap = null, wet = 0, going_ = false;
+const me = { ...START, want: START.face, phase: 0, swing: 0, sitting: false, mud: 0, tread: 0, air: 0, hold: '', hood: false }, big = { x: START.x - 74, y: START.y - 26, face: START.face, phase: 0, swing: 0 }, keys = new Set(), cam = { x: 0, y: 0 }; let aim = null, finger = null, still = 0, strolled = 0, trip = null, sought = '', leap = null, wet = 0, going_ = false;
 const clockNow = () => calm ? 0 : performance.now() / 1000, here = () => places[walk?.place || START.place];
 
 // ---- panels ----
 const PANELS = ['close', 'page', 'card', 'book', 'adult', 'kit', 'list'], X = '<svg viewBox="0 0 24 24"><path d="M15 4L7 12L15 20"/></svg>';
-const show = id => { for (const s of PANELS) $('#' + s).hidden = s !== id; $('main').inert = !!id; aim = finger = null; keys.clear(); if (id) { const e = $('#' + id); e.scrollTop = 0; (id === 'close' ? $('#stage') : id === 'page' ? e.querySelector('h2') : e.querySelector('.main') || e.querySelector('button'))?.focus({ preventScroll: true }); } };
-const hint = (words, ms = 7000) => { clearTimeout(hintT); $('#hint').textContent = words; if (words) { say(words); hintT = setTimeout(() => { $('#hint').textContent = ''; }, ms); } };
-const speaker = '<button class="round again" aria-label="Say it again"><svg viewBox="0 0 24 24"><path d="M4 9.5V14.5H8L13 19V5L8 9.5ZM16 9Q18 12 16 15M18.5 6.5Q22 12 18.5 17.5"/></svg></button>';
+const show = (id, focus) => { for (const s of PANELS) $('#' + s).hidden = s !== id; $('main').inert = !!id; aim = finger = null; if (id) trip = null; keys.clear(); if (id) { const e = $('#' + id); e.scrollTop = 0; (focus ? e.querySelector(focus) : id === 'close' ? $('#stage') : e.querySelector('h2'))?.focus({ preventScroll: true }); } else $('main').focus({ preventScroll: true }); };
+const mark = (words, ms) => { clearTimeout(hintT); $('#hint').textContent = words; $('#hintbox').hidden = !words; if (words) hintT = setTimeout(() => mark(''), ms); };
+const hint = (words, ms = 9000) => { mark([words].flat().join(' '), ms); if (words) say(words); };
+const loud = words => { $('#live').textContent = words; };
+const speaker = '<button class="round again" aria-label="Say it again"><svg viewBox="0 0 24 24"><path d="M20 12A8 8 0 1 1 17.500 6.200M17.800 2.500V6.500H13.800"/></svg></button>';
+const ICON = { look: '<path d="M15.5 15.5L21 21M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10"/>', go: '<path d="M4 12H20M13 5L20 12L13 19"/>', home: '<path d="M3.500 11.500L12 4L20.500 11.500M6 10V20H18V10"/>', tick: '<path d="M4 13L10 19L20 5"/>', ear: '<path d="M4 9.500V14.500H8L13 19V5L8 9.500ZM16 9Q18 12 16 15"/>', hand: '<path d="M12 3V9M4.500 12H10M19.500 12H14M12 21V15"/>', out: '<path d="M12 21V12M12 12C5 12 5 4 12 3C19 4 19 12 12 12"/>' }, icon = id => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[id]}</svg>`;
 document.addEventListener('click', e => { if (e.target.closest('.again')) again(); });
-document.addEventListener('pointerdown', () => wake(), true); document.addEventListener('keydown', e => { wake(); if (e.key === 'Tab') document.body.classList.add('kb'); }, true);
+document.addEventListener('pointerdown', () => wake(), true); document.addEventListener('keydown', e => { wake(); if (e.key === 'Tab' || e.key.startsWith('Arrow')) document.body.classList.add('kb'); }, true);
 
 // ---- the front page ----
 function title() {
-  mode = 'title'; hush(); show(''); walk = null; const dark = night(); $('#hud').hidden = $('#homeb').hidden = true; $('#title').hidden = false; $('#title').classList.toggle('night', dark); $('#who').hidden = dark; air(.3, 0); rainfall(0); toy = leap = null; wet = 0;
-  Object.assign(me, START, { want: START.face, swing: 0, sitting: false, mud: 0, air: 0, hold: '', hood: false }); t = dark ? 1 : going() ? save.walk.t : 0; W.go(START.place, []);
-  $('#today').textContent = dark ? 'It\'s night outside. The owls are up, and everyone else is asleep.' : { winter: 'It\'s a cold, quiet day.', spring: 'It\'s spring. Things are waking up.', summer: 'It\'s a warm summer\'s day.', autumn: 'The leaves are coming down.' }[season()];
-  $('#go').textContent = dark ? 'My notebook' : going() ? 'Carry on' : 'Go for a walk'; stand();
+  mode = 'title'; hush(); show(''); mark(''); walk = null; dress(season()); const dark = night(); $('#hud').hidden = $('#homeb').hidden = $('#listb').hidden = true; $('#title').hidden = false; $('#title').classList.toggle('night', dark); $('#who').hidden = $('#go').hidden = dark; air(.3, 0); rainfall(0); leap = trip = null; wet = 0;
+  Object.assign(me, START, { want: START.face, swing: 0, sitting: false, mud: 0, air: 0, hold: '', hood: false }); beside(); t = dark ? 1 : going() ? save.walk.t : 0; W.go(START.place, []);
+  $('#today').textContent = dark ? LINE.over : { winter: 'It\'s a cold, quiet day.', spring: 'It\'s spring. Things are waking up.', summer: 'It\'s a warm summer\'s day.', autumn: 'The leaves are coming down.' }[season()];
+  $('#go').innerHTML = icon('go') + (going() ? 'Carry on' : 'Go for a walk'); stand();
 }
-const stand = () => { lift = ($(night() ? '#go' : '#who').getBoundingClientRect().top - 26) / innerHeight; };
-$('#who').innerHTML = looks.map((_, i) => `<button role="radio" aria-label="Child ${i + 1}"><canvas width="162" height="186"></canvas></button>`).join('');
-function faces() { [...$('#who').children].forEach((b, i) => { b.setAttribute('aria-checked', i === save.look); const c = b.firstChild.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 162, 186); c.setTransform(2.94, 0, 0, 2.94, 79, 420); child(c, looks[i], { face: 1.1, cold: ['winter', 'autumn'].includes(season()) }); }); }
+// Their grown-up. Always a few steps behind, never in the way.
+const beside = () => { const a = me.want; Object.assign(big, { x: me.x - Math.cos(a) * 70 - Math.sin(a) * 50 - (Math.abs(Math.cos(a)) < .5 ? 30 : 0), y: me.y - 34, face: a, swing: 0 }); };
+function follow(dt) {
+  const dx = me.x - big.x, dy = me.y - big.y, d = Math.hypot(dx, dy), want = d > (big.swing > .2 ? 92 : 118);
+  if (want) { const go = Math.min(240, 60 + (d - 80) * 1.7) * dt, x = big.x + dx / d * go, y = big.y + dy / d * go * .9; [big.x, big.y] = d > 260 ? [x, y] : W.bump(x, y); big.phase += dt * 7.4; let q = (Math.atan2(dy, dx) - big.face) % (Math.PI * 2); if (q > Math.PI) q -= Math.PI * 2; if (q < -Math.PI) q += Math.PI * 2; big.face += q * Math.min(1, dt * 7); }
+  big.swing += ((want ? 1 : 0) - big.swing) * Math.min(1, dt * 9);
+}
+const stand = () => { lift = ($(night() ? '#grown' : '#who').getBoundingClientRect().top - 26) / innerHeight; };
+$('#who').innerHTML = looks.map((_, i) => `<button role="radio" aria-label="${looks[i].name}"><canvas width="162" height="186"></canvas></button>`).join('');
+function faces() { [...$('#who').children].forEach((b, i) => { b.setAttribute('aria-checked', i === save.look); b.tabIndex = i === save.look ? 0 : -1; const c = b.firstChild.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 162, 186); c.setTransform(2.94, 0, 0, 2.94, 79, 420); child(c, looks[i], { face: 1.1, cold: ['winter', 'autumn'].includes(season()) }); }); }
 $('#who').addEventListener('click', e => { const i = [...$('#who').children].indexOf(e.target.closest('button')); if (i >= 0) { save.look = i; keep(); faces(); } });
-$('#go').onclick = () => { if (night()) return book(); if (!going() && met().some(f => !real(f.id))) book(true); else if (going()) setOff(); else kit(); };
+$('#who').addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); save.look = (save.look + d + looks.length) % looks.length; keep(); faces(); $('#who').children[save.look].focus(); });
+$('#go').onclick = () => { if (going()) return setOff(); const f = byId[save.ask]; if (f && !real(f.id)) ask(f); else kit(); };
+// The only thing it ever asks about: the one thing they were sent out to find last time.
+function ask(f) {
+  mode = 'card'; const el = $('#card'), line = askLine(f); el.innerHTML = `<div class="sheet"><div class="pic">${pic(f.id, 'pencil')}</div><h2 tabindex="-1">${line}</h2><div class="row">${speaker}<button class="main" id="yes">Yes</button><button class="soft" id="no">Not yet</button></div></div>`;
+  const on = () => { save.ask = ''; keep(); kit(); }; $('#yes').onclick = () => saw(f, on); $('#no').onclick = on; show('card'); say(line);
+}
 // ---- getting ready: pick a list ----
-const fresh = () => ({ v: 3, day: day(), season: season(), seed: Math.floor(Math.random() * 1e6), ...START, t: 0, met: [], did: {}, ticks: [], been: [], told: {}, mud: 0, den: false, list: '' });
+const fresh = () => ({ v: 3, day: day(), season: season(), seed: Math.floor(Math.random() * 1e6), ...START, t: save.spent?.day === day() ? save.spent.t : 0, secs: 0, met: [], did: {}, ticks: [], been: [], told: {}, mud: 0, den: false, list: '' });
 const allLists = w => lists(w.season, w.seed), mine = () => walk?.list && allLists(walk).find(l => l.id === walk.list) || null, got = it => it.does ? !!walk.did[it.id] : walk.met.includes(it.id), toTick = () => (mine()?.items || []).filter(i => got(i) && !walk.ticks.includes(i.id));
-const KIT = { lens: '<svg viewBox="0 0 100 100"><path d="M64 64L90 90" stroke="#a06a38" stroke-width="13" stroke-linecap="round"/><circle cx="42" cy="42" r="30" fill="#dcebee" stroke="#4a4a52" stroke-width="8"/><path d="M26 38Q30 24 44 24" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></svg>', eyes: '<svg viewBox="0 0 100 100"><path d="M20 26H42V44H58V26H80L92 72A16 16 0 0 1 60 76L58 58H42L40 76A16 16 0 0 1 8 72Z" fill="#4a4a52"/><circle cx="24" cy="74" r="11" fill="#c9e0e6"/><circle cx="76" cy="74" r="11" fill="#c9e0e6"/></svg>', clip: '<svg viewBox="0 0 100 100"><rect x="16" y="12" width="68" height="80" rx="8" fill="#a06a38"/><rect x="24" y="24" width="52" height="60" fill="#fbf9f2"/><rect x="36" y="6" width="28" height="16" rx="5" fill="#8a929a"/><path d="M32 40L37 45L45 35M32 60L37 65L45 55M52 41H68M52 61H68" stroke="#56705f" stroke-width="5" fill="none" stroke-linecap="round"/></svg>' };
 function kit() {
-  mode = 'kit'; const next = fresh(), el = $('#kit');
-  el.innerHTML = `<div class="sheet"><div class="tools">${KIT.lens}${KIT.eyes}${KIT.clip}</div><h2>${LIST.pick}</h2><div class="choose">${allLists(next).map(l => `<button data-id="${l.id}"><span>${l.items.slice(0, 3).map(i => pic(i.pic)).join('')}</span><b>${l.name}</b></button>`).join('')}</div><div class="row">${speaker}<button class="plain" id="nolist">No list, just a wander</button></div></div>`;
-  const off = id => { next.list = id; save.walk = next; save.last = ''; setOff(true); }; el.querySelector('.choose').onclick = e => { const b = e.target.closest('button'); if (b) off(b.dataset.id); }; $('#nolist').onclick = () => off(''); show('kit'); say(LIST.pick);
+  mode = 'kit'; const next = fresh(), all = allLists(next), el = $('#kit'); let chosen = '';
+  el.innerHTML = `<div class="sheet"><h2 tabindex="-1">${LIST.pick}</h2><div class="choose">${all.map(l => `<button data-id="${l.id}" aria-pressed="false"><span>${l.items.slice(0, 3).map(i => pic(i.pic)).join('')}</span><b>${l.name}</b></button>`).join('')}</div><div class="row">${speaker}<button class="main" id="off" hidden>${icon('go')}Off we go</button><button class="plain" id="nolist">${LIST.none.slice(0, -1)}</button></div></div>`;
+  const off = id => { next.list = id; save.walk = next; save.last = ''; setOff(true); }, choose = el.querySelector('.choose');
+  choose.onclick = e => { const b = e.target.closest('button'); if (!b) return; chosen = b.dataset.id; [...choose.children].forEach(q => q.setAttribute('aria-pressed', q === b)); $('#off').hidden = false; say(kindLine(all.find(l => l.id === chosen).name)); $('#off').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); };
+  $('#off').onclick = () => off(chosen); $('#nolist').onclick = () => off(''); show('kit'); say(LIST.pick);
 }
 function setOff(isNew) {
-  walk = save.walk; keep(); me.x = walk.x; me.y = walk.y; me.face = me.want = walk.face ?? START.face; me.mud = walk.mud || 0; t = walk.t; still = 0; mode = 'walk'; show(''); $('#title').hidden = true; $('#hud').hidden = $('#homeb').hidden = false; $('#look').hidden = $('#play').hidden = true; enter(walk.place);
-  if (isNew && walk.list) { $('#hint').textContent = HINT.first; say([LIST.kit, HINT.first]); clearTimeout(hintT); hintT = setTimeout(() => { $('#hint').textContent = ''; }, 11000); } else hint(isNew ? HINT.first : HINT.back); ready([HINT.shy, HINT.touch, HINT.puddle]); clip();
+  walk = save.walk; dress(walk.season); keep(); me.x = walk.x; me.y = walk.y; me.face = me.want = walk.face ?? START.face; me.mud = walk.mud || 0; t = walk.t; still = 0; mode = 'walk'; show(''); $('#title').hidden = true; $('#hud').hidden = $('#homeb').hidden = false; hideActs(); enter(walk.place); if (!walk.been.includes(walk.place)) walk.been.push(walk.place); beside();
+  hint(walk.place !== 'street' ? HINT.back : isNew ? [PLACE.street, HINT.road, HINT.first] : [HINT.back, HINT.road], 14000); ready([HINT.shy, HINT.touch, HINT.puddle]); clip();
 }
+const hideActs = () => { for (const q of ['#look', '#play']) { $(q).hidden = true; $(q).dataset.w = ''; } };
 const once = (name, words) => { if (walk.told[name]) return false; walk.told[name] = 1; hint(words); return true; };
 // ---- going from one place to another ----
-function enter(name) { walk.place = name; W.go(name, plan(name, walk.season, walk.seed)); tune(places[name].tune); lift = places[name].lift; if (!walk.been.includes(name)) walk.been.push(name); aim = finger = null; toy = leap = null; me.air = 0; drawn = false; }
+function enter(name) { walk.place = name; W.go(name, plan(name, walk.season, walk.seed)); tune(places[name].tune); lift = places[name].lift; aim = finger = null; leap = null; me.air = 0; drawn = false; paths(); }
 function travel(to) {
-  const from = walk.place; going_ = true; hush(); $('#look').hidden = $('#play').hidden = true; $('#look').textContent = $('#play').textContent = ''; $('#hint').textContent = ''; const v = $('#veil'); v.textContent = places[to].name; v.classList.add('on');
-  setTimeout(() => { if (!walk) return; const q = arrive(to, from), first = !walk.been.includes(to); enter(to); Object.assign(me, { x: q.x, y: q.y, face: q.face, want: q.face, swing: 0 }); Object.assign(walk, { x: q.x, y: q.y, face: q.face }); keep(); cam.x = -1e6; if (first) say(PLACE[to]); setTimeout(() => { v.classList.remove('on'); going_ = false; if (first) { $('#hint').textContent = PLACE[to]; clearTimeout(hintT); hintT = setTimeout(() => { $('#hint').textContent = ''; }, 7000); } }, calm ? 300 : 900); }, calm ? 50 : 650);
+  const from = walk.place, on = trip; going_ = true; hush(); hideActs(); mark(''); const v = $('#veil'); v.textContent = places[to].name; v.classList.add('on'); loud(places[to].name);
+  setTimeout(() => { if (!walk) return; const q = arrive(to, from), first = !walk.been.includes(to); enter(to); if (first) walk.been.push(to); Object.assign(me, { x: q.x, y: q.y, face: q.face, want: q.face, swing: 0 }); beside(); Object.assign(walk, { x: q.x, y: q.y, face: q.face }); keep(); cam.x = -1e6; if (first || to === 'canal') say(PLACE[to]); setTimeout(() => { v.classList.remove('on'); going_ = false; if (first || to === 'canal') mark(PLACE[to], 9000); if (on && mode === 'walk') lead(on.to, on.item); }, calm ? 300 : 900); }, calm ? 50 : 650);
 }
+// ---- being shown the way. Touching the ground or pressing an arrow takes over again. ----
+const spotFor = i => { const p = W.place; if (!i) return null; if (i.does) { const o = ({ squelch: p.mud, kick: p.leaves }[i.id] || (i.id === 'squelch' || i.id === 'kick' ? [] : p.puddles) || []).map(q => [Math.hypot(q[0] - me.x, q[1] - me.y), q]).sort((a, b) => a[0] - b[0])[0]?.[1]; return o && { x: o[0], y: o[1], stop: 0 }; } const a = W.day.find(q => q.id === i.id); return a && { x: a.x, y: a.y, stop: a.shy ? 150 : 110 }; };
+function lead(to, it = null) { // go to a place, and then to something in it
+  if (!walk) return; me.sitting = false; still = 0; if (to !== walk.place) { const { next } = towards(walk.place, to), e = places[walk.place].exits.find(q => q.to === next), b = W.place.box, x = e.side === 'left' ? b[0] : e.side === 'right' ? b[2] : e.x, y = e.side === 'up' ? b[1] : e.side === 'down' ? b[3] : e.y; trip = { to, item: it, next, way: [...W.route(me.x, me.y, x, y), [x, y]], at: 0 }; return; }
+  const q = spotFor(it); trip = q ? { to, item: it, next: '', way: W.route(me.x, me.y, q.x, q.y, q.stop), at: 0 } : null; if (trip && !trip.way.length) arrived();
+}
+function arrived() { const i = trip.item; trip = null; aim = null; if (i) { sought = i.id; const a = W.day.find(q => q.id === i.id); if (a) me.want = Math.atan2(a.y - me.y, a.x - me.x); hint(i.does ? HINT.here : HINT.near); } }
+const nearest = i => { const w = whereNow(i, walk.season, walk.seed); return w.sort((a, b) => towards(walk.place, a).n - towards(walk.place, b).n)[0]; };
+// The same walk by button, for anyone who can't see the picture or can't steer.
+function paths() {
+  $('#paths').innerHTML = `<button data-find>Find something</button>${places[walk.place].exits.map(e => `<button data-to="${e.to}">Go to ${places[e.to].the}</button>`).join('')}`;
+}
+$('#paths').onclick = e => { const b = e.target.closest('button'); if (!b || mode !== 'walk' || going_) return; if (b.dataset.to) { say(SIGN[b.dataset.to]); return lead(b.dataset.to); } const open = W.day.filter(a => t >= a.from), a = open.filter(q => !walk.met.includes(q.id)).sort((a, b) => Math.hypot(a.x - me.x, a.y - me.y) - Math.hypot(b.x - me.x, b.y - me.y))[0] || open[Math.floor(Math.random() * open.length)]; if (a) { hint(HINT.lead); lead(walk.place, { id: a.id }); } };
 
 // ---- meeting something: it fills the screen ----
 const BACK = { robin: '#c3d3cf', blackbird: '#d6d2bb', greattit: '#c6d6dd', parakeet: '#cbdbd9', owl: '#a9afc4', mallard: '#b7d0d4', heron: '#c9d8d6', frog: '#c9d6ba', squirrel: '#d9d3bf', fox: '#cfcfbd', hedgehog: '#d6cbb4', woodlouse: '#d5cabb', worm: '#dccdb9', snail: '#d3d9c2', ladybird: '#cddcc0', bumblebee: '#dad6ea', plane: '#d3dcd6', chestnut: '#dde0c6', pigeon: '#d6d3cc', sparrow: '#ccd6c3', magpie: '#ccd8c8', coot: '#c6d9dd', kingfisher: '#d3ddcb', woodpecker: '#cfdac0', spider: '#a9b8b2', ants: '#dccfb8', masonbee: '#d9dccb', dragonfly: '#cbdcd2', pondskater: '#c6dbe0', stagbeetle: '#d9cfae', butterfly: '#cfdcc2', bat: '#aab0c6', dandelion: '#c4d6dd', daisy: '#c9dcd6', bluebell: '#d3dfc4', moss: '#d9d6cc', oak: '#d6deca', sycamore: '#d2dfe2', rowan: '#d3dfe0', bramble: '#dadfcb', holly: '#dcdcd2', willow: '#cbdde0', flyagaric: '#cfd9bf', puffball: '#c6cca8', turkeytail: '#cdd4b8', puddle: '#cfd6d2', mud: '#cfd8b8', rain: '#dfe4e6' };
-const button = () => { if (mode !== 'walk' || going_ || toy || leap || aim || finger) return null; return W.closest(me.x, me.y, 190, clockNow()) || (wet > .6 && still > 1.2 ? { id: 'rain' } : null); };
+const button = () => { if (mode !== 'walk' || going_ || leap || aim || finger || trip) return null; const a = sought && W.day.find(q => q.id === sought); if (a && W.seen(a) && Math.hypot(a.x - me.x, a.y - me.y) < 420) return a; return W.closest(me.x, me.y, 190, clockNow()) || (wet > .6 && still > 1.2 ? { id: 'rain' } : null); };
 $('#look').onclick = () => { const a = button(); if (a) meet(a.id); };
 function meet(id) { const got = save.found[id] ||= { n: 0, real: [] }; got.n++; if (!walk.met.includes(id)) walk.met.push(id); walk.x = me.x; walk.y = me.y; keep(); clip(); page(byId[id], 'park'); }
 function page(f, from, quiet) {
-  mode = 'page'; $('#hint').textContent = ''; const el = $('#page'), r = save.found[f.id]?.real?.at(-1), sub = 'living'; el.style.setProperty('--back', tone(BACK[f.id], sub));
-  const seenLine = r ? `You saw one on ${new Date(r.day + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}.${r.felt ? ` You said it was ${r.felt.toLowerCase()}.` : ''}` : '';
-  el.innerHTML = `<button class="round back" aria-label="${from === 'park' ? 'Back to the walk' : 'Back to my notebook'}">${X}</button><div class="big">${pic(f.id)}</div><div class="words"><div class="name"><h2 tabindex="-1">${f.name}</h2>${speaker}</div><div class="row">${from === 'park' && toTick().some(i => i.id === f.id) ? '<button class="main tickit" id="pt"><svg viewBox="0 0 24 24"><path d="M4 13L10 19L20 5"/></svg>Tick it off</button>' : ''}${from === 'park' && f.closer ? `<button class="main" id="pc">${f.closer}</button>` : ''}${f.call ? '<button class="soft" id="ph">Hear it</button>' : ''}${from === 'book' ? r ? '<button class="plain" id="pu">I haven\'t really seen it</button>' : '<button class="main" id="ps">I saw a real one</button>' : ''}</div>
-    ${f.facts.map(([a, b]) => `<button class="fact"><b>${a}</b><span>${b}</span></button>`).join('')}<button class="fact outside"><b>To find a real one</b><span>${where(f)}</span></button>${seenLine ? `<p class="saw">${seenLine}</p>` : ''}</div>`;
+  mode = 'page'; mark(''); const el = $('#page'), r = save.found[f.id]?.real?.at(-1), sub = 'living', heard = f.call && calls[f.call]; el.style.setProperty('--back', tone(BACK[f.id], sub));
+  const seenLine = r ? `You saw one on ${new Date(r.day + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}.${r.felt ? ` You said it was ${r.felt.toLowerCase()}.` : ''}` : '', todo = from === 'park' && f.closer && (!f.doIn || f.doIn === walk.season);
+  el.innerHTML = `<button class="round back" aria-label="${from === 'park' ? 'Back to the walk' : 'Back to my notebook'}">${X}</button><div class="big">${pic(f.id)}</div><div class="words"><div class="name"><h2 tabindex="-1">${f.name}</h2>${speaker}</div><div class="row">${from === 'park' && toTick().some(i => i.id === f.id) ? `<button class="main tickit" id="pt">${icon('tick')}Tick it off</button>` : ''}${todo ? `<button class="main" id="pc">${icon('hand')}${f.closer}</button>` : ''}${heard ? `<button class="soft" id="ph">${icon('ear')}Hear it</button>` : ''}${from === 'book' ? r ? '<button class="plain" id="pu">I haven\'t really seen it</button>' : `<button class="main" id="ps">${icon('out')}I saw a real one</button>` : ''}</div>
+    <button class="fact outside" data-k="find"><b>To find a real one</b><span>${where(f)}</span></button><button class="fact" data-k="size"><b>How big?</b><span>${f.size}</span></button>${f.facts.map(([a, b], i) => `<button class="fact" data-k="${i}"><b>${a}</b><span>${b}</span></button>`).join('')}${f.her ? `<button class="fact mum" data-k="her"><b>The mothers</b><span>${f.her.replace(/^(Is|Has)/, m => ({ Is: 'She\'s', Has: 'She has' })[m])}</span>${mum(f.id)}</button>` : ''}${seenLine ? `<p class="saw">${seenLine}</p>` : ''}</div>`;
   const leave = () => { hush(); if (from === 'park') { mode = 'walk'; show(''); still = 0; } else book(); };
-  el.querySelector('.back').onclick = leave; el.querySelectorAll('.fact').forEach((b, i) => { b.onclick = () => say(f.facts[i] ? factLines(f.facts[i]) : [LINE.find, ...whereLines(f, season())]); });
+  el.querySelector('.back').onclick = leave; el.querySelectorAll('.fact').forEach(b => { const q = b.dataset.k; b.onclick = () => say(q === 'find' ? [LINE.find, ...whereLines(f, season())] : q === 'size' ? f.size : q === 'her' ? herLine(f) : factLines(f.facts[q])); });
   if ($('#pt')) $('#pt').onclick = () => clipboard(() => page(f, from, true), f.id);
   if ($('#pc')) $('#pc').onclick = () => closerLook(f); if ($('#ph')) $('#ph').onclick = () => { hush(); call(f.call, 1); };
   if ($('#ps')) $('#ps').onclick = () => saw(f); if ($('#pu')) $('#pu').onclick = () => { save.found[f.id].real = []; keep(); page(f, from, true); };
-  show('page'); page.leave = leave; if (!quiet) say(aboutLines(f));
+  show('page'); page.leave = leave; if (!quiet) say(aboutLines(f, season()));
 }
-function closerLook(f, after = () => page(f, 'park', true)) {
-  mode = 'close'; show('close'); $('#help').hidden = true; clearTimeout(helpT); helpT = setTimeout(() => { $('#help').hidden = false; }, 14000);
-  const back = () => { clearTimeout(helpT); game = null; after(); };
-  game = closer($('#stage'), f.id, { season: season(), calm, tell: w => { $('#task').textContent = w; say(w); }, done: () => { if (f.made) f.made(); back(); } }); closerLook.leave = () => { game?.clean(); hush(); back(); };
+function closerLook(f) {
+  mode = 'close'; show('close'); const back = () => { game = null; page(f, 'park', true); };
+  game = closer($('#stage'), f.id, { season: season(), calm, out: f.out, tell: w => { $('#task').textContent = w; say(w); }, done: back }); closerLook.leave = () => { game?.clean(); hush(); back(); };
 }
 $('#help').onclick = () => game?.help(); $('#leave').onclick = () => closerLook.leave();
-addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (mode === 'page') page.leave(); else if (mode === 'close') closerLook.leave(); else if (mode === 'list') clipboard.leave(); });
+addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (mode === 'page') page.leave(); else if (mode === 'close') closerLook.leave(); else if (mode === 'list') clipboard.leave(); else if (mode === 'sure') $('#stay').click(); else if (mode === 'walk') trip = null; });
 
 // ---- the clipboard ----
-const clip = () => { const l = walk && mine(); $('#listb').hidden = !l; $('#listb').classList.toggle('ready', !!l && toTick().length > 0); };
-function did(what) { if (walk.did[what]) return; walk.did[what] = 1; keep(); clip(); if (mine()?.items.some(i => i.id === what)) setTimeout(() => mode === 'walk' && once('ticked', HINT.ticked), 1600); }
+const clip = () => { $('#listb').hidden = !(walk && mine()); };
+function did(what) { if (walk.did[what]) return; walk.did[what] = 1; keep(); }
 const TICK = '<svg viewBox="0 0 60 60"><path class="t" d="M12 32L26 47L52 10"/></svg>';
 function clipboard(leave, fresh_) {
-  const l = mine(); if (!l) return leave(); mode = 'list'; $('#hint').textContent = ''; const el = $('#list'); clipboard.leave = () => { hush(); leave(); }; clearTimeout(clipboard.t);
-  el.innerHTML = `<div class="board"><div class="clamp"></div><div class="paper"><h2>${l.name}</h2><p id="lw" role="status"></p><ol>${l.items.map(i => `<li><button data-id="${i.id}" class="${walk.ticks.includes(i.id) ? 'done' : got(i) ? 'ready' : ''}" aria-pressed="${walk.ticks.includes(i.id)}"><span class="boxy">${TICK}</span><span class="nm">${i.name}</span>${pic(i.pic, walk.ticks.includes(i.id) ? '' : 'pencil')}</button></li>`).join('')}</ol><div class="row"><button class="main" id="lback">Back to the walk</button></div></div></div>`;
-  const tell = w => { $('#lw').textContent = w; say(w); }; $('#lback').onclick = clipboard.leave;
-  el.querySelector('ol').onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = l.items.find(q => q.id === b.dataset.id); if (walk.ticks.includes(i.id)) return;
-    if (got(i)) { walk.ticks.push(i.id); keep(); clip(); tick(); b.className = 'done fresh'; b.setAttribute('aria-pressed', true); b.querySelector('svg.pencil')?.classList.remove('pencil'); $('#lw').textContent = ''; if (l.items.every(q => walk.ticks.includes(q.id))) setTimeout(() => mode === 'list' && tell(LIST.all), 900); return; }
-    if (i.id === 'rain') return tell(LIST.wet); const f = byId[i.id], w = whereNow(i, walk.season, walk.seed); if (f?.from && t < f.from) return tell(LIST.dark); if (w.length) tell(LIST[w.includes(walk.place) ? walk.place : w[0]]); };
-  show('list'); if (fresh_ || toTick().length) tell(LIST.tick);
+  const l = mine(); if (!l) return leave(); mode = 'list'; mark(''); const el = $('#list'), on = i => walk.ticks.includes(i.id), label = i => `${i.name}${on(i) ? ', ticked' : got(i) ? ', found, ready to tick' : ', not found yet'}`; clipboard.leave = () => { hush(); leave(); }; let ask = null;
+  el.innerHTML = `<div class="board"><div class="clamp"></div><div class="paper"><h2 tabindex="-1">${l.name}</h2><p id="lw" role="status"></p><ol>${l.items.map(i => `<li><button data-id="${i.id}" class="${on(i) ? 'done' : got(i) ? 'ready' : ''}" aria-label="${label(i)}"><span class="boxy">${TICK}</span><span class="nm">${i.name}${got(i) && !on(i) ? '<small>Ready to tick</small>' : ''}</span>${pic(i.pic, on(i) ? '' : 'pencil')}</button></li>`).join('')}</ol><div class="row"><button class="main" id="lgo" hidden></button><button class="soft" id="lback">Back to the walk</button></div></div></div>`;
+  const tell = w => { w = [w].flat(); $('#lw').textContent = w.at(-1); say(w); }, offer = (html, then) => { $('#lgo').innerHTML = html; $('#lgo').hidden = false; $('#lgo').onclick = then; $('#lgo').scrollIntoView({ block: 'nearest' }); }; $('#lback').onclick = clipboard.leave;
+  const over = () => { if (mode !== 'list' || !l.items.every(on)) return; tell(LIST.all); offer(icon('home') + 'Go home now', () => { hush(); home(); }); };
+  el.querySelector('ol').onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = l.items.find(q => q.id === b.dataset.id), name = itemLine(i); if (on(i)) return tell(name); [...el.querySelectorAll('li button')].forEach(q => q.classList.toggle('chosen', q === b));
+    if (got(i)) { walk.ticks.push(i.id); keep(); tick(); b.className = 'done fresh'; b.setAttribute('aria-label', label(i)); b.querySelector('small')?.remove(); b.querySelector('svg.pencil')?.classList.remove('pencil'); tell(name); $('#lgo').hidden = true; setTimeout(over, 1500); return; }
+    $('#lgo').hidden = true; const f = byId[i.id], to = nearest(i); if (i.id === 'rain') return tell([name, LIST.wet]); if (!i.does && f?.from && t < f.from) return tell([name, LIST.dark]); if (!to) return tell(name);
+    tell([name, LIST[to]]); offer(icon('go') + 'Take me there', () => { hush(); mode = 'walk'; show(''); hint(HINT.lead, 4000); lead(to, i); }); };
+  show('list'); if (fresh_ || toTick().length) tell(LIST.tick); else over();
 }
 $('#listb').onclick = () => { if (mode === 'walk' && !going_) clipboard(() => { mode = 'walk'; show(''); still = 0; }); };
 
@@ -111,121 +143,138 @@ function print(l, seasonIs) { // a real hunting list, on real paper
   $('#print').innerHTML = `<h1>${l.name}</h1><p>A hunting list for outside. Take a pencil, go slowly, and tick what you see.</p><ol>${l.items.map(i => `<li><i></i>${pic(i.pic, 'pencil')}<div><b>${i.name}</b><span>${i.does ? '' : whereLines(byId[i.id], seasonIs).join(' ')}</span></div></li>`).join('')}</ol><p>Something that isn't on the list:</p><p class="line"></p><p class="small">Look closely and be gentle. Put logs back how you found them. Leave mushrooms and berries where they are. Stay near your grown-up, and wash your hands after.</p>`; window.print();
 }
 function home() {
-  const listed = mine(), got = walk.met.map(id => byId[id]), want = got.find(f => !real(f.id)) || got[0]; mode = 'home'; $('#hint').textContent = ''; save.last = day(); save.walk = null; keep(); W.go(START.place, []); air(.2, 0); rainfall(0); $('#listb').hidden = true;
-  const h = t > .8 ? LINE.dark : LINE.home, line = want ? findLine(want) : LINE.none, out = windows[new Date().getDate() % windows.length];
-  const el = $('#card'); el.innerHTML = `<div class="sheet">${want ? `<div class="pic">${pic(want.id, real(want.id) ? '' : 'pencil')}</div>` : ''}<h2>${h}</h2><p>${line}</p><div class="out"><p>${want ? where(want) : LINE.look}</p></div><p>${out}</p><div class="row">${speaker}<button class="main">The end</button>${listed && self === top ? '<button class="plain" id="pr">Print my list, for outside</button>' : ''}</div></div>`; if ($('#pr')) $('#pr').onclick = () => print(listed, walk.season);
-  el.querySelector('.main').onclick = title; show('card'); say([h, line, ...(want ? whereLines(want, season()) : [LINE.look]), out]);
+  const listed = mine(), got = walk.met.map(id => byId[id]), want = got.filter(f => !real(f.id)).at(-1) || got.at(-1), its = walk.season; mode = 'home'; mark(''); save.last = day(); save.ask = want && !real(want.id) ? want.id : ''; save.walk = null; save.spent = null; keep(); W.go(START.place, []); air(.2, 0); rainfall(0); $('#listb').hidden = true;
+  const h = t > .8 ? LINE.dark : LINE.home, line = want ? findLine(want) : LINE.none, out = want ? '' : windows[new Date().getDate() % windows.length];
+  const el = $('#card'); el.innerHTML = `<div class="sheet">${want ? `<div class="pic">${pic(want.id, real(want.id) ? '' : 'pencil')}</div>` : ''}<h2 tabindex="-1">${h}</h2><p>${line}</p><div class="out"><p>${want ? where(want) : out}</p></div><div class="row">${speaker}<button class="main">The end</button>${listed && self === top ? '<button class="soft" id="pr">Print my list, for outside</button>' : ''}</div></div>`; if ($('#pr')) $('#pr').onclick = () => print(listed, its);
+  el.querySelector('.main').onclick = () => { title(); say(LINE.over); }; show('card'); say([h, line, ...(want ? whereLines(want, its) : [out])]);
 }
-let sure = 0; $('#homeb').onclick = () => { if (mode !== 'walk') return; if (performance.now() - sure < 7000) return home(); sure = performance.now(); hint(HINT.home); };
+$('#homeb').onclick = () => { // it always asks. In the first few minutes, going home keeps the walk for later
+  if (mode !== 'walk' || going_) return; const early = walk.secs < EARLY, line = early ? LINE.early : LINE.sure, el = $('#card'); mode = 'sure'; mark('');
+  el.innerHTML = `<div class="sheet"><h2 tabindex="-1">${line}</h2><div class="row">${speaker}<button class="${early ? 'main' : 'soft'}" id="stay">${icon('go')}Keep walking</button><button class="${early ? 'soft' : 'main'}" id="leaveit">${icon('home')}Go home</button></div></div>`;
+  $('#stay').onclick = () => { hush(); mode = 'walk'; show(''); still = 0; }; $('#leaveit').onclick = () => { if (!early) return home(); Object.assign(walk, { x: Math.round(me.x), y: Math.round(me.y), t }); keep(); title(); }; show('card'); say(line);
+};
 
 // ---- the notebook: only ever what they've met, with no gaps to fill ----
-function book(asking = false) {
-  if (walk && !asking) book.from = 'walk'; else if (!walk) book.from = 'title'; mode = 'book'; const list = asking ? met().filter(f => !real(f.id)) : met(), el = $('#book'), ask = LINE.ask;
-  el.innerHTML = `<div class="top"><h2>${asking ? 'Before we go' : 'My notebook'}</h2><button class="plain">${asking ? 'Not yet' : 'Close'}</button></div><p class="ask">${asking ? ask : list.length ? 'These are pencil sketches. When you see the real thing outside, come back and colour it in.' : 'Nothing here yet. Whatever you meet on a walk gets drawn in here.'}</p><div class="pages">${list.map(f => `<button data-id="${f.id}">${pic(f.id, real(f.id) ? '' : 'pencil')}<span>${f.name}</span></button>`).join('')}</div>`;
-  el.querySelector('.top button').onclick = () => { hush(); if (asking) return kit(); if (book.from === 'walk') { mode = 'walk'; show(''); } else title(); };
-  el.querySelector('.pages').onclick = e => { const id = e.target.closest('[data-id]')?.dataset.id; if (id) asking ? saw(byId[id], () => met().some(f => !real(f.id)) ? book(true) : kit()) : page(byId[id], 'book'); };
-  show('book'); if (asking) say(ask);
+function book() {
+  if (walk) book.from = 'walk'; else book.from = 'title'; mode = 'book'; mark(''); const list = met(), el = $('#book'), rule = list.length ? LINE.rule : LINE.empty;
+  el.innerHTML = `<div class="top"><h2 tabindex="-1">My notebook</h2><button class="plain">Close</button></div><div class="ask"><p>${rule} <small>${LINE.mine}</small></p>${speaker}</div><div class="pages">${list.map(f => `<button data-id="${f.id}">${pic(f.id, real(f.id) ? '' : 'pencil')}<span>${f.name}</span>${real(f.id) ? '<small>Seen outside</small>' : ''}</button>`).join('')}</div>`;
+  el.querySelector('.top button').onclick = () => { hush(); if (book.from === 'walk') { mode = 'walk'; show(''); } else title(); };
+  el.querySelector('.pages').onclick = e => { const id = e.target.closest('[data-id]')?.dataset.id; if (id) page(byId[id], 'book'); };
+  show('book'); say([rule, LINE.mine]);
 }
 function saw(f, next = () => page(f, 'book', true)) { // colour comes from outside
-  const got = save.found[f.id]; got.real.push({ day: day(), felt: '' }); keep(); mode = 'card'; const el = $('#card');
-  el.innerHTML = `<div class="sheet"><div class="pic">${pic(f.id, 'pencil')}<div class="flood">${pic(f.id)}</div></div><h2>What was it like?</h2><div class="feel">${feelings.map(w => `<button>${w}</button>`).join('')}</div><div class="row">${speaker}<button class="plain" id="no">Oh, I haven't seen one</button></div></div>`;
-  el.querySelector('.feel').onclick = e => { const b = e.target.closest('button'); if (!b) return; got.real.at(-1).felt = b.textContent; keep(); next(); }; $('#no').onclick = () => { got.real.pop(); keep(); book(); }; show('card'); say(LINE.like);
+  const got = save.found[f.id] ||= { n: 0, real: [] }; got.real.push({ day: day(), felt: '' }); keep(); mode = 'card'; const el = $('#card');
+  el.innerHTML = `<div class="sheet"><div class="pic">${pic(f.id, 'pencil')}<div class="flood">${pic(f.id)}</div></div><h2 tabindex="-1">What was it like?</h2><div class="feel">${feelings.map(w => `<button>${w}</button>`).join('')}</div><div class="row">${speaker}<button class="plain" id="no">Oh, I haven't seen one</button></div></div>`;
+  el.querySelector('.feel').onclick = e => { const b = e.target.closest('button'); if (!b) return; got.real.at(-1).felt = b.textContent; keep(); next(); }; $('#no').onclick = () => { got.real.pop(); keep(); next(); }; show('card'); say(LINE.like);
 }
-$('#bookb').onclick = () => { if (mode === 'walk' || mode === 'title') { $('#hint').textContent = ''; book(); } };
-const sounds = () => { setOn({ sound: save.sound, music: save.music, voice: save.voice }); $('#soundb').setAttribute('aria-pressed', save.sound); };
+$('#bookb').onclick = () => { if (mode === 'walk' || mode === 'title') book(); };
+const sounds = () => { setOn({ sound: save.sound, music: save.music, voice: save.voice, effects: save.effects }); $('#soundb').setAttribute('aria-pressed', save.sound); };
 $('#soundb').onclick = () => { save.sound = !save.sound; keep(); sounds(); };
 
 // ---- for grown-ups ----
+const host = () => /github\.io$/.test(location.hostname) ? 'The page itself is stored by GitHub. Like any company that runs websites' : 'The page itself is stored by an outside company. Like any company that runs websites';
+function gate() { // a sum first, so the settings stay with the grown-ups
+  const a = 6 + Math.floor(Math.random() * 4), b = 6 + Math.floor(Math.random() * 4), el = $('#adult'); mode = 'adult';
+  el.innerHTML = `<div class="top"><h2 tabindex="-1">For grown-ups</h2><button class="plain" id="ax">Close</button></div><div class="sheet text"><form id="gate"><label for="sum">What is ${a} times ${b}?</label><input id="sum" inputmode="numeric" autocomplete="off"><button class="plain">Go in</button></form><p id="gatemsg" role="status"></p></div>`;
+  $('#ax').onclick = title; $('#gate').onsubmit = e => { e.preventDefault(); if ($('#sum').value.trim() === String(a * b)) adult(); else $('#gatemsg').textContent = 'That\'s not it. Have another go.'; }; show('adult', '#sum');
+}
 function adult() {
-  mode = 'adult'; const el = $('#adult');
-  el.innerHTML = `<div class="top"><h2>For grown-ups</h2><button class="plain" id="ax">Close</button></div><div class="sheet text">
-    <p>The Walk is for children of about 5 to 7. It has one aim: to help your child notice more when they're really outside.</p>
-    <p>They pick a hunting list, pack a magnifying glass and binoculars, and set off. There are five places to walk between: a street, a park, a playground, a canal and some woods. Touch something and it fills the screen, with its name and a few facts read aloud. Everything also has something to do: lift the log, bury the acorn, drum like a woodpecker, find out what floats.</p>
-    <p>It rains on most walks, and that's the good bit. There are puddles to jump in and mud to squelch through, and worms come up to the top.</p>
-    <h3>Will it hook them?</h3>
-    <p>We've tried hard to make sure it doesn't. Games get moreish through surprise rewards, points, streaks and a next level that never ends. There are none of those here. Your child ticks their own list, and a list with gaps is fine. The colours are soft and very little moves. It gets dark after about ${MINUTES} minutes, everyone goes home, and that's it for the day.</p>
+  mode = 'adult'; const el = $('#adult'), used = night() || save.spent?.day === day() || !!going();
+  el.innerHTML = `<div class="top"><h2 tabindex="-1">For grown-ups</h2><button class="plain" id="ax">Close</button></div><div class="sheet text">
+    <p>The Walk is for children of about 5 to 7, with a grown-up nearby. It has one aim: to help your child notice more when they're really outside. It isn't meant for under 5s to use on their own.</p>
+    <p>They pick a hunting list and set off. There are five places to walk between: a street, a park, a playground, a canal and some woods. Touch something and it fills the screen, with its name, one fact, and how to find a real one. The rest of the facts are there to tap. Most things also have something to do: lift the log, bury the acorn, drum like a woodpecker, find out what floats.</p>
     <h3>Take the list outside</h3>
     <p>This is the part that matters most. Print a list, find a pencil, and do it for real.</p>
     <div class="row" id="prints">${lists(season(), 1).map(l => `<button class="plain" data-id="${l.id}">${l.name}</button>`).join('')}</div>
-    <h3>The music</h3>
-    <p>Your child's footsteps play it. It's Bach in the street, the park and the woods, Pachelbel by the canal, and Satie in the evening. When they stop, the music stops too, and they can hear what's around them.</p>
-    <p><label class="tickbox"><input type="checkbox" id="m1"> Music</label><label class="tickbox"><input type="checkbox" id="m2"> Reading aloud</label></p>
+    <h3>How long is a walk?</h3>
+    <p>It gets dark, everyone goes home, and that's it for the day. You choose how long that takes.</p>
+    <p id="mins" role="radiogroup" aria-label="How long is a walk?">${[15, 20, 30].map(m => `<label class="tickbox"><input type="radio" name="mins" value="${m}"${save.minutes === m ? ' checked' : ''}> ${m} minutes</label>`).join('')}</p>
+    ${used ? '<button class="plain" id="anew">Let them have another walk today</button>' : ''}
+    <h3>Sound</h3>
+    <p><label class="tickbox"><input type="checkbox" id="m2"> Reading aloud</label><label class="tickbox"><input type="checkbox" id="m3"> Splashes and rustles</label><label class="tickbox"><input type="checkbox" id="m1"> Music</label></p>
+    <p>The music is off to start with. If you turn it on, your child's footsteps play it: Bach in the street, the park and the woods, Pachelbel by the canal, and Satie in the evening.</p>
+    <h3>Will it hook them?</h3>
+    <p>We've tried hard to make sure it doesn't. Games get moreish through surprise rewards, points, streaks and a next level that never ends. There are none of those here. Your child ticks their own list, and a list with gaps is fine.</p>
     <h3>Getting the most out of it</h3>
     <p>Sit with them if you can, and ask what they think is under the log. Then look for one of the things next time you're out, even if it's only on the way to school. Sketches in the notebook turn to colour once they've seen a real one. We take their word for it.</p>
     <p>It works best in the daytime. Keep the hour before bed free of screens, and try not to use it to stop a meltdown. A cuddle and a quiet spot do that job better.</p>
     <h3>When you're outside</h3>
-    <p>Look closely, put logs back how you found them, stay beside your child near water, and wash hands afterwards. Look at mushrooms and berries, and leave them where they are. Some are poisonous. Holly berries and conkers can make a child ill too.</p>
-    <h3>Another walk today</h3>
-    <form id="gate"><label for="sum">What is 7 times 8?</label><input id="sum" inputmode="numeric" autocomplete="off"><button class="plain">Start again</button></form><p id="gatemsg" role="status"></p>
+    <p>Hold their hand near water and roads. Look closely, put logs back how you found them, and wash hands afterwards. Look at mushrooms and berries, and leave them where they are. Some are poisonous. Bluebells, holly berries, conkers and acorns can make a child ill too. Never touch a bat.</p>
     <h3>Season</h3>
     <p><label for="season">The walk follows the time of year. You can change it here.</label></p>
     <select id="season"><option value="">Match today</option>${['winter', 'spring', 'summer', 'autumn'].map(s => `<option value="${s}">${s[0].toUpperCase() + s.slice(1)}</option>`).join('')}</select>
+    <h3>Who can play it</h3>
+    <p>Everything can be done by tapping, by dragging or with a keyboard, and everything spoken is written down too. We haven't yet tested it with children who use a screen reader, a switch or eye gaze, so some of it may not work well for them. If that's your child, please tell us what got in the way.</p>
     <h3>What it keeps</h3>
-    <p>There are no accounts or adverts, and nothing to buy. The notebook is saved in this browser on this device and isn't sent anywhere.</p>
-    <p>The voice is a computer one, recorded in advance. The music and the bird calls are made on the device.</p>
-    <button class="plain" id="wipe">Empty the notebook</button></div>`;
-  $('#season').value = save.season;
-  for (const [id, n] of [['m1', 'music'], ['m2', 'voice']]) { $('#' + id).checked = save[n]; $('#' + id).onchange = e => { save[n] = e.target.checked; keep(); sounds(); }; }
-  $('#ax').onclick = title; if (self !== top) $('#prints').outerHTML = '<p>Printing works once the game is on a web page of its own.</p>'; else $('#prints').onclick = e => { const l = lists(season(), Math.floor(Math.random() * 1e6)).find(q => q.id === e.target.dataset.id); if (l) print(l, season()); }; $('#season').onchange = e => { save.season = e.target.value; save.walk = null; keep(); W.size(season()); W.go(START.place, []); faces(); };
-  $('#gate').onsubmit = e => { e.preventDefault(); if ($('#sum').value.trim() === '56') { save.last = ''; save.walk = null; keep(); title(); } else $('#gatemsg').textContent = 'That\'s not it. Have another go.'; };
-  let certain = false; $('#wipe').onclick = e => { if (!certain) { certain = true; e.target.textContent = 'Tap again to empty it for good'; return; } save.found = {}; save.walk = null; save.last = ''; keep(); title(); };
+    <p>The Walk is run by Greenwood Nursery School. There are no accounts or adverts, and nothing to buy. We don't ask for names, and we can't see what your child does in it.</p>
+    <p>It saves a few things in this browser, on this device: which child they picked, what they've met, the day they saw a real one and what they said it was like, today's walk, and these settings. Anyone who uses this browser shares the same notebook.</p>
+    <p>${host()}, it will see the internet address of any device that opens the page.</p>
+    <p>If you've got a question, ask the nursery office.</p>
+    <p>The voice is a computer one, recorded in advance.<span id="credits"></span></p>
+    <button class="plain" id="wipe">Delete everything it has saved</button></div>`;
+  $('#season').value = save.season; credits();
+  for (const [id, n] of [['m1', 'music'], ['m2', 'voice'], ['m3', 'effects']]) { $('#' + id).checked = save[n]; $('#' + id).onchange = e => { save[n] = e.target.checked; keep(); sounds(); }; }
+  $('#mins').onchange = e => { save.minutes = +e.target.value; keep(); }; if ($('#anew')) $('#anew').onclick = () => { save.last = ''; save.walk = save.spent = null; keep(); title(); };
+  $('#ax').onclick = title; if (self !== top) $('#prints').outerHTML = '<p>Printing works once the game is on a web page of its own.</p>'; else $('#prints').onclick = e => { const l = lists(season(), Math.floor(Math.random() * 1e6)).find(q => q.id === e.target.dataset.id); if (l) print(l, season()); };
+  $('#season').onchange = e => { if (save.walk?.day === day()) save.spent = { day: day(), t: save.walk.t }; save.season = e.target.value; save.walk = null; keep(); W.size(season()); W.go(START.place, []); faces(); }; // the time already used today still counts
+  let certain = false; $('#wipe').onclick = e => { if (!certain) { certain = true; e.target.textContent = 'Tap again to delete it all for good'; return; } const last = save.last === day() ? save.last : '', spent = save.walk?.day === day() ? { day: day(), t: save.walk.t } : save.spent; save = { ...NEW, found: {}, last, spent }; keep(); sounds(); faces(); title(); };
   show('adult');
 }
-$('#grown').onclick = adult;
+const credits = () => { };
+$('#grown').onclick = gate;
 
 // ---- wandering: touch where you want to go, hold to keep going, or use the arrow keys ----
 const land = $('#land'), spot = p => { const v = W.view(); return { x: cam.x + p.x / v.u, y: cam.y + p.y / v.u }; }; let tapped = null;
-land.addEventListener('pointerdown', e => { if (mode !== 'walk' || finger || !e.isPrimary || going_) return; if (toy) { getOff(); return; } const a = W.hit(e.clientX, e.clientY, cam, calm ? 0 : performance.now() / 1000); tapped = a?.id || null; if (a) return; finger = { x: e.clientX, y: e.clientY }; aim = spot(finger); });
-addEventListener('pointermove', e => { if (finger && e.isPrimary) finger = { x: e.clientX, y: e.clientY }; }); addEventListener('pointerup', () => { finger = null; }); addEventListener('pointercancel', () => { finger = null; tapped = null; });
-land.addEventListener('click', () => { if (mode === 'walk' && tapped) { const id = tapped; tapped = null; meet(id); } }); land.addEventListener('contextmenu', e => e.preventDefault());
-const MOVE = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1], a: [-1, 0], d: [1, 0], w: [0, -1], s: [0, 1] };
-addEventListener('keydown', e => { if (mode !== 'walk') return; if (MOVE[e.key]) { e.preventDefault(); keys.add(e.key); aim = null; } if ((e.key === ' ' || e.key === 'Enter') && !e.target.closest('button')) { const b = e.key === ' ' && !$('#play').hidden ? $('#play') : !$('#look').hidden ? $('#look') : !$('#play').hidden ? $('#play') : null; if (b) { e.preventDefault(); b.click(); } } });
+// A quick tap on something opens it. Holding a finger there, or sliding it, just means walk this way.
+const walkTo = e => { tapped = null; finger = { x: e.clientX, y: e.clientY }; aim = spot(finger); trip = null; };
+land.addEventListener('pointerdown', e => { if (mode !== 'walk' || finger || !e.isPrimary || going_) return; const a = W.hit(e.clientX, e.clientY, cam, clockNow()), to = a ? null : W.sign(e.clientX, e.clientY, cam); if (!a && !to) return walkTo(e); tapped = { id: a?.id, to, e, timer: setTimeout(() => tapped?.e === e && walkTo(tapped.now || e), 420) }; });
+addEventListener('pointermove', e => { if (!e.isPrimary) return; if (finger) finger = { x: e.clientX, y: e.clientY }; else if (tapped) { tapped.now = e; if (Math.hypot(e.clientX - tapped.e.clientX, e.clientY - tapped.e.clientY) > 14) { clearTimeout(tapped.timer); walkTo(e); } } });
+addEventListener('pointerup', e => { if (!e.isPrimary) return; finger = null; const a = tapped; tapped = null; if (!a) return; clearTimeout(a.timer); if (mode !== 'walk' || going_) return; if (a.id) setTimeout(() => mode === 'walk' && meet(a.id), 0); else { hint(SIGN[a.to], 5000); lead(a.to); } });
+addEventListener('pointercancel', () => { finger = null; if (tapped) clearTimeout(tapped.timer); tapped = null; }); land.addEventListener('contextmenu', e => e.preventDefault());
+const MOVE = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+addEventListener('keydown', e => { if (mode !== 'walk' || e.ctrlKey || e.metaKey || e.altKey) return; if (MOVE[e.key]) { e.preventDefault(); keys.add(e.key); aim = trip = null; } if ((e.key === ' ' || e.key === 'Enter') && !e.target.closest('button')) { const b = e.key === ' ' && !$('#play').hidden ? $('#play') : !$('#look').hidden ? $('#look') : !$('#play').hidden ? $('#play') : null; if (b) { e.preventDefault(); b.click(); } } });
 addEventListener('keyup', e => keys.delete(e.key)); addEventListener('blur', () => { keys.clear(); finger = null; });
 
-// ---- puddles, mud, leaves, the swing and the slide ----
-function jump() { if (leap || toy || mode !== 'walk') return; leap = { at: 0, on: W.under(me.x, me.y) }; aim = null; me.sitting = false; still = 0; }
+// ---- puddles, mud and leaves ----
+function jump() { if (leap || mode !== 'walk') return; leap = { at: 0, on: W.under(me.x, me.y) }; aim = trip = null; me.sitting = false; still = 0; }
 function land_() {
-  const on = leap.on; leap = null; me.air = 0; W.splash(me.x, me.y, 1, on === 'sand' ? 'sand' : on || 'leaves', calm); if (on === 'puddle') { plop(1.5); const was = me.mud; me.mud = Math.max(0, me.mud - .34); did('jump'); if (was > .1 && me.mud < .06) { did('wash'); once('wash', HINT.wash); } } if (on === 'mud') { squelch(); me.mud = Math.min(1, me.mud + .3); me.tread = 1; did('squelch'); if (me.mud > .6) once('muddy', HINT.muddy); } if (on === 'leaves') { leaves(); did('kick'); } walk.mud = me.mud;
+  const on = leap.on; leap = null; me.air = 0; W.splash(me.x, me.y, 1, on === 'sand' ? 'sand' : on || 'leaves', calm); if (on === 'puddle') { plop(1.5); const was = me.mud; me.mud = Math.max(0, me.mud - .34); did('jump'); if (was > .1) { did('wash'); if (me.mud < .06) once('wash', HINT.wash); } } if (on === 'mud') { squelch(); me.mud = Math.min(1, me.mud + .3); me.tread = 1; did('squelch'); if (me.mud > .6) once('muddy', HINT.muddy); } if (on === 'leaves') { leaves(); did('kick'); } walk.mud = me.mud;
 }
-function play(what) { const o = W.toy(me.x, me.y); if (what) return jump(); if (!o) return; if (o.kind === 'den' && !walk.den) return closerLook({ id: 'den', made: () => { walk.den = true; keep(); } }, () => { mode = 'walk'; show(''); still = 0; }); if (o.kind === 'den') { Object.assign(me, { x: o.x + 14, y: o.y + 62, face: Math.PI / 2, want: Math.PI / 2, sitting: true }); still = 20; return; } toy = { kind: o.kind, o, at: 0, face: 0, a: 0, x: o.x, y: o.y, pose: {} }; aim = null; }
-function getOff() { if (!toy) return; const o = toy.o; if (toy.kind === 'slide' && toy.at < 4.6) return; const [x, y] = W.bump(o.x + (toy.kind === 'slide' ? 215 : 0), o.y + (toy.kind === 'slide' ? 20 : 74)); Object.assign(me, { x, y, sitting: false, want: toy.kind === 'slide' ? 0 : Math.PI / 2 }); toy = null; still = 0; }
-function toying(dt) { toy.at += dt; const o = toy.o, a = toy.at;
-  if (toy.kind === 'swing') { const big = Math.min(.55, a * .11), was = toy.a; toy.a = Math.sin(a * 2.1) * big; toy.face = .25; if (was * toy.a < 0 || a - (toy.beat || 0) > .5) { toy.beat = a; stride(t); } if (keys.size || aim) getOff(); return; }
-  if (a < 1.9) { const q = a / 1.9; toy.x = o.x - 88 + q * 10; toy.y = o.y - q * 146; toy.face = -Math.PI / 2; toy.pose = { swing: .7, phase: a * 9 }; } else if (a < 2.6) { toy.x = o.x - 62; toy.y = o.y - 148; toy.face = 0; toy.pose = { sit: true }; } else if (a < 4.1) { const q = ((a - 2.6) / 1.5) ** 1.5, P = [[-62, -148], [-20, -150], [118, -28], [176, -18]], j = Math.min(2, q * 3 | 0), f = q * 3 - j; toy.x = o.x + P[j][0] + (P[j + 1][0] - P[j][0]) * f; toy.y = o.y + P[j][1] + (P[j + 1][1] - P[j][1]) * f; toy.face = 0; toy.pose = { sit: true }; } else if (a > 4.6) getOff(); }
-$('#play').onclick = () => toy ? getOff() : play($('#play').dataset.on);
+$('#play').onclick = jump;
 
 // It rains on most walks: a couple of minutes, somewhere in the middle. Always, if they're hunting for mud and rain.
 function weather(dt) { const s = walk.seed % 100, on = walk.rainAt ?? (walk.list === 'mud' ? .12 : s < 72 ? .2 + (s % 23) / 100 : 9), q = (t - on) / .16, want = q > 0 && q < 1 ? 1 : 0, was = wet; wet += Math.sign(want - wet) * Math.min(Math.abs(want - wet), dt * .22); if (was < .05 && wet >= .05 && want) once('rain', HINT.rain); if (was > .1 && wet <= .1 && !want) once('dry', HINT.dry); me.hood = wet > .25; }
 
 let then = 0, foot = 0, beat = 0, chirp = 0, stuck = 0, kept = 0, drawn = false, side = 1, on = '';
 function wander(dt, now) {
-  weather(dt); if (going_) { me.swing *= .8; return; } if (toy) { toying(dt); still = 0; } if (leap) { leap.at += dt; me.air = Math.max(0, Math.sin(Math.min(1, leap.at / .56) * Math.PI)) * 50; if (leap.at >= .56) land_(); }
-  if (finger) aim = spot(finger); let dx = 0, dy = 0; if (!toy && !leap) { for (const q of keys) { dx += MOVE[q][0]; dy += MOVE[q][1]; } if (!dx && !dy && aim) { dx = aim.x - me.x; dy = aim.y - me.y; if (Math.hypot(dx, dy) < 9) { aim = null; dx = dy = 0; } } }
+  weather(dt); if (going_) { me.swing *= .8; return; } follow(dt); if (leap) { leap.at += dt; me.air = Math.max(0, Math.sin(Math.min(1, leap.at / .56) * Math.PI)) * (look().wheels ? 16 : 50); if (leap.at >= .56) land_(); }
+  if (finger) aim = spot(finger); if (trip && !leap) { const w = trip.way; while (w.length > 1 && Math.hypot(w[0][0] - me.x, w[0][1] - me.y) < 26) w.shift(); if (w.length) aim = { x: w[0][0], y: w[0][1] }; trip.at += dt; if (trip.at > 60) trip = null; } let dx = 0, dy = 0; if (!leap) { for (const q of keys) { dx += MOVE[q][0]; dy += MOVE[q][1]; } if (!dx && !dy && aim) { dx = aim.x - me.x; dy = aim.y - me.y; if (Math.hypot(dx, dy) < 9) { aim = null; dx = dy = 0; if (trip && !trip.next) arrived(); } } }
   const far = Math.hypot(dx, dy); let moved = 0;
-  if (far) { const go = Math.min(185 * dt, aim ? far : 1e9), [x, y] = W.bump(me.x + dx / far * go, me.y + dy / far * go * .86); moved = Math.hypot(x - me.x, y - me.y); stuck = moved < go * .25 ? stuck + dt : 0; if (stuck > .5) { aim = null; stuck = 0; } if (far > 6 || keys.size) me.want = Math.atan2(dy, dx); me.x = x; me.y = y; }
+  if (far) { const go = Math.min(185 * dt, aim ? far : 1e9), [x, y] = W.bump(me.x + dx / far * go, me.y + dy / far * go * .86); moved = Math.hypot(x - me.x, y - me.y); stuck = moved < go * .25 ? stuck + dt : 0; if (stuck > .5) { aim = null; stuck = 0; if (trip) { const a = trip; if ((a.tries = (a.tries || 0) + 1) > 3) trip = null; else { lead(a.to, a.item); if (trip) trip.tries = a.tries; } } } if (far > 6 || keys.size) me.want = Math.atan2(dy, dx); me.x = x; me.y = y; }
   // turn round smoothly, the short way
-  let turn = (me.want - me.face) % (Math.PI * 2); if (turn > Math.PI) turn -= Math.PI * 2; if (turn < -Math.PI) turn += Math.PI * 2; me.face += turn * Math.min(1, dt * (calm ? 30 : 9)); const was = on; on = toy ? '' : W.under(me.x, me.y);
-  if (moved > .05) { still = 0; me.sitting = false; me.hold = ''; strolled += dt; me.phase += dt * 9.2; me.swing += (1 - me.swing) * Math.min(1, dt * 10); foot -= dt; beat -= dt; if (beat <= 0) beat = stride(t);
+  let turn = (me.want - me.face) % (Math.PI * 2); if (turn > Math.PI) turn -= Math.PI * 2; if (turn < -Math.PI) turn += Math.PI * 2; me.face += turn * Math.min(1, dt * (calm ? 30 : 9)); const was = on; on = W.under(me.x, me.y);
+  if (moved > .05) { still = 0; sought = ''; me.sitting = false; me.hold = ''; strolled += dt; me.phase += dt * 9.2; me.swing += (1 - me.swing) * Math.min(1, dt * 10); foot -= dt; beat -= dt; if (beat <= 0) beat = stride(t);
     if (foot <= 0) { foot = .34; side = -side; if (on === 'puddle') { plop(.45); W.splash(me.x, me.y, .25, 'puddle', calm); me.mud = Math.max(0, me.mud - .05); } else if (on === 'mud') { squelch(); me.mud = Math.min(1, me.mud + .07); me.tread = 1; if (!calm) W.splash(me.x, me.y, .1, 'mud', calm); } else if (on === 'leaves') { leaves(); W.splash(me.x, me.y, .25, 'leaves', calm); did('kick'); } else step(); if (on === 'puddle') me.tread = Math.max(me.tread, .35); if (!on && me.tread > .08) { W.print(me.x, me.y, me.face, side, me.tread); me.tread *= .93; } walk.mud = me.mud; } }
-  else if (!toy) { still += dt; me.swing *= 1 - Math.min(1, dt * 9); beat = Math.min(beat, .12); if (still > 11 && !me.sitting && !on && wet < .2) me.sitting = true; }
+  else { still += dt; me.swing *= 1 - Math.min(1, dt * 9); beat = Math.min(beat, .12); if (still > 11 && !me.sitting && !on && wet < .2) me.sitting = true; }
   if (on !== was && on && strolled > 1) once(on, { puddle: HINT.puddle, mud: HINT.mud, leaves: HINT.leaves }[on] || ''); if (on === 'sand') walk.told.sand = 1;
   // standing still is when everything else speaks up
-  chirp -= dt; if (still > 2 && chirp <= 0) { chirp = 5 + Math.random() * 5; const near = W.day.filter(a => W.seen(a) && byId[a.id].call).map(a => [Math.hypot(a.x - me.x, a.y - me.y), a]).filter(q => q[0] < 1000); if (near.length) { const [d, a] = near[Math.floor(Math.random() * near.length)]; call(byId[a.id].call, Math.max(.12, .7 - d / 1400)); } else if (t < .8 && wet < .3) { const c = Math.random() < .5 ? 'pigeon' : 'sparrow'; call(c, calls[c] ? .2 : 0); } }
-  W.settle(me, t, dt, still, wet);
+  chirp -= dt; if (still > 2 && chirp <= 0) { chirp = 5 + Math.random() * 5; const near = W.day.filter(a => W.seen(a) && calls[byId[a.id].call]).map(a => [Math.hypot(a.x - me.x, a.y - me.y), a]).filter(q => q[0] < 1000); if (near.length) { const [d, a] = near[Math.floor(Math.random() * near.length)]; call(byId[a.id].call, Math.max(.12, .7 - d / 1400)); } }
+  W.settle(me, t, dt, still, wet); if (strolled > 2 && walk.place === 'park' && W.wetness(me.x, me.y) > .6) once('pond', HINT.pond);
   const hidden = W.day.find(a => a.shy && a.shown < .1 && t >= a.from && Math.hypot(a.x - me.x, a.y - me.y) < 300); if (hidden && strolled > 6 && !walk.told[hidden.id]) { walk.told[hidden.id] = 1; leaves(); if (!once('shy', HINT.shy)) hint(HINT.rustle, 4000); }
-  if (strolled > 9) once('touch', HINT.touch); if (strolled > 45) once('signs', HINT.signs); if (t > .5) once('dusk', HINT.dusk); if (t > .93) once('late', HINT.late);
-  const a = button(), word = a && still > .25 ? a.id === 'rain' ? 'Listen to the rain' : /Birds|Animals|Bugs/.test(byId[a.id].group) ? 'Who\'s this?' : 'What\'s this?' : ''; if ($('#look').textContent !== word) { $('#look').textContent = word; $('#look').hidden = !word; }
+  if (strolled > 9) once('touch', HINT.touch); if (strolled > 30) once('signs', HINT.signs); if (t > .5) once('dusk', HINT.dusk); if (t > .93) once('late', HINT.late);
+  const a = button(), word = a && still > .25 ? a.id === 'rain' ? 'Listen to the rain' : /Birds|Animals|Bugs/.test(byId[a.id].group) ? 'Who\'s this?' : 'What\'s this?' : '', L = $('#look'); if ((L.dataset.w || '') !== word) { if (!word && document.activeElement === L) $('main').focus({ preventScroll: true }); L.dataset.w = word; L.innerHTML = word && icon(a.id === 'rain' ? 'ear' : 'look') + word; L.hidden = !word; if (word) loud(a.id === 'rain' ? 'It\'s raining. Press Enter to listen.' : 'You\'re next to something. Press Enter to look.'); }
   if (a && word && a.id !== 'rain' && !me.sitting) { me.want = Math.atan2(a.y - me.y, a.x - me.x); me.hold = on ? '' : byId[a.id].group === 'Birds' ? 'eyes' : /Bugs|Plants|Mushrooms|Berries/.test(byId[a.id].group) ? 'lens' : ''; } else if (!word) me.hold = '';
-  const o = !toy && !going_ && W.toy(me.x, me.y), fun = toy ? toy.kind === 'swing' ? 'Hop off' : '' : on === 'puddle' ? 'Jump!' : on === 'mud' ? 'Squelch!' : on === 'leaves' ? 'Kick!' : o ? o.kind === 'den' && walk.den ? 'Sit in the den' : o.toy : ''; if ($('#play').textContent !== fun) { $('#play').textContent = fun; $('#play').hidden = !fun; $('#play').dataset.on = toy ? '' : on === 'sand' ? '' : on; }
+  const fun = going_ ? '' : { puddle: 'Splash!', mud: 'Squelch!', leaves: 'Swish!' }[on] || '', P = $('#play'); if ((P.dataset.w || '') !== fun) { if (!fun && document.activeElement === P) $('main').focus({ preventScroll: true }); P.dataset.w = P.textContent = fun; P.hidden = !fun; }
   if (now - kept > 2000) { kept = now; Object.assign(walk, { x: Math.round(me.x), y: Math.round(me.y), face: +me.want.toFixed(2), t }); keep(); air(.5 + t * .3, W.wetness(me.x, me.y)); rainfall(wet); }
-  const exit = !toy && !leap && leaving(walk.place, me.x, me.y); if (exit && moved > .05) { const d = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }[exit.side]; if (Math.cos(me.want) * d[0] + Math.sin(me.want) * d[1] > .3) travel(exit.to); }
+  const exit = !leap && leaving(walk.place, me.x, me.y); if (exit && moved > .05 && (!trip || trip.next === exit.to)) { const d = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }[exit.side]; if (Math.cos(me.want) * d[0] + Math.sin(me.want) * d[1] > .3) travel(exit.to); }
   if (t >= 1 && !going_) home();
 }
 function frame(now) {
-  requestAnimationFrame(frame); const dt = Math.min(.05, (now - then) / 1000 || 0); then = now; const v = W.view();
-  if (walk && ['walk', 'page', 'close', 'book', 'list'].includes(mode)) t = Math.min(1, t + dt / (MINUTES * 60)); if (mode === 'walk') wander(dt, now);
-  const p = W.place, WIDE = p.wide, px = toy?.kind === 'slide' ? toy.x : me.x, wx = Math.max(-40, Math.min(WIDE + 40 - v.W, px - v.W / 2)), wy = Math.min(p.deep + 70 - v.H, me.y - v.H * lift), jump = mode === 'title' || Math.hypot(wx - cam.x, wy - cam.y) > v.H; cam.x = v.W > WIDE ? (WIDE - v.W) / 2 : jump ? wx : cam.x + (wx - cam.x) * Math.min(1, dt * 3); cam.y = jump ? wy : cam.y + (wy - cam.y) * Math.min(1, dt * 3);
-  if (mode === 'title' || mode === 'walk' || !drawn) { drawn = true; W.draw({ cam, t, me, look: look(), calm, hide: mode === 'title' && night(), rain: wet, toy, den: walk?.den }, now); }
+  requestAnimationFrame(frame); const real_ = Math.min(5, (now - then) / 1000 || 0), dt = Math.min(.05, real_); then = now; const v = W.view();
+  if (walk && ['walk', 'page', 'close', 'book', 'list', 'card', 'sure'].includes(mode)) { t = Math.min(1, t + real_ / (save.minutes * 60)); walk.secs = (walk.secs || 0) + real_; } // by the clock, even on a slow tablet
+  if (mode === 'walk') wander(dt, now);
+  const p = W.place, WIDE = p.wide, px = me.x, wx = Math.max(-40, Math.min(WIDE + 40 - v.W, px - v.W / 2)), wy = Math.min(p.deep + 70 - v.H, me.y - v.H * lift), jump = mode === 'title' || Math.hypot(wx - cam.x, wy - cam.y) > v.H; cam.x = v.W > WIDE ? (WIDE - v.W) / 2 : jump ? wx : cam.x + (wx - cam.x) * Math.min(1, dt * 3); cam.y = jump ? wy : cam.y + (wy - cam.y) * Math.min(1, dt * 3);
+  if (mode === 'title' || mode === 'walk' || !drawn) { drawn = true; W.draw({ cam, t, me, look: look(), calm, hide: mode === 'title' && night(), rain: wet, big: mode === 'title' && night() ? null : big }, now); }
 }
 addEventListener('resize', () => { W.size(); if (!$('#title').hidden) stand(); drawn = false; }); document.addEventListener('visibilitychange', () => { if (document.hidden) { hush(); keys.clear(); finger = null; } });
 W.size(season()); W.go(START.place, []); faces(); sounds(); title(); document.fonts?.ready.then(() => mode === 'title' && stand()); requestAnimationFrame(frame);

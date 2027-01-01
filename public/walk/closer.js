@@ -1,23 +1,24 @@
 // Looking closer. One small activity for each find, and the doing is the noticing: stand still, lift gently, listen, count.
 // Each gets a stage (an svg, 400 by 400), tell(words) and done(). Each returns help(), which does it for a child who is stuck.
 import { art, foxPrint, dogPrint, ladybirdBody, spots, patches, hand, conker } from './art.js';
-import { calls, tick, nope, leaves } from './sound.js';
+import { calls, hum, tick, nope, leaves } from './sound.js';
 import { soft } from './palette.js';
-import { more } from './more.js';
+import { more, NETTLE } from './more.js';
 const NS = 'http://www.w3.org/2000/svg';
 const wide = (y, fill, h = 1200) => `<rect x="-1200" y="${y}" width="2800" height="${h}" fill="${fill}"/>`;
 const at = (x, y, s, inner, id = '', extra = '') => `<g transform="translate(${x} ${y}) scale(${s})"><g ${id && `id="${id}"`} ${extra}>${inner}</g></g>`;
 
-export function closer(stage, id, { season, calm, tell, done }) {
+export function closer(stage, id, { season, calm, tell, done, out }) {
   const stop = new AbortController(), o = { signal: stop.signal }, timers = new Set(); let over = false;
   const later = (f, ms) => { const t = setTimeout(() => { timers.delete(t); f(); }, ms); timers.add(t); return t; };
-  const end = (ms = 900) => { if (over) return; over = true; later(() => { clean(); done(); }, ms); };
+  const end = (ms = 900) => { if (over) return; over = true; later(() => { const leave = () => { clean(); done(); }; if (!out) return leave(); tell(out); later(leave, wait(out) + 400); }, ms); }; // the last word is always about the real one, outside
   const clean = () => { stop.abort(); timers.forEach(clearTimeout); };
   const draw = (bg, s) => { stage.style.background = soft(bg, 'scene'); stage.innerHTML = soft(`<svg viewBox="0 0 400 400" xmlns="${NS}">${s}</svg>`); return stage.firstChild; };
   const $ = s => stage.querySelector(s), $$ = s => [...stage.querySelectorAll(s)];
   const pt = e => { const m = stage.firstChild.getScreenCTM().inverse(); return { x: e.clientX * m.a + m.e, y: e.clientY * m.d + m.f }; };
   // Listens on the window, not with pointer capture, which would swallow taps on things inside the stage.
-  const drag = (move, up) => { let held = false; stage.addEventListener('pointerdown', e => { held = true; move(pt(e), e, true); }, o); addEventListener('pointermove', e => held && move(pt(e), e, false), o); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, e => { if (held) { held = false; up?.(pt(e), e); } }, o); };
+  // up() is also told if the finger hardly moved, so that anything you can drag, you can tap.
+  const drag = (move, up) => { let held = false, at, still; stage.addEventListener('pointerdown', e => { if (!e.isPrimary) return; held = still = true; at = e; move(pt(e), e, true); }, o); addEventListener('pointermove', e => { if (!held || !e.isPrimary) return; if (Math.hypot(e.clientX - at.clientX, e.clientY - at.clientY) > 12) still = false; if (!still) move(pt(e), e, false); }, o); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, e => { if (held && e.isPrimary) { held = false; up?.(pt(e), e, still && t === 'pointerup'); } }, o); };
   const tap = (el, f, label) => { el.setAttribute('tabindex', 0); el.setAttribute('role', 'button'); if (label) el.setAttribute('aria-label', label); el.classList.add('tap'); el.addEventListener('click', f, o); el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(e); } }, o); };
   const move = (el, t, ms = 500) => { el.style.transition = calm ? 'none' : `transform ${ms}ms cubic-bezier(.4,0,.3,1)`; el.style.transform = t; };
 
@@ -27,10 +28,10 @@ export function closer(stage, id, { season, calm, tell, done }) {
       draw('#bcd3dc', wide(0, '#bcd3dc') + wide(190, '#93a067') + `<g fill="#55703c"><circle cx="-60" cy="170" r="70"/><circle cx="40" cy="185" r="46"/><circle cx="330" cy="180" r="56"/><circle cx="430" cy="160" r="84"/></g>` + wide(262, '#7a5740')
         + `<g fill="#5f4130"><ellipse cx="90" cy="310" rx="60" ry="10"/><ellipse cx="300" cy="350" rx="80" ry="12"/></g><path d="M262 420V160" stroke="#a06a38" stroke-width="20"/><path d="M220 156H304" stroke="#b97f48" stroke-width="22" stroke-linecap="round"/>` + `<g id="bird" style="transform:translate(40px,140px) scale(.2)">${art.robin}</g>`);
       const places = ['translate(40px,140px) scale(.2)', 'translate(118px,196px) scale(.34)', 'translate(20px,226px) scale(.52)', 'translate(156px,-50px) scale(1.04)'], bird = $('#bird'); let n = 0, t;
-      const hop = () => { t = later(() => { n++; move(bird, places[n], 600); tick(); if (n === 3) { tell('It trusts you. Listen to it sing.'); later(calls.robin, 3600); end(6400); } else { tell(n === 1 ? 'Here it comes. Keep still.' : 'Even closer. Don\'t move.'); hop(); } }, n ? 3800 : 5600); };
-      const fright = () => { if (over || n >= 3) return; clearTimeout(t); if (n) { n = 0; move(bird, places[0], 350); nope(); tell('Oh, it flew off. Hands off, and try again.'); } hop(); };
-      stage.addEventListener('pointerdown', fright, o); stage.addEventListener('keydown', fright, o);
-      tell('Robins are shy. Take your hands off the screen and keep really still.'); hop(); return () => {};
+      // A touch before it sets off just starts the wait again. Once it's coming, it keeps coming. Help brings it closer.
+      const hop = () => { if (over || n === 3) return; clearTimeout(t); n++; move(bird, places[n], 600); tick(); if (n === 3) { tell('There it is. Look how close it came.'); later(() => calls.robin?.(), 2600); end(calls.robin ? 9000 : 4200); } else { tell(n === 1 ? 'Here it comes. Keep still.' : 'Even closer. Don\'t move.'); wait4(); } }, wait4 = () => { t = later(hop, n ? 3800 : 5600); };
+      stage.addEventListener('pointerdown', () => { if (!n && !over) { clearTimeout(t); wait4(); } }, o);
+      tell('Keep really still, with your hands off the screen, and a robin might come close.'); wait4(); return hop;
     },
     // Lift the log slowly, have a look, and put the roof back.
     woodlouse() {
@@ -38,23 +39,24 @@ export function closer(stage, id, { season, calm, tell, done }) {
       draw('#93a56a', wide(-800, '#93a56a', 2000) + wide(150, '#84965a') + wide(212, '#6b4a36') + `<ellipse cx="204" cy="310" rx="182" ry="62" fill="#4a3226"/><g stroke="#8d6a52" stroke-width="5" fill="none" stroke-linecap="round"><path d="M60 330q20-14 40 0M290 340q24 12 44-4"/></g>`
         + lice.map(([x, y, r], i) => `<g id="l${i}" style="transform:translate(${x}px,${y}px)"><g class="crawl" style="animation-delay:${-i * .7}s"><g transform="rotate(${r}) scale(.27) translate(-100 -100)">${art.woodlouse}<circle cx="100" cy="100" r="110" fill="transparent"/></g></g></g>`).join('')
         + `<g id="log"><path d="M14 306C8 262 30 236 60 236H350C378 240 394 270 390 304C388 334 372 350 350 350H56C30 350 18 334 14 306Z" fill="#7b5a43"/><path d="M26 318C100 336 300 336 386 318C382 338 372 350 350 350H56C38 350 30 340 26 318Z" fill="#543b2c"/><path d="M96 268H220M258 284H350M120 300H200" stroke="#5d4231" stroke-width="8" stroke-linecap="round"/><ellipse cx="50" cy="293" rx="34" ry="53" fill="#d2aa7b"/><ellipse cx="50" cy="293" rx="21" ry="34" fill="#b98d5f"/><ellipse cx="50" cy="293" rx="9" ry="15" fill="#8f683f"/><path d="M180 238C196 210 250 210 276 238Z" fill="#8fae52"/><path class="nudge" d="M200 222V176M182 194L200 174L218 194" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`);
-      const log = $('#log'); let y = 0, from, y0, mode = 'lift', t0; const set = v => { y = Math.min(0, Math.max(-214, v)); log.style.transform = `translateY(${y}px) rotate(${y / 40}deg)`; log.style.transformOrigin = '380px 300px'; };
-      const look = () => { mode = 'look'; set(-214); $('.nudge').style.display = 'none'; tell('Woodlice. They like it dark and damp. Tap one to see its legs.'); lice.forEach((_, i) => tap($('#l' + i), () => mode === 'look' && close(i), 'Woodlouse')); };
-      const close = i => { mode = 'wait'; tick(); const g = $('#l' + i); g.parentNode.insertBefore(g, log); move(g, 'translate(200px,250px) scale(3.4)', 600); tell('Seven legs on each side. That makes 14.'); later(() => { move(g, `translate(${lice[i][0]}px,${lice[i][1]}px)`, 600); mode = 'lower'; tell('Now put their roof back. Gently does it.'); const n = $('.nudge'); n.setAttribute('d', 'M200 176V222M182 204L200 224L218 204'); n.style.display = ''; }, 4600); };
-      drag((p, e, first) => { if (mode !== 'lift' && mode !== 'lower') return; if (first) { from = p.y; y0 = y; t0 = e.timeStamp; return; } set(y0 + p.y - from);
-        if (mode === 'lift' && y < -195) { if (e.timeStamp - t0 > 600 || y0 < -60) look(); else { from = p.y; y0 = 0; t0 = e.timeStamp; set(0); leaves(); tell('Too fast. That gives them a shock. Lift it slowly.'); } }
-        if (mode === 'lower' && y > -8) { set(0); mode = 'end'; leaves(); tell('Snug and dark again. They like that.'); end(2400); } });
-      tell('Put your finger on the log and lift it up, slowly.');
-      return () => { if (mode === 'lift') look(); else if (mode === 'look') close(0); else if (mode === 'lower') { set(0); mode = 'end'; tell('Snug and dark again. They like that.'); end(2400); } };
+      const log = $('#log'); let y = 0, from, y0, mode = 'lift'; const set = v => { y = Math.min(0, Math.max(-214, v)); log.style.transform = `translateY(${y}px) rotate(${y / 40}deg)`; log.style.transformOrigin = '380px 300px'; };
+      const look = () => { ease.on = 0; mode = 'look'; set(-214); $('.nudge').style.display = 'none'; tell('Woodlice. They like it dark and damp. Tap one to see its legs.'); lice.forEach((_, i) => tap($('#l' + i), () => mode === 'look' && close(i), 'Woodlouse')); };
+      const close = i => { mode = 'wait'; tick(); const g = $('#l' + i); g.parentNode.insertBefore(g, log); move(g, 'translate(200px,250px) scale(3.4)', 600); tell('Seven legs on each side. That makes 14.'); later(() => { move(g, `translate(${lice[i][0]}px,${lice[i][1]}px)`, 600); mode = 'lower'; want = y; tell('Now put their roof back. Gently does it.'); const n = $('.nudge'); n.setAttribute('d', 'M200 176V222M182 204L200 224L218 204'); n.style.display = ''; }, 4600); };
+      const lift = (to, then) => { const from_ = y; mode = 'wait'; for (let i = 1; i <= 20; i++) later(() => { set(from_ + (to - from_) * i / 20); if (i === 20) then(); }, calm ? 0 : i * 60); };
+      const down = () => { set(0); mode = 'end'; leaves(); tell('Snug and dark again. They like that.'); end(2400); };
+      let want = 0, slow = 0; const ease = () => { if (mode !== 'lift' && mode !== 'lower') return; const d = Math.max(-7, Math.min(7, want - y)); if (Math.abs(want - y) > 90 && !slow) { slow = 1; tell('Slowly does it.'); } set(y + d); if (mode === 'lift' && y < -195) look(); else if (mode === 'lower' && y > -8) down(); else if (Math.abs(want - y) > .5) later(ease, 16); else ease.on = 0; }; // the log never moves faster than a careful pair of hands
+      drag((p, e, first) => { if (mode !== 'lift' && mode !== 'lower') return; if (first) { from = p.y; y0 = y; return; } want = y0 + p.y - from; if (!ease.on) { ease.on = 1; ease(); } }, (p, e, still) => { ease.on = 0; if (still) step(); });
+      const step = () => { if (mode === 'lift') lift(-214, look); else if (mode === 'look') close(0); else if (mode === 'lower') lift(0, down); };
+      tell('Here is a little log. Lift it up slowly, or tap it.'); return step;
     },
     // A bark rubbing, done with a finger for a crayon.
     plane() {
       draw('#8c8a63', wide(-800, '#8c8a63', 2000) + `<g transform="translate(-220 -60)">${patches(860, 560, 5)}</g><rect x="-900" y="-800" width="2200" height="2000" fill="#3a3a26" opacity=".3"/><g transform="rotate(-2 200 200)"><rect x="42" y="34" width="330" height="340" fill="#2c2a1c" opacity=".35"/><rect x="34" y="24" width="332" height="342" fill="#fff"/></g>
         <mask id="rub"><polyline id="line" points="" fill="none" stroke="#fff" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/></mask><g mask="url(#rub)"><clipPath id="sheet"><rect x="40" y="30" width="320" height="330"/></clipPath><g clip-path="url(#sheet)" class="rubbing">${patches(420, 400, 9)}<path d="${Array.from({ length: 46 }, (_, i) => `M${-60 + i * 11} 20l60 360`).join('')}" stroke="#fff" stroke-width="2.4" opacity=".65"/></g></g>
         <g id="crayon" style="transform:translate(200px,190px)"><g transform="rotate(35)"><path d="M-11 0L0 -26L11 0Z" fill="#b5502c"/><rect x="-11" y="0" width="22" height="84" fill="#d8693c"/><rect x="-11" y="14" width="22" height="50" fill="#fff" opacity=".35"/></g></g>`);
-      const line = $('#line'), seen = new Set(); let pts = '', full = false; const finish = () => { if (full) return; full = true; line.setAttribute('points', Array.from({ length: 9 }, (_, i) => `30,${30 + i * 42} 370,${40 + i * 42}`).join(' ')); $('#crayon').style.opacity = 0; tell('That\'s the bark of a plane tree. Can you see the jigsaw shapes?'); end(3800); };
+      const line = $('#line'), seen = new Set(); let pts = '', full = false, rows = 0; const finish = () => { if (full) return; full = true; line.setAttribute('points', Array.from({ length: 9 }, (_, i) => `30,${30 + i * 42} 370,${40 + i * 42}`).join(' ')); $('#crayon').style.opacity = 0; tell('That\'s the bark of a plane tree. Can you see the jigsaw shapes?'); end(3800); };
       drag((p, e, first) => { if (full) return; $('#crayon').style.transform = `translate(${p.x}px,${p.y}px)`; pts += ` ${p.x.toFixed()},${p.y.toFixed()}`; line.setAttribute('points', pts); const a = Math.floor((p.x - 40) / 54), b = Math.floor((p.y - 30) / 55); if (a >= 0 && a < 6 && b >= 0 && b < 6) { if (!seen.has(a + b * 6)) { seen.add(a + b * 6); if (seen.size % 4 === 0) leaves(); } } if (seen.size >= 25) finish(); });
-      tell('Here is some paper, held against the tree. Rub your crayon all over it.'); return finish;
+      tell('Here is some paper, held against the tree. Rub your crayon all over it.'); return () => { if (full) return; if (++rows > 2) return finish(); for (let i = 0; i < 3; i++) pts += ` 40,${60 + rows * 90 + i * 26 - 90} 360,${70 + rows * 90 + i * 26 - 90}`; line.setAttribute('points', pts); leaves(); };
     },
     // The twig test that trackers use to tell a fox from a dog.
     fox() {
@@ -77,11 +79,6 @@ export function closer(stage, id, { season, calm, tell, done }) {
       const choose = i => { if (!ready || over) return; if (i === nut) { ready = false; leaves(); stage.firstChild.insertAdjacentHTML('beforeend', `<g class="rise" style="transform-origin:${X[i]}px 260px"><g transform="translate(${X[i]} 236) scale(2)"><path d="M-9 0C-9 14 -3 20 0 23C3 20 9 14 9 0Z" fill="#c48a3a"/><path d="M-12 1C-12 -10 12 -10 12 1Z" fill="#7a5427"/></g></g>`); tell('There it is. It only pretended at the other pile.'); end(3800); } else { nope(); tell(i === fake ? 'It tricked us. It only pretended there. Watch again.' : 'Just leaves in there. Watch again.'); ready = false; later(show, 5800); } };
       X.forEach((_, i) => tap($('#p' + i), () => choose(i), 'Pile of leaves ' + (i + 1))); show(); return () => { if (ready) choose(nut); };
     },
-    parakeet() {
-      const birds = [[70, 84, .42], [300, 150, .4], [150, 276, .38]], green = season === 'winter' ? '#5f8a46' : '#4f9440', clump = (x, y, r) => `<g fill="${green}"><circle cx="${x}" cy="${y}" r="${r}"/><circle cx="${x + r * .8}" cy="${y + 8}" r="${r * .7}"/><circle cx="${x - r * .7}" cy="${y + 10}" r="${r * .7}"/></g><circle cx="${x - 6}" cy="${y - 6}" r="${r * .55}" fill="#7bb356"/>`;
-      return seek({ bg: '#a9cbe6', zoom: 1.7, dim: .62, r: 78, targets: birds.map(b => [b[0], b[1]]), words: ['There\'s one.', 'Two. Look at that long tail.', 'Three. That\'s all of them.'], start: 'Use the binoculars. Slide them about to find three green parakeets.',
-        art: wide(-800, '#a9cbe6', 2000) + `<g fill="none" stroke="#6a5358" stroke-linecap="round"><path d="M206 900C190 500 214 300 196 -300" stroke-width="58"/><path d="M200 330C120 320 90 280 10 286M200 230C270 220 300 180 420 170M196 150C130 140 110 110 20 110M196 60C250 40 300 50 420 10" stroke-width="18"/><path d="M90 300L50 240M300 190L340 120M110 128L90 60M300 44L330 -20M330 186L380 220M60 110L20 70" stroke-width="9"/></g>` + [[30, 210, 24], [372, 236, 30], [250, 96, 22], [356, 60, 26], [40, 340, 30], [112, 20, 26], [300, 330, 26], [-60, 120, 40], [470, 110, 44]].map(a => clump(...a)).join('') + birds.map(b => `<g transform="translate(${b[0]} ${b[1]}) scale(${b[2]}) translate(-110 -90)">${art.parakeet}</g>`).join('') });
-    },
     chestnut() {
       const scenes = {
         winter: { start: 'Slide the magnifying glass along the twig. Find three things.', targets: [[200, 62], [214, 236], [106, 150]], words: ['A big bud. It is as sticky as glue.', 'A tiny horseshoe. A leaf fell off there.', 'Little buds grow in pairs, one on each side.'],
@@ -97,22 +94,14 @@ export function closer(stage, id, { season, calm, tell, done }) {
     greattit() {
       const T = [['pigeon', '0,30 14,0 40,10 60,30 74,20'], ['greattit', '0,0 12,34 26,0 38,34 52,0 64,34'], ['sparrow', '0,16 12,10 24,18 36,8 48,18 60,10 72,16']].map(a => ({ k: a[0], p: a[1].split(' ').map(q => q.split(',').map(Number)) })).sort(() => Math.random() - .5), X = [70, 200, 330];
       draw('#d6e6ea', wide(-800, '#d6e6ea', 2000) + wide(268, '#93a56a') + T.map((t, i) => `<g id="t${i}"><rect x="${X[i] - 62}" y="30" width="124" height="290" fill="transparent"/><path d="M${X[i] - 14} 320C${X[i] - 8} 260 ${X[i] - 8} 220 ${X[i] - 8} 180H${X[i] + 8}C${X[i] + 8} 220 ${X[i] + 8} 260 ${X[i] + 14} 320Z" fill="#6a5358"/>${season === 'winter' ? `<path d="M${X[i]} 200V90M${X[i]} 190L${X[i] - 44} 126M${X[i]} 176L${X[i] + 46} 118M${X[i]} 150L${X[i] - 26} 92M${X[i]} 138L${X[i] + 24} 84M${X[i] - 26} 152L${X[i] - 54} 150M${X[i] + 26} 143L${X[i] + 56} 146" stroke="#6a5358" stroke-width="8" stroke-linecap="round" fill="none"/>` : `<g fill="${['#5f8a46', '#6b964c', '#557f42'][i]}"><circle cx="${X[i]}" cy="130" r="54"/><circle cx="${X[i] - 30}" cy="168" r="32"/><circle cx="${X[i] + 30}" cy="164" r="34"/></g><circle cx="${X[i] - 14}" cy="112" r="26" fill="#fff" opacity=".14"/>`}<g class="song" id="s${i}">${t.p.map((p, j) => `<circle cx="${X[i] - 36 + p[0]}" cy="${40 + p[1]}" r="6" style="animation-delay:${j * .22}s"/>`).join('')}</g></g><g id="c${i}" class="this" visibility="hidden"><rect x="${X[i] - 58}" y="336" width="116" height="50" rx="25" fill="#ffc62e"/><text x="${X[i]}" y="368" text-anchor="middle" font-size="22">This one</text></g>`).join(''));
-      const win = i => { if (over) return; $(`#t${i}`).insertAdjacentHTML('beforeend', soft(at(X[i] - 56, 76, .58, art.greattit, '', 'class="rise"'))); calls.greattit(); tell('Tea-cher, tea-cher. There is the great tit.'); end(4200); };
-      T.forEach((t, i) => { tap($('#t' + i), () => { if (over) return; calls[t.k](); $$('.song').forEach(s => s.classList.remove('on')); void $('#s' + i).getBBox(); $('#s' + i).classList.add('on'); $('#c' + i).setAttribute('visibility', 'visible'); }, 'Listen to tree ' + (i + 1)); tap($('#c' + i), () => { if (t.k === 'greattit') win(i); else { nope(); tell(t.k === 'pigeon' ? 'That is a wood pigeon, going coo. Try another tree.' : 'That is a sparrow, going cheep. Try another tree.'); } }, 'Choose tree ' + (i + 1)); });
+      const win = i => { if (over) return; $(`#t${i}`).insertAdjacentHTML('beforeend', soft(at(X[i] - 56, 76, .58, art.greattit, '', 'class="rise"'))); calls.greattit?.(); tell('Tea-cher, tea-cher. There is the great tit.'); end(4200); };
+      T.forEach((t, i) => { tap($('#t' + i), () => { if (over) return; calls[t.k] ? calls[t.k]() : hum(t.p); $$('.song').forEach(s => s.classList.remove('on')); void $('#s' + i).getBBox(); $('#s' + i).classList.add('on'); $('#c' + i).setAttribute('visibility', 'visible'); }, 'Listen to tree ' + (i + 1)); tap($('#c' + i), () => { if (t.k === 'greattit') win(i); else { nope(); tell(t.k === 'pigeon' ? 'That is a wood pigeon, going coo. Try another tree.' : 'That is a sparrow, going cheep. Try another tree.'); } }, 'Choose tree ' + (i + 1)); });
       tell('A great tit calls high, low, high, low. Tap each tree to listen.'); return () => win(T.findIndex(t => t.k === 'greattit'));
     },
-    snail() {
-      const d = 'M30 366C70 250 150 380 176 270S60 190 120 120S270 210 316 120';
-      draw('#a9573f', wide(-800, '#a65a43', 2000) + [...Array(12)].map((_, r) => [...Array(14)].map((_, c) => `<rect x="${c * 104 - 520 - (r % 2) * 52}" y="${r * 48 - 90}" width="97" height="41" rx="3" fill="${['#b9684f', '#c47a5d', '#a9573f', '#bd7157', '#b26049'][(r * 3 + c * 2) % 5]}"/>`).join('')).join('') + `<path d="${d}" fill="none" stroke="#eef4f6" stroke-width="16" stroke-linecap="round" opacity=".28"/><path id="trail" d="${d}" fill="none" stroke="#f4fbff" stroke-width="16" stroke-linecap="round"/><g id="sn" transform="translate(262 34) scale(.66)" opacity="0">${art.snail}</g><g fill="#5f9440"><path d="M280 130C250 60 330 20 420 40C440 110 360 160 280 130Z"/><path d="M360 170C340 110 400 80 460 96C470 150 420 190 360 170Z" fill="#74ab4d"/></g><circle id="dot" cx="30" cy="366" r="17" fill="#ffc62e" class="pulse"/>`);
-      const t = $('#trail'), len = t.getTotalLength(); let u = 0; t.style.strokeDasharray = len; const set = v => { u = v; t.style.strokeDashoffset = len - v; const p = t.getPointAtLength(v); $('#dot').setAttribute('cx', p.x); $('#dot').setAttribute('cy', p.y); }; set(0);
-      const finish = () => { if (over) return; set(len); $('#dot').style.display = 'none'; $('#sn').setAttribute('opacity', 1); stage.firstChild.append($('#sn')); tell('There\'s the snail. It slid all that way.'); tick(); end(3200); };
-      drag(p => { if (over) return; for (let i = 0; i < 12; i++) { const q = t.getPointAtLength(u + 10); if (Math.hypot(q.x - p.x, q.y - p.y) < 44 && u < len) set(Math.min(len, u + 8)); else break; } if (u >= len - 6) finish(); });
-      tell('Follow the silvery trail with your finger. Snails go slowly, so you can too.'); return finish;
-    },
     ladybird() {
-      draw('#8fc267', wide(-800, '#8cbf62', 2000) + `<path d="M-700 420C-200 120 100 470 1100 60" stroke="#6fa348" stroke-width="26" fill="none"/><path d="M60 360L-80 560M200 330L200 620M320 290L480 560M90 300L-60 120M260 290L240 -200" stroke="#7bb053" stroke-width="12" fill="none"/>` + `<g transform="translate(20 6) scale(1.8)">${ladybirdBody}${spots.map((s, i) => `<g id="d${i}"><circle cx="${s[0]}" cy="${s[1]}" r="17" fill="transparent"/><circle cx="${s[0]}" cy="${s[1]}" r="11" fill="#1f1a1c"/><text x="${s[0]}" y="${s[1] + 5.5}" text-anchor="middle" font-size="16" fill="#fff" opacity="0">0</text></g>`).join('')}</g>`);
+      draw('#8fc267', wide(-800, '#b5cf9a', 2000) + `<g transform="translate(200 214) rotate(24) scale(5.6)"><path d="${NETTLE}" fill="#7bb053"/><path d="M0 58V-44M0 40L-18 28M0 40L18 28M0 20L-22 4M0 20L22 4M0 -2L-16 -16M0 -2L16 -16" stroke="#5f9440" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>` + `<g transform="translate(20 6) scale(1.8)">${ladybirdBody}${spots.map((s, i) => `<g id="d${i}"><circle cx="${s[0]}" cy="${s[1]}" r="17" fill="transparent"/><circle cx="${s[0]}" cy="${s[1]}" r="11" fill="#1f1a1c"/><text x="${s[0]}" y="${s[1] + 5.5}" text-anchor="middle" font-size="16" fill="#fff" opacity="0">0</text></g>`).join('')}</g>`);
       let n = 0; const N = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven']; const hit = i => { const t = $('#d' + i + ' text'); if (over || t.getAttribute('opacity') === '1') return; t.textContent = n + 1; t.setAttribute('opacity', 1); n++; tick(); if (n === 7) { tell('Seven. It is a seven-spot ladybird.'); end(3200); } else tell(N[n - 1] + (n === 1 ? ' spot.' : ' spots.')); };
-      spots.forEach((_, i) => tap($('#d' + i), () => hit(i), 'Spot')); tell('Look, but don\'t touch the nettle. Tap each spot to count them.'); return () => spots.forEach((_, i) => hit(i));
+      spots.forEach((_, i) => tap($('#d' + i), () => hit(i), 'Spot')); tell('It\'s on a nettle, so look and don\'t touch. Tap each spot to count them.'); return () => hit(spots.findIndex((_, i) => $('#d' + i + ' text').getAttribute('opacity') !== '1'));
     },
   };
   // Slide a lens over a picture until everything in it has been spotted.
@@ -129,5 +118,6 @@ export function closer(stage, id, { season, calm, tell, done }) {
   const wait = w => 1500 + w.length * 78; // long enough to hear it said
   const told = (w, f) => { tell(w); return later(f, wait(w)); }, finish = w => { if (over) return; tell(w); end(wait(w) + 500); };
   Object.assign(games, more({ stage, o, season, calm, tell, told, finish, draw, drag, tap, move, later, seek, $, $$, over: () => over }));
-  const stuck = games[id](); return { help: () => over || stuck(), clean };
+  // Enter, the space bar and the right arrow do the next bit of anything that hasn't already used them.
+  const stuck = games[id](); stage.addEventListener('keydown', e => { if (e.defaultPrevented || over || !['Enter', ' ', 'ArrowRight'].includes(e.key)) return; e.preventDefault(); stuck(); }, o); return { help: () => over || stuck(), clean };
 }

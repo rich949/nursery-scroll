@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>The Walk</title>
-<meta name="claude:search" content="A calm nature game for children aged about 5 to 7. A child in wellies picks a hunting list, takes a magnifying glass and binoculars, and walks between a London street, a park, a playground, a canal and the woods. They find birds, minibeasts, trees, mushrooms and berries, tick them off a clipboard, jump in puddles, squelch in mud and listen to the rain. Facts are read aloud and footsteps play slow classical piano. No points, prizes or streaks. Printable lists for outside. Also known as a nature walk, bug hunt or scavenger hunt game.">
+<meta name="claude:search" content="A calm nature game for children aged about 5 to 7. A child picks a hunting list and walks between a London street, a park, a playground, a canal and the woods. They find birds, minibeasts, trees, mushrooms and berries, tick them off a clipboard, splash in puddles, squelch in mud and listen to the rain. Facts are read aloud. No points, prizes or streaks. Printable lists for outside. Also known as a nature walk, bug hunt or scavenger hunt game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#dfe3da">
 <meta name="robots" content="noindex">
@@ -13,18 +13,19 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main id="game">
+<main id="game" tabindex="-1">
   <canvas id="land" aria-hidden="true"></canvas>
 
   <div id="hud" hidden>
     <div id="acts"><button id="play" class="main second" hidden></button><button id="look" class="main" hidden></button></div>
-    <p id="hint" role="status"></p>
+    <div id="hintbox" hidden><p id="hint" role="status"></p><button class="round again" aria-label="Say it again"><svg viewBox="0 0 24 24"><path d="M20 12A8 8 0 1 1 17.500 6.200M17.800 2.500V6.500H13.800"/></svg></button></div>
+    <div id="paths" role="group" aria-label="Ways to go"></div>
+    <p class="keys">Arrow keys to walk. Enter to look. Space to splash.</p>
   </div>
   <div id="tools">
     <button id="homeb" class="round" aria-label="Go home" hidden><svg viewBox="0 0 24 24"><path d="M3.5 11.5L12 4L20.5 11.5M6 10V20H18V10M10 20V14.5H14V20"/></svg></button>
     <button id="listb" class="round" aria-label="My hunting list" hidden><svg viewBox="0 0 24 24"><path d="M6 4.500H18V21H6ZM9.500 3H14.500V6H9.500ZM8.500 11L9.700 12.200L11.500 10M8.500 16L9.700 17.200L11.500 15M13.500 11.500H15.500M13.500 16.500H15.500"/></svg></button>
     <button id="bookb" class="round" aria-label="My notebook"><svg viewBox="0 0 24 24"><path d="M6 3H18V21H6ZM9.5 3V21M3.5 7H7M3.5 12H7M3.5 17H7M12.5 8H15.5"/></svg></button>
-    <button id="soundb" class="round" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5V14.5H8L13 19V5L8 9.5Z"/><path class="waves" d="M16 9Q18 12 16 15M18.5 6.5Q22 12 18.5 17.5"/><path class="off" d="M16.5 9.5L21.5 14.5M21.5 9.5L16.5 14.5"/></svg></button>
   </div>
 
   <div id="veil" aria-hidden="true"></div>
@@ -36,11 +37,13 @@
     <button id="grown" class="plain">For grown-ups</button>
   </section>
 </main>
+<button id="soundb" class="round" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5V14.5H8L13 19V5L8 9.5Z"/><path class="waves" d="M16 9Q18 12 16 15M18.5 6.5Q22 12 18.5 17.5"/><path class="off" d="M16.5 9.5L21.5 14.5M21.5 9.5L16.5 14.5"/></svg></button>
+<p id="live" role="status"></p>
 
 <section id="close" class="over" hidden aria-label="Looking closer">
-  <div class="say"><p id="task" role="status"></p><button class="round again" aria-label="Say it again"><svg viewBox="0 0 24 24"><path d="M4 9.5V14.5H8L13 19V5L8 9.5ZM16 9Q18 12 16 15M18.5 6.5Q22 12 18.5 17.5"/></svg></button></div>
-  <div id="stage" tabindex="0"></div>
-  <div class="foot"><button id="leave" class="plain">Leave it</button><button id="help" class="plain" hidden>Help me</button></div>
+  <div class="say"><p id="task" role="status"></p><button class="round again" aria-label="Say it again"><svg viewBox="0 0 24 24"><path d="M20 12A8 8 0 1 1 17.500 6.200M17.800 2.500V6.500H13.800"/></svg></button></div>
+  <div id="stage" tabindex="0" role="group" aria-label="Press Enter for the next bit"></div>
+  <div class="foot"><button id="leave" class="plain">Leave it</button><p class="keys">Press Enter for the next bit.</p><button id="help" class="plain">Help me</button></div>
 </section>
 <section id="page" class="over" hidden></section>
 <section id="kit" class="over" hidden></section>
