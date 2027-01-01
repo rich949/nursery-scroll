@@ -14,7 +14,7 @@ for (const d of await readdir(APP, { recursive: true, withFileTypes: true })) if
   files.set(name, { raw, zip: /text|javascript|json/.test(type) ? gzipSync(raw) : null, type, tag: `"${createHash('sha256').update(raw).digest('hex').slice(0, 16)}"` });
 }
 // So one person can't tie the server up: a few requests a minute and a fair number a day, for each address.
-const used = new Map(), LIMIT = { min: +process.env.PER_MINUTE || 60, day: +process.env.PER_DAY || 3000 };
+const used = new Map(), LIMIT = { min: +process.env.PER_MINUTE || 120, day: +process.env.PER_DAY || 3000 };
 setInterval(() => { const now = Date.now(); for (const [k, v] of used) if (now - v.day > 864e5) used.delete(k); }, 36e5).unref();
 function tooMany(ip) { const now = Date.now(), u = used.get(ip) || { min: now, n: 0, day: now, d: 0 }; if (now - u.min > 6e4) { u.min = now; u.n = 0; } if (now - u.day > 864e5) { u.day = now; u.d = 0; } u.n++; u.d++; used.set(ip, u); return u.n > LIMIT.min || u.d > LIMIT.day; }
 const who = q => String(q.headers['x-forwarded-for'] || '').split(',').at(-1).trim() || q.socket.remoteAddress; // the last one is the one the host added itself
