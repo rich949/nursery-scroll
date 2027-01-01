@@ -1,11 +1,8 @@
 // The drawings. Each creature is one 200 by 200 picture. As a pencil sketch, style.css strips the colour and leaves the lines.
 // class "sh" is shading (faint in pencil), "dk" stays dark in pencil (eyes and so on).
 import { soft } from './palette.js';
-const P = (d, fill, extra = '') => `<path d="${d}" fill="${fill}" ${extra}/>`;
-const L = (d, stroke, w, extra = '') => `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
-const C = (x, y, r, fill, extra = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${extra}/>`;
-const E = (x, y, a, b, fill, extra = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${fill}" ${extra}/>`;
-const eye = (x, y, r = 5) => C(x, y, r, '#1c1512', 'class="dk"') + C(x + r * .3, y - r * .35, r * .32, '#fff', 'class="hi"');
+import { P, L, C, E, eye } from './pen.js';
+import { more } from './art2.js';
 
 const robin = L('M92 156L88 184M88 184L74 187M88 184L101 188M114 156L116 184M116 184L103 188M116 184L130 187', '#5d3b25', 4)
   + P('M52 118L12 138Q10 146 18 150L62 142Z', '#6b4d33') + L('M20 143L58 131', '#4f3724', 2.5, 'class="sh"')
@@ -113,7 +110,7 @@ const owl = L('M14 176C60 168 130 182 188 172', '#6b4f3c', 10) + P('M54 120C48 6
 const worm = P('M10 156C40 134 80 148 110 140S170 138 190 156V186H10Z', '#6b4b37') + L('M44 152C40 118 66 104 84 118C102 132 108 92 92 76C80 62 96 40 118 46C142 52 146 78 166 74', '#c98a7d', 17) + L('M44 152C40 118 66 104 84 118C102 132 108 92 92 76C80 62 96 40 118 46C142 52 146 78 166 74', '#a96b60', 17, 'stroke-dasharray="1.5 9" class="sh"') + L('M88 118C98 120 102 110 102 100', '#dca899', 19) + P('M22 164C50 150 76 158 100 152S160 152 180 166V186H22Z', '#573b2b') + C(60, 174, 4, '#7c5a44', 'class="sh"') + C(128, 170, 5, '#7c5a44', 'class="sh"');
 export const foxWalk = P('M52 112C26 96 6 112 4 142C18 134 30 140 46 132L62 124Z', '#c96a35') + P('M4 142C10 134 20 134 26 138L16 128C10 130 5 136 4 142Z', '#f4ebdf') + L('M66 128L60 176M84 130L88 176M124 130L120 176M138 126L144 176', '#4a3330', 9) + P('M46 110C60 92 110 94 134 92C150 96 152 124 140 134C112 142 76 144 56 136C44 130 42 118 46 110Z', '#d9763f') + P('M74 138C96 142 122 140 140 132C132 126 96 128 74 138Z', '#f4ebdf') + P('M124 96L132 66L148 80L166 64L168 88C182 96 196 104 198 110C190 118 170 118 158 122C142 124 126 114 124 96Z', '#d9763f') + P('M150 108C168 104 186 104 198 110C190 118 170 118 158 122Z', '#f4ebdf') + eye(166, 94, 3.8) + C(197, 109, 4, '#2a1a17', 'class="dk"') + P('M134 74L144 82L136 88ZM164 72L160 82L166 86Z', '#4a3330');
 
-export const art = { robin, woodlouse, plane, fox, squirrel, parakeet, greattit, snail, ladybird, chestnut, mallard, heron, blackbird, bumblebee, hedgehog, frog, owl, worm };
+export const art = { robin, woodlouse, plane, fox, squirrel, parakeet, greattit, snail, ladybird, chestnut, mallard, heron, blackbird, bumblebee, hedgehog, frog, owl, worm, ...more };
 export const svg = (inner, w = 200, h = 200, attrs = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" ${attrs}>${inner}</svg>`;
 // The plane tree's clip path needs a fresh id each time it is drawn on a page.
 let n = 0;

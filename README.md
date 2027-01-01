@@ -67,14 +67,17 @@ Likes, saved clips and quiz answers stay on each person's own phone. The app has
 
 A separate game for children of about 5 to 7, in `public/walk/`. It doesn't share anything with the feed. Once it's on the main branch it's at the same address with `/walk/` on the end. On your own computer, that's http://localhost:4321/walk/
 
-The aim is to help a child notice more when they're really outside. They wander round a London park wherever they like, and touching an animal, bug or tree fills the screen with its name and facts, read aloud. There are no points, prizes or timers. It gets dark after about ten minutes and they go home. There's one walk a day unless a grown-up starts another.
+The aim is to help a child notice more when they're really outside. They pick a hunting list, pack a magnifying glass and binoculars, and walk between five places: a street, a park, a playground, a canal and some woods. Touching an animal, bug, tree, mushroom or berry fills the screen with its name and facts, read aloud, and everything has something to do as well, like lifting the log or finding out what floats. They tick things off the list themselves. There's mud to squelch in, puddles to jump in and rain on most walks.
 
-The child's footsteps play the music: Bach's Prelude in C by day and the opening of Satie's first Gymnopedie in the evening. When they stop, it stops. Both pieces are out of copyright and the piano is made in code, so there's no recording to license.
+There are no points, prizes or streaks. It gets dark after about 15 minutes and they go home. There's one walk a day unless a grown-up starts another. Any list can be printed to take outside, from the last page of the walk or the For grown-ups page.
 
-- `finds.js` has all the names, facts and places to look, and `words.js` the other spoken lines. Change the wording there.
+The child's footsteps play the music: Bach's Prelude in C in the street, park and playground, Pachelbel's Canon by the canal, the prelude from Bach's first Cello Suite in the woods, and the opening of Satie's first Gymnopedie in the evening. When they stop, it stops. All four are out of copyright and the piano is made in code, so there's no recording to license.
+
+- `finds.js` has all the names, facts and where to look outside, and `words.js` most of the other spoken lines. Change the wording there. What's said during an activity is in `closer.js` and `more.js`.
+- `lists.js` has the hunting lists, and `places.js` the five places: what's in each, and which ways out lead where.
 - `palette.js` sets how strong the colours are allowed to be. Every drawing goes through it.
-- `art.js` has the animals, `scenery.js` the trees and houses, `child.js` the six children, `closer.js` the ten activities, `sound.js` the music and calls, `world.js` the park and `main.js` the rest.
+- `art.js` and `art2.js` have the drawings, `scenery.js` the trees and houses, `child.js` the six children, `closer.js` and `more.js` the 49 activities, `sound.js` the music and calls, `world.js` draws the places and `main.js` does the rest.
 - How long it takes to get dark is `MINUTES` at the top of `main.js`.
-- The park and what turns up in it follow the real season. You can switch season, or turn off the music or the reading, in the For grown-ups page.
+- The places and what turns up in them follow the real season. You can switch season, or turn off the music or the reading, in the For grown-ups page.
 - The voice is recorded in advance, one small file per line in `voice/`, so it sounds the same on every device. It's made with Kokoro, a free computer voice (Apache 2.0 licence). If you change any spoken words, run `tools/walk-voice/record.sh` and it records the lines that are missing. Until you do, the new line is silent. To change the voice itself, edit the top of `tools/walk-voice/record.py` and run it with `--all`.
 - There are no accounts or adverts, and nothing leaves the device. The bird calls are rough copies made in code, so they're worth swapping for real recordings.

@@ -3,6 +3,7 @@
 import { art, foxPrint, dogPrint, ladybirdBody, spots, patches, hand, conker } from './art.js';
 import { calls, tick, nope, leaves } from './sound.js';
 import { soft } from './palette.js';
+import { more } from './more.js';
 const NS = 'http://www.w3.org/2000/svg';
 const wide = (y, fill, h = 1200) => `<rect x="-1200" y="${y}" width="2800" height="${h}" fill="${fill}"/>`;
 const at = (x, y, s, inner, id = '', extra = '') => `<g transform="translate(${x} ${y}) scale(${s})"><g ${id && `id="${id}"`} ${extra}>${inner}</g></g>`;
@@ -96,7 +97,7 @@ export function closer(stage, id, { season, calm, tell, done }) {
     greattit() {
       const T = [['pigeon', '0,30 14,0 40,10 60,30 74,20'], ['greattit', '0,0 12,34 26,0 38,34 52,0 64,34'], ['sparrow', '0,16 12,10 24,18 36,8 48,18 60,10 72,16']].map(a => ({ k: a[0], p: a[1].split(' ').map(q => q.split(',').map(Number)) })).sort(() => Math.random() - .5), X = [70, 200, 330];
       draw('#d6e6ea', wide(-800, '#d6e6ea', 2000) + wide(268, '#93a56a') + T.map((t, i) => `<g id="t${i}"><rect x="${X[i] - 62}" y="30" width="124" height="290" fill="transparent"/><path d="M${X[i] - 14} 320C${X[i] - 8} 260 ${X[i] - 8} 220 ${X[i] - 8} 180H${X[i] + 8}C${X[i] + 8} 220 ${X[i] + 8} 260 ${X[i] + 14} 320Z" fill="#6a5358"/>${season === 'winter' ? `<path d="M${X[i]} 200V90M${X[i]} 190L${X[i] - 44} 126M${X[i]} 176L${X[i] + 46} 118M${X[i]} 150L${X[i] - 26} 92M${X[i]} 138L${X[i] + 24} 84M${X[i] - 26} 152L${X[i] - 54} 150M${X[i] + 26} 143L${X[i] + 56} 146" stroke="#6a5358" stroke-width="8" stroke-linecap="round" fill="none"/>` : `<g fill="${['#5f8a46', '#6b964c', '#557f42'][i]}"><circle cx="${X[i]}" cy="130" r="54"/><circle cx="${X[i] - 30}" cy="168" r="32"/><circle cx="${X[i] + 30}" cy="164" r="34"/></g><circle cx="${X[i] - 14}" cy="112" r="26" fill="#fff" opacity=".14"/>`}<g class="song" id="s${i}">${t.p.map((p, j) => `<circle cx="${X[i] - 36 + p[0]}" cy="${40 + p[1]}" r="6" style="animation-delay:${j * .22}s"/>`).join('')}</g></g><g id="c${i}" class="this" visibility="hidden"><rect x="${X[i] - 58}" y="336" width="116" height="50" rx="25" fill="#ffc62e"/><text x="${X[i]}" y="368" text-anchor="middle" font-size="22">This one</text></g>`).join(''));
-      const win = i => { if (over) return; $(`#t${i}`).insertAdjacentHTML('beforeend', at(X[i] - 56, 76, .58, art.greattit, '', 'class="rise"')); calls.greattit(); tell('Tea-cher, tea-cher. There is the great tit.'); end(4200); };
+      const win = i => { if (over) return; $(`#t${i}`).insertAdjacentHTML('beforeend', soft(at(X[i] - 56, 76, .58, art.greattit, '', 'class="rise"'))); calls.greattit(); tell('Tea-cher, tea-cher. There is the great tit.'); end(4200); };
       T.forEach((t, i) => { tap($('#t' + i), () => { if (over) return; calls[t.k](); $$('.song').forEach(s => s.classList.remove('on')); void $('#s' + i).getBBox(); $('#s' + i).classList.add('on'); $('#c' + i).setAttribute('visibility', 'visible'); }, 'Listen to tree ' + (i + 1)); tap($('#c' + i), () => { if (t.k === 'greattit') win(i); else { nope(); tell(t.k === 'pigeon' ? 'That is a wood pigeon, going coo. Try another tree.' : 'That is a sparrow, going cheep. Try another tree.'); } }, 'Choose tree ' + (i + 1)); });
       tell('A great tit calls high, low, high, low. Tap each tree to listen.'); return () => win(T.findIndex(t => t.k === 'greattit'));
     },
@@ -115,15 +116,18 @@ export function closer(stage, id, { season, calm, tell, done }) {
     },
   };
   // Slide a lens over a picture until everything in it has been spotted.
-  function seek({ bg = '#cfe3ec', art: inner, zoom, dim, r, targets, words, start }) {
+  function seek({ bg = '#cfe3ec', art: inner, zoom, dim, r, targets, words, start, each = !dim }) {
     draw(bg, `<g id="all">${inner}</g>` + (dim ? `<rect x="-1200" y="-1200" width="2800" height="2800" fill="#1b2638" opacity="${dim}"/>` : '') + `<clipPath id="lens"><circle id="lc" cx="200" cy="200" r="${r}"/></clipPath><g clip-path="url(#lens)"><g id="big">${inner}</g></g><g id="rim"><circle r="${r}" fill="none" stroke="${dim ? '#20242f' : '#fff'}" stroke-width="12"/><circle r="${r + 6}" fill="none" stroke="#2a2030" stroke-width="3"/>${dim ? '' : `<path d="M${r * .76} ${r * .76}L${r * 1.4} ${r * 1.4}" stroke="#2a2030" stroke-width="20" stroke-linecap="round"/>`}</g><g id="ticks">${targets.map((_, i) => `<circle cx="${170 + i * 30}" cy="388" r="9" fill="#fff" stroke="#2a2030" stroke-width="3"/>`).join('')}</g>`);
     const found = new Set(); let x = 200, y = 200, near = -1, t, off = { x: 0, y: 0 };
     const set = (a, b) => { x = Math.max(-20, Math.min(420, a)); y = Math.max(-20, Math.min(390, b)); $('#lc').setAttribute('cx', x); $('#lc').setAttribute('cy', y); $('#rim').setAttribute('transform', `translate(${x} ${y})`); $('#big').setAttribute('transform', `translate(${x - x * zoom} ${y - y * zoom}) scale(${zoom})`);
       const i = targets.findIndex((q, j) => !found.has(j) && Math.hypot(q[0] - x, q[1] - y) < 34); if (i !== near) { near = i; clearTimeout(t); if (i >= 0) t = later(() => hit(i), 450); } };
-    const hit = i => { if (found.has(i) || over) return; found.add(i); near = -1; tick(); stage.querySelectorAll('#ticks circle')[found.size - 1].setAttribute('fill', '#5f7f6c'); tell(dim ? words[found.size - 1] : words[i]); if (found.size === targets.length) end(3600); };
+    const hit = i => { if (found.has(i) || over) return; found.add(i); near = -1; tick(); stage.querySelectorAll('#ticks circle')[found.size - 1].setAttribute('fill', '#5f7f6c'); tell(each ? words[i] : words[found.size - 1]); if (found.size === targets.length) end(wait(words[i])); };
     drag((p, e, first) => { if (first) { off = Math.hypot(p.x - x, p.y - y) < r ? { x: x - p.x, y: y - p.y } : { x: 0, y: e.pointerType === 'touch' ? -40 : 0 }; } set(p.x + off.x, p.y + off.y); });
     stage.addEventListener('keydown', e => { const m = { ArrowLeft: [-16, 0], ArrowRight: [16, 0], ArrowUp: [0, -16], ArrowDown: [0, 16] }[e.key]; if (m) { e.preventDefault(); set(x + m[0], y + m[1]); } }, o);
     set(200, 200); tell(start); return () => { const i = targets.findIndex((_, j) => !found.has(j)); if (i >= 0) { set(...targets[i]); } };
   }
-  const help = games[id](); return { help, clean };
+  const wait = w => 1500 + w.length * 78; // long enough to hear it said
+  const told = (w, f) => { tell(w); return later(f, wait(w)); }, finish = w => { if (over) return; tell(w); end(wait(w) + 500); };
+  Object.assign(games, more({ stage, o, season, calm, tell, told, finish, draw, drag, tap, move, later, seek, $, $$, over: () => over }));
+  const stuck = games[id](); return { help: () => over || stuck(), clean };
 }
