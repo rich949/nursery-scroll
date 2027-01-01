@@ -139,9 +139,7 @@ Promise.all([use('db'), use('user')]).then(async ([db, user]) => {
 // ---------- talking out loud ----------
 const UA = navigator.userAgent;
 // The Claude apps don't pass the microphone to a page, so don't make people tap to find that out.
-// Natter's own app, added to a phone's home screen from a web page (see site/). On an iPhone it looks just like the Claude app, so it says so itself.
-const OWN = window.NATTER || null;
-const PHONEAPP = !OWN && /AppleWebKit/.test(UA) && !/Safari\//.test(UA) || !OWN && /; wv\)/.test(UA), DESKAPP = !OWN && /Electron|Claude\//.test(UA);
+const PHONEAPP = /AppleWebKit/.test(UA) && !/Safari\//.test(UA) || /; wv\)/.test(UA), DESKAPP = /Electron|Claude\//.test(UA);
 const IPHONE = /iPhone|iPad/.test(UA) || /Macintosh/.test(UA) && navigator.maxTouchPoints > 1;
 // Which voice this person can hear on this device, from the sound check.
 let ear = ''; try { ear = localStorage.getItem('natter.ear') || ''; } catch {}
@@ -186,7 +184,7 @@ const VER = '31 Dec c', GOT = {}, CLIPS = {}; let player = null, stopOwn = null;
 window.VOICES = {};
 const script = src => new Promise(done => { const e = document.createElement('script'), t = setTimeout(() => done(false), 15000), end = ok => { clearTimeout(t); done(ok); }; e.src = src; e.onload = () => end(true); e.onerror = () => { e.remove(); end(false); }; document.head.append(e); });
 const got = name => VOICES[name] ? Promise.resolve(VOICES[name]) : GOT[name] ??= script(`voices/${name}.js`).then(() => { if (!VOICES[name]) setTimeout(() => { delete GOT[name]; }, 20000); return VOICES[name] || null; });
-const RECORDED = ['el'], recs = async lang => RECORDED.includes(lang) ? (OWN?.pack(lang), got(lang)) : null;
+const RECORDED = ['el'], recs = async lang => RECORDED.includes(lang) ? got(lang) : null;
 const ready = place => { if (M.sound && S.lang) recs(S.lang).then(m => { if (m && Object.values(m).includes(place)) got(`${S.lang}/${place}`); }); };
 async function clip(text) {
   const lang = S.lang, id = `${lang}:${text}`; if (CLIPS[id]) return CLIPS[id];
@@ -464,10 +462,6 @@ Plain British English, warm but straight. No gushing, no grammar jargon, no dash
 const redraw = () => { if (ses.view === 'home') { const y = scrollY; home(); window.scrollTo(0, y); } else if (ses.view === 'end') { const c = $('#endcoach'); if (c) c.innerHTML = endCoach(); } };
 const STATE = { working: 'Working on it', nearly: 'Nearly there', sorted: 'Sorted' };
 function coachBand() {
-  if (OWN && !sample) {
-    const miss = missed(), p = place(); return `<section class="band coach"><div class="in"><svg viewBox="0 0 210 240" aria-hidden="true">${actor('Toot', 0, 0, 1, 'toot')}</svg><div class="stack"><h2>What to work on</h2><p class="note">${miss.length ? 'These are the ones you get wrong most. They\'ll keep coming back until they stick, or you can go over them now.' : `Nothing's tripping you up at the moment. Carry on with ${esc(lcf(p.title))}.`}</p>
-    ${miss.length ? `<ul class="gaps">${miss.slice(0, 4).map(x => `<li><b lang="${cur().code}" dir="auto">${esc(x.t)}</b><span class="tiny">${esc(x.en)}</span></li>`).join('')}</ul><div class="row"><button class="btn" data-a="missed">Go over ${miss.length === 1 ? 'it' : 'them'}</button></div>` : ''}</div></div></section>`;
-  }
   const m = mine(), c = m.coach, n = sinceCoach(), miss = missed();
   const note = c ? c.note : m.log.length ? 'I\'ve got a bit to go on now. Tell me why you\'re learning, or I can just look at how it\'s going.' : 'Tell me why you\'re learning and where you get stuck. I\'ll plan around that, then adjust as I hear you talk.';
   const act = coaching ? '<p class="soft" role="status">Looking through your practice<span class="dots"> <i></i><i></i><i></i></span></p>' : !sample ? '' : `${coachErr ? `<p role="alert">${esc(coachErr)}</p>` : ''}<div class="row">${c && (adv() || c.next.place) ? `<button class="btn" data-a="next1" ${ses.busy ? 'disabled' : ''}>${ses.busy ? 'Writing it...' : esc(getScene(c.next.place)?.title || c.next.title)}</button><span style="flex:1 1 240px">${esc(c.next.why)}</span>` : ''}${n >= (c ? 5 : 1) ? `<button class="btn ${c ? 'ghost' : ''}" data-a="coach">${c ? 'Look at my latest practice' : 'Have a look'}</button>` : ''}</div>
@@ -501,7 +495,7 @@ function home() {
   hush(); clearInterval(hiT); if (!S.lang || mine().know == null) return welcome(); const l = cur(), m = mine();
   const p = place(), g = getScene(p.id), nx = nextOf(p.id), ls = lessons(g), now = ls.find(x => x.i >= nx) || ls.at(-1), lvs = levels(g), at = lvs.find(x => x.n === levelOf(now.i)), hold = held(g), soft = hold == null ? 0 : slipped(g, hold).length, n = due().length, warm = !soft && n >= 3 && m.warm !== day(), kept = Object.keys(m.bank).length, words = Object.values(m.bank).filter(b => b.word).length, over = nx >= LAST;
   const week = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return d; }), any = m.log.length > 0;
-  app.innerHTML = `${topbar(true)}${OWN?.hint() || ''}${any ? statusBar() : ''}
+  app.innerHTML = `${topbar(true)}${any ? statusBar() : ''}
   <section class="hero now"><div class="in"><div class="txt"><h1>${esc(p.title)}</h1><p>${over ? 'All five levels ticked off. Have the chat again, or pick somewhere else.' : now.i < 3 ? `${now.i ? 'A few more' : 'First, a few'} words: ${esc(lcf(now.title))}.` : now.i < 5 ? `The shortest thing you can say back, and when to say it.` : now.i < 9 ? 'You know the short answer. Now the whole line, one at a time.' : now.i < 11 ? 'Now what they\'ll say to you, and what to say back.' : now.i === 11 ? 'You know the lines. Time to use them all in one go.' : `Now ${esc(p.who)} goes off script.`}</p>
     ${soft ? `<p class="note2">${soft} things slipped in level ${hold + 1}. Go over them and it's ticked off.</p>` : warm ? '<p class="note2">First, a minute on what you\'re about to forget.</p>' : ''}
     <div class="row">${soft ? `<button class="btn" data-a="firm" data-v="${g.id}">Go over ${soft} for level ${hold + 1}</button>` : warm ? `<button class="btn" data-a="warm">Warm up with ${Math.min(n, 10)}</button>` : ''}<button class="btn ${soft || warm ? 'ghost' : ''}" data-a="lesson" data-v="${now.i}">${over ? 'Chat again' : !m.step[p.id] ? 'Start' : at.got ? 'Next lesson' : `Start level ${at.n + 1}`}</button>${n && !soft && !warm ? `<button class="btn ghost" data-a="warm">Go over ${Math.min(n, 10)} due today</button>` : ''}</div>
@@ -511,7 +505,7 @@ function home() {
   ${places().length > 6 ? groups(p) : `<section class="shops" aria-label="Other places">${places().map(s => { return `<button class="shop" style="--fl:${BACK[s.id].fl}" data-a="open" data-v="${s.id}" ${s.id === p.id ? 'aria-current="true"' : ''}><div><h3>${s.title}</h3>${ticks(s.id)}</div>${shopArt(s.id, s.who)}</button>`; }).join('')}</section><p class="quiet">There are 31 more places, but they didn't load. <button class="link" data-a="places">Try again</button></p>`}
   ${any ? suitcase() : ''}
   ${any ? coachBand() : ''}
-  ${(sample || !OWN) && adv() || m.own.length ? `<section class="band own"><div class="in"><div><h2>Got something coming up?</h2><p style="margin-top:10px">Say what it is and Ring will build lessons for it, so you can have the conversation here first.</p>
+  ${adv() || m.own.length ? `<section class="band own"><div class="in"><div><h2>Got something coming up?</h2><p style="margin-top:10px">Say what it is and Ring will build lessons for it, so you can have the conversation here first.</p>
     ${sample ? `<form data-f="own"><input id="ownbox" maxlength="160" placeholder="Picking up a hire car with a scratch on it" aria-label="Your situation" value="${esc(ses.own || '')}"><button class="btn" ${ses.busy ? 'disabled' : ''}>${ses.busy ? 'Writing it...' : 'Build it'}</button></form>${ses.error ? `<p>${esc(ses.error)}</p>` : ''}` : '<p style="margin:16px 0">This needs Claude, which isn\'t available in this view. The places above all work without it.</p>'}
     ${m.own.length ? `<div class="row">${m.own.map(o => `<button class="link" data-a="ownopen" data-v="${o.id}">${esc(o.title)}</button>`).join('')}</div>` : ''}</div>
     <svg class="ring" viewBox="0 20 200 220" aria-hidden="true">${actor('Ring', 0, 0, 1)}</svg></div></section>` : ''}
@@ -524,7 +518,7 @@ function home() {
 // Nobody's language is assumed: the rest of the first screen waits until one's been picked.
 function welcome() {
   const on = !!S.lang, l = on ? cur() : LANGS[Math.floor(Math.random() * LANGS.length)], v = ses.know ?? 0;
-  app.innerHTML = `${topbar(false)}${OWN?.hint() || ''}<section class="hero hello"><div class="txt"><h1>Learn to get by in ${on ? esc(l.name) : 'a new language'}</h1>${on ? '' : '<p>Pick one to start.</p>'}
+  app.innerHTML = `${topbar(false)}<section class="hero hello"><div class="txt"><h1>Learn to get by in ${on ? esc(l.name) : 'a new language'}</h1>${on ? '' : '<p>Pick one to start.</p>'}
     <div class="langs" role="group" aria-label="Language">${AZ.map(x => `<button class="chip" data-a="lang" data-v="${x.id}" aria-pressed="${on && x.id === l.id}">${x.name}</button>`).join('')}</div>${on ? `${slider(v)}
     <div class="row"><button class="btn" data-a="begin0">Start</button></div>` : ''}</div>
     <div class="parade"><div class="hi" id="hi">${esc(l.hello)}</div><svg viewBox="0 0 1400 330" aria-hidden="true"><path d="M-1500 296h4400v40h-4400z" fill="#e8a712"/>${['Lumo', 'Fern', 'Milo', 'Moka', 'You', 'Obie', 'Dot', 'Ring'].map((c, i) => actor(c, -4 + i * 172, 68, 1, 'p' + i)).join('')}</svg></div></section>`;
@@ -692,8 +686,8 @@ If it isn't a situation someone would talk their way through, or it's harmful, r
 function settings() {
   dlg.innerHTML = `<form method="dialog" data-f="settings"><h2>Settings</h2><label>Your name, for introductions<input id="setname" maxlength="30" autocomplete="given-name" value="${esc(S.name)}" placeholder="Sam"></label>
   ${slider(know())}
-  ${OWN && !sample ? '' : `<label>What your coach knows about you<input id="setabout" maxlength="500" value="${esc(S.about)}" placeholder="Nothing yet"></label>`}
-  <label>Voice<select id="setvoice">${[['own', 'Natter\'s recordings'], ...(OWN ? [] : [['claude', 'Claude\'s voice']]), ['device', 'This device\'s voice']].map(([v, t]) => `<option value="${v}" ${(ear || S.speak || 'own') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+  <label>What your coach knows about you<input id="setabout" maxlength="500" value="${esc(S.about)}" placeholder="Nothing yet"></label>
+  <label>Voice<select id="setvoice">${[['own', 'Natter\'s recordings'], ['claude', 'Claude\'s voice'], ['device', 'This device\'s voice']].map(([v, t]) => `<option value="${v}" ${(ear || S.speak || 'own') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
   <div><button type="button" class="link" data-a="ears">Can't hear anything? Check your sound</button></div>
   <label>Points to aim for each day<select id="setgoal">${[[150, '150, a quick go'], [300, '300, a lesson or two'], [600, '600, a proper session']].map(([v, t]) => `<option value="${v}" ${target() === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
   <label class="check"><input type="checkbox" id="setfx" ${M.fx ? 'checked' : ''}>Sounds when you get things right or wrong</label>
@@ -704,8 +698,8 @@ function settings() {
 
 // ---------- from zero: what each lesson is made of ----------
 // Five levels in every place, each ticked off before the next: words, the shortest useful answer, the full line, what they ask, then a real conversation.
-const KNOW = [['Nothing yet', 'You\'ll start with three words: what they mean, then how to say them.'], ['A few words', 'Same start, but you can skip any words you know.'], ['Simple phrases', 'You\'ll skip the single words and start with short answers.'], ['I can get by', 'You\'ll start with what people are going to ask you.'], ['I can chat', OWN ? 'You\'ll go straight into whole conversations.' : 'You\'ll go straight into open chats.']];
-const BASE = [0, 0, 3, 9, OWN ? 11 : 12], know = () => mine().know ?? 0, WORDS = [[0, 3], [3, 6], [6, 8]];
+const KNOW = [['Nothing yet', 'You\'ll start with three words: what they mean, then how to say them.'], ['A few words', 'Same start, but you can skip any words you know.'], ['Simple phrases', 'You\'ll skip the single words and start with short answers.'], ['I can get by', 'You\'ll start with what people are going to ask you.'], ['I can chat', 'You\'ll go straight into open chats.']];
+const BASE = [0, 0, 3, 9, 12], know = () => mine().know ?? 0, WORDS = [[0, 3], [3, 6], [6, 8]];
 const LEVELS = [['Words', 0, 2], ['Short answers', 3, 4], ['Full lines', 5, 8], ['Their side', 9, 10], ['Real conversation', 11, 12]], levelOf = i => LEVELS.findIndex(([, a, b]) => i >= a && i <= b);
 const slider = v => `<div class="slide"><label for="know">How much ${esc(cur().name)} do you know already?</label><input type="range" id="know" min="0" max="4" step="1" value="${v}" aria-valuetext="${KNOW[v][0]}"><div class="ends" aria-hidden="true"><span>Nothing</span><span>Plenty</span></div><p id="knowsay" aria-live="polite">${knowSay(v)}</p></div>`;
 const knowSay = v => `<b>${KNOW[v][0]}.</b> ${KNOW[v][1]}`;
@@ -715,12 +709,12 @@ const cap = s => s[0].toUpperCase() + s.slice(1);
 function lessons(g) {
   const w = g.teach || [], sh = g.short || [], list = a => cap(a.map(x => x.en).join(', ')), out = [];
   WORDS.forEach(([a, b], i) => w.length > a && out.push([i, list(w.slice(a, b))])); [0, 1].forEach(k => sh[k * 2] && out.push([3 + k, sh.slice(k * 2, k * 2 + 2).map(x => x.en).join(' ')]));
-  [1, 3, 5, 7].forEach((j, k) => out.push([5 + k, g.lines[j].en])); out.push([9, 'What they\'ll ask first'], [10, 'What they\'ll ask next'], [11, 'The whole conversation']); if (sample || !OWN) out.push([12, `Talk to ${g.who}, no script`]);
+  [1, 3, 5, 7].forEach((j, k) => out.push([5 + k, g.lines[j].en])); out.push([9, 'What they\'ll ask first'], [10, 'What they\'ll ask next'], [11, 'The whole conversation'], [12, `Talk to ${g.who}, no script`]);
   return out.map(([i, title]) => ({ i, title, kind: LEVELS[levelOf(i)][0] }));
 }
 function levels(g, nx = nextOf(g.id)) {
   const all = lessons(g), star = mine().star[g.id] || [], over = nx >= (sample || !asked ? LAST : LAST - 1);
-  const say = [() => cap(g.teach.slice(0, 3).map(x => x.en).join(', ')) + (g.teach.length > 3 ? ' and more' : ''), () => `"${g.short[0].en}"`, () => `"${g.lines[1].en}"`, () => `"${g.lines[2].en}"`, () => sample || !OWN ? `You and ${g.who}, no script` : `You and ${g.who}, start to finish`];
+  const say = [() => cap(g.teach.slice(0, 3).map(x => x.en).join(', ')) + (g.teach.length > 3 ? ' and more' : ''), () => `"${g.short[0].en}"`, () => `"${g.lines[1].en}"`, () => `"${g.lines[2].en}"`, () => `You and ${g.who}, no script`];
   return LEVELS.map(([name, a, b], n) => { const ls = all.filter(x => x.i >= a && x.i <= b); return ls.length && { n, name, ls, end: b + 1, open: ls[0].i <= nx, got: ls.filter(x => x.i < nx).length, held: nx > b && !!mine().hold[g.id]?.includes(n), done: (nx > b || (n === 4 && over)) && !mine().hold[g.id]?.includes(n), gold: n < 4 && ls.every(x => star.includes(x.i)), say: say[n]() }; }).filter(Boolean);
 }
 // One slip is fine. More than that and the level waits, unticked, until they've been gone over.
@@ -966,7 +960,7 @@ document.addEventListener('submit', e => {
   if (f === 'typed') { const t = $('#typed').value.trim(); if (t && !ses.busy) { talked(); said(t); } }
   if (f === 'own') { const t = $('#ownbox').value.trim(); if (t && !ses.busy) build(t); else $('#ownbox').focus(); }
   if (f === 'coach') { const t = $('#tell').value.trim(); if (t && !coaching) { ses.tell = t; coachUp(t); } else $('#tell').focus(); }
-  if (f === 'settings') { S.name = $('#setname').value.trim(); mine().know = +$('#know').value; S.about = $('#setabout')?.value.trim() ?? S.about; if ((ear || S.speak || 'own') !== $('#setvoice').value) { S.speak = $('#setvoice').value; ear = ''; try { localStorage.removeItem('natter.ear'); } catch {} } S.goal = +$('#setgoal').value; M.fx = $('#setfx').checked; M.buzz = $('#setbuzz').checked; try { localStorage.setItem('natter.mode', JSON.stringify(M)); } catch {} S.roman = $('#setroman').checked; save(); if (ses.view === 'home') home(); }
+  if (f === 'settings') { S.name = $('#setname').value.trim(); mine().know = +$('#know').value; S.about = $('#setabout').value.trim(); if ((ear || S.speak || 'own') !== $('#setvoice').value) { S.speak = $('#setvoice').value; ear = ''; try { localStorage.removeItem('natter.ear'); } catch {} } S.goal = +$('#setgoal').value; M.fx = $('#setfx').checked; M.buzz = $('#setbuzz').checked; try { localStorage.setItem('natter.mode', JSON.stringify(M)); } catch {} S.roman = $('#setroman').checked; save(); if (ses.view === 'home') home(); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ses.view !== 'home' && !dlg.open) A.home(); });
 

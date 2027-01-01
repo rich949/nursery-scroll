@@ -2,4 +2,3 @@ data/
 *.tmp
 .env
 conkers.zip
-public/natter/

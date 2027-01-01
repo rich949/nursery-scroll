@@ -1,6 +1,6 @@
 # Natter
 
-A language app in 16 languages for getting by in real conversations. Original name, characters and lesson format. It's separate from Nursery Scroll, but goes out on the same website, at `/natter/`.
+A language app in 16 languages for getting by in real conversations. Original name, characters and lesson format. It's separate from Nursery Scroll and isn't part of the site that repo publishes.
 
 It assumes you know nothing. A slider on the first screen lets you say otherwise, and moves your starting point.
 
@@ -29,9 +29,6 @@ A coach reads what you missed, how long you took and where you asked for help, t
 - `style.css`: the look and all the animation.
 - `app.js`: lessons, levels, rewards, speech, the coach and saved progress.
 
-There are two versions, made from the same files:
-
-- On claude.ai, as an artifact. This has the open chat, the coach, lessons written for your own situation and Claude's voice.
-- As an app to add to a phone's home screen, made by `node natter/site/build.mjs <folder>`. It works without internet and keeps progress on that phone. Level 5 ends with the whole conversation, "What to work on" takes the coach's place, and there are no Claude features. `site/` holds what's different: the add-to-phone note, the icons, the fonts (SIL Open Font License) and `sw.js`, which keeps the copy on the phone.
+It runs as a claude.ai artifact, which is where the open chat, the coach and Claude's voice come from. Opened anywhere else, the lessons still work but those don't.
 
 The phrases and word meanings were written by Claude and haven't been checked by native speakers.
