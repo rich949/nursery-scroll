@@ -28,7 +28,7 @@ Your progress is kept on your phone. To move it to a new one, open Settings and 
 
 It needs a Google Cloud account with billing switched on. In Google Cloud Shell:
 
-    git clone --depth 1 https://github.com/rich949/nursery-scroll
+    git clone --depth 1 -b claude/adoring-curie-oy0uim https://github.com/rich949/nursery-scroll
     sh nursery-scroll/natter/server/deploy.sh <project id>
 
 It takes a while the first time, because it fetches about 1.9 GB of voices and listeners. At the end it prints the address. Run the second line again to put a newer version up at the same address. To take it down, delete the service called natter in Cloud Run.
