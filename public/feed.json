@@ -1,11 +1,43 @@
 {
- "updated": "2026-12-31T22:15:12.375Z",
+ "updated": "2027-01-01T12:46:51.557Z",
  "search": {
   "at": 0,
   "half": 1,
   "deep": []
  },
  "clips": [
+  {
+   "id": "TAkbc7-yNqI",
+   "site": "youtube",
+   "ref": "TAkbc7-yNqI",
+   "url": "https://www.youtube.com/shorts/TAkbc7-yNqI",
+   "title": "A reset without a total redo",
+   "channel": "The Kindergarten Connection",
+   "date": "2027-01-01",
+   "topic": "teaching",
+   "first": 1
+  },
+  {
+   "id": "O9a3lXiveK4",
+   "site": "youtube",
+   "ref": "O9a3lXiveK4",
+   "url": "https://www.youtube.com/shorts/O9a3lXiveK4",
+   "title": "Don't wait for a crisis | Thriving Kids Podcast",
+   "channel": "Child Mind Institute",
+   "date": "2027-01-01",
+   "topic": "feelings"
+  },
+  {
+   "id": "3JicWkGc-_M",
+   "site": "youtube",
+   "ref": "3JicWkGc-_M",
+   "url": "https://www.youtube.com/shorts/3JicWkGc-_M",
+   "title": "Our letters and numbers are stuck in a block of ice",
+   "channel": "Preschool Vibes",
+   "date": "2027-01-01",
+   "topic": "maths",
+   "first": 1
+  },
   {
    "id": "tma9IXc5BJM",
    "site": "youtube",
@@ -97,6 +129,28 @@
    "channel": "SPECTRUM STEPS",
    "date": "2026-12-31",
    "topic": "send"
+  },
+  {
+   "id": "SuCsRaHTFz4",
+   "site": "youtube",
+   "ref": "SuCsRaHTFz4",
+   "url": "https://www.youtube.com/shorts/SuCsRaHTFz4",
+   "title": "I saw this trend and figured it was only fitting that I use a pretend cake from my preschool",
+   "channel": "Preschool Vibes",
+   "date": "2026-12-31",
+   "topic": "play",
+   "first": 1
+  },
+  {
+   "id": "EakMmhXenFQ",
+   "site": "youtube",
+   "ref": "EakMmhXenFQ",
+   "url": "https://www.youtube.com/shorts/EakMmhXenFQ",
+   "title": "The orange cup floated and the rock sank",
+   "channel": "Preschool Vibes",
+   "date": "2026-12-31",
+   "topic": "play",
+   "first": 1
   },
   {
    "id": "5zMcviGEY7I",
