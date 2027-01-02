@@ -47,12 +47,12 @@ document.addEventListener('click', e => { if (!e.target.closest('.again')) retur
 document.addEventListener('pointerdown', () => wake(), true); document.addEventListener('keydown', e => { wake(); if (e.key === 'Tab' || e.key.startsWith('Arrow')) document.body.classList.add('kb'); }, true);
 
 // ---- the front page ----
-// Season first, then the weather. The front page looks like the day outside.
+// The front page has no words about the day, it just looks like it. The next page says the season first, then the weather.
 // Only a real forecast gets called today's weather. Without one, it asks.
 const known = () => now_.how === 'near' || now_.how === 'uk', opening = () => [SEASON[season()], known() ? SKY[now_.is] : now_.how === 'usual' ? DAY.ask : DAY.which], bye = () => now_.warn && now_.warn !== 'ask' ? LINE.end : LINE.over, dressFor = s => dress(monthOf(s) === 3 ? 'winter' : s); // the big trees are still bare in March
 function weatherNow() {
   now_ = todaySky(season()); const mine = going() && save.walk.sky; setSky(mine || now_.is, now_.warn); W.size(season(), sky.is); W.go(START.place, []); me.hood = sky.is === 'rainy' && !night(); faces();
-  $('#today').textContent = night() ? bye() : opening().slice(0, known() ? 2 : 1).join(' '); /* the question waits for the next page */ $('#pin').hidden = now_.how !== 'near' || night(); $('#from').textContent = `Ages 3 and up. Little ones may need a grown-up's help. One ${minutes()} minute walk, then go and look for real.`;
+  $('#today').textContent = night() ? bye() : ''; $('#today').hidden = !night(); $('#pin').hidden = now_.how !== 'near' || night();
 }
 // Location is off until a grown-up switches it on in the settings, which are behind a sum. Then it's asked for once each time the page is opened, used on the device to pick the nearest place, and forgotten.
 const nearby = async ask => { const how = await locate(ask); save.near = ask && how === 'no' ? 'no' : 'yes'; keep(); if (mode === 'title') weatherNow(); return how; };
@@ -222,7 +222,7 @@ const shut = () => { if (walk) { mode = 'walk'; show(''); still = 0; } else titl
 function adult() { // anybody can read this part
   mode = 'adult'; const el = $('#adult');
   el.innerHTML = `<div class="top"><h2 tabindex="-1">For grown-ups</h2><button class="plain" id="ax">Close</button></div><div class="sheet text">
-    <p>This is for children of 3 and up. Little ones may need your help, and it's best with you beside them. It's here to help your child notice more when they're really outside.</p>
+    <p>It's best with you beside them. It's here to help your child notice more when they're really outside.</p>
     <p>They pick a list, walk between five places, and touch what they find. After ${minutes()} minutes it gets dark and they go home, and that's it for the day. To stop sooner, press the house at the top.</p>
     <button class="plain" id="set">Settings</button>
     <h3>Screen time</h3>
