@@ -1,3 +1,4 @@
+# Welsh needs the older sherpa-onnx (1.13.8): run it with PK set to where that's installed
 # rec.py part parts lang... : record every line and word in each language, listen back, keep the clearest go. Picks up where it left off.
 from sup import *
 import os,subprocess,hashlib
