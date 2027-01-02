@@ -183,3 +183,7 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px sol
 @media(max-height:640px) and (max-width:760px){.bub{font-size:15px;padding:6px 12px;top:6px}}
 @media(max-width:340px){.top{gap:4px;padding-inline:8px}.top .btn,.top select{padding-inline:6px}}
 .fin .in>.row .btn:not(.ghost),.fin .go .btn:not(.ghost){background:#2b1a10;color:#fff}.fin .in>.row .btn.ghost,.fin .go .btn.ghost{background:none;color:#2b1a10}
+/* Claude's Comment and Share buttons */
+.cl{display:flex;align-items:center;gap:8px;flex:none}.cl.down{display:none}.top .word,.top .link{flex:none}.top select{min-width:0;flex:0 1 auto}
+@media(max-width:760px){.cl.up{display:none}.cl.down{display:flex;justify-content:center;gap:20px;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}}
+@media(max-width:340px){.top select{max-width:84px}.top .word{font-size:22px}}

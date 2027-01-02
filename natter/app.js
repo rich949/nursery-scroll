@@ -218,7 +218,7 @@ let toldAt = 0, stalled = false;
 
 // ---------- Natter's own recordings: one file of clips for each place, and a list of where each clip starts ----------
 // They come as script files, the same way as the places, because that's known to work in the Claude phone app.
-const VER = '2 Jan a', GOT = {}, CLIPS = {}; let player = null, stopOwn = null;
+const VER = '2 Jan b', GOT = {}, CLIPS = {}; let player = null, stopOwn = null;
 window.VOICES = {};
 const script = src => new Promise(done => { const e = document.createElement('script'), t = setTimeout(() => done(false), 15000), end = ok => { clearTimeout(t); done(ok); }; e.src = src; e.onload = () => end(true); e.onerror = () => { e.remove(); end(false); }; document.head.append(e); });
 const got = name => VOICES[name] ? Promise.resolve(VOICES[name]) : GOT[name] ??= script(`voices/${name}.js`).then(() => { if (!VOICES[name]) setTimeout(() => { delete GOT[name]; }, 20000); return VOICES[name] || null; });
@@ -559,7 +559,9 @@ let hiT;
 const adv = () => know() >= 2 || Object.values(mine().step).some(n => n >= 11) || Object.values(mine().did).some(d => d[11] > 0);
 const place = () => { const m = mine(), all = inOrder(), p = all.find(s => s.id === (ses.place || m.place)); return p && (ses.place || !finished(p.id)) ? p : all.find(s => !finished(s.id)) || all[0]; };
 const AZ = [...LANGS].sort((a, b) => a.name.localeCompare(b.name));
-const topbar = pick => `<header class="top"><div class="word">Natter<i></i></div>${pick ? `<select id="lang" aria-label="Language">${AZ.map(x => `<option value="${x.id}" ${x.id === S.lang ? 'selected' : ''}>${x.name}</option>`).join('')}</select>` : ''}${tog('sound')}${tog('talk')}${pick ? '<button class="link" data-a="settings">Settings</button>' : ''}<claude-comment></claude-comment><claude-share></claude-share></header>`;
+const topbar = pick => `<header class="top"><div class="word">Natter<i></i></div>${pick ? `<select id="lang" aria-label="Language">${AZ.map(x => `<option value="${x.id}" ${x.id === S.lang ? 'selected' : ''}>${x.name}</option>`).join('')}</select>` : ''}${tog('sound')}${tog('talk')}${pick ? '<button class="link" data-a="settings">Settings</button>' : ''}<div class="cl ${pick ? 'up' : ''}"><claude-comment></claude-comment><claude-share></claude-share></div></header>`;
+// Claude's own buttons. There's no room for them beside ours on a phone, so there they go at the bottom of the home page.
+const claudeRow = () => OWN ? '' : '<div class="cl down"><claude-comment></claude-comment><claude-share></claude-share></div>';
 const ticks = id => { const lv = levels(getScene(id)), n = lv.filter(x => x.done).length; return `<span class="ticks" role="img" aria-label="${n} of ${lv.length} levels">${lv.map(x => `<i class="${x.done ? 'on' : ''}">${x.done ? TICK : ''}</i>`).join('')}</span>`; };
 function groups(p) {
   const wide = innerWidth > 760, m = mine();
@@ -616,7 +618,7 @@ function home() {
   ${any ? `<section class="band"><div class="in duo"><div><h2>Your ${esc(l.name)}</h2><div class="nums"><div><div class="big">${words}</div>${words === 1 ? 'word' : 'words'} learned</div><div><div class="big">${m.secs < 60 ? Math.round(m.secs) : Math.floor(m.secs / 60)}</div>${m.secs < 60 ? 'seconds' : 'minutes'} spoken aloud</div></div>
     <p>Days you practised this week</p><div class="days">${week.map(d => `<span class="${S.days.includes(day(d)) ? 'on' : ''}"><i></i>${d.toLocaleDateString('en-GB', { weekday: 'short' }).slice(0, 3)}</span>`).join('')}</div>
     ${kept ? `<button class="btn" data-a="brush">${n ? `Go over ${n} due today` : 'Go over some early'}</button>` : ''}</div>
-</div></section>` : ''}`;
+</div></section>` : ''}${claudeRow()}`;
 }
 // Nobody's language is assumed: the rest of the first screen waits until one's been picked.
 function welcome() {
