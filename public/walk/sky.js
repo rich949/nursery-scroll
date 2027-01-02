@@ -18,7 +18,7 @@ export const USUAL = {
   windy: [3, 3, 3, 2, 1, 1, 1, 1, 2, 3, 3, 3], snowy: [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], foggy: [1, 1, 1, 0, 0, 0, 0, 0, 1, 2, 2, 1],
 };
 const MID = { winter: 0, spring: 4, summer: 6, autumn: 9 };
-// The month to go by. If a grown-up has picked another season, it's the middle of that one.
+// The month to go by. If they've picked another season, it's the middle of that one.
 export const monthOf = (season, d = new Date()) => season === seasonNow(d) ? d.getMonth() + 1 : MID[season] + 1;
 // The sorts of day to choose from. Nobody gets snow in July.
 export const choices = (season, d = new Date()) => { const ms = season === seasonNow(d) ? [d.getMonth()] : { winter: [11, 0, 1], spring: [2, 3, 4], summer: [5, 6, 7], autumn: [8, 9, 10] }[season]; return SKIES.filter(k => k === 'cloudy' || ms.some(q => USUAL[k][q] > 0)); };
@@ -42,7 +42,7 @@ export async function locate(ask) {
   return new Promise(done => navigator.geolocation.getCurrentPosition(({ coords: { latitude: a, longitude: b } }) => { const best = data.places.map(p => [km(a, b, p.at[0], p.at[1]), p]).sort((x, y) => x[0] - y[0])[0]; near = best[0] < 90 ? best[1] : null; done(near ? 'yes' : 'far'); }, e => done(e.code === 1 ? 'no' : 'lost'), { enableHighAccuracy: false, maximumAge: 36e5, timeout: 8000 }));
 }
 // Today's weather, and how we know. how: near, uk or usual.
-// near and uk come from a forecast. usual is only a guess, so it's never called today's weather. pretend is when a grown-up has picked another season.
+// near and uk come from a forecast. usual is only a guess, so it's never called today's weather. pretend is when they've picked another season.
 // warn: storm, gale or hot if we know it's that way here. maybe or maybehot if it is somewhere in the UK and we don't know where they are. ask if there's no forecast at all.
 export function todaySky(season, d = new Date()) {
   const day = iso(d), all = (data?.places || []).map(p => p.days[day]).filter(Boolean), mine = near?.days[day], some = (...k) => all.some(q => k.includes(q[1]));

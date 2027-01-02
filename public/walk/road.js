@@ -1,4 +1,4 @@
-// The road outside. Cars use it and children don't. The only ways over are the lights, on the green man, and the zebra,
+// The road outside. Cars use it and children don't. There's one way over, at the lights on the green man or at a zebra,
 // once the cars have stopped. Stopped means just that: the first car in each lane is standing still at its line. A car that's only far away doesn't count.
 // This file moves the traffic and says when it's clear. world.js draws it, main.js does the walking.
 // Traffic keeps left: the far lane goes to the right, the near lane goes to the left.
@@ -28,7 +28,7 @@ export function traffic(crossings, wide) {
 
     // stop: the crossing where somebody is waiting, if there is one. Comes back true once it's safe to step out.
     update(dt, stop, calm, view = 1200) {
-      if (calm) { all.forEach(q => { const c = crossings[stop ?? (q.lane ? 1 : 0)], n = all.filter(o => o.lane === q.lane).indexOf(q); q.v = 0; q.x = c.x - q.dir * (HALF + 40 + q.half + n * 420); }); return stop !== null; }
+      if (calm) { all.forEach(q => { const c = crossings[stop ?? 0], n = all.filter(o => o.lane === q.lane).indexOf(q); q.v = 0; q.x = c.x - q.dir * (HALF + 40 + q.half + n * 420); }); return stop !== null; }
       const c = stop === null ? null : crossings[stop]; if (!c) held = 0;
       for (const q of all) { let want = FAST; if (c) { const d = line(q, c); if (d > -12 && d < 230) want = Math.max(0, Math.min(FAST, (d - 4) * 1.5)); else if (d > view / 2 + 120 && q !== first(q.lane, c)) want = 0; } // the next one back waits out of sight, so nothing drives up while somebody's crossing
         const front = all.filter(o => o !== q && o.lane === q.lane).map(o => (o.x - q.x) * q.dir - o.half - q.half).filter(d => d > 0); if (front.length) want = Math.min(want, Math.max(0, (Math.min(...front) - 46) * 1.4)); q.v += (want - q.v) * Math.min(1, dt * (want < q.v ? 6 : 1.4)); if (q.v < 2 && !want) q.v = 0; q.x += q.dir * q.v * dt; const end = wide + 420; if (q.x * q.dir > (q.lane ? 420 : end)) if (c) q.v = 0; /* nobody new sets off while somebody's crossing */ else { q.x = q.lane ? end : -420; for (const o of all) if (o !== q && o.lane === q.lane && Math.abs(o.x - q.x) < o.half + q.half + 60) q.x = o.x - q.dir * (o.half + q.half + 60); } }
