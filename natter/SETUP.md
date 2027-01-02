@@ -28,11 +28,18 @@ Your progress is kept on your phone. To move it to a new one, open Settings and 
 
 ## To put it online
 
-It needs a Google Cloud account with billing switched on. In Google Cloud Shell:
+It needs a Google Cloud account with billing switched on. Open Google Cloud Shell, make sure the right project is picked at the top, and paste these in:
 
     git clone --depth 1 -b claude/adoring-curie-oy0uim https://github.com/rich949/nursery-scroll
-    sh nursery-scroll/natter/server/deploy.sh <project id>
+    sh nursery-scroll/natter/server/deploy.sh
 
-It takes a while the first time, because it fetches about 1.9 GB of voices and listeners. At the end it prints the address. Run the second line again to put a newer version up at the same address. To take it down, delete the service called natter in Cloud Run.
+Cloud Shell may ask you to authorise it. The first go is slow, because it fetches about 1.9 GB of voices and listeners. Leave the tab open. At the end it prints the address.
 
-Nobody using it means nothing running. At most two copies run at once. Set a budget alert in Google Cloud Billing anyway.
+To put a newer version up at the same address:
+
+    git -C nursery-scroll pull
+    sh nursery-scroll/natter/server/deploy.sh
+
+To take it down, delete the service called natter in Cloud Run.
+
+Nobody using it means nothing running. At most two copies run at once. Set a budget alert in Google Cloud Billing anyway: it emails you, but it doesn't stop anything.
