@@ -2,7 +2,7 @@
 import { P, L, C, E, eye, G } from './pen.js';
 
 // A plump little bird facing right. Each kind adds its own markings on top.
-const bird = ({ body, wing, head = body, tail = body, beak, legs = '#7a5a34', dark = '#00000033', tailD = 'M62 118L8 132Q6 142 14 144L70 142Z', beakD = 'M164 54L184 61L164 67Z', under = '', over = '', eyeC = '' }) =>
+export const bird = ({ body, wing, head = body, tail = body, beak, legs = '#7a5a34', dark = '#00000033', tailD = 'M62 118L8 132Q6 142 14 144L70 142Z', beakD = 'M164 54L184 61L164 67Z', under = '', over = '', eyeC = '' }) =>
   L('M88 150L84 182M84 182L70 185M84 182L96 185M108 150L110 182M110 182L97 185M110 182L124 185', legs, 4) + P(tailD, tail) + P('M54 124C48 92 76 66 110 66C142 66 158 84 154 108C148 138 124 156 96 156C72 156 58 144 54 124Z', body) + under
   + P('M58 116C76 98 104 102 112 124C102 144 76 148 50 142Z', wing) + L('M66 128Q86 118 106 128M62 138Q82 132 100 138', dark, 2.5, 'class="sh"') + P('M110 74C106 48 126 32 146 36C166 40 172 60 164 76C154 92 120 94 110 74Z', head) + over + P(beakD, beak) + (eyeC ? C(148, 56, 7.5, eyeC) : '') + eye(148, 56, 5);
 

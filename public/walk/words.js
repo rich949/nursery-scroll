@@ -14,7 +14,7 @@ export const wantLine = f => `Would you like to find ${real(f)}?`;
 export const tellLines = (f, season, day) => [nameLine(f), ...f.story.filter((_, i) => !day || f.twin?.[sky.is] !== i), day, f.her, wantLine(f), ...whereLines(f, season)].filter(Boolean);
 export const askLine = f => `Did you find ${real(f)}?`;
 // Tapping something on a list says "This is a fox." A single word on its own trips the voice up, and comes out as "foxy".
-export const nameLine = f => 'This is ' + f.a + '.';
+export const nameLine = f => f.called || 'This is ' + f.a + '.';
 export const kindLine = name => 'We could look for ' + small(name) + '.';
 export const itemLine = i => i.does || i.name !== byId[i.id].name ? i.name + '.' : nameLine(byId[i.id]);
 export const pageLines = f => [...new Set([nameLine(f), ...f.story, wantLine(f), f.look, ...Object.values(f.lookBy || {}), findLine(f), askLine(f), f.her, f.out, ...dayLines(f)].filter(Boolean))];

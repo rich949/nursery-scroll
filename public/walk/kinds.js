@@ -10,7 +10,8 @@ export const DO = {
 export const KINDS = [['street', 'Things on my street', []], ['birds', 'Birds', ['Birds']], ['bugs', 'Minibeasts', ['Bugs']], ['trees', 'Trees and flowers', ['Trees', 'Plants']], ['fungi', 'Mushrooms and berries', ['Mushrooms', 'Berries']], ['day', '', []], ['mix', 'A bit of everything', GROUPS]];
 // The list that goes with the weather: what it's called, and what always goes on it. lists.js adds whatever that weather brings out.
 export const DAYS = { rainy: ['Mud and rain', ['jump', 'squelch', 'rain', 'worm', 'mud']], cloudy: ['Mud and puddles', ['jump', 'squelch', 'wash', 'mud']], sunny: ['Things for a sunny day', ['shadow']], windy: ['Things for a windy day', ['wind', 'kick']], frosty: ['Things for a frosty day', ['breath', 'kick']], snowy: ['Things for a snowy day', ['tracks']], foggy: ['Things for a foggy day', ['peer']] };
-// Nearly any street has most of these, garden or no garden.
-export const STREET = ['pigeon', 'plane', 'moss', 'sparrow', 'dandelion', 'ants', 'spider', 'puddle'];
+// Nearly any street has most of these, garden or no garden. The list only uses the ones that live on the street on this walk.
+const PLAIN = ['pigeon', 'plane', 'moss', 'sparrow', 'dandelion', 'ants', 'spider', 'puddle'];
+export const STREET = [...PLAIN, 'gull', 'crow', 'starling', 'magpie', 'snail', 'slug', 'blackbird', 'worm'];
 // What to send a child out to find at the end of a walk: things you can nearly always see near home. Never a mushroom or a berry, and that goes for holly too. Sparrows are left out because London has lost so many.
-export const EASY = [...STREET.filter(id => id !== 'sparrow'), 'robin', 'blackbird', 'greattit', 'magpie', 'snail', 'worm', 'daisy', 'chestnut', 'sycamore', 'ladybird', 'bumblebee', 'squirrel', 'mallard', 'mud'];
+export const EASY = [...PLAIN.filter(id => id !== 'sparrow'), 'crow', 'bluetit', 'slug', 'robin', 'blackbird', 'greattit', 'magpie', 'snail', 'worm', 'daisy', 'chestnut', 'sycamore', 'ladybird', 'bumblebee', 'squirrel', 'mallard', 'mud'];

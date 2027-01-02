@@ -403,3 +403,110 @@ Sure: high. Current data right. A few open in late March in the south; best in t
 - https://www.woodlandtrust.org.uk/blog/2022/03/when-do-bluebells-flower/
 - https://www.nationaltrust.org.uk/discover/nature/trees-plants/a-guide-to-bluebells-in-the-uk
 - https://www.nationaltrust.org.uk/visit/essex-bedfordshire-hertfordshire/ashridge-estate/bluebells-at-ashridge-estate
+
+# The second batch of creatures
+
+Checked in January 2027. "Plain" means it's well known, but no page was found that says it in so many words.
+
+## gull
+
+All year, in London too. Eats nearly anything, nests on roofs in towns, pats its feet to bring worms up, pink legs, yellow beak with a red spot. Plain: nesting on cliffs by the sea.
+
+- https://www.rspb.org.uk/birds-and-wildlife/herring-gull
+
+## starling
+
+All year. Copies sounds, glossy purple and green, spotted in winter. The big swirling flocks are from November to February.
+
+- https://www.rspb.org.uk/birds-and-wildlife/starling
+
+## bluetit
+
+All year, about 12cm. Nests in holes and nest boxes. About 100 caterpillars a day for one chick is from the BTO and the Woodland Trust.
+
+- https://www.rspb.org.uk/birds-and-wildlife/blue-tit
+- https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/birds/blue-tit/
+
+## wren
+
+All year, about 10cm. More than 60 have been found in one nest box on a cold night. The male builds several nests and the female picks one.
+
+- https://www.rspb.org.uk/birds-and-wildlife/wren
+
+## crow
+
+All year, 45 to 47cm. Eats nearly anything, one of the cleverest birds, black all over with a black beak.
+
+- https://www.rspb.org.uk/birds-and-wildlife/carrion-crow
+
+## jay
+
+All year, 34cm, easiest to see in autumn when it's collecting acorns. Thousands in one autumn: guesses run from 4,500 to 10,000. That forgotten ones grow into oaks is lightly sourced.
+
+- https://www.wildlifetrusts.org/wildlife-explorer/birds/crows-and-shrikes/jay
+
+## swan
+
+All year, about 1.5 metres long. Eats water plants by dipping its head under. Cygnets are grey-brown.
+
+- https://www.rspb.org.uk/birds-and-wildlife/mute-swan
+
+## goose
+
+All year, 55 to 100cm. First brought to St James's Park from North America, about 300 years ago or a bit more. Noisy flocks. Plain: eating grass and water plants.
+
+- https://www.wildlifetrusts.org/wildlife-explorer/birds/waterfowl/canada-goose
+
+## moorhen
+
+All year, 31 to 35cm. Red beak with a yellow tip, flicks its tail to show white. The food and the long toes are from the Canal & River Trust.
+
+- https://www.rspb.org.uk/birds-and-wildlife/moorhen
+
+## deer
+
+Muntjac. All year, day and night, mostly at dawn and dusk. 45 to 52cm at the shoulder. Came from China in the 20th century. Only the male has antlers. In Epping Forest and woods on the edge of London. No source found on weather.
+
+- https://www.wildlifetrusts.org/wildlife-explorer/mammals/muntjac-deer
+- https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/muntjac-deer
+
+## badger
+
+All year, but out less in cold weather, so it's left out of December and January, and of frost and snow. From dusk. 75 to 100cm. Several hundred worms in a night. Drags out its old bedding.
+
+- https://www.wildlifetrusts.org/wildlife-explorer/mammals/badger
+- https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/badger/
+
+## mouse
+
+Wood mouse. All year, at night. Body 8 to 10cm, tail 7 to 9.5cm. Stores food underground. Doesn't hibernate, though it can go very still in the hardest cold, so it isn't out in snow. Plain: the round hole in the nutshell.
+
+- https://www.wildlifetrusts.org/wildlife-explorer/mammals/wood-mouse
+- https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/wood-mouse/
+
+## slug
+
+Out at night, and by day when it's cloudy or wet. Keeps away from hot sun and hard frost. Most have a tiny shell inside, and four feelers with eyes on the top two. Plain: making slime to slide on.
+
+- https://www.rhs.org.uk/wildlife/slug-facts
+- https://www.nhm.ac.uk/discover/how-to-make-a-log-pile-to-provide-shelter-for-garden-wildlife.html
+
+## grasshopper
+
+Meadow grasshopper, about 2cm. Grown-up ones from June to September, on warm, dry, sunny days. Rubs its back legs on its wings.
+
+- https://www.wildlifetrusts.org/wildlife-explorer/invertebrates/grasshoppers-and-crickets/meadow-grasshopper
+- https://www.buglife.org.uk/bugs/love-bugs/glorious-grasshoppers/
+
+## centipede
+
+Common centipede. All year, under stones and dead wood. Up to 3cm, 15 pairs of legs, nearly as fast backwards as forwards. It can nip, so the page says not to touch. No source found on weather.
+
+- https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/centipedes-and-millipedes/common-centipede
+
+## toad
+
+February to October, from dusk, on mild, damp evenings. March is used as the start to be safe. 8 to 13cm, dry bumpy skin, walks more than it hops, spends winter under logs and stones.
+
+- https://www.wildlifetrusts.org/wildlife-explorer/amphibians/common-toad
+- https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/reptiles-and-amphibians/common-toad/
