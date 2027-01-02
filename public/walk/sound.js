@@ -33,14 +33,15 @@ export const busy = () => talking === turn && !!talking; // is somebody in the m
 const files = new Map(), load = u => { if (!files.has(u)) files.set(u, fetch(u).then(r => r.ok ? r.arrayBuffer() : Promise.reject(u)).catch(e => { files.delete(u); throw e; })); return files.get(u); };
 const tape = text => { const u = clip(text), [f, from, size] = packs[u] || [u, 0]; if (!tapes.has(u)) tapes.set(u, load(f).then(b => ctx.decodeAudioData(b.slice(from, size ? from + size : undefined))).catch(() => { tapes.delete(u); return null; })); return tapes.get(u); };
 export const ready = lines => { if (ctx) lines.forEach(tape); }; // fetch ahead, so there's no wait
-export const hush = () => { turn++; if (playing) { const { n, g } = playing; playing = null; g.gain.setTargetAtTime(0, ctx.currentTime, .05); n.stop(ctx.currentTime + .3); } if (out) glide(music, on.music ? 1 : 0, .8); };
-async function speak(lines, force, each) { // each: told which line it's on, as it starts
+export const hush = () => { turn++; lastEach?.(-1); if (playing) { const { n, g } = playing; playing = null; g.gain.setTargetAtTime(0, ctx.currentTime, .05); n.stop(ctx.currentTime + .3); } if (out) glide(music, on.music ? 1 : 0, .8); };
+async function speak(lines, force, each, gap = 520) { // each: told which line it's on, as it starts
   hush(); if (!ctx || !out || !on.sound || !(force || on.voice)) return; const mine = talking = turn, all = lines.map(tape); glide(music, on.music ? .22 : 0, .25);
-  for (const [i, t] of all.entries()) { const b = await t; if (mine !== turn) return; if (!b) continue; each?.(i); await new Promise(next => { const n = ctx.createBufferSource(), g = ctx.createGain(); n.buffer = b; n.connect(g).connect(talk); n.onended = next; playing = { n, g }; n.start(ctx.currentTime + .05); }); if (mine !== turn) return; playing = null; await new Promise(r => setTimeout(r, 520)); if (mine !== turn) return; }
-  talking = 0; glide(music, on.music ? 1 : 0, 1.2);
+  for (const [i, t] of all.entries()) { const b = await t; if (mine !== turn) return; if (!b) continue; each?.(i); await new Promise(next => { const n = ctx.createBufferSource(), g = ctx.createGain(); n.buffer = b; n.connect(g).connect(talk); n.onended = next; playing = { n, g }; n.start(ctx.currentTime + .05); }); if (mine !== turn) return; playing = null; await new Promise(r => setTimeout(r, gap)); if (mine !== turn) return; }
+  talking = 0; each?.(-1); glide(music, on.music ? 1 : 0, 1.2);
 }
-let lastEach; export const say = (words, each) => { last = [words].flat(); lastEach = each; speak(last, false, each); };
-export const again = () => speak(last, true, lastEach);
+let lastEach, lastGap; export const say = (words, each, gap) => { last = [words].flat(); lastEach = each; lastGap = gap; speak(last, false, each, gap); }; // gap: how long to rest between lines
+export const cue = (words, each, gap) => { last = words; lastEach = each; lastGap = gap; }; // ready for when somebody asks to hear it, but not said yet
+export const again = () => speak(last, true, lastEach, lastGap);
 
 // ---- a soft piano ----
 const N = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, hz = n => { const [, l, a, o] = n.match(/([A-G])([#b]?)(\d)/); return 440 * 2 ** ((N[l] + (a === '#' ? 1 : a === 'b' ? -1 : 0) + (o - 4) * 12 - 9) / 12); };
