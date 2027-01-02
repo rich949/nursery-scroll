@@ -30,7 +30,26 @@ const mine = (id = S.lang || LANGS[0].id) => { const m = S.by[id] ??= {}; m.pts 
 function save() {
   S.at = Date.now();
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {}
-  clearTimeout(saveT); if (docOK) saveT = setTimeout(() => doc.set(JSON.parse(JSON.stringify(S))).catch(() => {}), 1200);
+  clearTimeout(saveT); if (docOK) saveT = setTimeout(putAway, 1200);
+}
+// Claude.ai keeps at most 256 KB in one document, so each language's words go in documents of their own, split when they get long.
+const ROOM = 180000, kept = {}; let putting = null, again = false;
+const bites = s => new TextEncoder().encode(s).length;
+function split(bank) { const out = [{}]; let n = 0; for (const k in bank) { const z = bites(k) + bites(JSON.stringify(bank[k])) + 8; if (n + z > ROOM) { out.push({}); n = 0; } out.at(-1)[k] = bank[k]; n += z; } return out; }
+function putAway() {
+  if (putting) { again = true; return putting; }
+  return putting = (async () => {
+    try {
+      const all = JSON.parse(JSON.stringify(S)), put = async (name, x) => { const s = JSON.stringify(x); if (kept[name] === s) return; await doc.db.doc(`${doc.home}/${name}`).set(x); kept[name] = s; }; all.parts = {};
+      for (const id in all.by) { const bits = split(all.by[id].bank || {}); for (let i = 0; i < bits.length; i++) await put(`words-${id}-${i}`, { bank: bits[i] }); all.parts[id] = bits.length; delete all.by[id].bank; }
+      await put('progress', all); // last, so it never points at words that aren't there yet
+    } catch {}
+    putting = null; if (again) { again = false; putAway(); }
+  })();
+}
+async function fetchKept() {
+  const get = async name => { const s = await doc.db.doc(`${doc.home}/${name}`).get(); if (s.metadata?.fromCache) throw new Error('not the real thing yet'); return s.exists ? JSON.parse(JSON.stringify(s.data())) : null; }, all = await get('progress'); if (!all) return null;
+  await Promise.all(Object.entries(all.parts || {}).map(async ([id, n]) => { const bits = await Promise.all(Array.from({ length: n }, (_, i) => get(`words-${id}-${i}`))); if (all.by?.[id]) all.by[id].bank = Object.assign({}, ...bits.map(x => x?.bank), all.by[id].bank); })); delete all.parts; return all;
 }
 // Two devices may both have moved on, so keep the best of each.
 function merge(a, b) {
@@ -143,10 +162,8 @@ Promise.all([use('db'), use('user')]).then(async ([db, user]) => {
   if (!db || !user) return;
   try {
     const id = await user.id(); if (!id) return;
-    doc = db.doc(`data/users/${id}/progress`);
-    const snap = await doc.get();
-    if (snap.metadata?.fromCache) return;
-    if (snap.exists) S = merge(S, JSON.parse(JSON.stringify(snap.data())));
+    doc = { db, home: `data/users/${id}` };
+    const was = await fetchKept(); if (was) S = merge(S, was);
     docOK = true; save(); if (ses.view === 'home') home();
   } catch {}
 });
@@ -201,7 +218,7 @@ let toldAt = 0, stalled = false;
 
 // ---------- Natter's own recordings: one file of clips for each place, and a list of where each clip starts ----------
 // They come as script files, the same way as the places, because that's known to work in the Claude phone app.
-const VER = '1 Jan b', GOT = {}, CLIPS = {}; let player = null, stopOwn = null;
+const VER = '2 Jan a', GOT = {}, CLIPS = {}; let player = null, stopOwn = null;
 window.VOICES = {};
 const script = src => new Promise(done => { const e = document.createElement('script'), t = setTimeout(() => done(false), 15000), end = ok => { clearTimeout(t); done(ok); }; e.src = src; e.onload = () => end(true); e.onerror = () => { e.remove(); end(false); }; document.head.append(e); });
 const got = name => VOICES[name] ? Promise.resolve(VOICES[name]) : GOT[name] ??= script(`voices/${name}.js`).then(() => { if (!VOICES[name]) setTimeout(() => { delete GOT[name]; }, 20000); return VOICES[name] || null; });

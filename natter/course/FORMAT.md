@@ -14,6 +14,8 @@ role: a friend who's planning a day out with you
 goals: Say what you want to do/Ask what they want to do/Agree on one thing
 twist: They can't stay out late, so the plan has to change.
 idea: Put θέλω να in front of something you do and you've said you want to do it. Only the bit after να changes.
+hear: (only if you need it) Another way you'll hear people say it. Shown on the same card as the idea.
+kick: (only if you need it) A few words above the three lines, when they aren't ones you'd say out loud.
 want: Say you want to go to the sea./Ask if they want to eat there./...one for each of your four lines
 # πάω=go
 # φάω=eat
@@ -23,7 +25,7 @@ want: Say you want to go to the sea./Ask if they want to eat there./...one for e
 + Θέλω να=I want to/κοιμηθώ.=sleep | I want to sleep.
 (6 lines with one or two bits swapped)
 ? Say you want to go home. | Θέλω να πάω σπίτι. | I want to go home.
-(4 things to say with nothing to copy)
+(4 things to say with nothing to copy. Add another way of saying it after a fourth `|` and that counts as well.)
 > Τι=what/θέλεις να=do you want to/κάνουμε=we do/σήμερα;=today | What do you want to do today?
 (8 lines of conversation: them, you, them, you...)
 % Η Μαρία=Maria/θέλει να=wants to/μάθει=learn/ελληνικά.=Greek | Maria wants to learn Greek.

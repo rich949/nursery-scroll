@@ -2,7 +2,7 @@
 
 ## To send to people
 
-Natter teaches you to hold a conversation in another language. It's free, and it works on any phone.
+Natter teaches you to hold a conversation in another language. It's free. It should work on an iPhone with iOS 15.4 or newer (that's an iPhone 6s or later, once it's updated) and on an Android phone with Chrome 97 or newer, so most phones that have been updated since 2022.
 
 Getting it on your phone:
 
@@ -21,6 +21,8 @@ If you'd like the extras as well (a coach who plans around your mistakes, chats 
 4. In Natter, open Settings, tap Link your Claude and paste it in.
 
 Treat the key like a password: don't send it to anyone. It stays on your phone and only ever goes to Claude. If you lose your phone, delete the key on the same page and it stops working.
+
+If you want a nudge each day, open Settings, pick a time and add the reminder to your calendar.
 
 Your progress is kept on your phone. To move it to a new one, open Settings and tap Move your progress.
 

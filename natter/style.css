@@ -182,3 +182,4 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px sol
 @media(max-height:640px){.less,.less.mute,.less.talky{grid-template-rows:auto clamp(96px,20%,130px) minmax(0,1fr)}.fin .crew{height:96px}.panel{padding-top:12px}}
 @media(max-height:640px) and (max-width:760px){.bub{font-size:15px;padding:6px 12px;top:6px}}
 @media(max-width:340px){.top{gap:4px;padding-inline:8px}.top .btn,.top select{padding-inline:6px}}
+.fin .in>.row .btn:not(.ghost),.fin .go .btn:not(.ghost){background:#2b1a10;color:#fff}.fin .in>.row .btn.ghost,.fin .go .btn.ghost{background:none;color:#2b1a10}

@@ -91,7 +91,7 @@ The app can do most of stages 1 and 2. From stage 3 you also need real people, e
 
 ## What's still to do
 
-1. Get a Greek speaker and a Welsh speaker to check every line. Claude wrote them, a second pass of Claude's corrected 48, and no person has checked them.
+1. Get a Greek speaker and a Welsh speaker to check every line. Claude wrote them, two later passes of Claude's corrected what they found, and no person has checked them.
 2. Log slips by pattern as well as by line. The coach can see which units are slipping, but it works the pattern out for itself.
 3. Bring the once-only words back in new versions of old places.
 4. Write stages 2 to 5 for the other 14 languages.
