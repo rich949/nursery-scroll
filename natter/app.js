@@ -44,7 +44,7 @@ function merge(a, b) {
     by[id] = { v: 3, did, floor: Math.max(x.floor || 0, y.floor || 0), hold: x.hold || y.hold || {}, done, step, star, sticker: { ...y.sticker, ...x.sticker }, pts: Math.max(x.pts || 0, y.pts || 0), know: x.know ?? y.know, place: x.place ?? y.place, turns: Math.max(x.turns, y.turns), secs: Math.max(x.secs, y.secs), bank: { ...y.bank, ...x.bank }, own: x.own.length >= y.own.length ? x.own : y.own, log: (x.log.at(-1)?.at || 0) >= (y.log.at(-1)?.at || 0) ? x.log : y.log, quiet: x.quiet || y.quiet || {}, hushed: x.hushed || y.hushed || {}, told: { ...y.told, ...x.told }, warm: x.warm > (y.warm || '') ? x.warm : y.warm || '', coach: (x.coach?.at || 0) >= (y.coach?.at || 0) ? x.coach : y.coach, stage: x.stage ?? y.stage, pass: Object.fromEntries([1, 2, 3, 4, 5].map(k => [k, [...new Set([...(x.pass?.[k] || []), ...(y.pass?.[k] || [])])]]).filter(([, v]) => v.length)) };
   }
   const daily = { ...o.daily }; for (const k in n.daily || {}) daily[k] = Math.max(daily[k] || 0, n.daily[k]);
-  return { ...o, ...n, name: n.name || o.name || '', about: n.about || o.about || '', lang: n.lang || o.lang, by, daily, days: [...new Set([...(o.days || []), ...(n.days || [])])].sort().slice(-400) };
+  return { ...o, ...n, name: n.name || o.name || '', about: n.about || o.about || '', lang: n.lang || o.lang, by, daily, best: Math.max(n.best || 0, o.best || 0), days: [...new Set([...(o.days || []), ...(n.days || [])])].sort().slice(-400) };
 }
 const cur = () => LANGS.find(l => l.id === S.lang) || LANGS[0];
 const nm = s => s.replaceAll('{n}', S.name.trim() || 'Sam');
@@ -54,7 +54,7 @@ const passed = n => new Set(mine().pass?.[n]).size >= 2;
 const every = () => [...places(), ...units()];
 const places = () => [...SCENES, ...morePlaces(S.lang)], backOf = g => BACK[g?.back || g?.id] || BACK.own;
 // Which place comes next: one from each group in turn, so it isn't nine restaurants in a row.
-const inOrder = () => { if (stageNow() > 1) return stageUnits(stageNow()); const all = places(); return all.length <= 6 ? all : Array.from({ length: 9 }, (_, i) => GROUPS.map(g => all.find(p => p.id === g[3][i]))).flat().filter(Boolean); };
+const inOrder = () => { if (stageNow() > 1) return stageUnits(stageNow()); const all = places(); if (all.length <= 6) return all; const out = Array.from({ length: 9 }, (_, i) => GROUPS.map(g => all.find(p => p.id === g[3][i]))).flat().filter(Boolean), cy = out.findIndex(p => p.id === 'cymraeg'); if (cy > 0) out.splice(1, 0, ...out.splice(cy, 1)); return out; }; // in Welsh, getting people to speak it comes straight after the café
 // Every language but Greek keeps its extra places in its own file, fetched the first time it's opened. Without it the six main places still work.
 const getting = {};
 function withPlaces(then) {
@@ -69,9 +69,10 @@ function withPlaces(then) {
 const made = {};
 const named = a => a.map(y => ({ j: y.j, t: nm(y.t), r: nm(y.r), en: nm(y.en), c: y.c.map(c => ({ t: nm(c.t), r: nm(c.r), en: nm(c.en) })) }));
 const LETTERED = { id: 'letters', title: 'Read the letters', can: 'read the letters', who: 'Dot', back: 'shop', role: '', goals: [], want: [], teach: [], short: [], lines: [] };
+const COUNTED = { ...LETTERED, id: 'numbers', title: 'Numbers and prices', can: 'catch a price', who: 'Penny' };
 const examScene = n => { const [who, back, role, goals, twist, rule] = EXAMS[n]; return { id: `exam${n}`, exam: n, stage: n, title: `The end of stage ${n}`, can: lcf(STAGES[n - 1][1]), who, back, role, goals, twist, rule, want: [], teach: [], short: [], lines: [] }; };
 function getScene(id) {
-  if (id === 'letters') return LETTERED; if (/^exam[1-5]$/.test(id)) return examScene(+id[4]); if (isUnit(id)) return units().find(u => u.id === id);
+  if (id === 'letters') return LETTERED; if (id === 'numbers') return COUNTED; if (/^exam[1-5]$/.test(id)) return examScene(+id[4]); if (isUnit(id)) return units().find(u => u.id === id);
   const l = cur(), i = SCENES.findIndex(s => s.id === id);
   if (i < 0) {
     const x = morePlaces(l.id).find(p => p.id === id); if (!x) return mine().own.find(o => o.id === id);
@@ -129,7 +130,7 @@ function selDone(ok, text) {
   ses.tries++; const shown = !ok && ses.tries >= 3; ses.phase = 'answered'; ses.result = { ok, said: ok ? '' : text, shown, note: '', sel: true };
   if (ok) bubble('you', esc(x.t)); mood('them', ok ? 'happy' : 'confused'); chime(ok); if (ok) reward(ses.tries === 1 ? 10 : 2);
   if (ok || shown) keep({ t: x.t, r: x.r, en: x.en }, x.want, ok ? (ses.tries === 1 ? 1 : 0) : -1, true);
-  panel(); if (ok) speak(x, 'you');
+  panel(); inView(); if (ok) speak(x, 'you');
 }
 
 // ---------- what the page can use ----------
@@ -323,6 +324,7 @@ function rankOf(p, n = wonAt()) {
   const r = rank(p, n), next = RANKS[r + 1]; if (!next) return { r, pct: 100, to: '' }; const [a0, b0] = RANKS[r], [a, b, name] = next, part = (v, lo, hi) => hi > lo ? Math.max(0, Math.min(1, (v - lo) / (hi - lo))) : 1, left = b - n;
   return { r, pct: 100 * (b ? (part(p, Math.min(a0, p), a) + part(n, Math.min(b0, n), b)) / 2 : part(p, a0, a)), to: left > 0 ? `${left} ${left === 1 ? 'place' : 'places'} to ${name}` : `${a - p} to ${name}` };
 }
+const GOALS = [[100, 'A few minutes'], [200, 'A lesson or two'], [400, 'A proper session']];
 const todayPts = () => S.daily?.[day()] || 0, target = () => S.goal || 300;
 // Speaking earns the most, and getting it first time beats getting it second time.
 function earn(n) {
@@ -336,8 +338,10 @@ function reward(n) {
 function streak() {
   const has = new Set(S.days), d = new Date(), today = has.has(day(d)); let n = 0, free = 0; if (!today) d.setDate(d.getDate() - 1);
   for (let i = 0; i < 4000; i++) { if (has.has(day(d))) { n++; free = Math.max(0, free - 1); } else if (free) break; else free = 7; d.setDate(d.getDate() - 1); }
-  return { n, today };
+  const ago = k => { const y = new Date(); y.setDate(y.getDate() - k); return has.has(day(y)); }; return { n, today, free: n > 0 && !ago(1) && ago(2), best: Math.max(S.best || 0, n) };
 }
+// A day counts once a lesson, a warm-up or a chat's been finished. Opening the app isn't enough.
+function dayDone() { const d = day(); if (S.days.includes(d)) return 0; S.days.push(d); const n = streak().n; S.best = Math.max(S.best || 0, n); save(); return n; }
 const FLAME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c1 5 7 7 7 14a7 7 0 0 1 -14 0c0 -3 2 -5 3 -7 1 2 2 2 2 2 1 -3 1 -6 2 -9z" fill="#f04e32"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1 -6 0c0 -2 2 -3 3 -5z" fill="#ffcf33"/></svg>';
 const dial = (now, of, from = now) => { const at = v => 132 - 132 * Math.min(1, v / of); return `<svg class="dial" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle class="fill" cx="24" cy="24" r="21" style="stroke-dashoffset:${at(now)};--from:${at(from)}"/>${now >= of ? '<path d="M15 25l6 6 12 -13"/>' : ''}</svg>`; };
 const stuck = () => { const m = mine(); return [...every(), ...m.own].filter(p => m.sticker[p.id]).sort((a, b) => m.sticker[a.id] - m.sticker[b.id]); };
@@ -347,27 +351,27 @@ function winnings() {
   const m = mine(), g0 = getScene(ses.scene), g = g0?.lines.length ? g0 : null, n0 = wonAt(), asked = Object.values(ses.asked || {}), marked1 = asked.filter(x => x !== 'own'), hit = marked1.length ? marked1.filter(Boolean).length / marked1.length : asked.length ? 0 : 1, clean = asked.length === marked1.length && ses.view === 'done' && ses.lesson >= 0 && ses.lesson < 11 && hit === 1 && !Object.values(ses.err).some(e => e >= 1);
   const fixed = ses.fixed && getScene(ses.fixed.id), at = fixed || g, lv = fixed ? levels(fixed).find(x => x.n === ses.fixed.n) : g && ses.was?.length ? levels(g).filter(x => x.done && !levels(g, ses.was).find(y => y.n === x.n).done).at(-1) : null;
   earn(Math.round(20 * hit) + (clean ? 20 : 0) + (lv ? 50 : 0)); if (clean) m.star[ses.scene] = [...new Set([...(m.star[ses.scene] || []), ses.lesson])];
-  const won = at && !m.sticker[at.id] && finished(at.id) && !m.hold[at.id]?.length; if (won) m.sticker[at.id] = Date.now(); talked();
+  const won = at && !m.sticker[at.id] && finished(at.id) && !m.hold[at.id]?.length; if (won) m.sticker[at.id] = Date.now(); const run = ses.view === 'done' || ses.turns > 2 || ses.goals.length && ses.goals.every(Boolean) ? dayDone() : 0, days = [7, 30, 100, 365].includes(run) ? run : 0; save();
   const pts = ses.pts || 0, now = todayPts(), was = m.pts - pts;
-  ses.win = { pts, clean, best: ses.best || 0, now, from: now - pts, goal: now >= target() && now - pts < target(), rank: rank(m.pts) > rank(was, n0) ? rank(m.pts) : 0, total: m.pts, sticker: won ? at.id : '', level: lv ? { n: lv.n, name: lv.name, at: at.title, next: levels(at).find(x => x.n > lv.n)?.name } : null };
+  ses.win = { pts, clean, best: ses.best || 0, days, now, from: now - pts, goal: now >= target() && now - pts < target(), rank: rank(m.pts) > rank(was, n0) ? rank(m.pts) : 0, total: m.pts, sticker: won ? at.id : '', level: lv ? { n: lv.n, name: lv.name, at: at.title, next: levels(at).find(x => x.n > lv.n)?.name } : null };
 }
 const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>';
 function winCard() {
   const w = ses.win; if (!w) return ''; const s = streak(), { r, pct, to } = rankOf(w.total);
   return `${w.level ? `<div class="lvup"><span class="tickbox done">${TICK}</span><div><h2>Level ${w.level.n + 1} ticked off</h2><p>${esc(w.level.at)}: ${esc(lcf(w.level.name))}, done. That's 50 extra.</p></div></div>` : ''}${w.sticker ? `<div class="newstick"><div class="stamp">${sticker(getScene(w.sticker))}</div><div><h2>New sticker</h2><p>${esc(getScene(w.sticker).title)} is on your suitcase.</p></div></div>` : ''}
   <div class="card win"><div class="wins"><div><b class="big" id="ptsup">+${w.pts}</b><span>points</span></div><div>${dial(w.now, target(), w.from)}<span>${w.goal ? 'Goal done' : w.now >= target() ? 'Goal done today' : `${w.now} of ${target()}`}</span></div><div><b class="big flame">${FLAME}${s.n}</b><span>day streak</span></div></div>
-  ${w.clean || w.best >= 5 ? `<p>${[w.clean ? 'No slips, so that\'s 20 extra.' : '', w.best >= 5 ? `Best run: ${w.best} in a row.` : ''].filter(Boolean).join(' ')}</p>` : ''}
+  ${w.days ? `<p><b>${w.days} days in a row.</b> ${w.days === 7 ? 'A whole week of it.' : w.days === 30 ? 'That\'s a month. It\'s a habit now.' : 'Not many people get this far.'}</p>` : ''}${w.clean || w.best >= 5 ? `<p>${[w.clean ? 'No slips, so that\'s 20 extra.' : '', w.best >= 5 ? `Best run: ${w.best} in a row.` : ''].filter(Boolean).join(' ')}</p>` : ''}
   <div class="rank ${w.rank ? 'up' : ''}"><span>${w.rank ? 'New rank: ' : ''}<b>${RANKS[r][2]}</b></span>${to ? `<span>${to}</span>` : ''}<div class="prog"><i style="width:${pct}%"></i></div></div></div>`;
 }
 // The show: points tick up, then whatever else was won lands one after another.
 async function celebrate() {
   const w = ses.win, at = ses; if (!w) return; FX.done(); const el = $('#ptsup'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   if (el && !calm) { el.textContent = '+0'; await sleep(700); for (let k = 1; k <= 14; k++) { if (at !== ses || !el.isConnected) return; el.textContent = '+' + Math.round(w.pts * k / 14); FX.count(k); await sleep(45); } } else await sleep(700);
-  for (const [on, fx] of [[w.level, FX.level], [w.goal, FX.goal], [w.rank, FX.rank], [w.sticker, FX.stamp]]) if (on) { await sleep(300); if (at !== ses) return; fx(); if (fx === FX.stamp) $('.stamp')?.classList.add('land'); await sleep(900); }
+  for (const [on, fx] of [[w.level, FX.level], [w.goal || w.days, FX.goal], [w.rank, FX.rank], [w.sticker, FX.stamp]]) if (on) { await sleep(300); if (at !== ses) return; fx(); if (fx === FX.stamp) $('.stamp')?.classList.add('land'); await sleep(900); }
 }
 function statusBar() {
   const m = mine(), s = streak(), { r, to } = rankOf(m.pts), now = todayPts();
-  return `<section class="status" aria-label="Your progress"><div>${FLAME}<p><b>${s.n} day streak</b><span>${s.today ? 'Today\'s counted' : s.n ? 'Do one lesson to keep it' : 'Start one today'}</span></p></div><div>${dial(now, target())}<p><b>${now} of ${target()}</b><span>${now >= target() ? 'Today\'s goal done' : 'points today'}</span></p></div><div class="rk"><p><b>${RANKS[r][2]}</b><span>${to || `${m.pts} points`}</span></p></div></section>`;
+  return `<section class="status" aria-label="Your progress"><div>${FLAME}<p><b>${s.n} day streak</b><span>${s.free ? 'Yesterday was your free day' : s.today ? 'Today\'s counted' : s.n ? 'Finish a lesson to keep it' : 'Finish a lesson to start one'}${s.best > s.n ? `. Best: ${s.best} days` : ''}</span></p></div><div>${dial(now, target())}<p><b>${now} of ${target()}</b><span>${now >= target() ? 'Today\'s goal done' : 'points today'}</span></p></div><div class="rk"><p><b>${RANKS[r][2]}</b><span>${to || `${m.pts} points`}</span></p></div></section>`;
 }
 function suitcase() {
   const got = stuck(), all = every().length, slots = Math.max(6, Math.min(all, Math.ceil((got.length + 1) / 6) * 6));
@@ -439,7 +443,7 @@ function listen(onText, onEnd, score) {
   });
 }
 const micSays = err => err === 'no-start' ? `${BROWSER} didn't start listening. Tap the box and use the microphone on your keyboard instead.` : !hasMic() ? 'The microphone didn\'t start. Here\'s what to try.' : ['not-allowed', 'service-not-allowed', 'language-not-supported', 'network', 'unavailable', 'upstream_error'].includes(err) ? 'That didn\'t connect. Tap the microphone once more.' : err === 'audio-capture' ? 'No microphone found. Check it\'s plugged in and switched on.' : err === 'rate_limited' ? 'The microphone\'s busy. Give it a moment, then tap again.' : 'I couldn\'t hear anything. Check your microphone isn\'t muted, then tap again.';
-function talked() { const d = day(); if (!S.days.includes(d)) S.days.push(d); save(); }
+const talked = save;
 
 // ---------- comparing what was heard with the line ----------
 Mark.use(() => S.lang); const norm = s => Mark.norm(s), near = Mark.near;
@@ -517,7 +521,17 @@ const due = () => Object.values(mine().bank).filter(c => c.due <= Date.now()).so
 // ---------- where you are ----------
 const fresh = () => ({ f: 2, view: 'home', scene: '', stage: 0, i: 0, round: 0, phase: '', chat: [], goals: [], draft: '', heard: '', tries: 0, t0: 0, wait: 0, tell: '', seen: [], quiz: null, items: null, busy: false, error: '', report: null, turns: 0, picked: 0, lesson: -1, pts: 0, run: 0, best: 0, win: null, steps: null, q: null, err: {}, got: null, place: '', sel: null, result: null, help: false });
 let ses = fresh();
-const SKEY = 'natter.here', here = () => { try { sessionStorage.setItem(SKEY, JSON.stringify(ses)); } catch {} };
+const SKEY = 'natter.here', here = () => { try { sessionStorage.setItem(SKEY, JSON.stringify(ses)); } catch {} keepPart(); };
+// A lesson that's been left half done waits where it was, one for each language. Tests start again.
+const PKEY = 'natter.part', parts = () => { try { return JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch { return {}; } }, setPart = p => { try { const all = parts(); if (p) all[S.lang] = p; else delete all[S.lang]; localStorage.setItem(PKEY, JSON.stringify(all)); } catch {} };
+const midTest = () => ses.exam && ses.view === 'steps' && ses.i > 0 || ses.view === 'scene' && /^exam/.test(ses.scene) && ses.chat.length > 0;
+function keepPart() {
+  if (ses.view === 'done' || ses.view === 'end') return ses.scene === 'brush' ? undefined : setPart(null); if (ses.exam || ses.scene === 'brush' || /^exam/.test(ses.scene)) return;
+  if (ses.view === 'steps' && ses.i > 0 && ses.steps?.[ses.i] || ses.view === 'scene' && (ses.stage === 2 && (ses.i > 0 || ses.round) || ses.stage === 3 && ses.turns > 0)) setPart({ ...ses, busy: false, kept: Date.now(), ver: VER });
+}
+const part = () => { const p = parts()[S.lang]; return p && p.ver === VER && p.f === 2 && Date.now() - p.kept < 30 * DAY && (p.view !== 'steps' || p.steps?.[p.i]?.k) && getScene(p.scene) ? p : null; };
+const partSays = p => p.view === 'steps' ? `Carry on, ${p.i + 1} of ${p.steps.length}` : p.stage === 3 ? 'Carry on the chat' : 'Carry on the conversation';
+
 window.claude?.hot?.snapshot?.(() => ses);
 const who = () => getScene(ses.scene)?.who || 'Ring';
 
@@ -540,9 +554,21 @@ function stageBar() {
 }
 const unitSays = (g, i) => i < 2 ? `${i ? 'Four more words' : 'First, four words'}, then you'll see how it works.` : i === 2 ? 'Three lines, side by side. See what they share.' : i < 5 ? 'Change one bit of a line you know and it\'s a new line.' : i < 7 ? 'Nothing to copy now. You\'re told what to get across, and you say it.' : i < 9 ? `What you'd say back to ${esc(g.who)}, one line at a time.` : i === 9 ? `Now ${esc(g.who)} does the talking and you work out what was meant.` : i === 10 ? 'A short story, and three questions on it.' : i === 11 ? 'Time to use it all in one go.' : `Now ${esc(g.who)} goes off script.`;
 const unitList = p => `<section class="units" aria-label="Stage ${p.stage}"><div class="in"><h2>${STAGES[p.stage - 1][0]}</h2><p>${STAGES[p.stage - 1][1]}.</p><ol>${stageUnits(p.stage).map((x, i) => `<li><button data-a="open" data-v="${x.id}" ${x === p ? 'aria-current="true"' : ''}><span>${i + 1}</span><b>${esc(x.title)}</b>${ticks(x.id)}</button></li>`).join('')}</ol></div></section>`;
-function lettersBand() {
-  const ls = coursed() && stageNow() === 1 ? lettersOf(S.lang) : []; if (!ls.length) return ''; const at = ls.findIndex((_, i) => !has('letters', i)), n = at < 0 ? ls.length : at;
-  return `<section class="band letters"><div class="in"><div><h2>${n >= ls.length ? 'You can read it' : 'Learn to read it'}</h2><p>${n >= ls.length ? 'All the letters, done. Go over any of them again.' : `${S.lang === 'cy' ? `${ls.length} short goes at how Welsh letters sound. Once you know them you can read almost any word out loud, so do these first.` : `${ls.length} short goes at the letters and how they sound. Most of our spelling goes from stage 2 on, so do these first.`}`}</p></div><ol>${ls.map((x, i) => `<li ${i === n ? 'class="on"' : ''}><button class="tickbox ${has('letters', i) ? 'done' : ''}" data-a="ltick" data-v="${i}" aria-label="${has('letters', i) ? 'Untick' : 'Tick off'} ${esc(x.title)}">${has('letters', i) ? TICK : i + 1}</button><button data-a="letters" data-v="${i}" ${i === n ? 'aria-current="step"' : ''}>${esc(x.title)}</button></li>`).join('')}</ol></div></section>`;
+// The letters and the numbers are each a short list of their own, off to the side of the places.
+const bandOf = id => id === 'numbers' ? numberSets(S.lang) : lettersOf(S.lang), bandAt = id => bandOf(id).findIndex((_, i) => !has(id, i));
+function sideBand(id, title, say, done, doneSay) {
+  const ls = bandOf(id), at = bandAt(id), n = at < 0 ? ls.length : at; if (!ls.length || stageNow() > 1) return '';
+  return `<section class="band letters" id="${id}"><div class="in"><div><h2>${at < 0 ? done : title}</h2><p>${at < 0 ? doneSay : say}</p></div><ol>${ls.map((x, i) => `<li ${i === n ? 'class="on"' : ''}><button class="tickbox ${has(id, i) ? 'done' : ''}" data-a="ltick" data-v="${id}.${i}" aria-label="${has(id, i) ? 'Untick' : 'Tick off'} ${esc(x.title)}">${has(id, i) ? TICK : i + 1}</button><button data-a="${id}" data-v="${i}" ${i === n ? 'aria-current="step"' : ''}>${esc(x.title)}</button></li>`).join('')}</ol></div></section>`;
+}
+const lettersBand = () => coursed() ? sideBand('letters', 'Learn to read it', S.lang === 'cy' ? `${lettersOf('cy').length} short goes at how Welsh letters sound. Once you know them you can read almost any word out loud, so do these first.` : `${lettersOf(S.lang).length} short goes at the letters and how they sound. Most of our spelling goes from stage 2 on, so do these first.`, 'You can read it', 'All the letters, done. Go over any of them again.') : '';
+const numbersBand = () => sideBand('numbers', 'Numbers and prices', 'Four short goes at the numbers, then one where you only hear the price.', 'You can catch a price', 'All the numbers, done. The prices come out in a different order each time.');
+// Ways out of trouble, and how to read the spellings. Both are there from the first day.
+const kitBand = () => { const l = cur(); return `<section class="band" id="stuckband"><div class="in"><h2>When you get stuck</h2><p class="soft" style="margin-top:8px">These keep a conversation going when you've lost the thread. Use them in Natter too.</p>
+    <ul class="kit two">${[4, 1, 0, 2, 3, 5, 6].map(i => { const x = l.lines[48 + i]; return `<li>${M.sound ? `<button class="play" data-a="kit" data-v="${i}" aria-label="Hear: ${esc(RESCUE[i])}">${PLAY}</button>` : ''}<div><b lang="${l.code}" dir="auto">${esc(x.t)}</b>${roman(x)}<span class="tiny">${esc(RESCUE[i])}</span></div></li>`; }).join('')}</ul></div></section>`; };
+const noteRows = rows => `<dl class="abc notes">${rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`;
+function notesDialog() {
+  const l = cur(), rd = readingOf(l.id), tips = tipsOf(l.id);
+  dlg.innerHTML = `<div class="stack"><h2>How ${esc(l.name)} works</h2>${rd ? `<h3>${rd.h}</h3><p>${esc(rd.p)}</p>${noteRows(rd.rows)}` : ''}${tips.map(x => `<h3>${esc(x.h)}</h3><p>${esc(x.p)}</p>`).join('')}${l.note ? `<p class="soft">${esc(l.note)}</p>` : ''}<div class="row"><button class="btn" data-a="shut">Close</button></div></div>`; dlg.showModal(); dlg.scrollTop = 0;
 }
 function examBand() {
   if (!coursed()) return ''; const n = stageNow(), got = new Set(mine().pass?.[n]), today = got.has(day()), ok = passed(n), x = examScene(n);
@@ -551,15 +577,18 @@ function examBand() {
 function home() {
   hush(); clearInterval(hiT); if (!S.lang || mine().know == null) return welcome(); const l = cur(), m = mine();
   const p = place(), g = getScene(p.id), nx = nextOf(p.id), ls = lessons(g), now = ls.find(x => x.i >= nx) || ls.at(-1), lvs = levels(g), at = lvs.find(x => x.n === levelOf(now.i)), hold = held(g), soft = hold == null ? 0 : slipped(g, hold).length, n = due().length, warm = !soft && n >= 3 && m.warm !== day(), kept = Object.keys(m.bank).length, words = Object.values(m.bank).filter(b => b.word).length, over = nx >= LAST;
+  const half = part(), away = S.days.length ? Math.round((new Date(day()) - new Date([...S.days].sort().at(-1))) / DAY) : 0, back7 = away >= 7;
   const week = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return d; }), any = m.log.length > 0;
   app.innerHTML = `${topbar(true)}${OWN?.hint() || ''}${any ? statusBar() : ''}${M.sound && M.talk ? '' : `<p class="quiet offs">${!M.talk ? 'Talking is off, so you\'ll choose your answers. <button class="link" data-a="mode" data-v="talk">Turn talking back on</button>' : ''} ${!M.sound ? 'Sound is off, so you\'ll read what people say. <button class="link" data-a="mode" data-v="sound">Turn sound back on</button>' : ''}</p>`}${stageBar()}
   <section class="hero now"><div class="in"><div class="txt"><h1>${esc(p.title)}</h1><p>${over ? `All five levels ticked off. Have the ${now.i === 12 ? 'chat' : 'conversation'} again, or pick somewhere else.` : p.unit ? unitSays(p, now.i) : now.i < 3 ? `${now.i ? 'A few more' : 'First, a few'} words: ${esc(lcf(now.title))}.` : now.i < 5 ? `The shortest thing you can say back, and when to say it.` : now.i < 9 ? 'You know the short answer. Now the whole line, one at a time.' : now.i < 11 ? 'Now what they\'ll say to you, and what to say back.' : now.i === 11 ? 'You know the lines. Time to use them all in one go.' : `Now ${esc(p.who)} goes off script.`}</p>
-    ${soft ? `<p class="note2">${soft} things slipped in level ${hold + 1}. Go over them and it's ticked off.</p>` : warm ? '<p class="note2">First, a minute on what you\'re about to forget.</p>' : ''}
-    <div class="row">${soft ? `<button class="btn" data-a="firm" data-v="${g.id}">Go over ${soft} for level ${hold + 1}</button>` : warm ? `<button class="btn" data-a="warm">Warm up with ${Math.min(n, 10)}</button>` : ''}<button class="btn ${soft || warm ? 'ghost' : ''}" data-a="lesson" data-v="${now.i}">${over ? (now.i === 12 ? 'Chat again' : 'Do it again') : !started(p.id) ? 'Start' : at.got ? 'Next lesson' : `Start level ${at.n + 1}`}</button>${n && !soft && !warm ? `<button class="btn ghost" data-a="warm">Go over ${Math.min(n, 10)} due today</button>` : ''}</div>
+    ${soft ? `<p class="note2">${soft} things slipped in level ${hold + 1}. Go over them and it's ticked off.</p>` : back7 ? `<p class="note2">Welcome back. It's been ${away} days, so ${warm ? 'start with what you knew' : 'ease yourself in'}.</p>` : warm ? '<p class="note2">First, a minute on what you\'re about to forget.</p>' : ''}
+    ${half ? `<div class="row carry"><button class="btn" data-a="carry">${partSays(half)}</button><button class="link" data-a="over0">Start again</button>${half.scene === p.id ? '' : `<span class="soft">${esc(getScene(half.scene).title)}</span>`}</div>` : ''}<div class="row">${soft ? `<button class="btn ${half ? 'ghost' : ''}" data-a="firm" data-v="${g.id}">Go over ${soft} for level ${hold + 1}</button>` : warm ? `<button class="btn ${half ? 'ghost' : ''}" data-a="warm">Warm up with ${Math.min(n, 10)}</button>` : ''}${half && half.scene === p.id && half.lesson === now.i ? '' : `<button class="btn ${soft || warm || half ? 'ghost' : ''}" data-a="lesson" data-v="${now.i}">${over ? (now.i === 12 ? 'Chat again' : 'Do it again') : !started(p.id) ? 'Start' : at.got ? 'Next lesson' : `Start level ${at.n + 1}`}</button>`}${n && !soft && !warm ? `<button class="btn ghost" data-a="warm">Go over ${Math.min(n, 10)} due today</button>` : ''}</div>
+    <p class="ways"><button class="link" data-a="tokit">When you get stuck</button><button class="link" data-a="notes">How ${esc(l.name)} works</button></p>
     <ol class="levels">${lvs.map(x => { const now1 = x === at && !over; return `<li class="lv ${now1 ? 'on' : x.done ? 'past' : ''}" data-n="${x.n}"><div><button class="tickbox ${x.done ? 'done' : ''} ${x.gold && x.done ? 'gold' : ''}" data-a="${x.done ? 'untick' : 'tick'}" data-v="${x.n}" aria-label="${x.done ? 'Untick' : 'Tick off'} level ${x.n + 1}">${x.done ? TICK : x.n + 1}</button><button class="lgo" data-a="lesson" data-v="${x.done ? x.ls[0].i : x.next}" ${now1 ? 'aria-current="step"' : ''}><span class="lt"><b>${x.name}</b><small>${esc(x.say)}</small></span><span class="lc">${x.done ? (x.gold ? 'No slips' : '') : x.held ? 'To go over' : x.got || now1 ? `${x.got} of ${x.ls.length}` : ''}</span></button>${x.done ? `<button class="link" data-a="untick" data-v="${x.n}">Untick</button>` : ''}</div>${now1 ? `<button class="link" data-a="tick" data-v="${x.n}">I know this already, tick it off</button>` : ''}</li>`; }).join('')}</ol></div>
     <div class="view" style="background:${backOf(p).bg}">${shopArt(p.back || p.id, p.who)}</div></div></section>
-  ${lettersBand()}
+  ${lettersBand()}${numbersBand()}
   ${stageNow() > 1 ? unitList(p) : places().length > 6 ? groups(p) : `<section class="shops" aria-label="Other places">${places().map(s => { return `<button class="shop" style="--fl:${BACK[s.id].fl}" data-a="open" data-v="${s.id}" ${s.id === p.id ? 'aria-current="true"' : ''}><div><h3>${s.title}</h3>${ticks(s.id)}</div>${shopArt(s.id, s.who)}</button>`; }).join('')}</section><p class="quiet">There are 31 more places, but they didn't load. <button class="link" data-a="places">Try again</button></p>`}
+  ${kitBand()}
   ${examBand()}
   ${any ? suitcase() : ''}
   ${any ? coachBand() : ''}
@@ -570,15 +599,15 @@ function home() {
   ${any ? `<section class="band"><div class="in duo"><div><h2>Your ${esc(l.name)}</h2><div class="nums"><div><div class="big">${words}</div>${words === 1 ? 'word' : 'words'} learned</div><div><div class="big">${m.secs < 60 ? Math.round(m.secs) : Math.floor(m.secs / 60)}</div>${m.secs < 60 ? 'seconds' : 'minutes'} spoken aloud</div></div>
     <p>Days you practised this week</p><div class="days">${week.map(d => `<span class="${S.days.includes(day(d)) ? 'on' : ''}"><i></i>${d.toLocaleDateString('en-GB', { weekday: 'short' }).slice(0, 3)}</span>`).join('')}</div>
     ${kept ? `<button class="btn" data-a="brush">${n ? `Go over ${n} due today` : 'Go over some early'}</button>` : ''}</div>
-    ${words >= 8 || know() ? `<div><h2>When you get stuck</h2><p class="soft" style="margin-top:8px">These keep a conversation going when you've lost the thread.</p>
-    <ul class="kit">${RESCUE.map((en, i) => { const x = l.lines[48 + i]; return `<li>${M.sound ? `<button class="play" data-a="kit" data-v="${i}" aria-label="Hear: ${esc(en)}">${PLAY}</button>` : ''}<div><b lang="${l.code}" dir="auto">${esc(x.t)}</b>${roman(x)}<span class="tiny">${esc(en)}</span></div></li>`; }).join('')}</ul>${l.note ? `<p class="soft" style="margin-top:14px">${esc(l.note)}</p>` : ''}</div>` : ''}</div></section>` : ''}`;
+</div></section>` : ''}`;
 }
 // Nobody's language is assumed: the rest of the first screen waits until one's been picked.
 function welcome() {
   const on = !!S.lang, l = on ? cur() : LANGS[Math.floor(Math.random() * LANGS.length)], v = ses.know ?? 0;
   app.innerHTML = `${topbar(false)}${OWN?.hint() || ''}<section class="hero hello"><div class="txt"><h1>Learn to get by in ${on ? esc(l.name) : 'a new language'}</h1>${on ? '' : '<p>Pick one to start.</p>'}
     <div class="langs" role="group" aria-label="Language">${AZ.map(x => `<button class="chip" data-a="lang" data-v="${x.id}" aria-pressed="${on && x.id === l.id}">${x.name}</button>`).join('')}</div>${on ? `${slider(v)}
-    <div class="row"><button class="btn" data-a="begin0">Start</button></div>` : ''}</div>
+    ${S.goal || Object.values(S.by).some(m => m.pts) ? '' : `<fieldset class="goalpick"><legend>How much do you want to do each day?</legend>${GOALS.map(([n, t]) => `<label><input type="radio" name="goal" value="${n}" ${n === (ses.goal0 || 100) ? 'checked' : ''}><span>${t}</span></label>`).join('')}</fieldset>`}
+    <div class="row startrow"><button class="btn" data-a="begin0">Start</button></div>` : ''}</div>
     <div class="parade"><div class="hi" id="hi">${esc(l.hello)}</div><svg viewBox="0 0 1400 330" aria-hidden="true"><path d="M-1500 296h4400v40h-4400z" fill="#e8a712"/>${['Lumo', 'Fern', 'Milo', 'Moka', 'You', 'Obie', 'Dot', 'Ring'].map((c, i) => actor(c, -4 + i * 172, 68, 1, 'p' + i)).join('')}</svg></div></section>`;
   const order = [4, 1, 5, 3, 2, 6]; let k = 0;
   const hop = () => { const p = $('#p' + order[k % order.length]), hi = $('#hi'); if (!p || !hi) return clearInterval(hiT); const g = k ? LANGS[(LANGS.indexOf(l) + k) % LANGS.length] : l; hi.textContent = g.hello; hi.lang = g.code; hi.style.animation = 'none'; void hi.offsetWidth; hi.style.animation = ''; const b = p.getBoundingClientRect(), h = hi.parentElement.getBoundingClientRect(); hi.style.left = Math.max(80, Math.min(h.width - 80, b.left + b.width / 2 - h.left)) + 'px'; document.querySelectorAll('.parade .talking').forEach(e => e.classList.remove('talking')); p.classList.add('talking'); setTimeout(() => p.classList.remove('talking'), 1300); k++; };
@@ -594,13 +623,14 @@ function shell() {
 }
 function panel() {
   const p = $('#panel'); if (!p) return;
-  $('#togs').innerHTML = tog('sound') + tog('talk'); p.parentElement.classList.toggle('mute', ses.view === 'steps' || !talkOn() && !!ses.stage);
+  $('#togs').innerHTML = tog('sound') + tog('talk'); p.parentElement.classList.toggle('talky', ses.view === 'scene' && !!ses.stage); p.parentElement.classList.toggle('mute', ses.view === 'steps' || !talkOn() && !!ses.stage);
   const n = ses.steps?.length || 1, at = ses.i + (ses.q?.ok ? 1 : 0);
   $('#steps').innerHTML = ses.view === 'steps' ? `<div class="prog" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${at}"><i style="width:${100 * at / n}%"></i></div>${ses.run > 2 ? `<b class="run">${ses.run} in a row</b>` : ''}` : ses.stage === 3 ? '<span class="on">Open chat</span>' : ['Watch', 'Reply', 'Quicker'].map((t, i) => { const c = ses.stage ? 1 + ses.round : 0; return `<span class="${i === c ? 'on' : i < c ? 'past' : ''}">${t}</span>`; }).join('');
   p.innerHTML = `<div class="stack">${(ses.view === 'steps' ? steps : [watch, reply, reply, chat][ses.stage])()}</div>`; p.scrollTop = 0; here();
 }
 // Redraw without moving the page or replaying animations, for taps that only change a tile.
 const repanel = () => { const p = $('#panel'), y = p.scrollTop; panel(); p.firstElementChild.classList.add('still'); p.scrollTop = y; };
+const inView = () => { const v = $('#panel .verdict'); if (v) requestAnimationFrame(() => { ($('#panel .foot') || v).scrollIntoView({ block: 'nearest' }); v.scrollIntoView({ block: 'nearest' }); }); };
 const redo = () => { const t = $('#typed'); if (t) ses.draft = t.value; repanel(); };
 const go = (stage) => { hush(); stopMic(); clearTimeout(nudgeT); ses = { ...ses, stage, i: 0, round: 0, phase: '', heard: '', draft: '', tries: 0, result: null, sel: null, items: null, error: '' }; bubble('them', ''); bubble('you', ''); mood('them', 'idle'); mood('you', 'idle'); panel(); if (stage === 2) { cue(); } };
 const roman = x => x.r && S.roman ? `<span class="tiny">${esc(x.r)}</span>` : '';
@@ -684,7 +714,7 @@ Reply with JSON only: {"ok": boolean, "note": string}. note is one plain British
   note('reply', { want: x.want, t: x.t, said, ok: out.ok, wait: ses.tries ? 0 : ses.wait || 0 });
   ses.tries++; const shown = !out.ok && (ses.tries >= 2 || !out.sure && v0.score > .3 && v0.score < .7 && !sample && ses.round > 0); ses.result = { ...out, said, shown }; ses.draft = ''; ses.heard = ''; mood('them', out.ok ? 'happy' : 'confused'); chime(out.ok); if (out.ok) reward(ses.tries === 1 ? 20 : 5);
   const b0 = mine().bank[x.t]; ses.was0 = b0 ? { box: b0.box, due: b0.due } : null;
-  if (out.ok || shown) keep({ t: x.t, r: x.r, en: x.en }, x.want, out.ok ? (ses.tries === 1 ? 1 : 0) : -1); panel();
+  if (out.ok || shown) keep({ t: x.t, r: x.r, en: x.en }, x.want, out.ok ? (ses.tries === 1 ? 1 : 0) : -1); panel(); inView();
 }
 
 // ---------- 3. chat: nobody knows what comes next ----------
@@ -739,7 +769,8 @@ function go2end(again) {
   <h1>${s.exam ? (ses.busy ? 'That\'s it, all done' : ses.passed === 2 ? `Stage ${s.exam} is yours` : ses.passed ? 'That\'s a pass' : r ? 'Not this time' : 'All done') : all && ses.picked ? 'You got everything done' : all ? `You can ${esc(s.can)} in ${esc(l.name)}` : 'Good. You kept it going.'}</h1><p>${ses.picked ? `${ses.turns} ${ses.turns === 1 ? 'reply' : 'replies'}, ${ses.picked === ses.turns ? 'all' : ses.picked} chosen from a list. Have this one out loud when you can, because that\'s the harder bit.` : `${ses.turns} unscripted ${ses.turns === 1 ? 'reply' : 'replies'}.`} ${all ? '' : `Still to do: ${esc(s.goals.filter((_, i) => !ses.goals[i]).join(', ').toLowerCase())}.`}</p>
   ${s.exam && r ? `<p>${ses.passed === 2 ? 'Twice, on two different days. That\'s not luck.' : ses.passed ? `Do it once more on another day and stage ${s.exam} is yours.` : r.stopped.length ? `What got in the way: ${esc(r.stopped.join(', and '))}. Your coach knows, so practise that and come back.` : 'Have another go when you\'re ready.'}</p>` : ''}${winCard()}<div class="card">${ses.busy ? '<p class="soft" role="status">Going over what you said<span class="dots"> <i></i><i></i><i></i></span></p>' : ses.error ? `<p>${esc(ses.error)}</p><div class="row"><button class="btn" data-a="wrap">Try again</button></div>` : `<p>${esc(r?.worked)}</p>${r?.fixes.length ? `<h3>Worth saying differently</h3>${r.fixes.map((f, i) => `<div class="fix"><button class="play" data-a="fixhear" data-v="${i}" aria-label="Hear this" ${M.sound ? '' : 'hidden'}>${PLAY}</button><div dir="auto"><s lang="${l.code}">${esc(f.said)}</s><b lang="${l.code}">${esc(f.t)}</b>${roman(f)}<span class="tiny">${esc(f.en)}. ${esc(f.why)}</span></div></div>`).join('')}<p class="soft">These are in your phrases now, and they'll come back tomorrow.</p>` : '<p>Nothing that would have tripped anyone up.</p>'}`}</div>
   ${ses.busy ? '' : `<div class="card" id="endcoach">${endCoach()}</div>`}
-  <div class="row"><button class="btn" style="background:#2b1a10;color:#fff" data-a="rechat">Have the same chat again</button><button class="btn ghost" data-a="home">Back to the street</button></div><p>A second go at the same conversation is where it starts to feel easy.</p></div>
+  <div class="row"><button class="link" data-a="rechat">Have the same chat again</button></div><p>A second go at the same conversation is where it starts to feel easy.</p></div>
+  <div class="row go">${s.exam ? '' : nextPlace()}<button class="btn ghost" data-a="home">Stop for now</button></div>
   ${all && !again ? confetti() : ''}</main>`;
   mood('them', 'dance'); mood('you', all ? 'dance' : 'happy'); if (!again) celebrate(); else $('.stamp')?.classList.add('land', 'still');
 }
@@ -772,7 +803,8 @@ function settings() {
   ${OWN && !sample ? '' : `<label>What your coach knows about you<input id="setabout" maxlength="500" value="${esc(S.about)}" placeholder="Nothing yet"></label>`}
   <label>Voice<select id="setvoice">${[['own', OWN ? 'Natter\'s voice' : 'Natter\'s recordings'], ...(OWN ? [] : [['claude', 'Claude\'s voice']]), ['device', 'This device\'s voice']].map(([v, t]) => `<option value="${v}" ${(ear || S.speak || 'own') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
   <div><button type="button" class="link" data-a="ears">Can't hear anything? Check your sound</button></div>
-  <label>Points to aim for each day<select id="setgoal">${[[150, '150, a quick go'], [300, '300, a lesson or two'], [600, '600, a proper session']].map(([v, t]) => `<option value="${v}" ${target() === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+  <label>Points to aim for each day<select id="setgoal">${[...GOALS, ...(GOALS.some(([v]) => v === target()) ? [] : [[target(), 'What you have now']])].sort((a, b) => a[0] - b[0]).map(([v, t]) => [v, `${v}, ${lcf(t)}`]).map(([v, t]) => `<option value="${v}" ${target() === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+  ${OWN ? '<label>A daily reminder, in your phone\'s calendar<span class="row" style="flex-wrap:nowrap"><input type="time" id="remindat" value="18:30"><button type="button" class="btn ghost" data-a="remind">Add it</button></span></label>' : ''}
   <label class="check"><input type="checkbox" id="setfx" ${M.fx ? 'checked' : ''}>Sounds when you get things right or wrong</label>
   <label class="check"><input type="checkbox" id="setbuzz" ${M.buzz ? 'checked' : ''}>Buzz the phone too</label>
   <label class="check"><input type="checkbox" id="setclock" ${M.clock ? 'checked' : ''}>Show the clock in conversations</label>
@@ -803,7 +835,7 @@ const UNITLEVELS = ['See how it works', 'Swap one bit', 'Make your own', 'Catch 
 const slider = v => `<div class="slide"><label for="know">How much ${esc(cur().name)} do you know already?</label><input type="range" id="know" min="0" max="4" step="1" value="${v}" aria-valuetext="${KNOW[v][0]}"><div class="ends" aria-hidden="true"><span>Nothing</span><span>Plenty</span></div><p id="knowsay" aria-live="polite">${knowSay(v)}</p></div>`;
 const knowSay = v => `<b>${KNOW[v][0]}.</b> ${KNOW[v][1]}`;
 // Any lesson can be opened in any order, so each is ticked on its own: the time it was done, or minus the time it was unticked. `step` is how far older saves had got.
-const has = (id, i) => { const d = mine().did[id]?.[i]; return d ? d > 0 : i < Math.max(mine().step[id] || 0, id === 'letters' || isUnit(id) ? 0 : BASE[know()]); };
+const has = (id, i) => { const d = mine().did[id]?.[i]; return d ? d > 0 : i < Math.max(mine().step[id] || 0, id === 'letters' || id === 'numbers' || isUnit(id) ? 0 : BASE[know()]); };
 const mark = (id, is, on = true) => { const d = mine().did[id] ??= {}; is.forEach(i => { d[i] = on ? Date.now() : -Date.now(); }); };
 const started = id => !!mine().step[id] || Object.values(mine().did[id] || {}).some(t => t > 0);
 const nextOf = id => lessons(getScene(id)).find(x => !has(id, x.i))?.i ?? LAST;
@@ -854,7 +886,7 @@ function planUnit(g, i) {
     ws.slice(0, 2).forEach(x => out.push({ k: 'meet', x })); ws.forEach((x, j) => { if (j > 1) out.push({ k: 'meet', x }); const so = ws.slice(0, Math.max(2, j + 1)); out.push({ k: 'word', x, opts: choose(x, so) }, { k: 'say', x, opts: choose(x, so) }); });
     shuffle(ws).forEach((y, j) => out.push({ k: 'mean', x: y, opts: choose(y, ws), ear: j > 0 })); shuffle(ws).slice(0, 2).forEach(x => out.push({ k: 'say', x, blind: 1, opts: choose(x, i ? T : ws, 4) })); out.focus = ws;
   } else if (i === 2) {
-    out.push({ k: 'idea', title: g.title, idea: g.idea, hear: g.hear, xs: g.show.map(slim), x: slim(g.show[0]) }); g.show.forEach(x => { meets(x, 2); if (chunks(x).length > 1) out.push({ k: 'build', x: slim(x) }); out.push({ k: 'say', x: slim(x) }); });
+    out.push({ k: 'idea', title: g.title, idea: g.idea, kick: g.kick, hear: g.hear, xs: g.show.map(slim), x: slim(g.show[0]) }); g.show.forEach(x => { meets(x, 2); if (chunks(x).length > 1) out.push({ k: 'build', x: slim(x) }); out.push({ k: 'say', x: slim(x) }); });
     shuffle(g.show).forEach(x => out.push({ k: 'hear', x: slim(x), opts: choose(x, [...g.show, ...g.swap]) })); out.push({ k: 'say', x: slim(g.show[2]), blind: 1 }); out.focus = g.show;
   } else if (i < 5) {
     const mineNow = g.swap.slice((i - 3) * 3, (i - 3) * 3 + 3); mineNow.forEach((x, j) => { meets(x, 2); out.push({ k: 'build', x: slim(x), from: slim(j ? mineNow[j - 1] : g.show[(i - 3) * 2]) }, { k: 'say', x: slim(x) }); });
@@ -880,8 +912,33 @@ function planLetters(n) {
   g.words.forEach(w => out.push({ k: 'ask', h: 'How does this sound?', big: w.t, x: w, means: w.en, opts: pick(w, had, o => o.r) }));
   shuffle(g.words).slice(0, 4).forEach(w => out.push({ k: 'ask', h: `Which one says "${w.r}"?`, x: w, ear: 1, means: w.en, far: 1, opts: pick(w, had, o => o.t) })); return out;
 }
+function planNumbers(n) {
+  const g = numberSets(S.lang)[n], out = [], few = (x, pool) => shuffle([x, ...shuffle(pool.filter(o => o.n !== x.n)).slice(0, 2)]).map(o => ({ t: o.n, ok: o === x }));
+  if (g.price) {
+    const near = x => { const d = x.n.replace(/\D/g, '').replace(/0+$/, ''), like = g.xs.filter(o => o !== x && [...d].some(c => o.n.includes(c))); return [...shuffle(like), ...shuffle(g.xs.filter(o => o !== x && !like.includes(o)))].slice(0, 2); };
+    if (NUMBER_TIPS[S.lang]) out.push({ k: 'tip', h: 'Before you start', p: NUMBER_TIPS[S.lang] });
+    return [...out, ...shuffle(g.xs).slice(0, 9).map(x => ({ k: 'ask', h: 'How much is it?', x, ear: 1, far: 0, price: 1, opts: shuffle([x, ...near(x)]).map(o => ({ t: o.n, ok: o === x })) }))];
+  }
+  const had = [];
+  [g.xs.slice(0, 3), g.xs.slice(3)].forEach(xs => {
+    out.push({ k: 'nums', xs }); had.push(...xs); xs.forEach(x => out.push({ k: 'say', x: numWord(x), opts: choose(numWord(x), g.xs.map(numWord)) })); shuffle(xs).forEach(x => out.push({ k: 'ask', h: 'Which number is that?', x, ear: 1, price: 1, opts: few(x, had.length > 2 ? had : g.xs) }));
+  });
+  shuffle(g.xs).slice(0, 2).forEach(x => out.push({ k: 'say', x: numWord(x), blind: 1, opts: choose(numWord(x), g.xs.map(numWord), 4) })); return out;
+}
+const numWord = ({ t, r, en }) => ({ t, r, en, word: 1 });
+// Something they couldn't guess, told once, when it first matters. Never more than one in a lesson.
+const lessonsDone = () => Object.values(mine().did).reduce((n, d) => n + Object.values(d).filter(x => x > 0).length, 0);
+function withTip(g, i, st) {
+  const n = lessonsDone(), seen = mine().told || {}, rd = readingOf(S.lang), script = !!cur().lines[0].r, id = `read-${S.lang}`;
+  if (rd && !seen[id] && n >= (script ? 0 : 1)) { const at = n ? 0 : st.findIndex(s => s.k === 'say') + 1; st.splice(at, 0, { k: 'tip', id, h: script ? 'How to read our spelling' : rd.h, p: rd.p, rows: rd.rows }); return st; }
+  const x = tipsOf(S.lang).find(x => !seen[x.id] && (x.where === 'any' ? n >= x.n : x.where === g.id && i >= x.n)); if (!x) return st;
+  st.unshift({ k: 'tip', id: x.id, h: x.h, p: x.p }, ...x.qs.map(q => ({ k: 'ask', h: q.q, opts: shuffle(q.a.map((t, k) => ({ t, ok: !k }))) }))); return st;
+}
+// The lines that get you out of trouble, taught a little at a time in the first place you go.
+const kitLine = k => ({ t: cur().lines[48 + k].t, r: cur().lines[48 + k].r || '', en: RESCUE[k], c: [] });
 function plan(g, i) {
   if (g.unit) return planUnit(g, i);
+  const first = g.id === 'cafe', had0 = x => { const b = x && mine().bank[x.t]; return !!b && !b.bad; }, learn = k => { const x = kitLine(k); if (first && !had0(x)) out.push({ k: 'meet', x, kit: 1 }, { k: 'say', x }); };
   const T = g.teach || [], me = [1, 3, 5, 7].map(j => g.lines[j]), them = [0, 2, 4, 6].map(j => g.lines[j]), sh = g.short || [], out = [], met = new Set();
   // Nothing turns up in a line until you've met it on its own.
   const meets = (l, n) => (l.c || []).filter(c => c.en && !/^\{|London/.test(c.en) && c.t !== nm('{n}') && !SMALL.test(c.en) && !knownWord(c) && !met.has(norm(c.t))).slice(0, n).forEach(c => { met.add(norm(c.t)); out.push({ k: 'meet', x: tidy(cur(), c) }); });
@@ -893,11 +950,17 @@ function plan(g, i) {
     // The first two are met together, so there's never a choice with a word in it they haven't seen.
     const had = x => { const b = mine().bank[x.t]; return b?.word && !b.bad && b.en === x.en && !has(g.id, i); }, before = [...T.slice(0, WORDS[i][0]).filter(x => mine().bank[x.t]), ...pool], meet1 = x => had(x) || out.push({ k: 'meet', x }), so = n => n > 2 ? ws.slice(0, n) : [...ws.slice(0, n), ...before];
     ws.slice(0, 2).forEach(meet1); ws.forEach((x, j) => { if (j > 1) meet1(x); const n = Math.max(2, j + 1); out.push({ k: 'word', x, opts: choose(x, so(n)) }, { k: 'say', x, opts: choose(x, so(n)) }); });
-    shuffle(ws).forEach((y, j) => out.push({ k: 'mean', x: y, opts: choose(y, so(ws.length)), ear: j > 0 })); shuffle(ws).slice(0, 1).forEach(x => out.push({ k: 'say', x, blind: 1, opts: choose(x, [...ws, ...before], 4) })); out.focus = ws;
+    // The first lesson of all ends with something you could say to a person, and the second starts with hello.
+    const hello = first && i === 1 && (getScene('meet').teach || [])[0], order = first && i === 0;
+    if (hello && !had0(hello)) { const at = out.findIndex(s => s.k === 'meet'); out.splice(Math.max(0, at), 0, { k: 'meet', x: hello }, { k: 'word', x: hello, opts: choose(hello, [hello, ...before]) }, { k: 'say', x: hello, opts: choose(hello, [hello, ...before]) }); }
+    shuffle(ws).slice(0, order || hello ? 1 : 9).forEach((y, j) => out.push({ k: 'mean', x: y, opts: choose(y, so(ws.length)), ear: order || hello || j > 0 })); if (!order) shuffle(ws).slice(0, 1).forEach(x => out.push({ k: 'say', x, blind: 1, opts: choose(x, [...ws, ...before], 4) })); out.focus = ws;
+    if (order && sh[0]) { const x = slim(sh[0]), cue = slim(them[0]); out.push({ k: 'when', cue, x }, { k: 'say', x }, { k: 'say', blind: 1, cue, x, also: [slim(me[0])], long: 1, opts: choose(x, [x, ...ws]) }); out.focus = [...ws, sh[0]]; }
+    if (i === 2) learn(4);
   } else if (i < 5) {
     const mineNow = sh.slice((i - 3) * 2, (i - 3) * 2 + 2), seen = sh.slice(0, (i - 3) * 2 + 2), fit = x => ({ cue: slim(them[x.j]), x: slim(x), also: [slim(me[x.j])], long: 1, opts: choose(x, seen) });
-    mineNow.forEach(x => { meets(x, 2); out.push({ k: 'when', cue: slim(them[x.j]), x: slim(x) }); if (chunks(x).length > 2) out.push({ k: 'build', x: slim(x) }); out.push({ k: 'say', x: slim(x) }); });
+    mineNow.forEach(x => { meets(x, 2); if (!had0(x)) out.push({ k: 'when', cue: slim(them[x.j]), x: slim(x) }); if (chunks(x).length > 2) out.push({ k: 'build', x: slim(x) }); out.push({ k: 'say', x: slim(x) }); });
     shuffle(mineNow).forEach(x => out.push({ k: 'fit', ...fit(x) })); mineNow.slice(0, 1).forEach(x => out.push({ k: 'say', blind: 1, ...fit(x) })); out.focus = mineNow;
+    if (i === 3) learn(1); else if (first) [4, 1].map(kitLine).filter(x => mine().bank[x.t]).forEach(x => out.push({ k: 'say', x, blind: 1 }));
   } else if (i < 9) {
     const j = i - 5, x = slim(me[j]), s = sh.find(y => y.j === j && !same(y.t, x.t)), cs = chunks(x), cue = slim(them[j]), metNow = [...me.slice(0, j + 1), ...sh.filter(z => mine().bank[z.t])], back = (y, n) => ({ k: 'say', blind: 1, cue: slim(them[n]), x: slim(y), also: shortOf(g, n), opts: choose(y, metNow.filter(z => z.j !== n)) });
     if (s) out.push({ ...back(s, j), also: [x], long: 1, opts: choose(s, sh.filter(z => z === s || mine().bank[z.t])) }); meets(me[j], 3); out.push({ k: 'when', cue, x, ...(s ? { was: slim(s) } : {}) });
@@ -905,6 +968,8 @@ function plan(g, i) {
     if (cs.length > 1) out.push({ k: 'build', x }); out.push({ k: 'say', x }); if (j) out.push(back(me[j - 1], j - 1)); out.push(back(me[j], j)); out.focus = [me[j]];
   } else {
     const two = [0, 1].map(n => (i - 9) * 2 + n); two.forEach(n => { meets(them[n], 2); out.push({ k: 'hear', x: slim(them[n]), opts: choose(them[n], them) }, { k: 'fit', cue: slim(them[n]), x: slim(me[n]), opts: choose(me[n], me) }); }); out.focus = two.map(n => me[n]);
+    // The price won't always be the one you practised.
+    if (first && i === 10) [{ ...slim(them[3]), n: cur().p[0] }, ...shuffle(pricesOf(S.lang).filter(x => x.n !== cur().p[0])).slice(0, 2)].forEach((x, k, a) => out.push({ k: 'ask', h: k > 1 ? 'And this time?' : k ? 'Prices change. How much is it today?' : 'So how much is that?', x, ear: 1, price: 1, opts: shuffle(a).map(o => ({ t: o.n, ok: o === x })) }));
   }
   return out;
 }
@@ -912,7 +977,7 @@ function startLesson(scene, i) {
   ready(scene === 'brush' ? '' : scene);
   stopMic(); clearTimeout(nudgeT); const g = getScene(scene); if (!g) return; mine().place = every().some(s => s.id === scene) ? scene : mine().place; save();
   ses = { ...fresh(), view: i < 11 ? 'steps' : 'scene', scene, lesson: i, stage: i === 12 ? 3 : 0 };
-  if (i < 11) { ses.steps = plan(g, i); mine().opened = day(); ses.focus = ses.steps.focus.map(x => x.t); ses.total = ses.steps.length; shell(); enter(); } else shell();
+  if (i < 11) { const st = plan(g, i), focus = st.focus; ses.steps = withTip(g, i, st); ses.steps.focus = focus; mine().opened = day(); ses.focus = ses.steps.focus.map(x => x.t); ses.total = ses.steps.length; shell(); enter(); } else shell();
 }
 
 // ---------- one small step at a time ----------
@@ -930,7 +995,7 @@ function extras(s) { const cs = chunks(s.x), had = new Set(cs.map(c => norm(c.t)
 function play1(slow) {
   const s = step(), k = kind(s), q = ses.q; const quiet = hush1(s), theirs = () => { if (quiet) bubble('them', '<span class="dots"><i></i><i></i><i></i></span>'); return void speak(s.cue, 'them', { slow, quiet }); };
   if (s.cue && !q.ok && !q.shown && !q.gave && !q.said && (k === 'fit' || k === 'make' || k === 'build' && (s.test || s.blind) || k === 'say' && s.blind)) return theirs();
-  if (['idea', 'tale', 'letters'].includes(k) || ['skim', 'word', 'build'].includes(k) && !q.ok || k === 'make' && (s.free || !q.ok && !q.shown)) return;
+  if (['idea', 'tale', 'letters', 'tip', 'nums'].includes(k) || ['skim', 'word', 'build'].includes(k) && !q.ok || k === 'make' && (s.free || !q.ok && !q.shown)) return;
   if (k === 'ask') { if (s.x && M.sound && (s.ear || q.ok)) { hush(); voice(s.x.t, { slow }); } return; }
   if (k === 'say' && s.blind && !q.shown && !q.said) return;
   if (k === 'when' && !q.cued) { q.cued = 1; return void speak(s.cue, 'them').then(ok => ok && step() === s && speak(s.x, 'you')); }
@@ -938,6 +1003,7 @@ function play1(slow) {
   speak(s.x, k === 'mean' || k === 'hear' || k === 'meet' ? 'them' : 'you', { slow, quiet: quiet || k === 'mean' && s.ear && M.sound && !q.ok && !q.shown, ours: !s.x.claude });
 }
 const LN = () => `lang="${cur().code}" dir="auto"`, RTL = () => `dir="${S.lang === 'ar' ? 'rtl' : 'ltr'}"`;
+const youTag = x => { const y = youOf(S.lang, x.t); return y ? `<p class="tag">${y}</p>` : ''; };
 const big = x => `<div class="say" ${LN()}>${esc(x.t)}</div>${roman(x)}`;
 const noEar = () => ear ? '' : '<button class="link" data-a="ears">Can\'t hear it?</button>';
 const ears = () => snd('<div class="row"><button class="btn ghost" data-a="play1">Hear it</button><button class="btn ghost" data-a="slow1">Slower</button>' + noEar() + '</div>');
@@ -948,7 +1014,7 @@ const good = t => `<p class="yes" role="status">${t}</p>`, msg = q => q.msg ? `<
 const RIGHT = ['That\'s it.', 'Yes.', 'Got it.', 'Right.'], right = () => RIGHT[ses.i % 4];
 const STEP = {
   skim: s => `<h2>Know any of these?</h2><p>Tap the ones you know and you won't be taught them again. Leave the rest.</p><div class="picks">${s.ws.map((x, i) => `<button class="card2" data-a="skimt" data-v="${i}" aria-pressed="${ses.q.put.includes(i)}"><b ${LN()}>${esc(x.t)}</b>${roman(x)}</button>`).join('')}</div>${foot(ses.q.put.length ? 'Carry on' : 'None of them')}`,
-  meet: s => `<div class="meet">${pic(s.x.en)}<div><p class="soft">New word</p>${big(s.x)}<p class="means">${esc(cap(s.x.en))}</p>${s.x.note ? `<p class="soft">${esc(s.x.note)}</p>` : ''}</div></div>${ears()}${foot('Got it')}`,
+  meet: s => `<div class="meet">${pic(s.x.en)}<div><p class="soft">${s.kit ? 'For when you get stuck' : 'New word'}</p>${big(s.x)}<p class="means">${esc(cap(s.x.en))}</p>${s.x.note ? `<p class="soft">${esc(s.x.note)}</p>` : ''}</div></div>${ears()}${foot('Got it')}`,
   word: (s, q) => `<div class="ask">${pic(s.x.en)}<h2>${s.old ? 'Remember this one? ' : ''}Which one means "${esc(s.x.en)}"?</h2></div>${msg(q)}${optList(s, q)}${q.ok ? good(`${right()} ${ses.steps[ses.i + 1]?.k === 'say' && ses.steps[ses.i + 1].x?.t === s.x.t && talkOn() ? 'Now say it.' : ''}`) + foot() : ''}`,
   mean: (s, q) => { const hid = s.ear && M.sound && !q.ok && !q.shown; return `<h2>${hid ? `What did ${esc(who())} say?` : 'What does this mean?'}</h2>${hid ? '' : big(s.x)}<div class="row">${snd('<button class="btn ghost" data-a="play1">Hear it</button>')}${hid ? '<button class="link" data-a="show1">Show me the word</button>' : ''}</div>${msg(q)}<div class="picks">${s.opts.map((o, i) => `<button class="card2 ${q.ok && o.t === s.x.t ? 'right' : q.bad.includes(i) ? 'wrong' : ''}" data-a="opt" data-v="${i}" ${q.ok || q.bad.includes(i) ? 'disabled' : ''}>${pic(o.en)}<b>${esc(cap(o.en))}</b></button>`).join('')}</div>${q.ok ? good(right()) + foot() : ''}`; },
   say: (s, q) => { const hid = s.blind && !q.shown && !q.said, r = q.said, ok = q.ok;
@@ -959,7 +1025,7 @@ const STEP = {
     ${ok && r ? foot() : !hasMic() ? (hid ? '<div class="foot"><button class="btn" data-a="show1">Check</button></div>' : foot('I\'ve said it')) : `<div class="row"><button class="link" data-a="step">${r ? 'I said it right, move on' : 'Skip this'}</button><button class="link" data-a="notalk">I can't talk right now</button></div>`}`; },
   spot: (s, q) => `<h2>Which word here means "${esc(s.w.en)}"?</h2>${msg(q)}${inter(s.x, { hide: !q.ok, on: q.ok ? s.n : -1, bad: q.bad })}${q.ok ? good(`${right()} The whole line means: ${esc(s.x.en)}`) + foot() : '<p class="soft">Tap it in the line.</p>'}`,
   line: s => `<p class="soft">${esc(ses.lesson < 11 ? 'This is what you\'d say' : 'Here it is again')}</p><h2>${esc(s.x.en)}</h2>${inter(s.x, { fresh: true })}<p class="soft">${chunks(s.x).some(c => c.en && !knownWord(c)) ? 'Words with a line under them are new. ' : ''}${M.sound ? 'Tap a word to hear it on its own.' : ''}</p>${ears()}${foot('Got it')}`,
-  when: s => `${cueBox(s)}<p class="soft">${s.was ? `You've been saying <b ${LN()}>${esc(s.was.t)}</b> Here's the whole thing.` : 'All you need to say back is'}</p><h2>${esc(s.x.en)}</h2>${inter(s.x, { fresh: true })}${ears()}${foot('Got it')}`,
+  when: s => `${cueBox(s)}<p class="soft">${s.was ? `You've been saying <b ${LN()}>${esc(s.was.t)}</b> Here's the whole thing.` : 'All you need to say back is'}</p><h2>${esc(s.x.en)}</h2>${inter(s.x, { fresh: true })}${youTag(s.x)}${ears()}${foot('Got it')}`,
   build: (s, q) => { const cs = [...chunks(s.x), ...(q.more || [])], tile = (t, a, v, off) => `<button class="tile" data-a="${a}" data-v="${v}" ${off ? 'disabled' : ''}><span lang="${cur().code}">${esc(cs[t].t)}</span>${roman(cs[t])}</button>`;
     return `${s.from ? `<p class="soft">You know <b ${LN()}>${esc(s.from.t)}</b> Now swap a bit.</p>` : `<p class="soft">${s.test ? `${ses.i + 1} of ${ses.steps.length}. Not all of these belong` : 'Put it together'}</p>${(s.test || s.blind) && s.cue ? cueBox(s) : ''}`}<h2>${esc(s.ask && !q.ok ? s.ask : s.x.en)}</h2>${msg(q)}${q.ok ? inter(s.x) + good(q.way2 ? 'That works too. This is how we had it.' : right()) + foot() : q.gave ? `${big(s.x)}<p class="means">${esc(s.x.en)}</p>` + foot() : `<div class="slot" ${RTL()} aria-label="Your line so far">${q.put.map((t, i) => tile(t, 'untile', i)).join('') || '<span class="soft">Tap the words in order</span>'}</div><div class="tiles" ${RTL()}>${q.tiles.map(t => tile(t, 'tile', t, q.put.includes(t))).join('')}</div><div class="foot"><button class="btn" data-a="chk" ${q.put.length ? '' : 'disabled'}>Check</button></div>`}`; },
   hear: (s, q) => `<h2>${hush1(s) ? `What does ${esc(who())} say?` : `${esc(who())} says this. What does it mean?`}</h2>${hush1(s) ? '' : inter(s.x, { hide: !q.ok })}${q.ok ? '' : ears()}${hush1(s) ? '<div><button class="link" data-a="cuewords">Show me the words</button></div>' : ''}${msg(q)}${s.opts.map((o, i) => `<button class="opt ${q.ok && o.t === s.x.t ? 'right' : q.bad.includes(i) ? 'wrong' : ''}" data-a="opt" data-v="${i}" ${q.ok || q.bad.includes(i) ? 'disabled' : ''}>${esc(o.en)}</button>`).join('')}${q.ok ? good(right()) + foot(ses.steps[ses.i + 1]?.k === 'fit' ? 'What do I say back?' : undefined) : ''}`,
@@ -967,9 +1033,11 @@ const STEP = {
 };
 const talelist = xs => `<ol class="lines">${xs.map((x, i) => `<li><button data-a="tl" data-v="${i}"><b ${LN()}>${esc(x.t)}</b>${ses.q.open?.includes(i) ? `<small>${esc(x.en)}</small>` : ''}</button></li>`).join('')}</ol>`;
 Object.assign(STEP, {
-  idea: s => `<p class="soft">Three lines, one idea</p><ul class="got ideas">${s.xs.map((x, i) => `<li>${M.sound ? `<button class="play" data-a="tl" data-v="${i}" aria-label="Hear: ${esc(x.en)}">${PLAY}</button>` : ''}<div><b ${LN()}>${esc(x.t)}</b><span class="tiny">${esc(x.en)}</span></div></li>`).join('')}</ul><p class="idea">${esc(s.idea)}</p>${s.hear ? `<p class="soft">${esc(s.hear)}</p>` : ''}${foot('Got it')}`,
+  tip: s => `<p class="soft">${s.rows ? 'Worth a look before you go on' : 'Good to know'}</p><h2>${esc(s.h)}</h2><p>${esc(s.p)}</p>${s.rows ? noteRows(s.rows) + '<p class="soft">You can find this again at the top of the home page.</p>' : ''}${foot('Got it')}`,
+  nums: s => `<h2>${s.xs.length === 2 ? 'Two' : 'Three'} numbers</h2><ul class="got figs">${s.xs.map((x, i) => `<li><strong>${esc(x.n)}</strong><div><b ${LN()}>${esc(x.t)}</b>${roman(x)}</div>${M.sound ? `<button class="play" data-a="tl" data-v="${i}" aria-label="Hear ${esc(x.en)}">${PLAY}</button>` : ''}</li>`).join('')}</ul>${foot('Got them')}`,
+  idea: s => `<p class="soft">${esc(s.kick || 'Three lines, one idea')}</p><ul class="got ideas">${s.xs.map((x, i) => `<li>${M.sound ? `<button class="play" data-a="tl" data-v="${i}" aria-label="Hear: ${esc(x.en)}">${PLAY}</button>` : ''}<div><b ${LN()}>${esc(x.t)}</b><span class="tiny">${esc(x.en)}</span></div></li>`).join('')}</ul><p class="idea">${esc(s.idea)}</p>${s.hear ? `<p class="soft">${esc(s.hear)}</p>` : ''}${foot('Got it')}`,
   letters: s => `<h2>${s.ls.length} to learn</h2><dl class="abc">${s.ls.map(x => `<div><dt ${LN()}>${esc(x.l)}</dt><dd>${esc(x.s)}</dd></div>`).join('')}</dl>${foot('Got them')}`,
-  ask: (s, q) => `<h2>${esc(s.h)}</h2>${s.big ? `<div class="say" ${LN()}>${esc(s.big)}</div>` : ''}${s.ear ? snd('<div class="row"><button class="btn ghost" data-a="play1">Hear it</button></div>') : ''}${msg(q)}<div class="stack">${s.opts.map((o, i) => `<button class="opt ${q.ok && o.ok ? 'right' : q.bad.includes(i) ? 'wrong' : ''}" data-a="ans" data-v="${i}" ${s.far ? LN() : ''} ${q.ok || q.bad.includes(i) ? 'disabled' : ''}>${esc(o.t)}</button>`).join('')}</div>${q.ok ? good(`${right()}${s.means ? ` It means "${esc(s.means)}".` : ''}`) + foot() : s.tale ? (q.look ? talelist(s.xs) : '<div><button class="link" data-a="look">Look at the story again</button></div>') : ''}`,
+  ask: (s, q) => `<h2>${esc(s.h)}</h2>${s.big ? `<div class="say" ${LN()}>${esc(s.big)}</div>` : s.price && (!M.sound || q.ok) ? big(s.x) : ''}${s.ear ? snd(`<div class="row"><button class="btn ghost" data-a="play1">Hear it</button>${s.price ? '<button class="btn ghost" data-a="slow1">Slower</button>' : ''}</div>`) : ''}${msg(q)}<div class="stack">${s.opts.map((o, i) => `<button class="opt ${q.ok && o.ok ? 'right' : q.bad.includes(i) ? 'wrong' : ''}" data-a="ans" data-v="${i}" ${s.far ? LN() : ''} ${q.ok || q.bad.includes(i) ? 'disabled' : ''}>${esc(o.t)}</button>`).join('')}</div>${q.ok ? good(`${right()}${s.means ? ` It means "${esc(s.means)}".` : ''}`) + foot() : s.tale ? (q.look ? talelist(s.xs) : '<div><button class="link" data-a="look">Look at the story again</button></div>') : ''}`,
   tale: (s, q) => { const show = s.stage < 3 || !M.sound || q.done; return `<h2>${esc(who())} tells you a story</h2><p>${q.done ? 'Tap a line to hear it again and see the English.' : q.on ? (show ? 'Read along.' : 'Just listen. The words come up at the end.') : show ? 'You won\'t know every word. See if you can get the gist.' : 'Just listen the first time. The words come up at the end.'}</p>${q.on || q.done ? (show ? talelist(s.xs.slice(0, q.done ? 99 : q.seen)) : '') : ''}${q.done ? `<div class="row foot"><button class="btn" data-a="step">Three questions</button>${snd('<button class="btn ghost" data-a="tale">Again</button>')}</div>` : q.on ? '<div class="row foot"><button class="btn ghost" data-a="taleend">Skip to the end</button></div>' : `<div class="foot"><button class="btn" data-a="tale">${M.sound ? 'Hear the story' : 'Read the story'}</button></div>`}`; },
   make: (s, q) => { const seen = q.ok || q.shown; return `<p class="soft">${s.test ? `${ses.i + 1} of ${ses.steps.length}` : s.free ? 'Your turn' : 'Nothing to copy this time'}</p>${s.cue ? cueBox(s) : ''}<h2>${esc(s.ask)}</h2>${ses.busy ? '<p class="soft" role="status">Checking whether that would make sense<span class="dots"> <i></i><i></i><i></i></span></p>' : ''}
     ${q.said && !ses.busy ? `<p class="soft" dir="auto">You: ${esc(q.said)}</p>` : ''}${q.ok ? good(q.own ? 'Good.' : q.brief ? 'That works. Here\'s a bit more to say.' : right()) : q.said && !ses.busy && (q.sure || q.judged) ? '<p class="near" role="status">Not quite.' + (seen ? '' : ' Have another go.') + '</p>' : q.said && !ses.busy && !s.free && seen ? '<p class="near" role="status">I can\'t tell if that works. Here\'s ours to compare.</p>' : ''}${q.note && !q.brief && !ses.busy ? `<p>${esc(q.note)}</p>` : ''}
@@ -1023,10 +1091,9 @@ let knownKey = '', knownAll = []; const corpus = () => { const key = `${S.lang}:
 const weigh = (text, x, also = [], order = false) => { const v = Mark.weigh(text, x, { all: corpus, also, order, typed: !ses.spoke }); if (/\d/.test(text) && v.score < .9 && !v.sure) { const d = match(text, inDigits(x)); if (d > v.score) return { ...v, score: d, sure: '', note: '' }; } return v; };
 const PASSMARK = .74, shortOf = (g, j) => (g?.short || []).filter(y => y.j === j).map(slim);
 const nums = () => typeof numbersOf === 'function' ? numbersOf(S.lang) : [];
-const DIG = { ten: '10', twelve: '12', three: '3' };
 function sayScore(text, x) {
   if (!x.word) return weigh(text, x).score;
-  const n = Object.keys(DIG).find(k => x.en.startsWith(k)); if (n && norm(text).split(' ').includes(DIG[n])) return 1;
+  const n = Mark.numberIn(x.en); if (n != null && text.replace(/(\d)[,. ](?=\d{3})/g, '$1').match(/\d+/g)?.includes(String(n))) return 1;
   return Math.max(match(text, x.t), S.lang === 'cy' ? near(loosely(text), loosely(x.t)) : 0, ...norm(text).split(' ').map(w => near(w, norm(x.t))), norm(text).replaceAll(' ', '').includes(norm(x.t).replaceAll(' ', '')) ? 1 : 0);
 }
 function stepSaid(text) {
@@ -1040,7 +1107,7 @@ function finish() {
   const g = getScene(ses.scene), m = mine(), seen = new Map(); ses.steps.forEach(s => { if (s.x && !s.free && !s.test && ['meet', 'say', 'line', 'build', 'fit', 'word', 'make', ...(ses.scene === 'brush' ? ['mean'] : [])].includes(s.k)) seen.set(s.x.t, s.x); });
   for (const x of seen.values()) { const e = ses.err[x.t] || 0; keep(x, `Say: ${x.en}`, e >= 1 ? -1 : e > .5 ? 0 : 1, !talkOn()); const b = m.bank[x.t]; if (e >= 1) b.bad = 1; else delete b.bad; }
   ses.got = [...seen.values()].map(slim);
-  if (ses.letters >= 0) { mark('letters', [ses.letters]); ses.got = []; }
+  if (ses.letters >= 0) { mark(ses.scene, [ses.letters]); ses.got = []; }
   if (ses.exam) { const all = Object.values(ses.asked || {}); ses.score = all.filter(x => x === 1).length; ses.ownup = all.filter(x => x === 'own').length; ses.outof = ses.steps.length - ses.ownup; if (ses.outof >= 6 && ses.score >= Math.ceil(ses.outof * .8)) passIt(ses.exam); }
   lessonDone();
 }
@@ -1051,13 +1118,18 @@ function lessonDone() {
   if (ses.firm) { const f = getScene(ses.firm.id); if (slipped(f, ses.firm.n).length < 2) { m.hold[f.id] = (m.hold[f.id] || []).filter(x => x !== ses.firm.n); ses.fixed = ses.firm; } } save();
   ses.view = 'done'; winnings(); doneScreen(); celebrate(); if (m.log.length > 20 && sinceCoach() >= 40) coachUp();
 }
+// Once a place is finished, the way on is the next one.
+function nextPlace() {
+  const n = bandAt('numbers'); if (stageNow() === 1 && n === 0 && wonAt() <= 1 && ses.scene !== 'numbers' && Object.keys(mine().did).some(id => id !== 'letters' && finished(id))) return '<button class="btn" data-a="numbers" data-v="0">Next: numbers and prices</button>';
+  const p = place(); return p && !finished(p.id) ? `<button class="btn" data-a="onward">Next: ${esc(p.title)}</button>` : '';
+}
 function doneScreen(again) {
-  clearInterval(hiT); const g = getScene(ses.scene), l = cur(), i = ses.lesson, rev = !(i >= 0), lett = ses.letters >= 0, more = lett && ses.letters + 1 < lettersOf(S.lang).length, got = (ses.got || []).filter(x => rev || ses.focus?.includes(x.t)), nx = g && !rev ? lessons(g).find(x => x.i > i) : null, up1 = ses.win?.level, hold = g && !rev ? held(g) : null, soft = hold == null ? 0 : slipped(g, hold).length, home = place();
-  const h = ses.exam ? (ses.passed === 2 ? `Stage ${ses.exam} is yours` : ses.passed ? (ses.silent ? 'That\'s a pass without talking' : 'That\'s a pass') : `${ses.score} out of ${ses.outof ?? ses.steps.length}`) : lett ? (more ? 'You can read those now' : 'You can read it now') : g?.unit && i < 11 ? (i < 2 ? 'Four words you can use' : i === 2 ? 'You\'ve got the idea' : i < 5 ? 'New lines, all yours' : i < 7 ? 'You said that yourself' : i < 9 ? 'You know what to say back' : 'You followed all that') : rev ? (ses.warm ? 'All warmed up' : ses.fixed ? 'That\'s stuck now' : 'That\'s those done') : i < 3 ? `${cap(['', 'one', 'two', 'three', 'four'][got.length] || 'more')} ${got.length === 1 ? 'word' : 'words'} you can use` : i < 5 ? 'You can answer them now' : i < 9 ? 'You can say the whole line' : i < 11 ? 'You\'ll know what they\'re asking' : 'You got through the whole thing'; here();
-  app.innerHTML = `<main class="fin"><div class="in"><svg class="crew" viewBox="0 0 460 250" aria-hidden="true">${actor(g?.who || 'Toot', 30, 10, 1, 'them')}${actor('You', 230, 10, 1, 'you')}</svg><h1>${h}</h1>${winCard()}
-  ${got.length ? `<div class="card"><ul class="got">${got.map((x, n) => `<li>${M.sound ? `<button class="play" data-a="gothear" data-v="${n}" aria-label="Hear: ${esc(x.en)}">${PLAY}</button>` : ''}<div><b ${LN()}>${esc(x.t)}</b>${roman(x)}<span class="tiny">${esc(x.en)}</span></div>${(ses.err[x.t] || 0) >= 1 ? '<em>Back tomorrow</em>' : ''}</li>`).join('')}</ul></div>` : `<p>${ses.exam ? (ses.passed === 2 ? 'Twice, on two different days. That\'s not luck.' : ses.passed ? `${ses.score} out of ${ses.outof}. Do it once more on another day and stage ${ses.exam} is yours.${ses.silent ? ' Try that one out loud if you can, because that\'s the harder bit.' : ''}` : `${ses.outof < 6 ? 'You need at least six that Natter can mark' : `You need ${Math.ceil(ses.outof * .8)}`}. What you missed is worth another look, then come back.${ses.ownup ? ` You judged ${ses.ownup} yourself, so ${ses.ownup === 1 ? 'that one isn\'t' : 'those aren\'t'} counted.` : ''}`) : lett ? (more ? 'Next time you see them, try reading the word before you look at our spelling.' : 'Try turning off our spelling in Settings and see how you get on.') : i === 10 ? 'You followed the whole story.' : rev ? 'They\'ll come back when you\'re about to forget them.' : sample || !asked ? `Next time ${esc(g.who)} won't stick to the script.` : 'Have it again whenever you like, or pick somewhere new.'}</p>`}
-  ${soft ? `<p>${cap(['', '', 'two', 'three', 'four', 'five'][soft] || 'a few')} things slipped, so level ${hold + 1} isn't ticked yet. Go over them and it's yours.</p>` : ''}</div>
-  <div class="row go">${ses.exam ? (ses.passed === 2 && ses.exam < 5 ? `<button class="btn" data-a="stageto" data-v="${ses.exam + 1}">On to stage ${ses.exam + 1}</button>` : '') : lett ? (more ? `<button class="btn" data-a="letters" data-v="${ses.letters + 1}">Next letters</button>` : '') : soft ? `<button class="btn" data-a="firm" data-v="${g.id}">Go over them</button>` : ''}${lett && more || ses.passed === 2 ? '' : rev ? (held(getScene(home.id)) != null ? `<button class="btn" data-a="firm" data-v="${home.id}">${ses.firm ? 'Once more' : 'Go over what slipped'}</button>` : !finished(home.id) && (nextOf(home.id) < 12 || sample || !asked) ? '<button class="btn" data-a="onward">Next lesson</button>' : '') : nx && (nx.i < 12 || sample || !asked) ? `<button class="btn ${soft ? 'ghost' : ''}" data-a="lesson" data-v="${nx.i}">${up1 || soft ? `${soft ? 'On to' : 'Next level:'} ${esc(lcf(nx.kind))}` : `Next: ${g.unit ? esc(nx.i < 2 ? 'four more words' : nx.i === 2 ? 'how it works' : nx.i < 5 ? 'swap some more' : nx.i < 7 ? 'two more of your own' : nx.i < 9 ? 'what to say back' : lcf(nx.title).replace(/^(what )?[a-z]/, x => nx.i === 10 ? x.toUpperCase() : x)) : nx.i < 3 ? 'more words' : nx.i < 5 ? 'two more answers' : nx.i < 9 ? 'the next line' : esc(lcf(nx.title))}`}</button>` : ''}<button class="btn ghost" data-a="home">${nx || rev ? 'Stop for now' : 'Back to the street'}</button></div>${again ? '' : confetti()}</main>`;
+  clearInterval(hiT); const g = getScene(ses.scene), l = cur(), i = ses.lesson, rev = !(i >= 0), lett = ses.letters >= 0, num = ses.scene === 'numbers', more = lett && ses.letters + 1 < bandOf(ses.scene).length, got = (ses.got || []).filter(x => rev || ses.focus?.includes(x.t)), nx = g && !rev ? lessons(g).find(x => x.i > i) : null, up1 = ses.win?.level, hold = g && !rev ? held(g) : null, soft = hold == null ? 0 : slipped(g, hold).length, home = place();
+  const slipsay = soft ? `<p>${cap(['', '', 'two', 'three', 'four', 'five'][soft] || 'a few')} things slipped, so level ${hold + 1} isn't ticked yet. Go over them and it's yours.</p>` : '';
+  const h = ses.exam ? (ses.passed === 2 ? `Stage ${ses.exam} is yours` : ses.passed ? (ses.silent ? 'That\'s a pass without talking' : 'That\'s a pass') : `${ses.score} out of ${ses.outof ?? ses.steps.length}`) : num ? (more ? 'Those are yours' : 'You can catch a price') : lett ? (more ? 'You can read those now' : 'You can read it now') : g?.unit && i < 11 ? (i < 2 ? 'Four words you can use' : i === 2 ? 'You\'ve got the idea' : i < 5 ? 'New lines, all yours' : i < 7 ? 'You said that yourself' : i < 9 ? 'You know what to say back' : 'You followed all that') : g?.id === 'cafe' && i === 0 && got.some(x => !x.word) ? 'You can order a coffee' : rev ? (ses.warm ? 'All warmed up' : ses.fixed ? 'That\'s stuck now' : 'That\'s those done') : i < 3 ? `${cap(['', 'one', 'two', 'three', 'four'][got.length] || 'more')} ${got.length === 1 ? 'word' : 'words'} you can use` : i < 5 ? 'You can answer them now' : i < 9 ? 'You can say the whole line' : i < 11 ? 'You\'ll know what they\'re asking' : 'You got through the whole thing'; here();
+  app.innerHTML = `<main class="fin"><div class="in"><svg class="crew" viewBox="0 0 460 250" aria-hidden="true">${actor(g?.who || 'Toot', 30, 10, 1, 'them')}${actor('You', 230, 10, 1, 'you')}</svg><h1>${h}</h1>${slipsay}${winCard()}
+  ${got.length ? `<div class="card"><ul class="got">${got.map((x, n) => `<li>${M.sound ? `<button class="play" data-a="gothear" data-v="${n}" aria-label="Hear: ${esc(x.en)}">${PLAY}</button>` : ''}<div><b ${LN()}>${esc(x.t)}</b>${roman(x)}<span class="tiny">${esc(x.en)}</span></div>${(ses.err[x.t] || 0) >= 1 ? '<em>Back tomorrow</em>' : ''}</li>`).join('')}</ul></div>` : `<p>${ses.exam ? (ses.passed === 2 ? 'Twice, on two different days. That\'s not luck.' : ses.passed ? `${ses.score} out of ${ses.outof}. Do it once more on another day and stage ${ses.exam} is yours.${ses.silent ? ' Try that one out loud if you can, because that\'s the harder bit.' : ''}` : `${ses.outof < 6 ? 'You need at least six that Natter can mark' : `You need ${Math.ceil(ses.outof * .8)}`}. What you missed is worth another look, then come back.${ses.ownup ? ` You judged ${ses.ownup} yourself, so ${ses.ownup === 1 ? 'that one isn\'t' : 'those aren\'t'} counted.` : ''}`) : num ? (more ? 'Try counting something on your way out of the door.' : 'Have another go whenever you like. The prices come in a different order.') : lett ? (more ? 'Next time you see them, try reading the word before you look at our spelling.' : 'Try turning off our spelling in Settings and see how you get on.') : i === 10 ? 'You followed the whole story.' : rev ? 'They\'ll come back when you\'re about to forget them.' : sample || !asked ? `Next time ${esc(g.who)} won't stick to the script.` : 'Have it again whenever you like, or pick somewhere new.'}</p>`}</div>
+  <div class="row go">${ses.exam ? (ses.passed === 2 && ses.exam < 5 ? `<button class="btn" data-a="stageto" data-v="${ses.exam + 1}">On to stage ${ses.exam + 1}</button>` : '') : lett ? (more ? `<button class="btn" data-a="${ses.scene}" data-v="${ses.letters + 1}">${num ? 'Next numbers' : 'Next letters'}</button>` : '') : soft ? `<button class="btn" data-a="firm" data-v="${g.id}">Go over them</button>` : ''}${lett || ses.passed === 2 ? (lett && !more ? nextPlace() : '') : rev ? (held(getScene(home.id)) != null ? `<button class="btn" data-a="firm" data-v="${home.id}">${ses.firm ? 'Once more' : 'Go over what slipped'}</button>` : !finished(home.id) && (nextOf(home.id) < 12 || sample || !asked) ? '<button class="btn" data-a="onward">Next lesson</button>' : '') : nx && (nx.i < 12 || sample || !asked) ? `<button class="btn ${soft ? 'ghost' : ''}" data-a="lesson" data-v="${nx.i}">${up1 || soft ? `${soft ? 'On to' : 'Next level:'} ${esc(lcf(nx.kind))}` : `Next: ${g.unit ? esc(nx.i < 2 ? 'four more words' : nx.i === 2 ? 'how it works' : nx.i < 5 ? 'swap some more' : nx.i < 7 ? 'two more of your own' : nx.i < 9 ? 'what to say back' : lcf(nx.title).replace(/^(what )?[a-z]/, x => nx.i === 10 ? x.toUpperCase() : x)) : nx.i < 3 ? 'more words' : nx.i < 5 ? 'two more answers' : nx.i < 9 ? 'the next line' : esc(lcf(nx.title))}`}</button>` : ses.exam || lett && more ? '' : nextPlace()}<button class="btn ghost" data-a="home">Stop for now</button></div>${again ? '' : confetti()}</main>`;
   ses.got = got; mood('them', 'dance'); mood('you', 'happy'); if (again) $('.stamp')?.classList.add('land', 'still');
 }
 const lcf = s => s[0].toLowerCase() + s.slice(1);
@@ -1078,14 +1150,18 @@ const warmUp = list => {
 const reshape = () => { const s = step(); if (ses.view !== 'steps' || !s || ses.q?.ok || ses.q?.gave || !(s.k === 'say' || s.k === 'make' && !s.free && !ses.q?.shown)) return false; enter(); return true; };
 const nextItem = () => { ses.i++; ses.result = null; ses.sel = null; ses.tries = 0; ses.phase = ''; ses.t0 = 0; ses.wait = 0; ses.heard = ''; ses.error = ''; };
 const A = {
-  home: () => { stopMic(); clearTimeout(nudgeT); ses = fresh(); here(); window.scrollTo(0, 0); home(); }, settings,
+  leave: () => { dlg.close(); ses.exam = 0; ses.scene = 'brush'; A.home(); },
+  carry: () => { const p = part(); if (!p) return home(); stopMic(); hush(); ses = { ...fresh(), ...p }; ready(ses.scene); if (getScene(ses.scene).lines.length) mine().place = ses.scene; if (ses.stage === 3 && ses.chat.at(-1)?.who === 'you') ses.error = 'That got interrupted. Pick up where you left off.'; shell(); if (ses.view === 'steps') ses.q ? play1() : enter(); else if (ses.stage === 2 && !ses.result && !['between', 'extra'].includes(ses.phase)) cue(); },
+  over0: () => { const p = part(); setPart(null); if (!p) return home(); if (p.letters >= 0) return A[p.scene](p.letters); if (p.lesson >= 0) startLesson(p.scene, p.lesson); else home(); },
+  home: () => { if (midTest() && !dlg.open) { stopMic(); hush(); dlg.innerHTML = '<div class="stack"><h2>Leave the test?</h2><p>It doesn\'t keep your place, so you\'d start again from the top.</p><div class="row"><button class="btn" data-a="shut">Keep going</button><button class="btn ghost" data-a="leave">Leave it</button></div></div>'; return dlg.showModal(); } stopMic(); clearTimeout(nudgeT); ses = fresh(); here(); window.scrollTo(0, 0); home(); }, settings,
   lang: v => { S.lang = v; save(); ses.error = ''; ses.place = ''; const y = scrollY, show = () => { if (ses.view === 'home') { home(); window.scrollTo(0, y); } }; if (mine().know == null) { show(); withPlaces(() => {}); } else withPlaces(show); },
   places: () => withPlaces(home),
-  begin0: () => { const m = mine(); m.know = +($('#know')?.value || 0); save(); const p = place(); startLesson(p.id, Math.min(nextOf(p.id), sample || !asked ? 12 : 11)); },
+  begin0: () => { const m = mine(); m.know = +($('#know')?.value || 0); if (!S.goal && !Object.values(S.by).some(x => x.pts)) S.goal = +(document.querySelector('[name=goal]:checked')?.value || 100); save(); const p = place(); startLesson(p.id, Math.min(nextOf(p.id), sample || !asked ? 12 : 11)); },
   onward: () => { const p = place(); startLesson(p.id, Math.min(nextOf(p.id), sample || !asked ? 12 : 11)); },
   tick: v => { const g = getScene(place().id), lv = levels(g).find(x => x.n === +v); if (!lv || lv.done) return; mark(g.id, lv.ls.map(x => x.i)); unhold(g.id, lv.n); save(); FX.level(); steady(); $(`.lv[data-n="${v}"] .tickbox`)?.classList.add('fresh'); toast(`Level ${lv.n + 1} ticked off. Tap the tick to undo it.`); },
   untick: v => { const g = getScene(place().id), lv = levels(g).find(x => x.n === +v); if (!lv) return; const is = lv.ls.map(x => x.i); mark(g.id, is, false); unhold(g.id, lv.n); mine().star[g.id] = (mine().star[g.id] || []).filter(i => !is.includes(i)); save(); FX.tap(); steady(); toast(`Level ${lv.n + 1} is back on your list.`); },
-  ltick: v => { mark('letters', [+v], !has('letters', +v)); save(); FX.tap(); steady(); },
+  ltick: v => { const [id, i] = v.split('.'); mark(id, [+i], !has(id, +i)); save(); FX.tap(); steady(); }, notes: () => notesDialog(), tokit: () => $('#stuckband')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }),
+  numbers: v => { ready(''); stopMic(); hush(); const st = planNumbers(+v); ses = { ...fresh(), view: 'steps', scene: 'numbers', letters: +v, steps: st }; shell(); enter(); },
   firm: v => { const g = getScene(v || place().id), n = held(g); if (n == null) return; const b = slipped(g, n); if (b.length < 2) { mine().hold[g.id] = mine().hold[g.id].filter(x => x !== n); return A.home(); } drill(b); ses.firm = { id: g.id, n }; here(); },
   warm: () => { const d = due(), lines = d.filter(c => !c.word).slice(0, 5), words = d.filter(c => c.word).slice(0, 10 - lines.length); if (d.length) warmUp([...lines, ...words, ...d.filter(c => !c.word).slice(5)].slice(0, 10)); },
   stageto: v => { const m = mine(); stopMic(); hush(); clearTimeout(nudgeT); if (ses.view !== 'home') ses = fresh(); m.stage = +v; ses.place = ''; m.place = ''; save(); here(); home(); window.scrollTo({ top: 0 }); },
@@ -1101,13 +1177,14 @@ const A = {
   },
   tale: () => playTale(), taleend: () => { hush(); ses.q.on = 0; ses.q.done = true; panel(); }, look: () => { ses.q.look = 1; repanel(); }, cueen: () => { ses.q.cueen = 1; redo(); }, cuewords: () => { const s = step(), x = s.cue || s.x; note('words', { t: x.t }); ses.q.words = 1; bubble('them', ''); redo(); },
   cueplay: () => speak(step().cue, 'them', { quiet: hush1(step()) }), cueslow: () => { const s = step(); note('slow', { t: s.cue.t }); speak(s.cue, 'them', { slow: true, quiet: hush1(s) }); },
-  tl: v => { const s = step(), q = ses.q; if (!s?.xs || q.on) return; q.open = [...new Set([...(q.open || []), +v])]; if (s.k !== 'idea') repanel(); speak(s.xs[v], s.k === 'idea' ? 'you' : 'them'); },
+  tl: v => { const s = step(), q = ses.q; if (!s?.xs || q.on) return; q.open = [...new Set([...(q.open || []), +v])]; if (s.k === 'nums') return void voice(s.xs[v].t); if (s.k !== 'idea') repanel(); speak(s.xs[v], s.k === 'idea' ? 'you' : 'them'); },
   mineok: () => { const s = step(), q = ses.q; q.ok = true; q.own = 1; if (s.test) { (ses.asked ??= {})[ses.i] = 'own'; note('make', { t: s.x.t, want: s.ask, said: q.said, ok: true, how: 'judged it themselves' }); talked(); ses.i++; return enter(); } note('make', { t: s.x.t, want: s.ask, said: q.said, ok: true, how: 'judged it themselves' }); talked(); ses.asked = ses.asked || {}; ses.asked[ses.i] ??= 'own'; chime(); reward(5); ses.i++; enter(); },
   minenot: () => { const s = step(); result(false, s.x, ses.q.said, 'make'); ses.i++; enter(); },
   open: v => { ses.place = v; if (coursed()) mine().stage = getScene(v)?.stage || 1; mine().place = v; save(); home(); window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); },
   lesson: v => startLesson(ses.view === 'home' ? place().id : ses.scene, +v), ownopen: v => { const g = getScene(v); if (g) startLesson(v, Math.min(LAST - 1, nextOf(v))); }, talked: () => lessonDone(),
   step: () => {
     const s = step(); if (!s) return; if (s.k === 'skim') { const got = ses.q.put.map(i => s.ws[i].t); ses.steps = ses.steps.filter((o, n) => n <= ses.i || !(got.includes(o.x?.t) && ['meet', 'word'].includes(o.k))); }
+    if (s.k === 'tip' && s.id) told(s.id);
     if (!s.free && (s.k === 'say' && s.blind || s.k === 'make' && !ses.q.said) && ses.q.shown && !ses.q.ok) ses.err[s.x.t] = (ses.err[s.x.t] || 0) + 1; ses.i++; enter();
   },
   play1: () => play1(), slow1: () => { note('slow', { t: step().x.t }); play1(true); },
@@ -1169,6 +1246,7 @@ const A = {
   coach: () => coachUp(), next1: () => { const c = mine().coach; if (c?.next.place && getScene(c.next.place)) { if (ses.view !== 'home') ses = fresh(); return A.open(c.next.place); } if (c && sample && !ses.busy) build(c.next.brief, true); },
   missed: () => { const p = missed(); if (p.length) drill(p); },
   move: () => move(), shut: () => dlg.close(),
+  remind: () => { const at = ($('#remindat')?.value || '18:30').replace(':', ''); window.open(`/remind.ics?at=${at}`, '_blank'); toast('Open the file and add it to your calendar. Delete it there if you change your mind.', 6000); },
   copyme: async () => { const t = $('#mine'); t.select(); try { await navigator.clipboard.writeText(t.value); } catch { document.execCommand('copy'); } toast('Copied. Now send it to yourself.'); },
   ears: () => { tested = {}; soundCheck(); }, try1,
   heard1: w => {
@@ -1200,7 +1278,7 @@ function said(text, spoke = false) {
   if (ses.stage === 3) return answer(text); judge(text);
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) A[b.dataset.a]?.(b.dataset.v); });
-document.addEventListener('input', e => { if (e.target.id === 'tell') ses.tell = e.target.value; if (e.target.id === 'typed') { waited(); ses.draft = e.target.value; clearTimeout(nudgeT); clearTimeout(sayT); const at = step(); if (ses.view === 'steps' && at?.k === 'say') sayT = setTimeout(() => { const t = $('#typed')?.value.trim(); if (t && step() === at && !ses.q.ok && sayScore(t, at.x) >= .85) said(t); }, 1200); } if (e.target.id === 'know') { $('#knowsay').innerHTML = knowSay(+e.target.value); e.target.setAttribute('aria-valuetext', KNOW[e.target.value][0]); if (!dlg.open) ses.know = +e.target.value; } if (e.target.id === 'ownbox') ses.own = e.target.value; here(); });
+document.addEventListener('input', e => { if (e.target.id === 'tell') ses.tell = e.target.value; if (e.target.id === 'typed') { waited(); ses.draft = e.target.value; clearTimeout(nudgeT); clearTimeout(sayT); const at = step(); if (ses.view === 'steps' && at?.k === 'say') sayT = setTimeout(() => { const t = $('#typed')?.value.trim(); if (t && step() === at && !ses.q.ok && sayScore(t, at.x) >= .85) said(t); }, 1200); } if (e.target.id === 'know') { $('#knowsay').innerHTML = knowSay(+e.target.value); e.target.setAttribute('aria-valuetext', KNOW[e.target.value][0]); if (!dlg.open) ses.know = +e.target.value; } if (e.target.name === 'goal') ses.goal0 = +e.target.value; if (e.target.id === 'ownbox') ses.own = e.target.value; here(); });
 document.addEventListener('change', e => { if (e.target.id === 'lang') { A.lang(e.target.value); $('#lang')?.focus(); } });
 document.addEventListener('submit', e => {
   const f = e.target.dataset.f; if (e.target.method !== 'dialog') e.preventDefault();
@@ -1210,7 +1288,7 @@ document.addEventListener('submit', e => {
   if (f === 'move') unpack($('#theirs').value).then(o => { S = merge(S, o); save(); dlg.close(); toast('Your progress is here.'); ses = fresh(); withPlaces(home); }, () => move('That doesn\'t look like all of it. Copy the whole thing and try again.'));
   if (f === 'settings') { S.name = $('#setname').value.trim(); mine().know = +$('#know').value; S.about = $('#setabout')?.value.trim() ?? S.about; if ((ear || S.speak || 'own') !== $('#setvoice').value) { S.speak = $('#setvoice').value; ear = ''; try { localStorage.removeItem('natter.ear'); } catch {} } S.goal = +$('#setgoal').value; M.fx = $('#setfx').checked; M.buzz = $('#setbuzz').checked; M.clock = $('#setclock').checked; try { localStorage.setItem('natter.mode', JSON.stringify(M)); } catch {} S.roman = $('#setroman').checked; save(); if (ses.view === 'home') home(); }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && ses.view !== 'home' && !dlg.open) A.home(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && ses.view !== 'home' && !dlg.open) { e.preventDefault(); A.home(); } });
 
 dlg.addEventListener('close', () => { dlg.innerHTML = ''; });
 

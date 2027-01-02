@@ -12,7 +12,7 @@ for (const name of process.argv.slice(2)) {
   for (const u of units) {
     const rows = u.split('\n').map(x => x.trim()).filter(Boolean), id = rows.shift().slice(1), head = {}, got = { '#': [], '=': [], '+': [], '?': [], '>': [], '%': [], '&': [] };
     if (!id.startsWith(name + '-') || ids.has(id)) say(id, 'bad or repeated id'); ids.add(id);
-    for (const r of rows) { const h = r.match(/^(title|can|who|back|role|goals|twist|idea|hear|want): (.+)$/); if (h) { head[h[1]] = h[2]; continue; } const k = r[0]; if (!got[k] || r[1] !== ' ') { say(id, `can't read: ${r.slice(0, 60)}`); continue; } got[k].push(r.slice(2).trim()); }
+    for (const r of rows) { const h = r.match(/^(title|can|who|back|role|goals|twist|idea|kick|hear|want): (.+)$/); if (h) { head[h[1]] = h[2]; continue; } const k = r[0]; if (!got[k] || r[1] !== ' ') { say(id, `can't read: ${r.slice(0, 60)}`); continue; } got[k].push(r.slice(2).trim()); }
     for (const k of ['title', 'can', 'who', 'back', 'role', 'goals', 'twist', 'idea', 'want']) if (!head[k]) say(id, `no ${k}`);
     if (!WHO.includes(head.who)) say(id, `who: ${head.who}`); if (!BACK.includes(head.back)) say(id, `back: ${head.back}`);
     if (head.goals?.split('/').length !== 3) say(id, 'needs 3 goals'); if (head.want?.split('/').length !== 4) say(id, 'needs 4 wants'); if ((head.idea || '').split(/\s+/).length > 48) say(id, `idea is ${head.idea.split(/\s+/).length} words`); if ((head.hear || '').split(/\s+/).length > 48) say(id, 'hear is too long');

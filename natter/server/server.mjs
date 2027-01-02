@@ -39,6 +39,12 @@ async function api(q, r, url) {
 const server = createServer(async (q, r) => {
   try {
     const url = new URL(q.url, 'http://x'); if (url.pathname.startsWith('/api/')) return await api(q, r, url);
+    // A reminder for the phone's own calendar. Nothing about who asked for it is kept.
+    if (url.pathname === '/remind.ics' && q.method === 'GET') {
+      const at = /^([01]\d|2[0-3])[0-5]\d$/.exec(url.searchParams.get('at') || '')?.[0] || '1830', d = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
+      const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Natter//EN', 'BEGIN:VEVENT', `UID:daily-${at}@natter`, `DTSTAMP:${d}`, `DTSTART:${d.slice(0, 8)}T${at}00`, 'DURATION:PT10M', 'RRULE:FREQ=DAILY', 'SUMMARY:Natter: a few minutes', 'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Natter: a few minutes', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+      r.writeHead(200, { ...SAFE, 'content-type': 'text/calendar; charset=utf-8', 'content-disposition': 'inline; filename="natter.ics"', 'cache-control': 'no-store' }); return void r.end(body);
+    }
     if (!['GET', 'HEAD'].includes(q.method)) throw fail(405, 'No');
     const name = decodeURIComponent(url.pathname.slice(1)) || 'index.html', f = files.get(name); if (!f) return send(r, 404, 'Not found', 'text/plain');
     const zip = f.zip && /\bgzip\b/.test(q.headers['accept-encoding'] || ''), head = { etag: f.tag, vary: 'accept-encoding', 'cache-control': url.searchParams.has('h') ? 'public, max-age=31536000, immutable' : 'no-cache', ...(zip ? { 'content-encoding': 'gzip' } : {}) };

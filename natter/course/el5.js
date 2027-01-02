@@ -160,6 +160,7 @@ role: a clerk at a citizens' service office who speaks very properly
 goals: Ask about your application/Find out what's missing/Send it in
 twist: The system's down this morning, so they ask you to leave your details in a sentence or two.
 idea: Greek has a smart coat for offices. Swap στείλε μου for θα σας παρακαλούσα να μου στείλετε, use σας even for one person, and pick the smarter word: έγγραφο, not χαρτί. Same message, much better service.
+kick: For emails and forms. Out loud you'd say something nearer the first one.
 want: You'd like to be informed about an application you submitted two months ago./You weren't told. Ask if they could tell you exactly what's missing./You have it on your phone. Ask if you could send it electronically./Thank them for their help and wish them a good day.
 # αρμόδιος=responsible, in charge
 # επισυνάπτω=attach

@@ -15,12 +15,12 @@ function readPlaces(id) {
     return { t: raw.map(p => p[0]).join(tight ? '' : ' '), r: wide ? raw.map(p => p[1]).join(' ') : '', c };
   };
   return PLACES[id].trim().split(/\n(?=@)/).map(b => {
-    const rows = b.split('\n').map(x => x.trim()).filter(Boolean), pid = rows.shift().slice(1).trim(), was = base.find(p => p.id === pid), g = { ...was }, stars = [];
-    if (!was) throw new Error(`${id} ${pid}: no such place`);
+    const rows = b.split('\n').map(x => x.trim()).filter(Boolean), pid = rows.shift().slice(1).trim(), own = !base.some(p => p.id === pid), was = base.find(p => p.id === pid) || { id: pid, lines: [] }, g = { ...was }, stars = []; // a language can have a place of its own, with everything written out
     while (/^(title|can|role|goals|twist|want|who|back): /.test(rows[0])) { const [, k, v] = rows.shift().match(/^(\w+): (.*)$/); g[k] = /goals|want/.test(k) ? v.split('/').map(x => x.trim()) : v; }
+    if (own && !(g.title && g.can && g.role && g.goals && g.want && g.who && g.back)) throw new Error(`${id} ${pid}: something's missing`);
     const en = (row, or) => { const [body, e] = row.split(' | '); return [body, (e || or).trim()]; };
     g.lines = rows.filter(x => x[0] !== '>').map((row, j) => { const [body, e] = en(row, was.lines[j]?.en || ''); return { ...cut(body, stars, j), en: e }; });
-    g.short = rows.filter(x => x[0] === '>').map((row, j) => { const [body, e] = en(row.slice(1), brief[pid][j]?.en || ''); return { j, ...cut(body, [], j), en: e }; });
+    g.short = rows.filter(x => x[0] === '>').map((row, j) => { const [body, e] = en(row.slice(1), brief[pid]?.[j]?.en || ''); return { j, ...cut(body, [], j), en: e }; });
     g.teach = stars.sort((a, b) => (b.j % 2) - (a.j % 2) || a.j - b.j || a.k - b.k).map(x => x.w);
     return g;
   });

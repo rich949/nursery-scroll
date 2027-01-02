@@ -503,4 +503,26 @@ Diolch.=thank you/*Arhosa i=I'll wait/amdanoch chi=for you/fan hyn.=here
 >Ar bwys=near/y traeth.=the beach
 >Dw i ddim yn gwybod.=I don't know
 >Arhosa i=I'll wait/fan hyn.=here
+
+@cymraeg
+title: Start in Welsh
+can: get someone to speak Welsh with you
+who: Fern
+back: shop
+role: a friendly shopkeeper in Carmarthen who is used to people giving up and going into English
+goals: Ask if they speak Welsh/Get them to slow down/Bring them back from English
+twist: Switch into English halfway through, and only go back to Welsh if they ask you to.
+want: Say good morning. Ask if they speak Welsh./Say you're learning, and ask them to go slowly./Ask for a loaf of bread./It is, but ask for Welsh. Say you want to practise.
+Bore da!=good morning/Sut=how/alla i=can I/helpu?=help | Good morning! How can I help?
+Bore da.=good morning/Dych chi'n=do you/*siarad=speak/*~Cymraeg?=Welsh | Good morning. Do you speak Welsh?
+Ydw,=yes, I do/*wrth gwrs.=of course/Dych chi'n=are you/dysgu?=learning | Yes, of course. Are you learning?
+Ydw,=yes, I am/dw i'n=I'm/*dysgu.=learning/Yn=(links it on)/*araf,=slow/plîs.=please | Yes, I'm learning. Slowly, please.
+Iawn.=all right/Beth=what/dych chi'n moyn?=would you like | All right. What would you like?
+*Torth=a loaf/o fara,=of bread/plîs.=please | A loaf of bread, please.
+Dyma chi.=here you are/Ydy=is/*~Saesneg=English/yn haws?=easier | Here you are. Is English easier?
+Ydy,=yes, it is/ond=but/Cymraeg,=Welsh/plîs.=please/Dw i'n moyn=I want/*ymarfer.=to practise | It is, but Welsh, please. I want to practise.
+>Dych chi'n=do you/siarad=speak/Cymraeg?=Welsh | Do you speak Welsh?
+>Yn=(links it on)/araf,=slow/plîs.=please | Slowly, please.
+>Torth,=a loaf/plîs.=please | A loaf, please.
+>Cymraeg,=Welsh/plîs.=please | Welsh, please.
 `;

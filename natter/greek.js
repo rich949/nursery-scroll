@@ -407,7 +407,7 @@ const GROUPS = [
   ['At a restaurant', 'Olive', 'taverna', ['taverna', 'order', 'menu', 'bill', 'table', 'book']],
   ['Getting around', 'Skip', 'harbour', ['way', 'bus', 'taxi', 'ferry', 'hire', 'petrol']],
   ['Shops', 'Penny', 'shop', ['market', 'kiosk', 'supermarket', 'clothes']],
-  ['People', 'Hettie', 'home', ['meet', 'family', 'work', 'weather']],
+  ['People', 'Hettie', 'home', ['meet', 'family', 'work', 'weather', 'cymraeg']],
   ['Making plans', 'Sunny', 'beach', ['plans', 'beach', 'invite', 'guest', 'nameday', 'late']],
   ['Somewhere to stay', 'Kiki', 'hotel', ['checkin', 'ask', 'aircon']],
   ['When things go wrong', 'Zip', 'road', ['chemist', 'lost', 'doctor', 'breakdown']],
