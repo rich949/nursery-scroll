@@ -1,7 +1,7 @@
 // Looking closer. One small activity for each find, and the doing is the noticing: stand still, lift gently, listen, count.
 // Each gets a stage (an svg, 400 by 400), tell(words) and done(). Each returns help(), which does it for a child who is stuck.
 import { art, foxPrint, dogPrint, ladybirdBody, spots, patches, hand, conker } from './art.js';
-import { calls, hum, tick, nope, leaves } from './sound.js';
+import { calls, hum, tick, nope, leaves, busy } from './sound.js';
 import { soft } from './palette.js';
 import { more, NETTLE } from './more.js';
 const NS = 'http://www.w3.org/2000/svg';
@@ -11,7 +11,9 @@ const at = (x, y, s, inner, id = '', extra = '') => `<g transform="translate(${x
 export function closer(stage, id, { season, calm, tell, done, out }) {
   const stop = new AbortController(), o = { signal: stop.signal }, timers = new Set(); let over = false;
   const later = (f, ms) => { const t = setTimeout(() => { timers.delete(t); f(); }, ms); timers.add(t); return t; };
-  const end = (ms = 900) => { if (over) return; over = true; later(() => { const leave = () => { clean(); done(); }; if (!out) return leave(); tell(out); later(leave, wait(out) + 400); }, ms); }; // the last word is always about the real one, outside
+  // At least this long, and never while somebody's still talking.
+  const after = (f, ms, tries = 40) => later(() => busy() && tries ? after(f, 250, tries - 1) : f(), ms);
+  const end = (ms = 900) => { if (over) return; over = true; after(() => { const leave = () => { clean(); done(); }; if (!out) return leave(); tell(out); after(leave, wait(out) + 400); }, ms); }; // the last word is always about the real one, outside
   const clean = () => { stop.abort(); timers.forEach(clearTimeout); };
   const draw = (bg, s) => { stage.style.background = soft(bg, 'scene'); stage.innerHTML = soft(`<svg viewBox="0 0 400 400" xmlns="${NS}">${s}</svg>`); return stage.firstChild; };
   const $ = s => stage.querySelector(s), $$ = s => [...stage.querySelectorAll(s)];
@@ -27,9 +29,9 @@ export function closer(stage, id, { season, calm, tell, done, out }) {
     robin() {
       draw('#bcd3dc', wide(0, '#bcd3dc') + wide(190, '#93a067') + `<g fill="#55703c"><circle cx="-60" cy="170" r="70"/><circle cx="40" cy="185" r="46"/><circle cx="330" cy="180" r="56"/><circle cx="430" cy="160" r="84"/></g>` + wide(262, '#7a5740')
         + `<g fill="#5f4130"><ellipse cx="90" cy="310" rx="60" ry="10"/><ellipse cx="300" cy="350" rx="80" ry="12"/></g><path d="M262 420V160" stroke="#a06a38" stroke-width="20"/><path d="M220 156H304" stroke="#b97f48" stroke-width="22" stroke-linecap="round"/>` + `<g id="bird" style="transform:translate(40px,140px) scale(.2)">${art.robin}</g>`);
-      const places = ['translate(40px,140px) scale(.2)', 'translate(118px,196px) scale(.34)', 'translate(20px,226px) scale(.52)', 'translate(156px,-50px) scale(1.04)'], bird = $('#bird'); let n = 0, t;
+      const places = ['translate(40px,140px) scale(.2)', 'translate(118px,196px) scale(.34)', 'translate(20px,226px) scale(.52)', 'translate(156px,-50px) scale(1.04)'], bird = $('#bird'); let n = 0, t, t_;
       // A touch before it sets off just starts the wait again. Once it's coming, it keeps coming. Help brings it closer.
-      const hop = () => { if (over || n === 3) return; clearTimeout(t); n++; move(bird, places[n], 600); tick(); if (n === 3) { tell('There it is. Look how close it came.'); later(() => calls.robin?.(), 2600); end(calls.robin ? 9000 : 4200); } else { tell(n === 1 ? 'Here it comes. Keep still.' : 'Even closer. Don\'t move.'); wait4(); } }, wait4 = () => { t = later(hop, n ? 3800 : 5600); };
+      const hop = () => { if (over || n === 3) return; clearTimeout(t); n++; move(bird, places[n], 600); tick(); if (n === 3) { tell('There it is. Look how close it came.'); later(() => calls.robin?.(), 2600); end(calls.robin ? 9000 : 4200); } else { tell(n === 1 ? 'Here it comes. Keep still.' : 'Even closer. Don\'t move.'); wait4(); } }, wait4 = () => { const k = n, me = {}; t_ = me; t = after(() => t_ === me && k === n && hop(), n ? 3800 : 5600); };
       stage.addEventListener('pointerdown', () => { if (!n && !over) { clearTimeout(t); wait4(); } }, o);
       tell('Keep really still, with your hands off the screen, and a robin might come close.'); wait4(); return hop;
     },
@@ -41,7 +43,7 @@ export function closer(stage, id, { season, calm, tell, done, out }) {
         + `<g id="log"><path d="M14 306C8 262 30 236 60 236H350C378 240 394 270 390 304C388 334 372 350 350 350H56C30 350 18 334 14 306Z" fill="#7b5a43"/><path d="M26 318C100 336 300 336 386 318C382 338 372 350 350 350H56C38 350 30 340 26 318Z" fill="#543b2c"/><path d="M96 268H220M258 284H350M120 300H200" stroke="#5d4231" stroke-width="8" stroke-linecap="round"/><ellipse cx="50" cy="293" rx="34" ry="53" fill="#d2aa7b"/><ellipse cx="50" cy="293" rx="21" ry="34" fill="#b98d5f"/><ellipse cx="50" cy="293" rx="9" ry="15" fill="#8f683f"/><path d="M180 238C196 210 250 210 276 238Z" fill="#8fae52"/><path class="nudge" d="M200 222V176M182 194L200 174L218 194" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`);
       const log = $('#log'); let y = 0, from, y0, mode = 'lift'; const set = v => { y = Math.min(0, Math.max(-214, v)); log.style.transform = `translateY(${y}px) rotate(${y / 40}deg)`; log.style.transformOrigin = '380px 300px'; };
       const look = () => { ease.on = 0; mode = 'look'; set(-214); $('.nudge').style.display = 'none'; tell('Woodlice. They like it dark and damp. Tap one to see its legs.'); lice.forEach((_, i) => tap($('#l' + i), () => mode === 'look' && close(i), 'Woodlouse')); };
-      const close = i => { mode = 'wait'; tick(); const g = $('#l' + i); g.parentNode.insertBefore(g, log); move(g, 'translate(200px,250px) scale(3.4)', 600); tell('Seven legs on each side. That makes 14.'); later(() => { move(g, `translate(${lice[i][0]}px,${lice[i][1]}px)`, 600); mode = 'lower'; want = y; tell('Now put their roof back. Gently does it.'); const n = $('.nudge'); n.setAttribute('d', 'M200 176V222M182 204L200 224L218 204'); n.style.display = ''; }, 4600); };
+      const close = i => { mode = 'wait'; tick(); const g = $('#l' + i); g.parentNode.insertBefore(g, log); move(g, 'translate(200px,250px) scale(3.4)', 600); tell('Seven legs on each side. That makes 14.'); after(() => { move(g, `translate(${lice[i][0]}px,${lice[i][1]}px)`, 600); mode = 'lower'; want = y; tell('Now put their roof back. Gently does it.'); const n = $('.nudge'); n.setAttribute('d', 'M200 176V222M182 204L200 224L218 204'); n.style.display = ''; }, 4600); };
       const lift = (to, then) => { const from_ = y; mode = 'wait'; for (let i = 1; i <= 20; i++) later(() => { set(from_ + (to - from_) * i / 20); if (i === 20) then(); }, calm ? 0 : i * 60); };
       const down = () => { set(0); mode = 'end'; leaves(); tell('Snug and dark again. They like that.'); end(2400); };
       let want = 0, slow = 0; const ease = () => { if (mode !== 'lift' && mode !== 'lower') return; const d = Math.max(-7, Math.min(7, want - y)); if (Math.abs(want - y) > 90 && !slow) { slow = 1; tell('Slowly does it.'); } set(y + d); if (mode === 'lift' && y < -195) look(); else if (mode === 'lower' && y > -8) down(); else if (Math.abs(want - y) > .5) later(ease, 16); else ease.on = 0; }; // the log never moves faster than a careful pair of hands
@@ -64,7 +66,7 @@ export function closer(stage, id, { season, calm, tell, done, out }) {
       draw('#5f4332', wide(-800, '#6a4b38', 2000) + `<g fill="#7a5843"><ellipse cx="-90" cy="60" rx="120" ry="18"/><ellipse cx="420" cy="30" rx="160" ry="16"/><ellipse cx="470" cy="330" rx="120" ry="18"/></g><ellipse cx="200" cy="166" rx="206" ry="128" fill="#4f3526"/><ellipse cx="200" cy="172" rx="192" ry="114" fill="#583c2b"/>`
         + at(xs.fox, 176, 1.6, foxPrint, 'fox') + at(xs.dog, 176, 1.45, dogPrint, 'dog') + `<g id="twig" style="transform:translate(200px,346px)"><rect x="-90" y="-34" width="180" height="68" fill="transparent"/><path d="M-76 2C-40 -4 30 5 78 -1M20 1L36 -13" stroke="#d9a76a" stroke-width="7" stroke-linecap="round" fill="none"/></g>`);
       const twig = $('#twig'); let ok = false, got = false, off = { x: 0, y: 0 }, p0 = { x: 200, y: 346 }; const put = (x, y, ms = 0) => { p0 = { x, y }; move(twig, `translate(${x}px,${y}px)`, ms); };
-      const test = w => { if (ok) return; if (w === 'fox') { ok = true; put(xs.fox, 176 - 13 * 1.6, 250); tick(); tell('It fits between the toes and touches nothing. That one is the fox.'); $('#fox').classList.add('glow'); end(4200); } else { put(xs.dog, 176 - 14 * 1.45, 250); nope(); $('#dog').classList.add('shake'); tell('The twig is squashing its toes. That one is a dog. Try the other.'); later(() => { $('#dog').classList.remove('shake'); put(200, 346, 500); }, 2600); } };
+      const test = w => { if (ok) return; if (w === 'fox') { ok = true; put(xs.fox, 176 - 13 * 1.6, 250); tick(); tell('It fits between the toes and touches nothing. That one is the fox.'); $('#fox').classList.add('glow'); end(4200); } else { put(xs.dog, 176 - 14 * 1.45, 250); nope(); $('#dog').classList.add('shake'); tell('The twig is squashing its toes. That one is a dog. Try the other.'); after(() => { $('#dog').classList.remove('shake'); put(200, 346, 500); }, 2600); } };
       drag((p, e, first) => { if (ok) return; if (first) { got = Math.abs(p.x - p0.x) < 100 && Math.abs(p.y - p0.y) < 50; off = { x: p0.x - p.x, y: p0.y - p.y }; } if (got) put(p.x + off.x, p.y + off.y); }, () => { if (!got || ok) return; got = false; if (p0.y < 290) test(Math.abs(p0.x - xs.fox) < Math.abs(p0.x - xs.dog) ? 'fox' : 'dog'); else put(200, 346, 300); });
       for (const w of ['fox', 'dog']) tap($('#' + w), () => !got && !ok && test(w), 'Footprint');
       tell('One print is a fox and one is a dog. Lay the twig across the toes. It only fits on a fox.'); return () => test('fox');
@@ -77,7 +79,7 @@ export function closer(stage, id, { season, calm, tell, done, out }) {
       draw('#c3d3c0', wide(-800, '#c3d3c0', 2000) + `<g fill="#7d5b3e"><rect x="-120" y="-500" width="44" height="700"/><rect x="40" y="-500" width="30" height="690"/><rect x="330" y="-500" width="52" height="700"/><rect x="520" y="-500" width="34" height="700"/></g>` + wide(188, '#93a56a') + wide(300, '#84965a') + X.map(pile).join('') + `<g id="sq" style="transform:translate(-190px,140px)">${art.squirrel}</g>`);
       const sq = $('#sq'); let ready = false, asked = false; const nutEl = [...sq.querySelectorAll('g')].pop(), go = (i, ms) => move(sq, `translate(${X[i] - 104}px,126px)`, ms);
       const show = () => { ready = false; nutEl.style.opacity = 1; move(sq, 'translate(-190px,140px)', 0); tell('Watch closely. Where does it hide the nut?'); later(() => { go(fake, 1000); later(leaves, 1000); later(() => { tell('Is it still holding the nut?'); }, 1500); later(() => { go(nut, 1000); later(() => { leaves(); nutEl.style.opacity = 0; }, 1700); later(() => { move(sq, 'translate(460px,130px)', 1000); later(() => { ready = true; if (asked) return choose(nut); tell('Which pile is the nut in? Tap it.'); }, 800); }, 3200); }, 4000); }, 2600); };
-      const choose = i => { if (!ready || over) return; if (i === nut) { ready = false; leaves(); stage.firstChild.insertAdjacentHTML('beforeend', `<g class="rise" style="transform-origin:${X[i]}px 260px"><g transform="translate(${X[i]} 236) scale(2)"><path d="M-9 0C-9 14 -3 20 0 23C3 20 9 14 9 0Z" fill="#c48a3a"/><path d="M-12 1C-12 -10 12 -10 12 1Z" fill="#7a5427"/></g></g>`); tell('There it is. It only pretended at the other pile.'); end(3800); } else { nope(); tell(i === fake ? 'It tricked us. It only pretended there. Watch again.' : 'Just leaves in there. Watch again.'); ready = false; later(show, 5800); } };
+      const choose = i => { if (!ready || over) return; if (i === nut) { ready = false; leaves(); stage.firstChild.insertAdjacentHTML('beforeend', `<g class="rise" style="transform-origin:${X[i]}px 260px"><g transform="translate(${X[i]} 236) scale(2)"><path d="M-9 0C-9 14 -3 20 0 23C3 20 9 14 9 0Z" fill="#c48a3a"/><path d="M-12 1C-12 -10 12 -10 12 1Z" fill="#7a5427"/></g></g>`); tell('There it is. It only pretended at the other pile.'); end(3800); } else { nope(); tell(i === fake ? 'It tricked us. It only pretended there. Watch again.' : 'Just leaves in there. Watch again.'); ready = false; after(show, 4200); } };
       X.forEach((_, i) => tap($('#p' + i), () => choose(i), 'Pile of leaves ' + (i + 1))); show(); return () => { if (ready) choose(nut); else asked = true; };
     },
     chestnut() {
@@ -117,8 +119,8 @@ export function closer(stage, id, { season, calm, tell, done, out }) {
     set(200, 200); tell(start); return () => { const i = targets.findIndex((_, j) => !found.has(j)); if (i >= 0) { set(...targets[i]); } };
   }
   const wait = w => 1500 + w.length * 78; // long enough to hear it said
-  const told = (w, f) => { tell(w); return later(f, wait(w)); }, finish = w => { if (over) return; tell(w); end(wait(w) + 500); };
-  Object.assign(games, more({ stage, o, season, calm, tell, told, finish, draw, drag, tap, move, later, seek, $, $$, over: () => over }));
+  const told = (w, f) => { tell(w); return after(f, wait(w)); }, finish = w => { if (over) return; tell(w); end(wait(w) + 500); };
+  Object.assign(games, more({ stage, o, season, calm, tell, told, finish, draw, drag, tap, move, later, after, seek, $, $$, over: () => over }));
   // Enter, the space bar and the right arrow do the next bit of anything that hasn't already used them.
   const stuck = games[id](); stage.addEventListener('keydown', e => { if (e.defaultPrevented || over || !['Enter', ' ', 'ArrowRight'].includes(e.key)) return; e.preventDefault(); stuck(); }, o); return { help: () => over || stuck(), clean };
 }

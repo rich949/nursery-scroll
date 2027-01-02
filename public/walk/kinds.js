@@ -12,5 +12,5 @@ export const KINDS = [['street', 'Things on my street', []], ['birds', 'Birds', 
 export const DAYS = { rainy: ['Mud and rain', ['jump', 'squelch', 'rain', 'worm', 'mud']], cloudy: ['Mud and puddles', ['jump', 'squelch', 'wash', 'mud']], sunny: ['Things for a sunny day', ['shadow']], windy: ['Things for a windy day', ['wind', 'kick']], frosty: ['Things for a frosty day', ['breath', 'kick']], snowy: ['Things for a snowy day', ['tracks']], foggy: ['Things for a foggy day', ['peer']] };
 // Nearly any street has most of these, garden or no garden.
 export const STREET = ['pigeon', 'plane', 'moss', 'sparrow', 'dandelion', 'ants', 'spider', 'puddle'];
-// What to send a child out to find at the end of a walk: things you can nearly always see near home. Never a mushroom or a berry.
-export const EASY = [...STREET, 'robin', 'blackbird', 'greattit', 'magpie', 'snail', 'worm', 'daisy', 'chestnut', 'sycamore', 'holly', 'ladybird', 'bumblebee', 'squirrel', 'mallard', 'mud'];
+// What to send a child out to find at the end of a walk: things you can nearly always see near home. Never a mushroom or a berry, and that goes for holly too. Sparrows are left out because London has lost so many.
+export const EASY = [...STREET.filter(id => id !== 'sparrow'), 'robin', 'blackbird', 'greattit', 'magpie', 'snail', 'worm', 'daisy', 'chestnut', 'sycamore', 'ladybird', 'bumblebee', 'squirrel', 'mallard', 'mud'];

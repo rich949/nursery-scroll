@@ -1,5 +1,6 @@
 // The road outside. Cars use it and children don't. The only ways over are the lights, on the green man, and the zebra,
-// once the cars have stopped. This file moves the traffic and says when it's clear. world.js draws it, main.js does the walking.
+// once the cars have stopped. Stopped means just that: the first car in each lane is standing still at its line. A car that's only far away doesn't count.
+// This file moves the traffic and says when it's clear. world.js draws it, main.js does the walking.
 // Traffic keeps left: the far lane goes to the right, the near lane goes to the left.
 import { P, L, C } from './pen.js';
 export const KERB = [292, 690], TOP = 304, LOW = 678, HALF = 74; // where feet stop on each side, where the road starts and ends, half the width of a crossing
@@ -16,15 +17,25 @@ export function traffic(crossings, wide) {
   const all = [{ is: 'bus', lane: 0, x: 300 }, { is: 'carblue', lane: 0, x: 2050 }, { is: 'carsand', lane: 1, x: 760 }, { is: 'cargreen', lane: 1, x: 2950 }].map(q => ({ ...q, v: FAST, y: LANE[q.lane], flip: q.lane === 1, dir: q.lane ? -1 : 1, half: size(q) * scale(q) / 2 }));
   const line = (q, c) => (c.x - q.dir * (HALF + 34) - q.x) * q.dir - q.half; // how far the front of it is from the stop line
   let held = 0;
+  // The next car to reach a crossing in each lane, and whether it's standing at the line.
+  const first = (lane, c) => all.filter(q => q.lane === lane && line(q, c) > -12).sort((a, b) => line(a, c) - line(b, c))[0];
+  // Anything else in sight that's heading this way has to have stopped behind it, and anything that went through has to be well clear.
+  const stopped = (c, view) => [0, 1].every(lane => { const q = first(lane, c); return q && q.v < 2 && line(q, c) < 40; }) && all.every(q => { const d = line(q, c); return d > -12 ? q.v < 2 || d > view / 2 + 120 : (q.x - c.x) * q.dir - q.half > HALF + 20; });
   return {
     all,
+    safe: (i, view = 1200) => i !== null && stopped(crossings[i], view), // asked again at the moment they step out
+    near: x => Math.max(0, ...all.map(q => q.v / FAST * (1 - Math.max(0, Math.abs(q.x - x) - q.half) / 900))), // how loud the traffic is from here, 0 to 1. Standing cars make no noise
+
     // stop: the crossing where somebody is waiting, if there is one. Comes back true once it's safe to step out.
     update(dt, stop, calm, view = 1200) {
       if (calm) { all.forEach(q => { const c = crossings[stop ?? (q.lane ? 1 : 0)], n = all.filter(o => o.lane === q.lane).indexOf(q); q.v = 0; q.x = c.x - q.dir * (HALF + 40 + q.half + n * 420); }); return stop !== null; }
       const c = stop === null ? null : crossings[stop]; if (!c) held = 0;
-      for (const q of all) { let want = FAST; if (c) { const d = line(q, c); if (d > -12 && d < 230) want = Math.max(0, Math.min(FAST, (d - 4) * 1.5)); } const front = all.filter(o => o !== q && o.lane === q.lane).map(o => (o.x - q.x) * q.dir - o.half - q.half).filter(d => d > 0); if (front.length) want = Math.min(want, Math.max(0, (Math.min(...front) - 46) * 1.4)); q.v += (want - q.v) * Math.min(1, dt * (want < q.v ? 6 : 1.4)); if (q.v < 2 && !want) q.v = 0; q.x += q.dir * q.v * dt; const end = wide + 420; if (q.x * q.dir > (q.lane ? 420 : end)) q.x = q.lane ? end : -420; }
-      if (!c) return false; if (!held) for (const lane of [0, 1]) { const mine = all.filter(q => q.lane === lane), ahead = mine.filter(q => line(q, c) > 0 && line(q, c) < view); if (!ahead.length) { const q = mine.find(o => Math.abs(o.x - c.x) > view / 2 + o.half + 60); if (q) q.x = c.x - q.dir * (view / 2 + q.half + 90); } }
-      held += dt; return held > 2.6 && all.every(q => { const d = line(q, c), past = (q.x - c.x) * q.dir - q.half > HALF + 20; return past || (d > -12 && (q.v < 4 || d > 420)); });
+      for (const q of all) { let want = FAST; if (c) { const d = line(q, c); if (d > -12 && d < 230) want = Math.max(0, Math.min(FAST, (d - 4) * 1.5)); else if (d > view / 2 + 120 && q !== first(q.lane, c)) want = 0; } // the next one back waits out of sight, so nothing drives up while somebody's crossing
+        const front = all.filter(o => o !== q && o.lane === q.lane).map(o => (o.x - q.x) * q.dir - o.half - q.half).filter(d => d > 0); if (front.length) want = Math.min(want, Math.max(0, (Math.min(...front) - 46) * 1.4)); q.v += (want - q.v) * Math.min(1, dt * (want < q.v ? 6 : 1.4)); if (q.v < 2 && !want) q.v = 0; q.x += q.dir * q.v * dt; const end = wide + 420; if (q.x * q.dir > (q.lane ? 420 : end)) if (c) q.v = 0; /* nobody new sets off while somebody's crossing */ else { q.x = q.lane ? end : -420; for (const o of all) if (o !== q && o.lane === q.lane && Math.abs(o.x - q.x) < o.half + q.half + 60) q.x = o.x - q.dir * (o.half + q.half + 60); } }
+      if (!c) return false;
+      // Nobody should wait for ever. If a lane has nothing coming, or it's a long way back, the next car is moved up to just out of sight, and drives in from there.
+      for (const lane of [0, 1]) { const q = first(lane, c), out = o => Math.abs(o.x - c.x) > view / 2 + o.half + 60, from = o => c.x - o.dir * (view / 2 + o.half + 90); if (q ? out(q) && (from(q) - q.x) * q.dir > 0 : true) { const o = q || all.find(a => a.lane === lane && out(a)); if (o) { o.x = from(o); o.v = FAST; } } }
+      held += dt; return held > 2.6 && stopped(c, view);
     },
   };
 }

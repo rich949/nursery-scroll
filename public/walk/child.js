@@ -3,22 +3,25 @@
 // moves each part round, so the child can face any way at all and turns smoothly in between.
 // 0 is facing right, a quarter turn is facing you, half a turn is facing left, three quarters is walking away.
 import { tone, blade } from './palette.js';
+// iPads that stopped at iPadOS 15 can't draw a box with round corners by themselves.
+if (globalThis.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r = 0) { r = Math.min(Math.abs(w) / 2, Math.abs(h) / 2, Array.isArray(r) ? r[0] : r); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); };
 const TAU = Math.PI * 2, MUD = tone('#6b4a34'), METAL = tone('#3b3d46'), GLASS = tone('#c9e0e6'), WOOD = tone('#a06a38');
+// The names are read out by screen readers. They don't mention hats, because those come and go with the weather.
 export const looks = [
-  { name: 'Yellow coat, red hat', skin: '#8a5a3c', hair: '#211512', style: 'puffs', coat: '#ffc62e', dark: '#dd9a14', hat: '#e0483e', boots: '#e0483e', bag: '#2f7a78' },
-  { name: 'Red coat, blue hat, glasses', glasses: 1, skin: '#eebf98', hair: '#a3502a', style: 'short', coat: '#e0483e', dark: '#b52f2c', hat: '#2f6fae', boots: '#ffc62e', bag: '#37506f' },
-  { name: 'Blue coat, yellow hat', skin: '#c48a5e', hair: '#1f1716', style: 'long', coat: '#3c86c8', dark: '#2865a0', hat: '#ffc62e', boots: '#e0483e', bag: '#8b4a8f' },
-  { name: 'Orange coat, green hat, hearing aid', aid: '#8ec5e8', skin: '#5d3a28', hair: '#171010', style: 'short', coat: '#f0802c', dark: '#c85e17', hat: '#3a9a8a', boots: '#2f6fae', bag: '#4a3a6a' },
-  { name: 'Purple coat, orange hat', skin: '#f2cdb0', hair: '#e2b457', style: 'long', coat: '#8f5bb0', dark: '#6f4190', hat: '#f0802c', boots: '#3a9a8a', bag: '#2f6fae' },
-  { name: 'Green coat, pink hat, wheelchair', wheels: 1, skin: '#dba67c', hair: '#3a2419', style: 'bob', coat: '#35a08c', dark: '#21796a', hat: '#f3a6b8', boots: '#8f5bb0', bag: '#c84f3c' },
+  { name: 'Yellow coat, dark hair in two puffs', skin: '#8a5a3c', hair: '#211512', style: 'puffs', coat: '#ffc62e', dark: '#dd9a14', hat: '#e0483e', boots: '#e0483e', bag: '#2f7a78' },
+  { name: 'Red coat, short red hair, glasses', glasses: 1, skin: '#eebf98', hair: '#a3502a', style: 'short', coat: '#e0483e', dark: '#b52f2c', hat: '#2f6fae', boots: '#ffc62e', bag: '#37506f' },
+  { name: 'Blue coat, long dark hair', skin: '#c48a5e', hair: '#1f1716', style: 'long', coat: '#3c86c8', dark: '#2865a0', hat: '#ffc62e', boots: '#e0483e', bag: '#8b4a8f' },
+  { name: 'Orange coat, short dark hair, hearing aid', aid: '#8ec5e8', skin: '#5d3a28', hair: '#171010', style: 'short', coat: '#f0802c', dark: '#c85e17', hat: '#3a9a8a', boots: '#2f6fae', bag: '#4a3a6a' },
+  { name: 'Purple coat, long fair hair', skin: '#f2cdb0', hair: '#e2b457', style: 'long', coat: '#8f5bb0', dark: '#6f4190', hat: '#f0802c', boots: '#3a9a8a', bag: '#2f6fae' },
+  { name: 'Blue coat, short dark hair, uses a wheelchair', wheels: 1, skin: '#dba67c', hair: '#3a2419', style: 'bob', coat: '#35a08c', dark: '#21796a', hat: '#f3a6b8', boots: '#8f5bb0', bag: '#c84f3c' },
   { name: 'Red coat, purple headscarf', scarf: '#8f5bb0', skin: '#b37a50', hair: '#1f1716', style: 'scarf', coat: '#d8553f', dark: '#b03c2c', hat: '#8f5bb0', boots: '#2f6fae', bag: '#2f7a78' },
-  { name: 'Green coat, yellow hat, glasses', glasses: 1, skin: '#6e4630', hair: '#171010', style: 'puffs', coat: '#5b8f4a', dark: '#457236', hat: '#ffc62e', boots: '#8f5bb0', bag: '#a8452f' },
+  { name: 'Green coat, dark hair in two puffs, glasses', glasses: 1, skin: '#6e4630', hair: '#171010', style: 'puffs', coat: '#5b8f4a', dark: '#457236', hat: '#ffc62e', boots: '#8f5bb0', bag: '#a8452f' },
 ].map((l, i) => ({ ...l, pat: i % 4 })).map(l => Object.fromEntries(Object.entries(l).map(([k, v]) => [k, k !== 'name' && k !== 'skin' && v[0] === '#' ? tone(v) : v])));
 
 // Their grown-up: the same skin and hair, a long coat, longer legs.
 export const grownUp = K => ({ ...K, grown: 1, pat: 2, wheels: 0, glasses: 0, aid: '', style: K.scarf ? 'scarf' : K.style === 'short' ? 'short' : 'bob', coat: tone('#6b7f8c'), dark: tone('#566874'), hat: tone('#c9b07a'), boots: tone('#4f4a46'), bag: tone('#7a5a42') });
 
-export function child(c, K, { phase = 0, swing = 0, face = 0, sit = false, hold = '', cold = true, sun = false, hood = false, mud = 0, hand = null } = {}) {
+export function child(c, K, { phase = 0, swing = 0, face = 0, sit = false, hold = '', cold = true, sun = false, hood = false, mud = 0, hand = null, glance = 0 } = {}) { // glance: how far the head is turned from the body
   blade(c);
   const co = Math.cos(face), si = Math.sin(face), flat = Math.abs(si), TILT = .34;
   const at = (f, r) => [f * co - r * si, (f * si + r * co)]; // [across the screen, towards you]
@@ -54,6 +57,8 @@ export function child(c, K, { phase = 0, swing = 0, face = 0, sit = false, hold 
   // a headscarf goes round the face and down over the shoulders
   if (K.scarf && !hood) { c.fillStyle = K.scarf; c.beginPath(); c.moveTo(-15, -96 + drop); c.quadraticCurveTo(-20, -74 + drop, 0, -70 + drop); c.quadraticCurveTo(20, -74 + drop, 15, -96 + drop); c.fill(); }
   // the head: a ball, with the face on whichever side it's turned to
+  head(face + glance);
+  function head(face) { const co = Math.cos(face), si = Math.sin(face), flat = Math.abs(si);
   const hx = 3 * co, hy = -103 + drop, on = (a, r) => [hx + Math.cos(face + a) * r, Math.sin(face + a)];
   if (hood) disc(hx - 2 * co, hy, 23.5, 24, K.coat); else disc(hx, hy, K.scarf ? 22.5 : 20.5, K.scarf ? 23 : 20.5, K.scarf || K.hair);
   if (!hood && !K.scarf) for (const s of [-1, 1]) { const [x, d] = on(s * 1.75, 19); if (d > -.3) { disc(x, hy + 3, 4.4, 4.4, K.skin); if (K.aid) { c.strokeStyle = K.aid; c.lineWidth = 3.4; c.lineCap = 'round'; c.beginPath(); c.arc(x, hy + 2, 6, Math.PI * .75, Math.PI * 1.9); c.stroke(); } } }
@@ -68,4 +73,5 @@ export function child(c, K, { phase = 0, swing = 0, face = 0, sit = false, hold 
   else if (sun && !K.scarf) { c.fillStyle = K.hat; c.beginPath(); c.moveTo(hx - 19, hy - 8); c.bezierCurveTo(hx - 20, hy - 31, hx + 20, hy - 31, hx + 19, hy - 8); c.fill(); disc(hx + co * 3, hy - 8 + si * 1.5, 30, 6.5 + flat * 1.5, K.hat); c.fillStyle = '#f6f2ea'; c.beginPath(); c.roundRect(hx - 19, hy - 15, 38, 4.5, 2); c.fill(); }
   if (cold && !hood && !K.scarf) { line([[-12, -84 + drop], [0, -82 + drop], [13, -84 + drop]], 8, K.hat); const [tx, td] = at(-9, 9); if (td > -6) line([[tx, -82 + drop], [tx - co * 5, -66 + drop]], 7, K.hat); }
   if (hold === 'eyes' && si > -.5) for (const s of [-1, 1]) { const [x, d] = at(23, s * 6.5); disc(x, hy + d * .05, 5 + flat * 1.5, 6.5, METAL); if (si > .3) disc(x, hy, 4, 4, GLASS); }
+  }
 }

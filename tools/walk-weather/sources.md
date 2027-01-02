@@ -2,6 +2,12 @@
 
 These pages were found by searching, and read as search results. Nobody has opened and checked every one yet. Ask a forest school lead or a local wildlife trust to look through this before it goes to families.
 
+## Wind, and when to say stay in
+
+A day counts as too windy at a steady 13.9 metres a second (about 31 mph, a near gale on the Beaufort scale) or gusts of 17.9 (about 40 mph). Those numbers are ours. A forest school lead should say whether they're right for small children. The game also tells families to check a proper forecast.
+
+## How to read the rest
+
 "Sure" is how well the sources agreed. The notes say what was worked out and not found.
 
 ## robin
@@ -15,7 +21,7 @@ Sure: high. Current data right. Hard to spot in July and August, when it is grow
 
 ## blackbird
 
-Sure: high. Season right. The activity (tugging a worm) does not fit frost or snow: worms stay deep. Quieter in August while it moults.
+Sure: high. Season right. The activity (tugging a worm) does not fit frost or snow: worms stay deep. Quieter in August while it moults. Turning over fallen leaves is how it feeds in autumn and winter.
 
 - https://community.rspb.org.uk/wildlife/f/ask-an-expert/108020/ask-an-expert-blackbirds-and-worms/801644
 - https://www.wildlifetrusts.org/blog/guest/early-spring-feeding-birds-our-gardens
@@ -50,7 +56,7 @@ Sure: medium. Lives here all year, but families hear it far more than they see i
 
 ## mallard
 
-Sure: high. Right all year, but the picture is not: in about July, August and into September the males lose the green head and look brown like the mothers, only with a yellow-green beak.
+Sure: high. Right all year, but the picture is not: in about July, August and into September the males lose the green head and look brown like the mothers, only with a yellow-green beak. The game says so from July to September.
 
 - https://www.wwt.org.uk/discover-wetlands/blog/why-dont-birds-feet-freeze-and-other-amazing-avian-adaptations
 - https://magpie.rspb.org.uk/birds-and-wildlife/natures-home-magazine/birds-and-wildlife-articles/how-do-birds-survive/adapted-for-flight/how-do-feathers-work/
@@ -75,7 +81,7 @@ Sure: high. WRONG NOW: spring and summer only. Wildlife Trusts says February to 
 
 ## squirrel
 
-Sure: high. Right all year. Burying nuts is a late summer and autumn thing; in winter it digs them up. In light rain you may still see one, so "no" is for a properly wet day.
+Sure: high. Right all year. Burying nuts is a late summer and autumn thing; in winter it digs them up. In light rain you may still see one, so "no" is for a properly wet day. The NHM page says they can spend several days in the drey when the temperature drops. Snow is our reading of that, which is why the line says "may".
 
 - https://www.nhm.ac.uk/discover/uk-squirrel-behaviour-what-when-and-why.html
 - https://mammal.org.uk/british-mammals/grey-squirrel
@@ -327,7 +333,7 @@ Sure: medium. Tree all year, leafy from about March to November, then bare gold 
 
 ## bat
 
-Sure: high. Current data exactly right (London Wildlife Trust: April to October). Comes out about 20 minutes after sunset. Fog is inferred.
+Sure: high. Current data exactly right (London Wildlife Trust: April to October). Comes out about 20 minutes after sunset. Fog is inferred. "Thousands of tiny flies in one night" is the usual figure (up to 3,000) without the number.
 
 - https://www.wildlondon.org.uk/wildlife-explorer/mammals/common-pipistrelle
 - https://www.bats.org.uk/news/2012/06/a-bad-year-for-bats-bat-conservation-trust-appeals-for-donations
@@ -344,7 +350,7 @@ Sure: high. Tree all year. New leaves are April to May, so "look for new leaves"
 
 ## holly
 
-Sure: high. September is early: the Woodland Trust says ripe from October, the BTO says the first ones in September. Some berries hang on into spring. The leaves are there all year, if you want holly without berries.
+Sure: high. September is early: the Woodland Trust says ripe from October, the BTO says the first ones in September. Some berries hang on into spring. The leaves are there all year, if you want holly without berries. The game has it from November to February.
 
 - https://www.bto.org/learn/about-birds/behaviour/bird-behaviour-eating-berries-and-fruit/id-guide-berries
 - https://www.woodlandtrust.org.uk/blog/2018/11/winter-berries/

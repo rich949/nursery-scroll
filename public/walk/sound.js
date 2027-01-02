@@ -1,14 +1,14 @@
 // Reading aloud, the music and the sounds of the park. The voice is recordings in voice/. Everything else is made on the device.
 import { clip } from './words.js';
 import { packs } from './voice.js';
-let rainbed, ctx, out, music, wild, wind, water, talk, on = { sound: true, music: false, voice: true, effects: true };
+let rainbed, ctx, out, music, wild, wind, water, road, talk, on = { sound: true, music: false, voice: true, effects: true };
 
 const noise = (sec, f) => { const b = ctx.createBuffer(1, ctx.sampleRate * sec, ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * f(i / d.length); return b; };
 const glide = (g, v, s = .4) => { if (!g) return; g.gain.cancelScheduledValues(ctx.currentTime); g.gain.setTargetAtTime(v, ctx.currentTime, s); };
 function build() {
   const gain = (v, to) => { const g = ctx.createGain(); g.gain.value = v; g.connect(to); return g; }; out = gain(on.sound ? .8 : 0, ctx.destination);
   const room = ctx.createConvolver(), wet = gain(.28, out), warm = ctx.createBiquadFilter(); room.buffer = noise(2.6, q => (1 - q) ** 3.2); room.connect(wet); warm.type = 'lowpass'; warm.frequency.value = 1900; music = gain(on.music ? 1 : 0, warm); warm.connect(out); warm.connect(room); talk = gain(1, out); wild = gain(on.effects ? 1 : 0, out); wild.connect(room);
-  const bed = (type, f) => { const n = ctx.createBufferSource(), q = ctx.createBiquadFilter(), g = gain(0, out); n.buffer = noise(5, () => 1); n.loop = true; q.type = type; q.frequency.value = f; n.connect(q).connect(g); n.start(); return g; }; wind = bed('lowpass', 320); water = bed('bandpass', 760);
+  const bed = (type, f) => { const n = ctx.createBufferSource(), q = ctx.createBiquadFilter(), g = gain(0, out); n.buffer = noise(5, () => 1); n.loop = true; q.type = type; q.frequency.value = f; n.connect(q).connect(g); n.start(); return g; }; wind = bed('lowpass', 320); water = bed('bandpass', 760); road = bed('bandpass', 260);
 }
 // Phones only allow sound after a tap. An iPhone's silent switch also mutes a web page's sound, unless the page says it's for listening to, the way a video is. So it says so, and our own button is the only switch that matters.
 // Before iOS 16.4 there was no way to say it. There, a silent recording playing on a loop does the same job.
@@ -21,22 +21,26 @@ let quiet; function aloud() {
 export function wake() { try { aloud(); ctx ||= new AudioContext(); if (ctx.state !== 'running' && on.sound) ctx.resume(); if (!out) build(); } catch { ctx = null; } }
 // Nothing carries on playing once the page is out of sight.
 document.addEventListener('visibilitychange', () => { aloud(); if (!ctx) return; if (document.hidden) ctx.suspend(); else if (on.sound) ctx.resume(); });
-export function setOn(next) { on = { ...on, ...next }; if (out) { glide(out, on.sound ? .8 : 0, .05); glide(music, on.music ? 1 : 0, .2); glide(wild, on.effects ? 1 : 0, .05); if (!on.effects) { air(0, 0); rainfall(0); } } if (!on.sound || !on.voice) hush(); aloud(); if (ctx && !document.hidden) { if (on.sound) ctx.resume(); else setTimeout(() => !on.sound && ctx.suspend(), 250); } }
+export function setOn(next) { on = { ...on, ...next }; if (out) { glide(out, on.sound ? .8 : 0, .05); glide(music, on.music ? 1 : 0, .2); glide(wild, on.effects ? 1 : 0, .05); if (!on.effects) { air(0, 0); rainfall(0); engines(0); } } if (!on.sound || !on.voice) hush(); aloud(); if (ctx && !document.hidden) { if (on.sound) ctx.resume(); else setTimeout(() => !on.sound && ctx.suspend(), 250); } }
 export function air(windy, pond) { if (!out) return; if (!on.effects) windy = pond = 0; glide(wind, windy * .05, 1); glide(water, pond * .02, 1); }
 
+// Cars going past. It fades away as they stop, so there's something to listen for at the kerb.
+export const engines = v => { if (out) glide(road, on.effects ? v * v * .16 : 0, .25); };
+
 // ---- reading aloud: the music drops right down while somebody is talking ----
-const tapes = new Map(); let last = [], turn = 0, playing = null;
+const tapes = new Map(); let last = [], turn = 0, playing = null, talking = 0;
+export const busy = () => talking === turn && !!talking; // is somebody in the middle of saying something?
 const files = new Map(), load = u => { if (!files.has(u)) files.set(u, fetch(u).then(r => r.ok ? r.arrayBuffer() : Promise.reject(u)).catch(e => { files.delete(u); throw e; })); return files.get(u); };
 const tape = text => { const u = clip(text), [f, from, size] = packs[u] || [u, 0]; if (!tapes.has(u)) tapes.set(u, load(f).then(b => ctx.decodeAudioData(b.slice(from, size ? from + size : undefined))).catch(() => { tapes.delete(u); return null; })); return tapes.get(u); };
 export const ready = lines => { if (ctx) lines.forEach(tape); }; // fetch ahead, so there's no wait
 export const hush = () => { turn++; if (playing) { const { n, g } = playing; playing = null; g.gain.setTargetAtTime(0, ctx.currentTime, .05); n.stop(ctx.currentTime + .3); } if (out) glide(music, on.music ? 1 : 0, .8); };
-async function speak(lines, force) {
-  hush(); if (!ctx || !out || !on.sound || !(force || on.voice)) return; const mine = turn, all = lines.map(tape); glide(music, on.music ? .22 : 0, .25);
-  for (const t of all) { const b = await t; if (mine !== turn) return; if (!b) continue; await new Promise(next => { const n = ctx.createBufferSource(), g = ctx.createGain(); n.buffer = b; n.connect(g).connect(talk); n.onended = next; playing = { n, g }; n.start(ctx.currentTime + .05); }); if (mine !== turn) return; playing = null; await new Promise(r => setTimeout(r, 520)); if (mine !== turn) return; }
-  glide(music, on.music ? 1 : 0, 1.2);
+async function speak(lines, force, each) { // each: told which line it's on, as it starts
+  hush(); if (!ctx || !out || !on.sound || !(force || on.voice)) return; const mine = talking = turn, all = lines.map(tape); glide(music, on.music ? .22 : 0, .25);
+  for (const [i, t] of all.entries()) { const b = await t; if (mine !== turn) return; if (!b) continue; each?.(i); await new Promise(next => { const n = ctx.createBufferSource(), g = ctx.createGain(); n.buffer = b; n.connect(g).connect(talk); n.onended = next; playing = { n, g }; n.start(ctx.currentTime + .05); }); if (mine !== turn) return; playing = null; await new Promise(r => setTimeout(r, 520)); if (mine !== turn) return; }
+  talking = 0; glide(music, on.music ? 1 : 0, 1.2);
 }
-export const say = words => { last = [words].flat(); speak(last); };
-export const again = () => speak(last, true);
+let lastEach; export const say = (words, each) => { last = [words].flat(); lastEach = each; speak(last, false, each); };
+export const again = () => speak(last, true, lastEach);
 
 // ---- a soft piano ----
 const N = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, hz = n => { const [, l, a, o] = n.match(/([A-G])([#b]?)(\d)/); return 440 * 2 ** ((N[l] + (a === '#' ? 1 : a === 'b' ? -1 : 0) + (o - 4) * 12 - 9) / 12); };
@@ -75,6 +79,6 @@ export const nope = () => note(262, 0, .35, .1);
 export const buzz = () => { for (let i = 0; i < 3; i++) note(165, i * .8, .9, .09, 150 + i * 12, 'triangle'); };
 // A tune to match a row of dots: the higher the dot, the higher the note.
 export const hum = dots => dots.forEach(([, y], i) => note(980 - y * 11, i * .22, .2, .16));
-// Bird calls are only ever real recordings. There's no point teaching a child to listen for a made-up one. There aren't any yet. To add one, put it here under its bird, and say who recorded it in credits() in main.js.
+// Bird calls are only ever real recordings. There's no point teaching a child to listen for a made-up one. There aren't any yet. To add one, put it here under its bird, and say who recorded it at the end of the For grown-ups page in main.js.
 export const calls = {};
 export const call = (id, vol = 1) => { level = vol; calls[id]?.(); level = 1; };

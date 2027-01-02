@@ -37,7 +37,7 @@ jobs:
           git add public/feed.json
           git diff --cached --quiet || (git commit -m "New clips" && git pull --rebase && git push)
       # Today's weather for The Nature Walk. It needs WALK_WEATHER_CONTACT in the repository's variables, because the weather service asks who's calling.
-      # Without it, or if this fails, the game uses the weather that's usual for the time of year.
+      # Without it the game asks the child what it's like outside. If the fetch fails, the forecast that's already live is used again.
       - name: Fetch the weather
         continue-on-error: true
         run: node tools/walk-weather/fetch.mjs
@@ -65,3 +65,8 @@ jobs:
       - name: Check the clips aren't getting old
         if: always()
         run: node -e "const d=(Date.now()-new Date(require('./public/feed.json').updated))/864e5; console.log('Clips last fetched '+d.toFixed(1)+' days ago'); if(d>7) process.exit(1)"
+      - name: Check the forecast isn't getting old
+        if: always()
+        run: node tools/walk-weather/fetch.mjs --check
+        env:
+          WALK_WEATHER_CONTACT: ${{ vars.WALK_WEATHER_CONTACT }}

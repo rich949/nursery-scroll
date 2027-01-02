@@ -1,6 +1,7 @@
 // Is it out today? The month decides, and then the weather. Everything that gets drawn, listed or hinted at has been through about().
 // months: when a family could really find one in the south of England. hides: the weather it isn't out in. best: the weather that brings it out.
 // doIn: the only months its activity makes sense in. notDo: the weather it doesn't.
+// late: a line for some months, whatever the weather.
 // says: one true line for a day like that. It's said on its page, and in the notebook it explains why it isn't out. Some lines are only true in some months.
 // The sources are in tools/walk-weather/sources.md. Any change here needs one. A changed line needs a new recording too.
 import { monthOf, sky } from './sky.js';
@@ -9,19 +10,19 @@ export const OUT = {
   robin: { months: ALL, best: 'frosty snowy', says: { frosty: 'Robins puff up their feathers to keep warm.', windy: 'Small birds hide in thick bushes when it\'s very windy.', snowy: 'Robins puff up their feathers to keep warm.' } },
   blackbird: { months: ALL, best: 'rainy', notDo: 'frosty snowy', says: { rainy: 'After rain, blackbirds look for worms on the grass.', frosty: 'Worms go deep in the cold, so blackbirds look under leaves.' } },
   greattit: { months: ALL, best: 'frosty', doIn: [2, 3, 4, 5, 6], says: { windy: 'Small birds hide in thick bushes when it\'s very windy.', frosty: 'Birds fluff up their feathers to trap warm air.' } },
-  parakeet: { months: ALL, best: 'frosty', says: { frosty: 'Parakeets can stay here all winter. They huddle together to keep warm.' } },
+  parakeet: { months: ALL, best: 'frosty', says: { frosty: 'Parakeets can stay here all winter, even when it\'s cold.' } },
   owl: { months: ALL, hides: 'rainy windy foggy', says: { windy: 'Owls are quieter on wet and windy nights.', rainy: 'Owls are quieter on wet and windy nights.' } },
-  mallard: { months: ALL, best: 'rainy frosty', says: { rainy: 'Oil on its feathers helps a duck stay dry in the rain.', frosty: 'When ponds freeze, water birds look for water without ice.', snowy: 'When ponds freeze, water birds look for water without ice.' } },
+  mallard: { months: ALL, best: 'rainy frosty', late: ['In late summer his green head turns brown for a while. Then it grows back green.', [7, 8, 9]], says: { rainy: 'Oil on its feathers helps a duck stay dry in the rain.', frosty: 'When ponds freeze, water birds look for water without ice.', snowy: 'When ponds freeze, water birds look for water without ice.' } },
   heron: { months: ALL, best: 'frosty', says: { frosty: 'When ponds freeze, herons look for water without ice.', snowy: 'When ponds freeze, herons look for water without ice.' } },
   frog: { months: [2, 3, 4, 5, 6, 7, 8, 9, 10], hides: 'frosty snowy', best: 'rainy', says: { rainy: 'Frogs have to keep their skin damp, so they like wet places.', sunny: 'On hot days, frogs hide somewhere cool and damp.' } },
-  squirrel: { months: ALL, hides: 'rainy snowy', best: 'frosty', says: { rainy: 'Squirrels may stay in their nest when it\'s very wet.', frosty: 'Squirrels don\'t sleep all winter. They still need to find food.', snowy: 'Squirrels may stay in their nest when the weather\'s bad.' } },
+  squirrel: { months: ALL, hides: 'rainy snowy', says: { rainy: 'Squirrels may stay in their nest when it\'s very wet.', frosty: 'Squirrels don\'t sleep all winter. They still need to find food.', snowy: 'Squirrels may stay in their nest on a snowy day.' } },
   fox: { months: ALL, best: 'snowy', says: { snowy: 'Look for fox footprints in the snow. They go in a straight line.', rainy: 'Soft mud is a good place to look for fox footprints.' } },
   hedgehog: { months: [4, 5, 6, 7, 8, 9, 10], hides: 'frosty snowy', best: 'rainy', doIn: [9, 10, 11], says: { rainy: 'Rain brings out worms, and hedgehogs like to eat them.', frosty: 'Hedgehogs sleep through the coldest part of the year.' } },
   woodlouse: { months: ALL, hides: 'snowy', best: 'cloudy foggy', says: { sunny: 'Woodlice hide under logs so the sun can\'t dry them out.' } },
   worm: { months: ALL, hides: 'sunny windy frosty snowy', best: 'rainy', says: { rainy: 'Worms come up when it rains. It\'s easier to slide along.', frosty: 'In the cold, worms stay deep down where it\'s warmer.', snowy: 'In the cold, worms stay deep down where it\'s warmer.' } },
   snail: { months: [3, 4, 5, 6, 7, 8, 9, 10, 11], hides: 'frosty snowy', best: 'rainy foggy', says: { rainy: 'Snails come out when it\'s wet.', sunny: 'On dry days, snails tuck themselves inside their shells.', foggy: 'Snails come out when it\'s wet.', frosty: 'Snails shut themselves in their shells when it\'s cold.', snowy: 'Snails shut themselves in their shells when it\'s cold.' } },
   ladybird: { months: [3, 4, 5, 6, 7, 8, 9, 10], hides: 'rainy frosty snowy foggy', best: 'sunny', says: { sunny: ['Ladybirds wake up when spring gets warm.', [3, 4]], frosty: 'In the cold months, ladybirds huddle together and sleep.', snowy: 'In the cold months, ladybirds huddle together and sleep.' } },
-  bumblebee: { months: [3, 4, 5, 6, 7, 8, 9, 10, 11], hides: 'frosty snowy foggy rainy', best: 'sunny', says: { rainy: 'In bad weather, bumblebees stay still to save energy.' } },
+  bumblebee: { months: [3, 4, 5, 6, 7, 8, 9, 10, 11], hides: 'frosty snowy foggy rainy', best: 'sunny', says: { rainy: 'In wet weather, bumblebees stay still to save energy.' } },
   plane: { months: ALL, best: 'windy', says: { windy: ['In winter and spring, the wind blows the plane tree\'s seeds about.', [12, 1, 2, 3, 4]] } },
   chestnut: { months: ALL, doIn: [12, 1, 2, 4, 5, 6, 7, 8, 9, 10] },
   pigeon: { months: ALL, best: 'sunny', says: { rainy: 'Pigeons like a dry ledge, or the space under a bridge.', frosty: 'Birds puff up their feathers to keep warm.' } },
@@ -40,14 +41,14 @@ export const OUT = {
   masonbee: { months: [4, 5, 6], hides: 'rainy windy frosty snowy foggy', best: 'sunny', says: { sunny: 'Mason bees like to nest in warm, sunny places.' } },
   sycamore: { months: [9, 10, 11, 12], hides: 'snowy', best: 'windy', says: { windy: 'The wind carries sycamore seeds. They spin like little helicopters.' } },
   coot: { months: ALL, says: { frosty: 'When ponds freeze, water birds look for water without ice.', snowy: 'When ponds freeze, water birds look for water without ice.' } },
-  kingfisher: { months: ALL, hides: 'rainy windy snowy', says: { frosty: 'Fish swim deeper in the cold, so kingfishers move about more.' } },
+  kingfisher: { months: ALL, hides: 'rainy windy snowy' },
   dragonfly: { months: [5, 6, 7, 8, 9, 10], hides: 'rainy windy frosty snowy foggy', best: 'sunny', says: { sunny: 'Sunny days without much wind are best for dragonflies.', rainy: 'On wet days, dragonflies rest, and wait for the sun.' } },
   pondskater: { months: [4, 5, 6, 7, 8, 9, 10, 11], hides: 'frosty snowy', says: { frosty: 'Pond skaters leave the pond and sleep through the winter.' } },
   bramble: { months: [7, 8, 9, 10], hides: 'snowy' },
   willow: { months: ALL, best: 'windy' },
   bat: { months: [4, 5, 6, 7, 8, 9, 10], hides: 'rainy windy frosty snowy foggy', says: { rainy: 'Fewer insects fly when it\'s wet, so bats find less to eat.', sunny: ['A warm summer evening is a good time to see bats.', [6, 7, 8]] } },
   oak: { months: ALL, doIn: [9, 10, 11] },
-  holly: { months: [10, 11, 12, 1, 2], best: 'frosty snowy', says: { frosty: 'Holly berries help to feed birds when it\'s cold.' } },
+  holly: { months: [11, 12, 1, 2], best: 'frosty snowy', says: { frosty: 'Holly berries help to feed birds when it\'s cold.' } },
   flyagaric: { months: [9, 10, 11], hides: 'snowy', best: 'rainy', says: { rainy: 'Rain can wash the white spots off.' } },
   puffball: { months: [7, 8, 9, 10, 11], hides: 'snowy', best: 'rainy', says: { rainy: 'When a raindrop hits a puffball, out comes a puff of dust.' } },
   turkeytail: { months: ALL, hides: 'snowy', best: 'frosty' },
@@ -58,6 +59,6 @@ export const OUT = {
 const has = (list, is) => !!list?.split(' ').includes(is);
 export const about = (f, season, is = sky.is) => OUT[f.id].months.includes(monthOf(season)) && !has(OUT[f.id].hides, is);
 export const loves = (f, is = sky.is) => has(OUT[f.id].best, is);
-export const suits = (f, season) => !!f.closer && !(OUT[f.id].doIn && !OUT[f.id].doIn.includes(monthOf(season))) && !has(OUT[f.id].notDo, sky.is);
-export const today = (f, season) => { const s = OUT[f.id].says?.[sky.is]; return Array.isArray(s) ? s[1].includes(monthOf(season)) ? s[0] : '' : s || ''; };
-export const dayLines = f => Object.values(OUT[f.id].says || {}).map(s => [s].flat()[0]);
+export const suits = (f, season) => !!f.closer && !f.waits && !(OUT[f.id].doIn && !OUT[f.id].doIn.includes(monthOf(season))) && !has(OUT[f.id].notDo, sky.is);
+export const today = (f, season) => { const s = OUT[f.id].says?.[sky.is], l = OUT[f.id].late; if (l?.[1].includes(monthOf(season))) return l[0]; return Array.isArray(s) ? s[1].includes(monthOf(season)) ? s[0] : '' : s || ''; };
+export const dayLines = f => [OUT[f.id].late, ...Object.values(OUT[f.id].says || {})].filter(Boolean).map(s => [s].flat()[0]);

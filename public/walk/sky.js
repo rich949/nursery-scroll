@@ -1,9 +1,10 @@
 // Today's weather. One of seven kinds, and the whole walk follows it: what's out, where it is, what's on the lists and what everyone wears.
 // Where it comes from, in order:
-//   1. weather.json, which our own site makes a few times a day from a real forecast for places all over the UK (tools/walk-weather). Once a grown-up has said
-//      yes to location, the device picks the nearest place by itself. Where the child is never leaves the device and is never saved. Without a yes, it's the commonest weather across the UK.
-//   2. If there's no forecast to be had, what's usual in the UK for the time of year. The same all day, and the same for everybody.
-// Before they set off, the child can choose a different sort of day.
+//   1. weather.json, which our own site makes a few times a day from a real forecast for places all over the UK (tools/walk-weather). Once a grown-up has switched
+//      location on, the device picks the nearest place by itself. We never receive or save where the child is. Without it, it's the commonest weather across the UK.
+//   2. If there's no forecast to be had, the game doesn't claim to know. It asks the child what it's like outside, and they choose.
+// Either way, the child can choose a different sort of day before they set off.
+// A warning is always about the real day, whatever season or weather they're playing in.
 import { seasonNow } from './finds.js';
 import { rng } from './scenery.js';
 import { places } from './places.js';
@@ -41,12 +42,13 @@ export async function locate(ask) {
   return new Promise(done => navigator.geolocation.getCurrentPosition(({ coords: { latitude: a, longitude: b } }) => { const best = data.places.map(p => [km(a, b, p.at[0], p.at[1]), p]).sort((x, y) => x[0] - y[0])[0]; near = best[0] < 90 ? best[1] : null; done(near ? 'yes' : 'far'); }, e => done(e.code === 1 ? 'no' : 'lost'), { enableHighAccuracy: false, maximumAge: 36e5, timeout: 8000 }));
 }
 // Today's weather, and how we know. how: near, uk or usual.
+// near and uk come from a forecast. usual is only a guess, so it's never called today's weather. pretend is when a grown-up has picked another season.
+// warn: storm, gale or hot if we know it's that way here. maybe or maybehot if it is somewhere in the UK and we don't know where they are. ask if there's no forecast at all.
 export function todaySky(season, d = new Date()) {
-  const day = iso(d); if (data && season === seasonNow(d)) {
-    if (near?.days[day]) return { is: near.days[day][0], warn: near.days[day][1] || '', how: 'near' };
-    const all = data.places.map(p => p.days[day]?.[0]).filter(Boolean), n = {}; for (const k of all) n[k] = (n[k] || 0) + 1; const top = Object.entries(n).sort((a, b) => b[1] - a[1] || SKIES.indexOf(a[0]) - SKIES.indexOf(b[0]))[0]; if (top) return { is: top[0], warn: '', how: 'uk' };
-  }
-  return { is: usual(season, d), warn: '', how: 'usual' };
+  const day = iso(d), all = (data?.places || []).map(p => p.days[day]).filter(Boolean), mine = near?.days[day], some = (...k) => all.some(q => k.includes(q[1]));
+  const warn = mine ? mine[1] || '' : !all.length ? 'ask' : some('storm', 'gale') ? 'maybe' : some('hot') ? 'maybehot' : ''; if (season !== seasonNow(d)) return { is: usual(season, d), warn, how: 'pretend' };
+  if (mine) return { is: mine[0], warn, how: 'near' }; const n = {}; for (const [k] of all) n[k] = (n[k] || 0) + 1;
+  const top = Object.entries(n).sort((a, b) => b[1] - a[1] || SKIES.indexOf(a[0]) - SKIES.indexOf(b[0]))[0]; return top ? { is: top[0], warn, how: 'uk' } : { is: usual(season, d), warn, how: 'usual' };
 }
 export const forget = () => { near = null; };
 export const credit = () => data?.from || '';
