@@ -81,13 +81,13 @@ Sí,=yes/unas=some/*aceitunas=olives/y=and/un agua=a water/con=with/*hielo.=ice 
 title: Get a bocadillo
 can: order a bocadillo, a filled roll, your way
 role: a fast-talking sandwich seller with a queue, who uses the friendly you
-want: Two filled rolls with chicken./No onion, but lots of garlic mayo./Yes, and a bit more salt./To take away. Ask what you owe.
+want: Two filled rolls with chicken./No onion, but lots of garlic mayo./Yes, and a bit of salt./To take away. Ask what you owe.
 ¡Hola!=hi/¿Qué=what/va a ser?=will it be | Hi! What will it be?
 Dos=two/*bocadillos=filled rolls/de=of/*pollo.=chicken | Two chicken rolls.
 ¿Con=with/todo?=everything
 *Sin=without/*cebolla,=onion/pero=but/con mucho=with lots of/*alioli.=garlic mayo | No onion, but with lots of garlic mayo.
 ¿Con=with/*patatas?=chips | With chips?
-Sí,=yes/y=and/un poco más de=a bit more/*sal.=salt
+Sí,=yes/y=and/un poco de=a bit of/*sal.=salt | Yes, and a bit of salt.
 ¿Para tomar aquí=to have here/o=or/para llevar?=to take away
 Para llevar.=to take away/¿Qué=what/*te debo?=do I owe you
 >Dos=two/bocadillos.=filled rolls | Two rolls.
@@ -182,18 +182,22 @@ Vale.=OK/¿Qué=what/*gasolina=petrol/lleva?=does it take
 >¿Qué=what/gasolina?=petrol
 
 @petrol
-¡Buenas tardes!=good afternoon/¿Qué=what/te pongo?=can I get you | Good afternoon! What can I get you?
-*Sin plomo.=unleaded/*Llénalo,=fill it up/por favor.=please
-¿Te miro=shall I check for you/el=the/*aceite?=oil
-No,=no/pero=but/*las ruedas=the tyres/sí,=yes/por favor.=please | No, but the tyres, yes please.
-A la de atrás=the back one/le falta=needs/un poco de=a bit of/aire.=air
-Gracias.=thank you/¿Hay=is there/*baño?=a toilet | Thank you. Is there a toilet?
-Sí,=yes/*a la derecha,=on the right/al lado de=next to/la=the/*caja.=till
-¿Pago=do I pay/*dentro?=inside
->Llénalo,=fill it up/por favor.=please
->No,=no/gracias.=thank you
+role: a cheerful cashier at a self-service petrol station
+goals: Say which pump you're at/Get a coffee and some water/Pay and get a receipt
+twist: The coffee machine is broken, so offer something cold.
+want: Pump three. You had unleaded./Yes, a coffee and a bottle of water./You'll pay by card. Ask if there's a toilet./Say thanks. Ask for the receipt.
+¡Buenas tardes!=good afternoon/¿Qué=which/*surtidor?=pump | Good afternoon! Which pump?
+*El tres.=number three/*Sin plomo.=unleaded | Number three. Unleaded.
+¿Algo=anything/más?=else | Anything else?
+Sí,=yes/un café=a coffee/y=and/*una botella de agua.=a bottle of water | Yes, a coffee and a bottle of water.
+¿Con tarjeta=by card/o=or/*en efectivo?=in cash | Card or cash?
+Con tarjeta.=by card/¿Hay=is there/*baño?=a toilet | By card. Is there a toilet?
+Sí,=yes/*a la derecha,=on the right/al fondo.=at the back | Yes, on the right, at the back.
+Gracias.=thank you/¿Me das=can you give me/*el recibo?=the receipt | Thank you. Can you give me the receipt?
+>El tres.=number three | Number three.
+>Un café,=a coffee/por favor.=please | A coffee, please.
 >¿Hay=is there/baño?=a toilet | Is there a toilet?
->¿Pago=do I pay/dentro?=inside
+>¿El recibo,=the receipt/por favor?=please | The receipt, please?
 
 @checkin
 ¡Buenas tardes!=good afternoon/¿Tienes=do you have/reserva?=a booking | Good afternoon! Do you have a booking?

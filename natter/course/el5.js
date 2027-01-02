@@ -26,7 +26,7 @@ want: Say you made a mess of it. You burnt the lamb, and she doesn't eat meat./S
 + Διάβασα=I read/το συμβόλαιο=the contract/τρεις φορές=three times/και=and/δεν έβγαλα άκρη.=I couldn't follow it | I read the contract three times and couldn't make sense of it.
 + Στα καλά καθούμενα=out of the blue/παράτησε=she quit/τη δουλειά της=her job/κι=and/έφυγε=left/για=for/την Κρήτη.=Crete | Out of the blue she quit her job and left for Crete.
 + Όταν=when/είδα=I saw/τον λογαριασμό,=the bill/μου κόπηκαν τα πόδια.=my legs went | When I saw the bill, my legs went.
-? Say you made a mess of it yesterday. | Χτες τα έκανα θάλασσα. | I made a mess of it yesterday.
+? Say you made a mess of it yesterday. | Χθες τα έκανα θάλασσα. | I made a mess of it yesterday.
 ? Say you can't make sense of this form. | Δεν βγάζω άκρη με αυτό το έντυπο. | I can't make sense of this form.
 ? Tell a friend not to play dumb. | Μην κάνεις την πάπια. | Don't play dumb.
 ? Say you were stunned when you found out. | Έπεσα από τα σύννεφα όταν το έμαθα. | I was stunned when I found out.
@@ -115,7 +115,7 @@ want: First of all, there's a car park two streets down and it's half empty./You
 # πηγαινέλα=coming and going
 # παραβλέπω=overlook
 # υποτιμώ=underestimate
-# τεκμηριώνω=back up with evidence
+# στοιχεία=evidence
 # συνεπάγεται=it entails
 # αδιαμφισβήτητος=indisputable
 # επικαλούμαι=cite
@@ -136,7 +136,7 @@ want: First of all, there's a car park two streets down and it's half empty./You
 > Πρώτα απ' όλα,=first of all/υπάρχει=there is/ήδη=already/πάρκινγκ=a car park/δύο=two/στενά=side streets/πιο κάτω=further down/και=and/είναι=it is/μισοάδειο.=half empty | First of all, there's already a car park two streets down, and it's half empty.
 > Ναι,=yes/αλλά=but/το βράδυ=at night/δεν είναι=it isn't/ασφαλές.=safe/Και=and/τα μαγαζιά=the shops/χάνουν=are losing/πελάτες.=customers | Yes, but it isn't safe at night. And the shops are losing customers.
 > Δεν το παραβλέπω,=I'm not overlooking that/αλλά=but/δεν είναι τυχαίο ότι=it's no accident that/οι πελάτες=the customers/κάθονται=sit/εκεί που=where/έχει=there are/δέντρα.=trees | I'm not overlooking that, but it's no accident that customers sit where there are trees.
-> Ωραία=nice/ακούγεται,=it sounds/αλλά=but/πώς=how/το τεκμηριώνεις;=do you back it up | It sounds nice, but what's your evidence for it?
+> Ωραία=nicely/τα λες,=you put it/αλλά=but/έχεις=have you got/στοιχεία;=evidence | That sounds good, but have you got any evidence?
 > Στον διπλανό δρόμο,=on the next street/μόλις=as soon as/έφυγαν=left/τα αυτοκίνητα,=the cars/γέμισαν=filled up/τα μαγαζιά.=the shops | On the next street, as soon as the cars had gone, the shops filled up.
 > Δεν έχεις άδικο.=you're not wrong/Τότε=then/τι=what/προτείνεις;=do you suggest | You're not wrong. So what do you suggest?
 > Να φωτίσουμε=let's light/το πάρκινγκ=the car park/και=and/να κρατήσουμε=keep/την πλατεία.=the square/Στο κάτω κάτω,=after all/εκεί=there/μεγαλώσαμε.=we grew up | Let's light the car park and keep the square. After all, we grew up there.
@@ -187,7 +187,7 @@ want: You'd like to be informed about an application you submitted two months ag
 > Τη βλέπω,=I see it/εκκρεμεί.=it's pending/Δεν έχετε προσκομίσει=you haven't submitted/όλα=all/τα δικαιολογητικά.=the supporting documents | I see it, it's pending. You haven't submitted all the supporting documents.
 > Δεν ενημερώθηκα=I wasn't informed/σχετικά.=about that/Θα μπορούσατε=could you/να μου πείτε=tell me/τι ακριβώς=what exactly/λείπει;=is missing | I wasn't informed about that. Could you tell me exactly what's missing?
 > Λείπει=is missing/ένας πρόσφατος λογαριασμός=a recent bill/ρεύματος=for electricity/ως=as/αποδεικτικό=proof/κατοικίας.=of address | A recent electricity bill is missing, as proof of address.
-> Τον έχω=I have it/στο κινητό μου.=on my phone/Θα μπορούσα=could I/να σας τον αποστείλω=send it to you/ηλεκτρονικά;=electronically | I have it on my phone. Could I send it to you electronically?
+> Τον έχω=I have it/στο κινητό μου.=on my phone/Θα μπορούσα=could I/να σας τον στείλω=send it to you/ηλεκτρονικά;=electronically | I have it on my phone. Could I send it to you electronically?
 > Βεβαίως.=certainly/Θα λάβετε=you will receive/απάντηση=a reply/εντός=within/δέκα=ten/εργάσιμων ημερών.=working days | Certainly. You will receive a reply within ten working days.
 > Σας ευχαριστώ πολύ=thank you very much/για=for/την εξυπηρέτηση.=the service/Καλή σας ημέρα.=good day to you | Thank you very much for your help. Good day to you.
 % Ο Ορέστης=Orestis/έγραψε=wrote/το ίδιο πρωί=the same morning/δύο μηνύματα,=two messages/ένα=one/στη μητέρα του=to his mother/κι=and/ένα=one/στην τράπεζα.=to the bank | Orestis wrote two messages the same morning, one to his mother and one to the bank.
@@ -234,8 +234,8 @@ want: From what you've read, inflation is falling, but you don't notice it at th
 ? Suggest changing the subject. | Ας αλλάξουμε θέμα. | Let's change the subject.
 > Είδες=did you see/τις ειδήσεις;=the news/Πάλι=again/ανεβαίνουν=are going up/οι τιμές.=prices/Πού θα πάει αυτό;=where will this end | Did you see the news? Prices are going up again. Where will it end?
 > Απ' ό,τι διάβασα,=from what I read/ο πληθωρισμός=inflation/πέφτει,=is falling/αλλά=but/στο σούπερ μάρκετ=at the supermarket/δεν το καταλαβαίνεις.=you don't notice it | From what I read, inflation is falling, but you don't notice it at the supermarket.
-> Εμένα μου λες;=you're telling me/Χτες=yesterday/έδωσα=I paid/πενήντα ευρώ=fifty euros/για=for/δύο=two/σακούλες.=bags | You're telling me? Yesterday I paid fifty euros for two bags.
-> Η ακρίβεια=the cost of living/μας κουράζει=wears us down/όλους.=all/Εσύ=you/τι=what/πιστεύεις=believe/ότι=that/πρέπει να γίνει;=should be done | The cost of living wears us all down. What do you think should be done?
+> Εμένα μου λες;=you're telling me/Χθες=yesterday/έδωσα=I paid/πενήντα ευρώ=fifty euros/για=for/δύο=two/σακούλες.=bags | You're telling me? Yesterday I paid fifty euros for two bags.
+> Η ακρίβεια=the cost of living/μας κουράζει=wears us down/όλους.=all/Εσείς=you/τι=what/πιστεύετε=believe/ότι=that/πρέπει να γίνει;=should be done | The cost of living wears us all down. What do you think should be done?
 > Να πέσουν=should come down/οι φόροι.=taxes/Ο αδερφός μου=my brother/λέει=says/να ανέβουν=should go up/οι μισθοί,=wages/και=and/μαλώνουμε=we argue/κάθε Κυριακή.=every Sunday | Taxes should come down. My brother says wages should go up, and we argue every Sunday.
 > Μπορεί=maybe/να έχετε δίκιο=you're right/κι οι δύο.=both of you/Εγώ=I/δεν ξέρω=don't know/αρκετά=enough/για να πάρω θέση.=to take sides | Maybe you're both right. I don't know enough to take sides.
 > Αυτό=that/στην τηλεόραση=on television/δεν το λέει=says it/κανείς!=nobody/Εκεί=there/όλοι=everyone/φωνάζουν.=shouts | Nobody ever says that on television! Everyone shouts there.
@@ -262,7 +262,7 @@ goals: Set the scene/Hold back the ending/Tell them who it was
 twist: They keep guessing wrong, and each guess is wilder than the last.
 idea: Set the scene as you always would, then jump into now for the exciting bit. Εκεί που κοιμόμουν, ακούω: there I was, asleep, and I hear. Stop there. Make them ask. The ending comes last.
 want: There you were, asleep, and you hear footsteps on the roof./It was three. You go up slowly, the stairs creak, and you see a shadow./You take a step and trip over a flowerpot. The shadow says good evening!/It was Mr Takis from the third floor, watering his basil as if it were midday.
-# κι εκεί που=and just as
+# κι εκεί που=and there I was, when
 # τρίζω=creak
 # ψιθυρίζω=whisper
 # ανατριχιάζω=get goosebumps
@@ -274,7 +274,7 @@ want: There you were, asleep, and you hear footsteps on the roof./It was three. 
 = Κι εκεί που=and just as/έκλεινα=I was closing/την πόρτα,=the door/βλέπω=I see/μια σκιά.=a shadow | And just as I was closing the door, I see a shadow.
 = Κι εκεί που=and just as/μιλούσαμε,=we were talking/σβήνουν=go out/όλα=all/τα φώτα.=the lights | And just as we were talking, all the lights go out.
 + Κι εκεί που=and just as/έψαχνα=I was looking for/τα κλειδιά μου,=my keys/ανοίγει=opens/η πόρτα=the door/μόνη της.=by itself | And just as I was looking for my keys, the door opens by itself.
-+ Κι εκεί που=and just as/περιμέναμε=we were waiting for/το ασανσέρ,=the lift/ακούμε=we hear/κάποιον=somebody/να ψιθυρίζει.=whispering | And just as we were waiting for the lift, we hear somebody whispering.
++ Κι εκεί που=and just as/περιμέναμε=we were waiting for/το ασανσέρ,=the lift/ακούμε=we hear/κάποιον=somebody/να ψιθυρίζει.=whispering | And there we were, waiting for the lift, when we hear somebody whispering.
 + Γυρίζω=I turn round/και=and/τι=what/βλέπω;=do I see | I turn round, and what do I see?
 + Είχε=there was/τέτοια ησυχία,=such quiet/λες και=as if/είχε αδειάσει=had emptied/όλη=the whole/η πόλη.=city | It was so quiet, as if the whole city had emptied.
 + Κράτησα την ανάσα μου=I held my breath/κι=and/ανέβηκα=went up/τη σκάλα,=the stairs/που=which/έτριζε.=were creaking | I held my breath and went up the creaking stairs.
@@ -283,7 +283,7 @@ want: There you were, asleep, and you hear footsteps on the roof./It was three. 
 ? Tell them to guess who it was. | Μάντεψε ποιος ήταν. | Guess who it was.
 ? Say you held your breath. | Κράτησα την ανάσα μου. | I held my breath.
 ? Tell them to wait, you haven't got to the best bit yet. | Περίμενε, δεν έφτασα ακόμα στο καλύτερο. | Wait, I haven't got to the best bit yet.
-> Λοιπόν;=so/Τι=what/έγινε=happened/χτες το βράδυ;=last night/Όλοι=everyone/γι' αυτό=about it/μιλάνε!=is talking | So? What happened last night? Everyone's talking about it!
+> Λοιπόν;=so/Τι=what/έγινε=happened/χθες το βράδυ;=last night/Όλοι=everyone/γι' αυτό=about it/μιλάνε!=is talking | So? What happened last night? Everyone's talking about it!
 > Άκου.=listen/Εκεί που=just as/κοιμόμουν,=I was sleeping/ακούω=I hear/βήματα=footsteps/στην ταράτσα.=on the roof | Listen. There I was, asleep, when I hear footsteps on the roof.
 > Ωχ!=oh no/Τι ώρα=what time/ήταν;=was it/Και=and/τι=what/έκανες;=did you do | Oh no! What time was it? And what did you do?
 > Τρεις.=three/Ανεβαίνω=I go up/σιγά σιγά,=very slowly/η σκάλα=the staircase/τρίζει,=creaks/κρατάω την ανάσα μου=I hold my breath/και=and/βλέπω=I see/μια σκιά.=a shadow | Three. I go up very slowly, the stairs creak, I hold my breath, and I see a shadow.
@@ -464,6 +464,7 @@ role: the host at a wedding party, who's just handed you the microphone
 goals: Greet everyone/Tell one small story/Raise your glass
 twist: The bride shouts for one more story before the toast, so think of something quick.
 idea: To wish somebody something, start with να and say what you hope they'll have: να ζήσετε, may you live long. For a speech, three moves are plenty: a hello, one small true story, then the wish and the glass.
+hear: Speeches are rare at a Greek wedding, but the short wishes aren't. Before it, say η ώρα η καλή. After it, say να ζήσετε to the couple. If you're single, people will tell you και στα δικά σου.
 want: Say good evening. You're no good at speeches, so just a few words./Say Marina gave you her umbrella ten years ago, and she got soaked./Wish that they always share the same umbrella, whatever the weather./Raise the glasses and give them your wishes.
 # πρόποση=toast
 # συγκινημένος=moved, touched
@@ -473,7 +474,7 @@ want: Say good evening. You're no good at speeches, so just a few words./Say Mar
 # αποχαιρετώ=say farewell to
 # βίον ανθόσπαρτον=a life strewn with flowers
 # ανεκτίμητος=priceless
-= Να ζήσετε=may you live/ευτυχισμένοι!=happily | May you live happily!
+= Να ζήσετε=may you live/ευτυχισμένοι!=happy | May you live happily!
 = Να έχετε=may you have/πάντα=always/υγεία!=health | May you always have good health!
 = Να τα εκατοστήσεις,=may you reach 100/παππού!=Grandad | May you live to be a hundred, Grandad!
 + Να είστε=may you be/πάντα=always/τόσο=as/αγαπημένοι=loving/όσο=as/σήμερα!=today | May you always be as loving as you are today!

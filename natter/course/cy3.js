@@ -8,20 +8,21 @@ role: a colleague in Cardiff who noticed you came in late this morning
 goals: Say why you were late/Say what you did about it/Give a reason for wanting a change
 twist: The next meeting is at eight tomorrow morning, so they'll need a plan for getting in.
 idea: Put achos before the reason and felly before the result. Dyna pam means "that's why". Put it at the front and you can wrap up your explanation neatly.
-want: There was a traffic jam, so you went through town./Because the train is expensive and slow./A bit, because you postponed the meeting./Say thanks. That's why you want to work at home.
+hear: On the radio a traffic jam is tagfa draffig. It's one to recognise, not one you need to say.
+want: The traffic was awful on the M4, so you went through town./Because the train is expensive and slow./A bit, because you postponed the meeting./Say thanks. That's why you want to work at home.
 # rheswm=reason
 # esgus=excuse
-# tagfa=traffic jam
+# ofnadwy=awful
 # gohirio=postpone
 # cyflog=pay
 # cymudo=commute
 # osgoi=avoid
 # pwysau=pressure
-= Dw i'n hwyr=I'm late/achos=because/roedd=there was/tagfa draffig.=a traffic jam | I'm late because there was a traffic jam.
-= Roedd=there was/tagfa draffig,=a traffic jam/felly=so/dw i'n hwyr.=I'm late | There was a traffic jam, so I'm late.
-= Roedd=there was/tagfa draffig.=a traffic jam/Dyna pam=that's why/dw i'n hwyr.=I'm late | There was a traffic jam. That's why I'm late.
+= Dw i'n hwyr=I'm late/achos=because/roedd y traffig=the traffic was/yn ofnadwy.=awful | I'm late because the traffic was awful.
+= Roedd y traffig=the traffic was/yn ofnadwy,=awful/felly=so/dw i'n hwyr.=I'm late | The traffic was awful, so I'm late.
+= Roedd y traffig=the traffic was/yn ofnadwy.=awful/Dyna pam=that's why/dw i'n hwyr.=I'm late | The traffic was awful. That's why I'm late.
 + Dw i'n hwyr=I'm late/achos=because/wnes i golli'r=I missed the/trên.=train | I'm late because I missed the train.
-+ Dw i'n codi'n gynnar=I get up early/achos=because/dw i'n cymudo=I commute/i Abertawe.=to Swansea | I get up early because I commute to Swansea.
++ Dw i'n codi'n gynnar=I get up early/achos=because/dw i'n teithio=I travel/i Abertawe=to Swansea/i weithio.=to work | I get up early because I travel to Swansea for work.
 + Roedd hi'n=it was/bwrw glaw,=raining/felly=so/arhoson ni=we stayed/gartre.=at home | It was raining, so we stayed at home.
 + Roedd y plant=the children were/yn dost,=ill/felly=so/wnes i ohirio'r=I postponed the/cyfarfod.=meeting | The children were ill, so I postponed the meeting.
 + Mae'r cyflog=the pay is/yn isel.=low/Dyna pam=that's why/mae hi'n gadael.=she's leaving | The pay is low. That's why she's leaving.
@@ -31,7 +32,7 @@ want: There was a traffic jam, so you went through town./Because the train is ex
 ? Say the children are ill, and that's why you're at home. | Mae'r plant yn dost. Dyna pam dw i gartre. | The children are ill. That's why I'm at home.
 ? Say you don't have an excuse. | Does dim esgus gyda fi. | I don't have an excuse.
 > Bore da!=good morning/Pam=why/wyt ti'n hwyr=are you late/heddiw?=today | Good morning! Why are you late today?
-> Roedd=there was/tagfa draffig=a traffic jam/ar yr M4,=on the M4/felly=so/es i=I went/drwy'r dre.=through town | There was a traffic jam on the M4, so I went through town.
+> Roedd y traffig=the traffic was/yn ofnadwy=awful/ar yr M4,=on the M4/felly=so/es i=I went/drwy'r dre.=through town | The traffic was awful on the M4, so I went through town.
 > O na!=oh no/Ond=but/pam=why/wyt ti'n gyrru=do you drive/bob dydd?=every day | Oh no! But why do you drive every day?
 > Achos=because/mae'r trên=the train is/yn ddrud=expensive/ac=and/yn araf.=slow | Because the train is expensive and slow.
 > Mae hynny'n wir.=that's true/Oedd=was/y bòs=the boss/yn grac?=angry | That's true. Was the boss angry?
@@ -62,7 +63,7 @@ idea: Pan is when: pan welais i. Before I go is cyn i fi fynd, and after I go is
 want: After you sign the contract, on Friday./Say you want to decorate before the furniture arrives./Yes! When you opened the door, you loved it./Say you hope they are! You'll make supper while they carry the boxes.
 # dodrefn=furniture
 # morgais=mortgage
-# llofnodi=sign
+# arwyddo=sign
 # cytundeb=contract
 # cynilo=save up
 # ymddeol=retire
@@ -72,7 +73,7 @@ want: After you sign the contract, on Friday./Say you want to decorate before th
 = Cyn i fi=before I/symud,=move/dw i'n mynd i=I'm going to/addurno.=decorate | Before I move, I'm going to decorate.
 = Ar ôl i fi=after I/symud,=move/dw i'n mynd i=I'm going to/addurno.=decorate | After I move, I'm going to decorate.
 + Ffonia fi=phone me/pan=when/fyddi di'n=you're/barod.=ready | Phone me when you're ready.
-+ Darllena'r=read the/cytundeb=contract/cyn i ti=before you/lofnodi.=sign | Read the contract before you sign.
++ Darllena'r=read the/cytundeb=contract/cyn i ti=before you/arwyddo.=sign | Read the contract before you sign.
 + Ar ôl i Dad=after Dad/ymddeol,=retires/byddwn ni'n=we'll/teithio.=travel | After Dad retires, we'll travel.
 + Gallwch chi=you can/aros=stay/gyda ni=with us/tra bod=while/y tŷ'n=the house is/wag.=empty | You can stay with us while the house is empty.
 + Cyn=before/prynu=buying/tŷ,=a house/siarada â=talk to/chyfreithiwr.=a solicitor | Before buying a house, talk to a solicitor.
@@ -80,9 +81,9 @@ want: After you sign the contract, on Friday./Say you want to decorate before th
 ? Ask a friend to phone you before they leave. | Ffonia fi cyn i ti adael. | Phone me before you leave.
 ? Say you'll help after you eat. | Bydda i'n helpu ar ôl i fi fwyta. | I'll help after I eat.
 ? Say you lived in Cardiff when you were a child. | Ro'n i'n byw yng Nghaerdydd pan o'n i'n blentyn. | I lived in Cardiff when I was a child.
-? Say you were tired when you got home. | Ro'n i'n flinedig pan gyrhaeddais i adre. | I was tired when I got home.
+? Say you were tired when you got home. | Ro'n i wedi blino pan gyrhaeddais i adre. | I was tired when I got home.
 > Pryd=when/wyt ti'n=are you/symud,=moving/'te?=then | When are you moving, then?
-> Ar ôl i ni=after we/lofnodi'r=sign the/cytundeb,=contract/ddydd Gwener.=on Friday | After we sign the contract, on Friday.
+> Ar ôl i ni=after we/arwyddo'r=sign the/cytundeb,=contract/ddydd Gwener.=on Friday | After we sign the contract, on Friday.
 > Gwych!=great/Beth=what/wyt ti eisiau=do you want/wneud=to do/gyntaf?=first | Great! What do you want to do first?
 > Dw i eisiau=I want/addurno=to decorate/cyn i'r=before the/dodrefn=furniture/gyrraedd.=arrives | I want to decorate before the furniture arrives.
 > Wyt ti'n siŵr=are you sure/am y tŷ=about the house/yma?=this | Are you sure about this house?
@@ -167,14 +168,14 @@ want: You used to live in Treorchy with your grandad./He was a miner, long ago./
 # cymuned=community
 # atgof=memory
 # carafán=caravan
-# magu=raise
+# cadw=keep
 # tlawd=poor
 # diflannu=disappear
 = Ro'n i'n arfer=I used to/chwarae=play/rygbi.=rugby | I used to play rugby.
 = Roedd hi'n arfer=she used to/byw=live/yng Nghwm Rhondda.=in the Rhondda Valley | She used to live in the Rhondda Valley.
 = Ro'n ni'n arfer=we used to/mynd=go/i'r traeth=to the beach/bob haf.=every summer | We used to go to the beach every summer.
 + Ro'n i'n arfer=I used to/gweithio=work/mewn=in/ffatri.=a factory | I used to work in a factory.
-+ Roedd Tad-cu'n arfer=Grandad used to/magu=raise/ieir.=chickens | Grandad used to raise chickens.
++ Roedd Tad-cu'n arfer=Grandad used to/cadw=keep/ieir.=chickens | Grandad used to keep chickens.
 + Do'n i ddim yn arfer=I didn't use to/hoffi=like/coffi.=coffee | I didn't use to like coffee.
 + Ro'n ni'n arfer=we used to/aros=stay/mewn=in/carafán=a caravan/bob haf.=every summer | We used to stay in a caravan every summer.
 + Slawer dydd,=long ago/roedd=there was/ysgol=a school/fan hyn.=here | Long ago, there was a school here.
@@ -211,8 +212,8 @@ back: market
 role: a stallholder at Carmarthen market who knows everybody's business, using the friendly you
 goals: Say who you're looking for/Say what you thought of something you bought/Pick someone out of the crowd
 twist: The smelly cheese has sold out, so suggest the one that looks awful.
-idea: Sy means who is or that is: y fenyw sy'n gwerthu mêl. Oedd means who was. For something you did, add it straight on: y mêl brynais i, the honey I bought.
-want: You're looking for the woman who was selling cheese here./That's a shame. The cheese you bought was amazing./Ask which one he is. The man who's wearing a red hat?/Say thanks. You want the cheese that smells awful.
+idea: Sy means who is or that is: y fenyw sy'n gwerthu mêl. Oedd means who was. For something you did, start it softly: prynais i is I bought, y mêl brynais i is the honey I bought.
+want: You're looking for the woman who was selling cheese here./That's a shame. The cheese you bought was amazing./Ask which one he is. The man who's wearing a red hat?/Say thanks. You want the cheese that stinks.
 # perchennog=owner
 # stondin=stall
 # gwenyn=bees
@@ -241,7 +242,7 @@ want: You're looking for the woman who was selling cheese here./That's a shame. 
 > Ei brawd hi=her brother/sy'n gweithio=is the one working/heddiw.=today | It's her brother who's working today.
 > Pa un=which one/yw e?=is he/Y dyn=the man/sy'n gwisgo=who's wearing/het goch?=a red hat | Which one is he? The man who's wearing a red hat?
 > Ie,=yes/fe yw'r un=he's the one/sy'n siarad=who's talking/â'r cwsmer.=to the customer | Yes, he's the one who's talking to the customer.
-> Diolch!=thanks/Dw i eisiau'r=I want the/caws=cheese/sy'n arogli'n=that smells/ofnadwy.=awful | Thanks! I want the cheese that smells awful.
+> Diolch!=thanks/Dw i eisiau'r=I want the/caws=cheese/sy'n drewi.=that stinks | Thanks! I want the cheese that stinks.
 % Dw i'n nabod=I know/menyw=a woman/sy'n cadw=who keeps/gwenyn=bees/yn Llandeilo.=in Llandeilo | I know a woman who keeps bees in Llandeilo.
 % Delyth=Delyth/yw ei henw hi,=is her name/ac=and/mae stondin=there's a stall/gyda hi=with her/yn y farchnad.=in the market | Her name is Delyth, and she has a stall in the market.
 % Un dydd Sadwrn,=one Saturday/daeth=came/cwsmer=a customer/oedd yn edrych=who looked/yn grac.=angry | One Saturday, a customer came who looked angry.
@@ -263,7 +264,7 @@ role: a nervous volunteer running a village festival near Cowbridge with you, us
 goals: Make a plan for the rain/Say what will happen to the band/Say what people will get if it's cancelled
 twist: The hall is already booked for a wedding, so a new plan is needed.
 idea: Put os in front of the thing that might happen: os bydd hi'n braf. Then say what you'll do. Os na fydd turns it round: if it isn't, or if there isn't.
-want: If it rains, you'll use the hall./If there isn't room for the band, they'll play in the pub./If you have to cancel, everyone will get a refund./Tell them not to worry. If you all get wet, you'll dance.
+want: If it rains, you'll use the hall./If there isn't room for the band, they'll play in the pub./If you have to cancel, everyone will get their money back./Tell them not to worry. If you all get wet, you'll dance.
 # rhagolygon=forecast
 # pabell=tent
 # rhybudd=warning
@@ -290,7 +291,7 @@ want: If it rains, you'll use the hall./If there isn't room for the band, they'l
 > Ond=but/mae'r llwyfan=the stage is/yn fawr!=big/Beth am=what about/y band?=the band | But the stage is big! What about the band?
 > Os na fydd=if there isn't/lle=room/i'r band,=for the band/byddan nhw'n=they'll/chwarae=play/yn y dafarn.=in the pub | If there isn't room for the band, they'll play in the pub.
 > A=and/beth am=what about/y bobl=the people/sy wedi=who have/talu?=paid | And what about the people who've paid?
-> Os bydd rhaid i ni=if we have to/ganslo,=cancel/bydd pawb=everyone will/yn cael=get/ad-daliad.=a refund | If we have to cancel, everyone will get a refund.
+> Os bydd rhaid i ni=if we have to/ganslo,=cancel/bydd pawb=everyone will/yn cael=get/eu harian 'nôl.=their money back | If we have to cancel, everyone will get their money back.
 > Mae'r rhagolygon=the forecast is/yn ofnadwy!=awful/Dw i'n poeni.=I'm worried | The forecast is awful! I'm worried.
 > Peidiwch â phoeni.=don't worry/Os byddwn ni'n=if we/gwlychu,=get wet/byddwn ni'n=we'll/dawnsio.=dance | Don't worry. If we get wet, we'll dance.
 % Roedd Bethan a Tom=Bethan and Tom were/yn mynd=going/i wersylla=camping/ym Mro Gŵyr.=in Gower | Bethan and Tom were going camping in Gower.
@@ -313,7 +314,7 @@ back: harbour
 role: a keen activity guide in St Davids, planning your day, using the polite you
 goals: Say something you've never done/Say what you've already seen/Choose something new
 twist: The dolphin trip is full, but there's one place left on the sailing boat.
-idea: Dw i wedi means I've done it: dw i wedi bwyta. Dw i erioed wedi means I never have. Swap wedi for newydd and you've just done it. Eto is yet, yn barod is already.
+idea: Dw i wedi means I've done it: dw i wedi bwyta. Dw i erioed wedi means I never have. Swap wedi for newydd, start the next word softly, and you've just done it: dw i newydd fwyta. Eto is yet, yn barod is already.
 want: No. You've never sailed, but you've climbed several mountains./Yes, you've just been there. It was dark!/You've seen the waterfall already. Ask what else they have./Perfect! You've never seen a dolphin before.
 # antur=adventure
 # profiad=experience
@@ -365,6 +366,7 @@ role: a nosy friend who wants all the news from your office
 goals: Say what the manager said/Say what she asked you/Say what she told you to do
 twist: They know somebody else who wanted the same job.
 idea: Dwedodd hi fod means she said that something is or was. Gofynnodd hi a means she asked if. Dwedodd hi wrtho i am means she told me to, and the job comes next.
+hear: In the south west you'll hear a shorter version: wedodd hi bo'r siop ar gau, she said the shop was shut.
 want: She said there was a promotion for you./She asked if you were happy to move to Newport./You said Newport was far, but fine./No. She told you to keep the secret!
 # rheolwr=manager
 # dyrchafiad=promotion
@@ -417,9 +419,10 @@ role: a kind friend who's noticed you've gone quiet lately
 goals: Say how you're feeling/Say what you're scared of/Say what you're worried about
 twist: They tell you they felt exactly the same when they moved here.
 idea: In Welsh, some feelings are on you. Mae ofn arna i: there's fear on me, so I'm scared. For others, say arnat ti, arni hi or arno fe. Dw i'n teimlo'n means I feel.
+hear: Hiraeth is bigger than homesickness. You can have it for a person, a place or a time that's gone.
 want: You're homesick for your family./Sometimes. You're scared of speaking Welsh with people./Say thanks. You're worried about making mistakes./Good idea. You feel better already.
-# hiraeth=homesickness
-# cywilydd=embarrassment
+# hiraeth=longing, homesickness
+# cywilydd=shame
 # unig=lonely
 # siomedig=disappointed
 # balch=proud
@@ -431,7 +434,7 @@ want: You're homesick for your family./Sometimes. You're scared of speaking Wels
 = Dw i'n teimlo'n=I feel/unig.=lonely | I feel lonely.
 + Mae ofn=there's fear/cŵn=of dogs/ar Siôn.=on Siôn | Siôn is scared of dogs.
 + Mae hiraeth=there's homesickness/arni hi=on her/am Gymru.=for Wales | She's homesick for Wales.
-+ Mae cywilydd=there's embarrassment/arna i=on me/am y parti.=about the party | I'm embarrassed about the party.
++ Mae cywilydd=there's shame/arna i=on me/am y parti.=about the party | I'm ashamed about the party.
 + Dw i'n poeni=I'm worried/am yr arholiad.=about the exam | I'm worried about the exam.
 + Dyn ni wedi blino=we're tired/ar ôl=after/y daith.=the journey | We're tired after the journey.
 + Mae hi'n teimlo'n=she feels/siomedig=disappointed/iawn.=very | She feels very disappointed.
@@ -518,8 +521,8 @@ back: table
 role: a friend at your family's big party in Carmarthen who doesn't know anybody
 goals: Say who someone is/Say who you're like/Say how you get on with people
 twist: Your aunt is on her way over, so they need to know what to talk to her about.
-idea: Yn debyg i means like somebody: dw i'n debyg i fy nhad. Dod ymlaen gyda means get on with. Nabod is for knowing people. Gwybod is for knowing facts.
-want: Your aunt Glenys. She's nosy, but generous./You're not! You're like your father. He's quiet./Yes, but you quarrel about rugby every Christmas./The twins. You don't know them well.
+idea: Yn debyg i means like somebody: dw i'n debyg i fy nhad. Dod ymlaen gyda means get on with. Nabod is for knowing people and places. Gwybod is for knowing facts.
+want: Auntie Glenys, your mum's sister. She's nosy, but generous./You're not! You're like your father. He's quiet./Yes, but you quarrel about rugby every Christmas./The twins. You don't know them well.
 # ystyfnig=stubborn
 # hael=generous
 # amyneddgar=patient
@@ -542,7 +545,7 @@ want: Your aunt Glenys. She's nosy, but generous./You're not! You're like your f
 ? Ask a friend if they know Siân. | Wyt ti'n nabod Siân? | Do you know Siân?
 ? Say your brother is stubborn. | Mae fy mrawd yn ystyfnig. | My brother is stubborn.
 > Pwy=who/yw'r fenyw=is the woman/yn y got felen?=in the yellow coat | Who's the woman in the yellow coat?
-> Fy modryb=my aunt/Glenys.=Glenys/Mae hi'n=she's/fusneslyd,=nosy/ond=but/yn hael.=generous | My aunt Glenys. She's nosy, but generous.
+> Anti Glenys,=Auntie Glenys/chwaer Mam.=Mum's sister/Mae hi'n=she's/fusneslyd,=nosy/ond=but/yn hael.=generous | Auntie Glenys, Mum's sister. She's nosy, but generous.
 > Rwyt ti'n debyg=you're like/iddi hi!=her | You're like her!
 > Nac ydw!=no, I'm not/Dw i'n debyg i=I'm like/fy nhad.=my father/Mae e'n=he's/dawel.=quiet | No, I'm not! I'm like my father. He's quiet.
 > Wyt ti'n dod ymlaen gyda=do you get on with/dy fodryb?=your aunt | Do you get on with your aunt?

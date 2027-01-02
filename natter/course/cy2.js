@@ -7,9 +7,10 @@ back: cafe
 role: an old friend in a Cardiff cafe, planning Saturday with you
 goals: Say what you want to do/Ask what someone else wants to do/Agree on one plan
 twist: They've got to be home by five, so the day has to be shorter.
-idea: Say dw i eisiau and put what you want to do straight after it. Nothing else changes. Swap dw i for wyt ti, mae hi or dyn ni. In the south you'll hear moyn too, and it means just the same.
+idea: Say dw i eisiau and put what you want to do straight after it. There's no yn: dw i eisiau, not dw i'n eisiau. Swap dw i for wyt ti, mae hi or dyn ni.
+hear: In the south you'll hear moyn for want: dw i'n moyn. And further west a cup of tea is dishgled o de.
 want: Say you want to go to Penarth./The sea! Say you want to eat chips there./Great. Ask if he wants to go on the train./No! Say you want to stay in bed.
-# moyn=want
+# eisiau=want
 # gadael=leave
 # dysgu=learn
 # adre=home
@@ -34,7 +35,7 @@ want: Say you want to go to Penarth./The sea! Say you want to eat chips there./G
 > Dw i eisiau=I want to/mynd=go/i Benarth.=to Penarth | I want to go to Penarth.
 > Pam=why/Penarth?=Penarth/Beth=what/sy yno?=is there | Why Penarth? What's there?
 > Y môr!=the sea/Dw i eisiau=I want to/bwyta=eat/sglodion=chips/yno.=there | The sea! I want to eat chips there.
-> Da iawn!=very good/Mae Rhys eisiau=Rhys wants to/dod=come/hefyd.=too | Very good! Rhys wants to come too.
+> Grêt!=great/Mae Rhys eisiau=Rhys wants to/dod=come/hefyd.=too | Great! Rhys wants to come too.
 > Gwych!=great/Ydy e eisiau=does he want to/mynd=go/ar y trên?=on the train | Great! Does he want to go on the train?
 > Ydy.=yes, he does/Wyt ti eisiau=do you want to/gadael=leave/yn gynnar?=early | Yes. Do you want to leave early?
 > Nac ydw!=no/Dw i eisiau=I want to/aros=stay/yn y gwely.=in bed | No! I want to stay in bed.
@@ -58,6 +59,7 @@ role: a kind neighbour who owns every tool there is
 goals: Ask to borrow something/Say what you can't do/Offer something in return
 twist: The hammer is at her brother's house in Llanelli, so think of something else.
 idea: Use dw i'n gallu for what you can do, and dw i ddim yn gallu for what you can't. To ask a favour, start with ga i. The word after ga i often starts more softly, so benthyg turns into fenthyg.
+hear: In the south you'll also hear dw i'n ffaelu, I can't: dw i'n ffaelu cysgu.
 want: Yes, thanks. Ask if you can borrow a hammer./Say you can't open the window./No! Ask if they can come and help./Perfect. Say you can make coffee.
 # gallu=be able to
 # benthyg=borrow
@@ -183,8 +185,8 @@ want: Great! Say you're going to buy sun cream./Yes, but say you won't be swimmi
 ? Say you're going to sleep now. | Dw i'n mynd i gysgu nawr. | I'm going to sleep now.
 ? Ask a friend if they'll be late. | Fyddi di'n hwyr? | Will you be late?
 > Bydd y tywydd=the weather will be/yn braf=fine/ddydd Sadwrn.=on Saturday | The weather will be fine on Saturday.
-> Gwych!=great/Dw i'n mynd i=I'm going to/brynu=buy/eli haul.=sun cream | Great! I'm going to buy sun cream.
-> Da iawn!=very good/Wyt ti'n gallu=can you/nofio?=swim | Very good! Can you swim?
+> Lyfli!=lovely/Dw i'n mynd i=I'm going to/brynu=buy/eli haul.=sun cream | Lovely! I'm going to buy sun cream.
+> Grêt!=great/Wyt ti'n gallu=can you/nofio?=swim | Great! Can you swim?
 > Ydw,=yes/ond=but/fydda i ddim yn=I won't be/nofio!=swimming | Yes, but I won't be swimming!
 > Bydda i'n=I'll be/gadael=leaving/am wyth=at eight/y bore.=in the morning | I'll be leaving at eight in the morning.
 > Bydda i yno=I'll be there/am wyth.=at eight/Dw i'n addo.=I promise | I'll be there at eight. I promise.
@@ -240,7 +242,7 @@ want: Yes, say you're mad about singing./Say you like folk music. It's lovely./S
 > Beth=what/sy'n well gyda ti,=do you prefer/te=tea/neu goffi?=or coffee | What do you prefer, tea or coffee?
 > Mae'n well gyda fi=I prefer/goffi,=coffee/diolch.=thanks | I prefer coffee, thanks.
 > Wyt ti eisiau=do you want/cacen=cake/hefyd?=too | Do you want cake too?
-> Ydw, plis!=yes, please/Dw i'n dwlu ar=I'm mad about/gacen siocled.=chocolate cake | Yes, please! I'm mad about chocolate cake.
+> Ydw, plîs!=yes, please/Dw i'n dwlu ar=I'm mad about/gacen siocled.=chocolate cake | Yes, please! I'm mad about chocolate cake.
 % Dw i'n casáu=I hate/rhedeg.=running/Mae'n=it's/ddiflas.=boring | I hate running. It's boring.
 % Mae'n well gyda fi=I prefer/aros=staying/yn y gwely.=in bed | I prefer staying in bed.
 % Ond=but/mae Ffion=Ffion/yn dwlu ar=is mad about/redeg.=running | But Ffion is mad about running.
@@ -313,6 +315,7 @@ role: the person you live with, asking about your day over dinner
 goals: Say what you did today/Say who you spoke to/Own up to something you forgot
 twist: The doctor has just phoned back, and you need to go in at nine tomorrow.
 idea: Wnes i means I did. Put it in front of what you did and it's finished: wnes i brynu, I bought. The word after it starts softly. Ask wnest ti for did you, and say wnaeth hi for she did.
+hear: You'll also hear it as one word, with no wnes i: brynes i fara, I bought bread.
 want: Say you worked and cleaned the kitchen./Yes. Say you spoke to her this morning./No, you forgot! Say sorry./Thank goodness. Say you need a cup of tea.
 # siarad=speak
 # anghofio=forget
@@ -364,6 +367,7 @@ role: a friend in the pub who wants to hear about your weekend
 goals: Say where you went/Say what you had/Say who you saw
 twist: They were at the wedding too, and they saw you dancing on a table.
 idea: Four short ones do most of the work. Es i is I went, des i is I came, ces i is I had or I got, and gwelais i is I saw. They don't need wnes i in front. Learn each one whole.
+hear: When people talk, -ais often sounds like -es: gweles i for gwelais i, colles i for collais i.
 want: Say you went to a wedding in Aberystwyth./Yes. Say you had lamb and too much wine!/Yes. Say he came with Megan./Say you went to bed at three!
 # es i=I went
 # des i=I came
@@ -451,7 +455,7 @@ want: Yes! Say you were nervous every morning./Say you were young, and everythin
 % Roedd=there was/parot=a parrot/gyda Mam-gu.=with Gran | Gran had a parrot.
 % Un noson=one night/ro'n i'n=I was/aros=staying/yno.=there | One night I was staying there.
 % Roedd=there was/llais=a voice/yn y gegin!=in the kitchen | There was a voice in the kitchen!
-% "Nos da,"=good night/wnaeth y llais=the voice did/ddweud.=say | "Good night," said the voice.
+% "Nos da,"=good night/meddai'r llais.=said the voice | "Good night," said the voice.
 % Ro'n i'n=I was/nerfus,=nervous/ond=but/y parot=the parrot/oedd e!=it was | I was nervous, but it was the parrot!
 & What was Gran's house like? / Small and dark / Big and new / Cold and wet
 & What did the voice say? / Good night / Good morning / Who's there?
@@ -465,7 +469,7 @@ back: market
 role: a chatty letting agent, showing you flats above Swansea Market
 goals: Compare the two flats/Ask about the price/Say which one you prefer
 twist: The owner wants fifty pounds a month more than the advert said.
-idea: Na means than. Put it after a word like gwell, better, or mwy, bigger: yn well na. With a longer word, put mwy in front. To say as big as, use mor, then the word, then â.
+idea: Na means than: yn well na, better than. Most short words add -ach: tal, talach. Longer ones take mwy in front: mwy pwysig. After na, c, p and t change: te, na the. For as big as, use mor, the word, then â.
 want: Say it's bigger than the other one./Say the kitchen is smaller, though./Ask if this flat is more expensive./Great! Say you prefer this one.
 # llai=smaller, less
 # gwell=better
@@ -549,12 +553,12 @@ want: Yes. Ask where your coat is./No. Say your coat is blue./Outside. Say he's 
 > Diolch!=thank you/A=and/dyma=here are/fy allweddi i!=my keys | Thank you! And here are my keys!
 % Mae ein cymydog ni'n=our neighbour is/ddyn=a man/caredig.=kind | Our neighbour is a kind man.
 % Ddoe=yesterday/daeth e=he came/gyda=with/pharsel mawr.=a big parcel | Yesterday he came with a big parcel.
-% "Anrheg=a present/i fy ngwraig i,"=for my wife/wnaeth e=he did/ddweud.=say | "A present for my wife," he said.
+% "Anrheg=a present/i fy ngwraig i,"=for my wife/meddai fe.=he said | "A present for my wife," he said.
 % Nawr=now/mae ei hanrheg hi=her present is/yn ein tŷ ni.=in our house | Now her present is in our house.
 % Bore 'ma=this morning/daeth ei wraig e=his wife came/i gael=to have/coffi.=coffee | This morning his wife came to have coffee.
-% "Beth=what/sy yn y parsel?"=is in the parcel/wnaeth hi=she did/ofyn.=ask | "What's in the parcel?" she asked.
-% "Fy llyfrau i!"=my books/wnes i=I did/ddweud.=say | "My books!" I said.
-% "Ga i=can I/fenthyg=borrow/un?"=one/wnaeth hi=she did/ofyn.=ask | "Can I borrow one?" she asked.
+% "Beth=what/sy yn y parsel?"=is in the parcel/gofynnodd hi.=she asked | "What's in the parcel?" she asked.
+% "Fy llyfrau i!"=my books/meddwn i.=I said | "My books!" I said.
+% "Ga i=can I/fenthyg=borrow/un?"=one/gofynnodd hi.=she asked | "Can I borrow one?" she asked.
 & Who is the parcel for? / The neighbour's wife / The storyteller / The neighbour's son
 & Where is the parcel now? / In the storyteller's house / In the neighbour's car / At the post office
 & What does the storyteller say is in it? / Books / Glasses / A coat
@@ -567,8 +571,8 @@ back: home
 role: a friend who's come early to help you cook for a party
 goals: Ask them in/Tell them where things go/Tell them not to worry
 twist: The guests are early, and one of them doesn't eat meat.
-idea: With people you know, dere is come, cer is go, rho is put or give, and dwed is tell. Put paid â in front to say don't. Add plis and a smile, and nobody will mind.
-want: Tell them to come in and put their coat on the chair./In the cupboard. Tell them to be careful./Say don't worry. Tell them to go and fetch the brush./Say tell them to wait. You're not ready!
+idea: With people you know, dere is come, cer is go, rho is put or give, and dwed is tell. Put paid â in front to say don't. Add plîs and a smile, and nobody will mind.
+want: Tell them to come in and put their coat on the chair./In the cupboard. Tell them to be careful./Tell them not to worry, and to go and fetch the brush./Ask them to tell whoever's at the door to wait. You're not ready!
 # dere=come
 # cer=go
 # rho=put, give
@@ -584,7 +588,7 @@ want: Tell them to come in and put their coat on the chair./In the cupboard. Tel
 + Rho'r=put the/cwpan=cup/ar y bwrdd.=on the table | Put the cup on the table.
 + Rho=give/fe=it/i fi.=to me | Give it to me.
 + Dwed=tell/wrtho i=to me/beth=what/sy'n bod.=is wrong | Tell me what's wrong.
-+ Cau'r=close the/ffenest,=window/plis.=please | Close the window, please.
++ Cau'r=close the/ffenest,=window/plîs.=please | Close the window, please.
 + Paid â=don't/chau'r=close the/drws.=door | Don't close the door.
 ? Tell a friend to come here. | Dere fan hyn. | Come here.
 ? Tell a friend to go home. | Cer adre. | Go home.
@@ -599,14 +603,14 @@ want: Tell them to come in and put their coat on the chair./In the cupboard. Tel
 > Mae rhywun=somebody is/wrth y drws!=at the door | Somebody's at the door!
 > Dwed wrthyn nhw=tell them/am aros!=to wait/Dw i ddim=I'm not/yn barod.=ready | Tell them to wait! I'm not ready.
 % Roedd Mam a Dad=Mum and Dad were/yn mynd mas.=going out | Mum and Dad were going out.
-% "Gwranda=listen/ar dy chwaer,"=to your sister/wnaeth Mam=Mum did/ddweud.=say | "Listen to your sister," Mum said.
-% "A=and/phaid â=don't/bwyta'r=eat the/gacen!"=cake/wnaeth Dad=Dad did/ddweud.=say | "And don't eat the cake!" Dad said.
+% "Gwranda=listen/ar dy chwaer,"=to your sister/meddai Mam.=said Mum | "Listen to your sister," Mum said.
+% "A=and/phaid â=don't/bwyta'r=eat the/gacen!"=cake/meddai Dad.=said Dad | "And don't eat the cake!" Dad said.
 % Am ddeg=at ten/ro'n ni'n=we were/bwyta'r=eating the/gacen.=cake | At ten we were eating the cake.
-% "Rho=give/ddarn arall=another piece/i fi,"=to me/wnes i=I did/ddweud.=say | "Give me another piece," I said.
+% "Rho=give/ddarn arall=another piece/i fi,"=to me/meddwn i.=I said | "Give me another piece," I said.
 % Roedd=there was/sŵn=a noise/tu fas.=outside/Y car!=the car | There was a noise outside. The car!
-% "Diffodd=switch off/y golau!"=the light/wnaeth Siwan=Siwan did/ddweud.=say | "Switch off the light!" Siwan said.
-% "Ble mae'r=where's the/gacen?"=cake/wnaeth Dad=Dad did/ofyn.=ask | "Where's the cake?" Dad asked.
-% "Paid â=don't/gofyn,"=ask/wnes i=I did/ddweud.=say | "Don't ask," I said.
+% "Diffodd=switch off/y golau!"=the light/meddai Siwan.=said Siwan | "Switch off the light!" Siwan said.
+% "Ble mae'r=where's the/gacen?"=cake/gofynnodd Dad.=Dad asked | "Where's the cake?" Dad asked.
+% "Paid â=don't/gofyn,"=ask/meddwn i.=I said | "Don't ask," I said.
 & What did Dad say? / Don't eat the cake / Don't watch a film / Don't be late
 & What did Siwan want to do when the car came? / Switch off the light / Close the window / Finish the cake
 & What did Dad ask in the end? / Where the cake was / Who was at the door / What the noise was

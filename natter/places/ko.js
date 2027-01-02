@@ -18,7 +18,7 @@ want: Ask for a salt bread roll and a loaf of bread./You want wholemeal. Ask if 
 @taverna
 can: get a table at a restaurant
 role: a busy waiter at a seafood restaurant by the sea
-want: You haven't booked. Ask for a table for two./Outside, with a sea view if possible./That's fine, you'll wait./Great. Ask for the menu.
+want: You haven't booked. Ask for a table for two./Outside, with a sea view if possible./That's fine, you'll wait./Say yes. Ask for the menu.
 어서 오세요!=Eoseo oseyo!=welcome/*예약하셨어요?=Yeyakhasyeosseoyo?=have you booked | Welcome! Have you booked?
 아니요.=Aniyo.=no/두 명인데=Du myeong-inde=there are two of us/*자리=jari=table/있어요?=isseoyo?=do you have
 *안쪽=Anjjok=inside/자리요,=jariyo,=table/*바깥쪽=bakkatjjok=outside/자리요?=jariyo?=table
@@ -26,7 +26,7 @@ want: You haven't booked. Ask for a table for two./Outside, with a sea view if p
 십 분=Sip bun=ten minutes/기다리셔야 돼요.=gidarisyeoya dwaeyo.=you'll have to wait/괜찮으세요?=Gwaenchaneuseyo?=is that all right | It's a ten-minute wait. Is that all right?
 괜찮아요.=Gwaenchanayo.=that's fine/*기다릴게요.=Gidarilgeyo.=we'll wait | That's fine, we'll wait.
 자리=Jari=table/준비됐어요.=junbidwaesseoyo.=is ready/이쪽으로=Ijjogeuro=this way/오세요!=oseyo!=come | Your table's ready. Come this way!
-좋아요!=Joayo!=great/*메뉴판=Menyupan=menu/좀=jom=if you could/주세요.=juseyo.=please give us | Great! Can we have the menu, please?
+네!=Ne!=yes/*메뉴판=Menyupan=menu/좀=jom=if you could/주세요.=juseyo.=please give us | Yes! Can we have the menu, please?
 >두 명이요.=Du myeong-iyo.=two people | Two people.
 >바깥쪽이요.=Bakkatjjog-iyo.=outside
 >괜찮아요.=Gwaenchanayo.=that's fine | That's fine.

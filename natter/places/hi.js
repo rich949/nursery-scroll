@@ -55,7 +55,7 @@ want: Ask what this dish is./Ask if it has nuts in it./You're vegetarian. Ask wh
 हाँ,=Haan,=yes/यह=yeh=this/*डिश=dish=dish/क्या है?=kya hai?=what is | Yes, what is this dish?
 इसमें=Ismein=in this/*बैंगन,=baingan,=aubergine/टमाटर=tamaatar=tomato/और=aur=and/मसाले=masaale=spices/हैं।=hain.=there are | It has aubergine, tomato and spices.
 इसमें=Ismein=in this/*मेवे=meve=nuts/हैं?=hain?=are there
-नहीं,=Nahin,=no/बस=bas=just/*लहसुन=lehsun=garlic/और=aur=and/*हरा धनिया।=hara dhaniya.=fresh coriander | No, just garlic and fresh coriander.
+नहीं,=Nahin,=no/बस=bus=just/*लहसुन=lehsun=garlic/और=aur=and/*हरा धनिया।=hara dhaniya.=fresh coriander | No, just garlic and fresh coriander.
 मैं=Main=I/*वेजिटेरियन=vegetarian=vegetarian/हूँ।=hoon.=am/क्या=Kya=what/अच्छा रहेगा?=achchha rahega?=would be good | I'm vegetarian. What would be good?
 *दाल=Daal=dal/मखनी=makhani=buttery/लीजिए।=leejiye.=have/सबको=Sabko=everyone/पसंद है।=pasand hai.=likes it | Have the dal makhani. Everyone likes it.
 बढ़िया,=Badhiya,=great/यही=yahi=this one/*ट्राई करते हैं।=try karte hain.=let's try | Great, let's try that one.
@@ -65,13 +65,13 @@ want: Ask what this dish is./Ask if it has nuts in it./You're vegetarian. Ask wh
 >यही=Yahi=this one/दीजिए।=deejiye.=please give me | This one, please.
 
 @bar
-want: Order two beers./One small, one large./Yes, and a water with ice./Now. Then say cheers.
+want: Order two beers./One small, one large./Yes, and a bottle of water with no ice./Now. Then say cheers.
 नमस्ते!=Namaste!=hello/क्या=Kya=what/पिएँगे=piyenge=will drink/आप?=aap?=you | Hello! What are you drinking?
 दो=Do=two/*बीयर=beer=beers/दीजिए।=deejiye.=please give me
 छोटी=Chhoti=small/या=ya=or/बड़ी?=badi?=large
 एक=Ek=one/*छोटी,=chhoti,=small/एक=ek=one/*बड़ी।=badi.=large | One small, one large.
 *गिलास=Gilaas=glasses/भी=bhi=too/दूँ?=doon?=shall I give | Would you like glasses too?
-हाँ,=Haan,=yes/और=aur=and/एक=ek=a/*बर्फ़=barf=ice/वाला=vaala=with/पानी।=paani.=water
+हाँ,=Haan,=yes/और=aur=and/एक बोतल=ek botal=a bottle of/पानी,=paani,=water/*बिना बर्फ़ के।=bina barf ke.=without ice | Yes, and a bottle of water, no ice.
 पेमेंट=Payment=payment/अभी=abhi=now/करेंगे=karenge=will you make/या=ya=or/*बाद में?=baad mein?=later | Will you pay now or later?
 *अभी।=Abhi.=now/*चीयर्स!=Cheers!=cheers
 >दो=Do=two/बीयर।=beer.=beers
@@ -106,7 +106,7 @@ want: Say the food was very tasty./No, you're full. Ask for the bill./Together. 
 नहीं,=Nahin,=no/*पेट भर गया।=pet bhar gaya.=I'm full/*बिल=Bill=bill/दीजिए।=deejiye.=please give me | No, I'm full. The bill, please.
 बिल=Bill=bill/एक साथ=ek saath=together/या=ya=or/*अलग-अलग?=alag-alag?=separately | The bill together or separately?
 *एक साथ।=Ek saath.=together/लेकिन=Lekin=but/इसमें=ismein=in it/*ग़लती=galti=mistake/है।=hai.=there is | Together. But there's a mistake in it.
-अरे,=Are,=oh/माफ़ कीजिए।=maaf keejiye.=sorry/अभी=Abhi=right away/ठीक करता हूँ।=theek karta hoon.=I'll fix it | Oh, sorry. I'll fix it right away.
+अरे,=Aray,=oh/माफ़ कीजिए।=maaf keejiye.=sorry/अभी=Abhi=right away/ठीक करता हूँ।=theek karta hoon.=I'll fix it | Oh, sorry. I'll fix it right away.
 कोई बात नहीं।=Koi baat nahin.=no problem/*बाकी=Baaki=what's left/आप=aap=you/*रख लीजिए।=rakh leejiye.=please keep
 >बहुत=Bahut=very/स्वादिष्ट!=svaadisht!=tasty
 >बिल=Bill=bill/दीजिए।=deejiye.=please give me
@@ -352,7 +352,7 @@ goals: Agree about the heat/Say what it's like at home/Say what you'll do in the
 want: Yes, very! It's raining in London./You like the sun, but it's very strong./They're right. Ask if it's windy in the evening./Great. You'll go for a walk then.
 आज=Aaj=today/बहुत=bahut=very/गर्मी है!=garmi hai!=it's hot | It's very hot today!
 हाँ,=Haan,=yes/बहुत!=bahut!=very/लंदन में=London mein=in London/*बारिश=baarish=rain/हो रही है।=ho rahi hai.=is falling | Yes, very! It's raining in London.
-यहाँ=Yahaan=here/रोज़=roz=every day/धूप=dhoop=sunshine/होती है।=hoti hai.=there is
+आजकल=Aajkal=these days/यहाँ=yahaan=here/रोज़=roz=every day/धूप=dhoop=sunshine/निकलती है।=nikalti hai.=comes out | It's sunny here every day at the moment.
 मुझे=Mujhe=I/*धूप=dhoop=sunshine/पसंद है,=pasand hai,=like/लेकिन=lekin=but/बहुत=bahut=very/*तेज़ है।=tez hai.=it's strong | I like the sun, but it's very strong.
 *टोपी=Topi=hat/पहनिए=pehniye=wear/और=aur=and/पानी=paani=water/पीजिए।=peejiye.=drink | Wear a hat and drink water.
 आपने=Aapne=you/*सही कहा।=sahi kaha.=said the right thing/शाम को=Shaam ko=in the evening/*हवा=hava=wind/चलती है?=chalti hai?=does it blow | You're right. Is it windy in the evening?
@@ -398,13 +398,13 @@ want: Two, and an umbrella. Ask how much it will be./OK. At the front, near the 
 @invite
 role: a generous neighbour who loves feeding people, using the polite aap
 twist: Your mother-in-law is coming and she only speaks fast Hindi.
-want: You'd love to. Ask what to bring./The sweets are on you. Ask what time to come./Just not meat, everything else is fine./No. Ask them to send you the address.
+want: You'd love to. Ask what to bring./The sweets are on you. Ask what time to come./Veg. No meat, but everything else is fine./No. Ask them to send you the address.
 *शनिवार को=Shanivaar ko=on Saturday/खाने पर=khaane par=for dinner/आएँगे?=aaenge?=will you come
 हाँ,=Haan,=yes/*खुशी से!=khushi se!=with pleasure/क्या=Kya=what/*लाऊँ?=laaoon?=shall I bring | Yes, I'd love to! What shall I bring?
-कुछ नहीं,=Kuchh nahin,=nothing/बस=bas=just/*भूखे पेट=bhookhe pet=on an empty stomach/आइए!=aaiye!=come | Nothing, just come hungry!
+कुछ नहीं,=Kuchh nahin,=nothing/बस=bus=just/*भूखे पेट=bhookhe pet=on an empty stomach/आइए!=aaiye!=come | Nothing, just come hungry!
 *मिठाई=Mithaai=sweets/मेरी तरफ़ से।=meri taraf se.=from me/कितने बजे=Kitne baje=at what time/आऊँ?=aaoon?=shall I come | The sweets are on me. What time shall I come?
-आठ बजे।=Aath baje.=at eight/आप=Aap=you/सब कुछ=sab kuchh=everything/खाते हैं?=khaate hain?=do you eat | At eight. Do you eat everything?
-बस=Bas=just/*मीट=meat=meat/नहीं,=nahin,=not/बाकी=baaki=the rest/सब=sab=all/चलेगा।=chalega.=is fine | Just not meat. Everything else is fine.
+आठ बजे।=Aath baje.=at eight/आप=Aap=you/वेज=veg=vegetarian food/खाते हैं=khaate hain=do you eat/या=ya=or/नॉन-वेज?=non-veg?=meat | At eight. Do you eat veg or non-veg?
+वेज।=Veg.=vegetarian food/*मीट=Meat=meat/नहीं,=nahin,=not/बाकी=baaki=the rest/सब=sab=all/चलेगा।=chalega.=is fine | Veg. No meat, but everything else is fine.
 कोई बात नहीं।=Koi baat nahin.=no problem/हमारे=Hamaare=our/घर का=ghar ka=to the house/रास्ता=raasta=way/मालूम है?=maaloom hai?=do you know | No problem. Do you know the way to our house?
 नहीं।=Nahin.=no/*पता=Pata=address/*भेज देंगे?=bhej denge?=will you send
 >खुशी से!=Khushi se!=with pleasure
@@ -417,7 +417,7 @@ role: a host who won't let anyone leave hungry, using the polite aap
 want: Thank them for inviting you. You've brought something for them./What a beautiful house. Offer to help./A bit. It smells very good./That's enough, no more. It was all very good.
 आइए, आइए!=Aaiye, aaiye!=come, come/अंदर=Andar=inside/आइए।=aaiye.=come | Welcome, welcome! Come in.
 *बुलाने के लिए=Bulaane ke liye=for inviting me/शुक्रिया!=shukriya!=thank you/यह=Yeh=this/*आपके लिए=aapke liye=for you/है।=hai.=is | Thank you for inviting me! This is for you.
-अरे,=Are,=oh/क्या=kya=what/ज़रूरत थी!=zaroorat thi!=need was there/*बैठिए।=Baithiye.=sit down | Oh, you shouldn't have! Sit down.
+अरे,=Aray,=oh/क्या=kya=what/ज़रूरत थी!=zaroorat thi!=need was there/*बैठिए।=Baithiye.=sit down | Oh, you shouldn't have! Sit down.
 कितना=Kitna=how/*सुंदर=sundar=beautiful/*घर=ghar=house/है!=hai!=it is/कुछ=Kuchh=some/मदद करूँ?=madad karoon?=shall I help | What a beautiful house! Can I help?
 नहीं, नहीं।=Nahin, nahin.=no, no/*भूख लगी है?=Bhookh lagi hai?=are you hungry
 थोड़ी।=Thodi.=a bit/*खुशबू=Khushboo=smell/बहुत=bahut=very/अच्छी है!=achchhi hai!=is good | A bit. It smells very good!

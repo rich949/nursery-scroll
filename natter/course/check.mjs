@@ -12,10 +12,10 @@ for (const name of process.argv.slice(2)) {
   for (const u of units) {
     const rows = u.split('\n').map(x => x.trim()).filter(Boolean), id = rows.shift().slice(1), head = {}, got = { '#': [], '=': [], '+': [], '?': [], '>': [], '%': [], '&': [] };
     if (!id.startsWith(name + '-') || ids.has(id)) say(id, 'bad or repeated id'); ids.add(id);
-    for (const r of rows) { const h = r.match(/^(title|can|who|back|role|goals|twist|idea|want): (.+)$/); if (h) { head[h[1]] = h[2]; continue; } const k = r[0]; if (!got[k] || r[1] !== ' ') { say(id, `can't read: ${r.slice(0, 60)}`); continue; } got[k].push(r.slice(2).trim()); }
+    for (const r of rows) { const h = r.match(/^(title|can|who|back|role|goals|twist|idea|hear|want): (.+)$/); if (h) { head[h[1]] = h[2]; continue; } const k = r[0]; if (!got[k] || r[1] !== ' ') { say(id, `can't read: ${r.slice(0, 60)}`); continue; } got[k].push(r.slice(2).trim()); }
     for (const k of ['title', 'can', 'who', 'back', 'role', 'goals', 'twist', 'idea', 'want']) if (!head[k]) say(id, `no ${k}`);
     if (!WHO.includes(head.who)) say(id, `who: ${head.who}`); if (!BACK.includes(head.back)) say(id, `back: ${head.back}`);
-    if (head.goals?.split('/').length !== 3) say(id, 'needs 3 goals'); if (head.want?.split('/').length !== 4) say(id, 'needs 4 wants'); if ((head.idea || '').split(/\s+/).length > 48) say(id, `idea is ${head.idea.split(/\s+/).length} words`);
+    if (head.goals?.split('/').length !== 3) say(id, 'needs 3 goals'); if (head.want?.split('/').length !== 4) say(id, 'needs 4 wants'); if ((head.idea || '').split(/\s+/).length > 48) say(id, `idea is ${head.idea.split(/\s+/).length} words`); if ((head.hear || '').split(/\s+/).length > 48) say(id, 'hear is too long');
     for (const [k, n] of Object.entries(want)) if (got[k].length !== n) say(id, `${got[k].length} of "${k}", needs ${n}`); if (got['%'].length < 6 || got['%'].length > 10) say(id, `${got['%'].length} story lines`);
     const eng = [Object.values(head).join(' ')]; let all = '';
     for (const k of '=+>%') for (const r of got[k]) {
@@ -25,7 +25,7 @@ for (const name of process.argv.slice(2)) {
       if (lang === 'el' && /\?/.test(t)) say(id, `Greek questions end in ; : ${t}`); if (c.some(x => x[1].split(/\s+/).length > 6)) say(id, `long meaning: ${c.find(x => x[1].split(/\s+/).length > 6).join('=')}`);
       if (lang === 'el' && /[A-Za-z]/.test(t)) say(id, `Latin letters in Greek: ${t}`);
     }
-    for (const r of got['?']) { if (r.split(' | ').length !== 3) say(id, `"?" needs three parts: ${r.slice(0, 70)}`); else all += ' ' + norm(r.split(' | ')[1]); }
+    for (const r of got['?']) { if (![3, 4].includes(r.split(' | ').length)) say(id, `"?" needs three parts: ${r.slice(0, 70)}`); else all += ' ' + norm(r.split(' | ')[1]); }
     for (const r of got['&']) if (r.split(' / ').length !== 4) say(id, `"&" needs a question and three answers: ${r.slice(0, 70)}`);
     for (const r of got['#']) { const [w, en] = r.split('='); if (!w || !en) { say(id, `bad word: ${r}`); continue; } const k = norm(w); if (words.has(k)) say(id, `${w} already taught in ${words.get(k)}`); words.set(k, id); const root = k.split(' ').at(-1).replace(/^(το|η|ο|y|yr) /, ''); const bits = [root.slice(0, Math.max(3, root.length - 3)), root.slice(1, Math.max(4, root.length - 1))]; if (!bits.some(b => all.includes(b))) console.log(`${name} ${id}: note, "${w}" isn't obviously used in this unit (fine if it changes shape)`); }
     for (const e of eng) { const m = e.match(BAN); if (m) say(id, `banned word "${m[0]}": ${e.slice(0, 60)}`); }

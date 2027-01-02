@@ -7,7 +7,7 @@ back: cafe
 role: a friend planning a weekend away who wants to know why you can't come, using the friendly you
 goals: Say why you can't come/Explain the problem with Saturday/Agree on another time
 twist: They've already paid for your room and can't get the money back, so sort it out together.
-idea: Επειδή and γιατί both mean because. Επειδή can start the sentence, γιατί sits in the middle. Οπότε and γι' αυτό go the other way round: give the reason first, then what you did about it.
+idea: Επειδή and γιατί both mean because. Επειδή can start the sentence. Γιατί sits in the middle, unless you're answering a question. Οπότε and γι' αυτό go the other way round: the reason first, then what you did about it.
 want: Say it's because you've got no leave left this year./There's a strike on Saturday, so there are no boats./No, ask if you can all put it off until June./It's because you're moving house next month and you need money.
 # άδεια=leave (from work)
 # απεργία=strike
@@ -59,7 +59,8 @@ role: a courier on the phone with a big parcel for you and a busy day ahead
 goals: Say when you'll be home/Say what they mustn't do/End on a friendly note
 twist: The parcel's too big for the lift, so you have to agree where to leave it.
 idea: Όταν is when, μόλις is as soon as, αφού is after, πριν is before and ενώ is while. Don't put θα straight after them, even for later: όταν φτάσω, when I arrive. Save θα for the other half.
-want: No, you'll be home when the meeting finishes./At three. You'll leave as soon as you finish./Ask them not to ring the bell when they arrive, the baby's asleep./Great. You'll make coffee before they come.
+hear: Σύσκεψη is the proper word for a work meeting. Most offices just say μίτινγκ.
+want: No, you've got a meeting. You'll be home when it finishes./At three. You'll leave as soon as you finish./Ask them not to ring the bell when they arrive, the baby's asleep./Great. You'll make coffee before they come.
 # δέμα=parcel
 # ειδοποιώ=let someone know
 # κατσαβίδι=screwdriver
@@ -82,7 +83,7 @@ want: No, you'll be home when the meeting finishes./At three. You'll leave as so
 ? Say you'll leave as soon as you finish. | Θα φύγω μόλις τελειώσω. | I'll leave as soon as I finish.
 ? Say you had a dog when you were a child. | Όταν ήμουν παιδί, είχα έναν σκύλο. | When I was a child, I had a dog.
 > Καλημέρα!=good morning/Έχω=I have/ένα δέμα=a parcel/για εσάς.=for you/Είστε=are you/στο σπίτι;=at home | Good morning! I've got a parcel for you. Are you at home?
-> Όχι,=no/θα είμαι=I'll be/στο σπίτι=at home/όταν=when/τελειώσει=finishes/η σύσκεψη.=the meeting | No, I'll be at home when the meeting finishes.
+> Όχι,=no/έχω μίτινγκ.=I've got a meeting/Θα γυρίσω=I'll be back/στο σπίτι=home/όταν=when/τελειώσει.=it finishes | No, I've got a meeting. I'll be home when it finishes.
 > Τι ώρα=what time/τελειώνει;=does it finish/Πρέπει να=you have to/υπογράψετε.=sign | What time does it finish? You have to sign.
 > Στις τρεις.=at three/Θα φύγω=I'll leave/μόλις=as soon as/τελειώσουμε.=we finish | At three. I'll leave as soon as we finish.
 > Ωραία.=good/Πριν=before/έρθω,=I come/θα σας ειδοποιήσω.=I'll let you know | Good. Before I come, I'll let you know.
@@ -189,7 +190,7 @@ want: What a lovely yard. Ask what they used to do there in summer./You used to 
 > Μάλωνες=did you argue/με=with/τα αδέρφια σου;=your brothers and sisters | Did you argue with your brothers and sisters?
 > Κάθε μέρα!=every day/Αλλά=but/το βράδυ=in the evening/παίζαμε=we used to play/πάλι=again/μαζί.=together | Every day! But in the evening we'd be playing together again.
 > Εμείς=we/χορεύαμε=used to dance/στο πανηγύρι=at the village festival/όλη νύχτα.=all night | We used to dance all night at the village festival.
-> Και=and/τώρα;=now/Πηγαίνεις=do you go/στο πανηγύρι=to the festival/κάθε χρόνο;=every year | And now? Do you go to the festival every year?
+> Και=and/τώρα;=now/Πηγαίνετε=do you (all) go/στο πανηγύρι=to the festival/κάθε χρόνο;=every year | And now? Do you go to the festival every year?
 % Παλιά=in the old days/η γιαγιά μου=my gran/άφηνε=used to leave/την πόρτα της=her door/ανοιχτή.=open | My gran used to leave her door open.
 % Όλη=the whole/η γειτονιά=neighbourhood/έμπαινε κι έβγαινε=came and went/χωρίς=without/να χτυπήσει.=knocking | The whole neighbourhood came and went without knocking.
 % Κάθε απόγευμα=every afternoon/έπιναν=they drank/καφέ=coffee/στην αυλή=in the yard/και=and/μάλωναν=argued/για=about/την πολιτική.=politics | Every afternoon they drank coffee in the yard and argued about politics.
@@ -210,6 +211,7 @@ role: a hardware shop owner who knows everyone in town
 goals: Say what kind of person you need/Check who they mean/Say which tool you want
 twist: There are two men called Takis in town, and one of them is hopeless, so be clear which you want.
 idea: Που does the job of who, that and where, and it never changes. Name the person or thing, say που, then say what you know about them. No accent on it: πού with an accent asks where.
+hear: When you don't have anyone particular in mind, add να: κάποιον που να φτιάχνει βρύσες, someone (anyone) who fixes taps.
 want: You're looking for someone who fixes taps./Ask if he's the one who lives next to the garage./Yes, you want the tool that's in the window./Say thanks. It's the first shop that's ever lent you something.
 # υδραυλικός=plumber
 # συστήνω=recommend
@@ -219,7 +221,7 @@ want: You're looking for someone who fixes taps./Ask if he's the one who lives n
 # δανείζω=lend
 # εργαλείο=tool
 # συνεργείο=garage (for repairs)
-= Ο άντρας=the man/που=who/δουλεύει=works/εδώ=here/είναι=is/ο Γιώργος.=George | The man who works here is George.
+= Ο άντρας=the man/που=who/δουλεύει=works/εδώ=here/είναι=is/ο Γιώργος.=Giorgos | The man who works here is Giorgos.
 = Το βιβλίο=the book/που=that/διαβάζω=I'm reading/είναι=is/πολύ=very/καλό.=good | The book that I'm reading is very good.
 = Εκεί που=where/μένω=I live/έχει=there is/ησυχία.=quiet | It's quiet where I live.
 + Ο υδραυλικός=the plumber/που=that/μου σύστησες=you recommended to me/ήταν=was/πολύ=very/καλός.=good | The plumber you recommended to me was very good.
@@ -233,10 +235,10 @@ want: You're looking for someone who fixes taps./Ask if he's the one who lives n
 ? You're choosing a phone. Say you want the one that's cheaper. | Θέλω αυτό που είναι πιο φτηνό. | I want the one that's cheaper.
 ? Say she's the woman who helped you yesterday. | Είναι η γυναίκα που με βοήθησε χθες. | She's the woman who helped me yesterday.
 > Καλημέρα!=good morning/Τι=what/ψάχνετε;=are you looking for | Good morning! What are you looking for?
-> Ψάχνω=I'm looking for/κάποιον=someone/που=who/φτιάχνει=fixes/βρύσες.=taps | I'm looking for someone who fixes taps.
-> Ξέρετε=do you know/τον κύριο Τάκη,=Mr Takis/που=who/είναι=is/υδραυλικός;=a plumber | Do you know Mr Takis, who's a plumber?
+> Ψάχνω=I'm looking for/κάποιον=someone/που=who/να φτιάχνει=fixes/βρύσες.=taps | I'm looking for someone who fixes taps.
+> Ξέρετε=do you know/τον κύριο Τάκη,=Mr Takis/τον υδραυλικό;=the plumber | Do you know Mr Takis, the plumber?
 > Είναι=is he/αυτός που=the one who/μένει=lives/δίπλα=next/στο συνεργείο;=to the garage | Is he the one who lives next to the garage?
-> Ναι!=yes/Είναι=he is/άνθρωπος=a person/που=that/εμπιστεύομαι.=I trust/Κάτι=anything/άλλο;=else | Yes! He's someone I trust. Anything else?
+> Ναι!=yes/Είναι=he is/ο μόνος=the only one/που=that/εμπιστεύομαι.=I trust/Κάτι=anything/άλλο;=else | Yes! He's the only one I trust. Anything else?
 > Ναι,=yes/θέλω=I want/το εργαλείο=the tool/που=that/είναι=is/στη βιτρίνα.=in the shop window | Yes, I want the tool that's in the window.
 > Μην το αγοράσετε!=don't buy it/Σας δανείζω=I'll lend you/ένα=one/που=that/έχω=I have/στο σπίτι.=at home | Don't buy it! I'll lend you one I've got at home.
 > Ευχαριστώ!=thank you/Είναι=it's/το πρώτο=the first/μαγαζί=shop/που=that/μου δανείζει=lends me/κάτι.=something | Thank you! This is the first shop that's ever lent me something.
@@ -337,7 +339,7 @@ want: Yes, you've worked in two bars abroad./A little. You've served lots of dri
 > Ναι,=yes/έχω δουλέψει=I've worked/σε=in/δύο=two/μπαρ=bars/στο εξωτερικό.=abroad | Yes, I've worked in two bars abroad.
 > Ωραία!=great/Έχεις=do you have/εμπειρία=experience/με κοκτέιλ;=with cocktails | Great! Have you got any experience with cocktails?
 > Λίγη.=a little/Έχω σερβίρει=I've served/πολλά ποτά,=lots of drinks/αλλά=but/δεν έχω φτιάξει=I haven't made/ποτέ=ever/κοκτέιλ.=cocktails | A little. I've served lots of drinks, but I've never made cocktails.
-> Δεν πειράζει.=it doesn't matter/Έχεις φέρει=have you brought/το βιογραφικό σου;=your CV | It doesn't matter. Have you brought your CV?
+> Δεν πειράζει.=it doesn't matter/Έχεις στείλει=have you sent/βιογραφικό;=a CV | It doesn't matter. Have you sent a CV?
 > Το έχω στείλει=I've sent it/ήδη,=already/μαζί με=along with/την αίτηση.=the application | I've already sent it, along with the application.
 > Συγγνώμη,=sorry/δεν έχω ανοίξει=I haven't opened/ακόμα=yet/τα μέιλ μου.=my emails | Sorry, I haven't opened my emails yet.
 > Έχεις προσλάβει=have you hired/ήδη=already/κάποιον άλλον;=someone else | Have you already hired someone else?
@@ -512,7 +514,8 @@ back: hotel
 role: a friend at a family wedding who doesn't know anyone yet, using the friendly you
 goals: Say who somebody is/Say how they get on/Say what someone's like
 twist: The person you were talking about has just sat down at your table.
-idea: Μοιάζω με is I look like someone. Τα πάω καλά με is I get on well with them, and only πάω changes: τα πας καλά, τα πάει καλά. Γνωρίζω is for people: knowing them, or meeting them for the first time.
+idea: Μοιάζω με is I look like someone. Τα πάω καλά με is I get on well with them, and only πάω changes: τα πας καλά, τα πάει καλά. Γνωρίζω is for knowing people, and γνώρισα is I met.
+hear: Γαμπρός is the groom, a son-in-law, or your sister's husband. For knowing somebody, ξέρω is what you'll hear most.
 want: He's your cousin Petros. You get on very well./She's his mother-in-law. She moans all the time./Not always. They're both stubborn./Yes, she's Katerina. She's shy, but she's very funny.
 # πεισματάρης=stubborn
 # ντροπαλός=shy
@@ -520,7 +523,7 @@ want: He's your cousin Petros. You get on very well./She's his mother-in-law. Sh
 # σγουρός=curly
 # μούσι=beard
 # πεθερά=mother-in-law
-# γαμπρός=son-in-law or brother-in-law
+# γαμπρός=groom, or son-in-law
 # εξαιτίας=because of
 = Μοιάζω με=I look like/τον πατέρα μου.=my father | I look like my father.
 = Τα πάω καλά=I get on well/με=with/τον πατέρα μου.=my father | I get on well with my father.
@@ -533,7 +536,7 @@ want: He's your cousin Petros. You get on very well./She's his mother-in-law. Sh
 + Ο θείος μου=my uncle/είναι=is/πλούσιος,=rich/αλλά=but/πολύ=very/τσιγκούνης.=stingy | My uncle's rich, but very stingy.
 ? Say you look like your mum. | Μοιάζω με τη μαμά μου. | I look like my mum.
 ? Say you get on well with your neighbours. | Τα πάω καλά με τους γείτονές μου. | I get on well with my neighbours.
-? Ask a friend if they know Eleni. | Γνωρίζεις την Ελένη; | Do you know Eleni?
+? Ask a friend if they know Eleni. | Ξέρεις την Ελένη; | Do you know Eleni? | Γνωρίζεις την Ελένη;
 ? Say your boss moans all the time. | Το αφεντικό μου γκρινιάζει όλη την ώρα. | My boss moans all the time.
 > Ποιος=who/είναι=is/αυτός=that one/με=with/το μούσι;=the beard | Who's that with the beard?
 > Είναι=he is/ο ξάδερφός μου,=my cousin/ο Πέτρος.=Petros/Τα πάμε=we get on/πολύ=very/καλά.=well | He's my cousin Petros. We get on very well.
@@ -541,7 +544,7 @@ want: He's your cousin Petros. You get on very well./She's his mother-in-law. Sh
 > Είναι=she is/η πεθερά του.=his mother-in-law/Γκρινιάζει=she moans/όλη την ώρα.=all the time | She's his mother-in-law. She moans all the time.
 > Τα πάει καλά=does she get on/με=with/τον γαμπρό της;=her son-in-law | Does she get on with her son-in-law?
 > Όχι=not/πάντα.=always/Είναι=they are/και οι δύο=both/πεισματάρηδες.=stubborn | Not always. They're both stubborn.
-> Και=and/η κοπέλα=the girl/που=who/κάθεται=is sitting/μόνη της;=on her own/Τη γνωρίζεις;=do you know her | And the girl who's sitting on her own? Do you know her?
+> Και=and/η κοπέλα=the girl/που=who/κάθεται=is sitting/μόνη της;=on her own/Την ξέρεις;=do you know her | And the girl who's sitting on her own? Do you know her?
 > Ναι,=yes/είναι=she is/η Κατερίνα.=Katerina/Είναι=she is/ντροπαλή,=shy/αλλά=but/έχει=she has/πολύ=a lot of/χιούμορ.=humour | Yes, she's Katerina. She's shy, but she's very funny.
 % Ο παππούς μου=my grandad/είναι=is/ο πιο πεισματάρης=the most stubborn/άνθρωπος=person/στο χωριό.=in the village | My grandad's the most stubborn person in the village.
 % Παλιά=in the old days/δεν τα πήγαινε καλά=he didn't get on/με=with/τον αδερφό του.=his brother | He didn't use to get on with his brother.

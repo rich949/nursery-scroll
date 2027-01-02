@@ -41,20 +41,20 @@ const L = (id, code, name, own, hello, p, note, body) => ({ id, code, name, own,
 const LANGS = [
 L('el', 'el-GR', 'Greek', 'Ελληνικά', 'Γεια σου!', ['€3.50', '€2'], 'A Greek question mark looks like our semicolon. These use the polite "you" with strangers and the friendly one at the party.', `
 Γεια σας! Τι να σας φέρω; | Ya sas! Ti na sas féro?
-Έναν καφέ με γάλα, παρακαλώ. | Énan kafé me gála, parakaló.
+Έναν καφέ φίλτρου με γάλα, παρακαλώ. | Énan kafé fíltru me ghála, parakaló.
 Για εδώ ή για έξω; | Ya edó i ya éxo?
 Για εδώ, παρακαλώ. | Ya edó, parakaló.
 Κάτι να φάτε; | Káti na fáte?
 Όχι, ευχαριστώ, αυτά. | Óhi, efharistó, aftá.
-Τρία ευρώ και πενήντα λεπτά. | Tría evró ke penínda leptá.
+Τρία και πενήντα. | Tría ke penínda.
 Μπορώ να πληρώσω με κάρτα; | Boró na pliróso me kárta?
-Γεια, νομίζω ότι δεν έχουμε γνωριστεί. Πώς σε λένε; | Ya, nomízo óti den éhume ghnoristí. Pos se léne?
+Γεια! Δεν γνωριζόμαστε, έτσι; Πώς σε λένε; | Ya! Den ghnorizómaste, étsi? Pos se léne?
 Με λένε {n}. Χάρηκα! | Me léne {n}. Hárika!
 Από πού είσαι; | Apó pu íse?
 Είμαι από το Λονδίνο. Εσύ; | Íme apó to Londhíno. Esí?
 Εγώ είμαι από εδώ. Σου αρέσει η πόλη; | Eghó íme apó edó. Su arési i póli?
 Ναι, τη λατρεύω. Το φαγητό είναι πολύ καλό. | Ne, ti latrévo. To fayitó íne polí kaló.
-Μιλάς καλά! Μαθαίνεις πολύ καιρό; | Milás kalá! Mathénis polí keró?
+Μιλάς πολύ καλά ελληνικά! Μαθαίνεις πολύ καιρό; | Milás polí kalá eliniká! Mathénis polí keró?
 Όχι, μόνο λίγες εβδομάδες. Κάνω πολλά λάθη. | Óhi, móno líyes evdhomádhes. Káno polá láthi.
 Γεια σας, μπορώ να σας βοηθήσω; | Ya sas, boró na sas voithíso?
 Ναι, παρακαλώ. Πώς πάω στον σταθμό; | Ne, parakaló. Pos páo ston stathmó?
@@ -95,14 +95,14 @@ L('el', 'el-GR', 'Greek', 'Ελληνικά', 'Γεια σου!', ['€3.50', '�
 Δεν καταλαβαίνω. | Den katalavéno.
 Μια στιγμή να σκεφτώ. | Mia stighmí na skeftó.
 Ακόμα μαθαίνω. | Akóma mathéno.`),
-L('es', 'es-ES', 'Spanish', 'Español', '¡Hola!', ['€3.50', '€2'], 'This is how people talk in Spain. In Latin America, say "tomar" where you see "coger".', `
+L('es', 'es-ES', 'Spanish', 'Español', '¡Hola!', ['€2', '€2'], 'This is how people talk in Spain, where the friendly "tú" is normal in most shops and bars. With older people or the police "usted" is safer: "¿puede...?" for "¿puedes...?". In Latin America, say "tomar" where you see "coger".', `
 ¡Hola! ¿Qué te pongo?
 Un café con leche, por favor.
 ¿Para tomar aquí o para llevar?
 Para tomar aquí, por favor.
 ¿Algo de comer?
 No, gracias, eso es todo.
-Son tres cincuenta.
+Son dos euros.
 ¿Puedo pagar con tarjeta?
 Hola, creo que no nos conocemos. ¿Cómo te llamas?
 Me llamo {n}. Mucho gusto.
@@ -153,7 +153,7 @@ Déjame pensar un segundo.
 Todavía estoy aprendiendo.`),
 L('fr', 'fr-FR', 'French', 'Français', 'Salut !', ['€3.50', '€2'], 'These use "vous" with strangers and "tu" at the party, which is what you\'d hear.', `
 Bonjour ! Qu'est-ce que je vous sers ?
-Un café au lait, s'il vous plaît.
+Bonjour ! Un café au lait, s'il vous plaît.
 Sur place ou à emporter ?
 Sur place, s'il vous plaît.
 Quelque chose à manger ?
@@ -177,7 +177,7 @@ Je prends quel bus ?
 Le numéro douze. Il s'arrête juste là.
 Super, merci pour votre aide.
 Bonjour ! Qu'est-ce que je vous sers ?
-Elles sont à combien, les tomates ?
+Bonjour ! Elles sont à combien, les tomates ?
 Deux euros le kilo.
 Un demi-kilo, s'il vous plaît.
 Goûtez-en une ! Elles sont très sucrées.
@@ -193,7 +193,7 @@ Merci. Ça ne presse pas.
 Je vous apporte quelque chose à boire en attendant ?
 Oui, de l'eau, s'il vous plaît.
 Bonjour, je peux vous aider ?
-J'ai mal à la gorge. Vous avez quelque chose pour ça ?
+Bonjour, j'ai mal à la gorge. Vous avez quelque chose pour ça ?
 Vous avez mal depuis quand ?
 Depuis hier. Et je tousse un peu.
 Vous avez de la fièvre ?
@@ -207,14 +207,14 @@ Comment on dit ça ?
 Je ne comprends pas.
 Laissez-moi réfléchir une seconde.
 J'apprends encore.`),
-L('it', 'it-IT', 'Italian', 'Italiano', 'Ciao!', ['€3.50', '€2'], '', `
+L('it', 'it-IT', 'Italian', 'Italiano', 'Ciao!', ['€1.80', '€2'], 'These use the polite "Lei" with people serving you and the friendly "tu" at the party.', `
 Ciao! Cosa ti do?
-Un caffè con latte, per favore.
+Un cappuccino, per favore.
 Lo prendi qui o da portare via?
 Qui, per favore.
 Qualcosa da mangiare?
 No grazie, basta così.
-Sono tre euro e cinquanta.
+È un euro e ottanta.
 Posso pagare con la carta?
 Ciao, credo che non ci conosciamo. Come ti chiami?
 Mi chiamo {n}. Piacere!
@@ -241,27 +241,27 @@ Mmm, che buono. Facciamo un chilo.
 Ti serve un sacchetto?
 No, ce l'ho già, grazie.
 Tutto bene?
-Scusa, non è quello che ho ordinato.
-Oh, mi dispiace. Cosa avevi ordinato?
+Scusi, non è quello che ho ordinato.
+Oh, mi dispiace. Cosa aveva ordinato?
 Il pesce. E ho un'allergia alla frutta a guscio.
-Certo. Te lo cambio subito.
+Certo. Glielo cambio subito.
 Grazie. Non c'è fretta.
-Ti porto qualcosa da bere mentre aspetti?
+Le porto qualcosa da bere mentre aspetta?
 Sì, un po' d'acqua, per favore.
-Salve, come posso aiutarti?
-Mi fa male la gola. Hai qualcosa?
-Da quanto tempo ti fa male?
+Salve, come posso aiutarla?
+Mi fa male la gola. Ha qualcosa?
+Da quanto tempo le fa male?
 Da ieri. E ho un po' di tosse.
-Hai la febbre?
+Ha la febbre?
 Non credo.
-Prendi questo tre volte al giorno, dopo i pasti.
-Scusa, puoi ripetere più lentamente?
-Scusa, puoi ripetere?
+Prenda questo tre volte al giorno, dopo i pasti.
+Scusi, può ripetere più lentamente?
+Scusi, può ripetere?
 Più piano, per favore.
 Come si dice questo?
 Cosa significa?
 Non capisco.
-Fammi pensare un secondo.
+Mi faccia pensare un secondo.
 Sto ancora imparando.`),
 L('de', 'de-DE', 'German', 'Deutsch', 'Hallo!', ['€3.50', '€2'], '', `
 Hallo! Was darf's sein?
@@ -326,7 +326,7 @@ Yma neu i fynd?
 Yma, os gwelwch yn dda.
 Rhywbeth i'w fwyta?
 Dim diolch, dyna'r cwbl.
-Dyna dair punt pum deg.
+Tair punt pum deg, plîs.
 Ga i dalu â cherdyn?
 Haia, dw i ddim yn meddwl ein bod ni wedi cwrdd. Beth yw dy enw di?
 {n} dw i. Braf cwrdd â ti.
@@ -339,21 +339,21 @@ Nac ydw, dim ond ychydig wythnosau. Dw i'n gwneud llawer o gamgymeriadau.
 Helo, alla i helpu?
 Gallwch, os gwelwch yn dda. Sut mae mynd i'r orsaf?
 Ewch yn syth ymlaen, yna cymerwch yr ail ar y chwith.
-Yr ail ar y chwith. Ydy e'n bell?
+Yr ail ar y chwith. Ydy hi'n bell?
 Deg munud ar droed. Neu gallwch chi fynd ar y bws.
-Pa fws ddylwn i gymryd?
+Pa fws sy'n mynd i'r orsaf?
 Rhif deuddeg. Mae'n stopio fan yna.
 Gwych, diolch am eich help.
 Bore da! Beth gymrwch chi?
 Faint yw'r tomatos?
 Dwy bunt y cilo.
-Hanner cilo, os gwelwch yn dda.
+Hanner cilo, plîs.
 Blaswch un! Maen nhw'n felys iawn.
 Mmm, blasus. Cymera i gilo yn lle hynny.
 Dych chi eisiau bag?
 Dim diolch, mae un gyda fi.
 Ydy popeth yn iawn?
-Sori, dim hwn archebes i.
+Sori, nage hwn archebais i.
 O, mae'n flin gyda fi. Beth archeboch chi?
 Y pysgod. A dw i'n alergaidd i gnau.
 Wrth gwrs. Newidia i fe ar unwaith.
@@ -365,7 +365,7 @@ Mae llwnc tost gyda fi. Oes rhywbeth gyda chi ato fe?
 Ers pryd mae'n dost?
 Ers ddoe. Ac mae tipyn bach o beswch gyda fi.
 Oes gwres gyda chi?
-Dw i ddim yn meddwl.
+Dw i ddim yn credu.
 Cymerwch hwn dair gwaith y dydd, ar ôl bwyd.
 Sori, allwch chi ddweud hynny eto, yn arafach?
 Sori, allwch chi ddweud hynny eto?
@@ -375,14 +375,14 @@ Beth mae hynny'n feddwl?
 Dw i ddim yn deall.
 Rhowch eiliad i fi feddwl.
 Dw i'n dal i ddysgu.`),
-L('pt', 'pt-PT', 'Portuguese', 'Português', 'Olá!', ['€3.50', '€2'], 'This is Portuguese from Portugal. Women say "obrigada" where you see "obrigado".', `
+L('pt', 'pt-PT', 'Portuguese', 'Português', 'Olá!', ['€1.80', '€2'], 'This is Portuguese from Portugal. Women say "obrigada" where you see "obrigado".', `
 Olá! O que vai ser?
-Um café com leite, por favor.
+Uma meia de leite, por favor.
 É para tomar aqui ou para levar?
 É para tomar aqui, por favor.
 Alguma coisa para comer?
 Não, obrigado, é tudo.
-São três euros e cinquenta.
+É um euro e oitenta.
 Posso pagar com cartão?
 Olá, acho que não nos conhecemos. Como te chamas?
 Chamo-me {n}. Muito prazer.
@@ -431,7 +431,7 @@ O que é que isso quer dizer?
 Não percebo.
 Deixe-me pensar um segundo.
 Ainda estou a aprender.`),
-L('nl', 'nl-NL', 'Dutch', 'Nederlands', 'Hoi!', ['€3.50', '€2'], 'People will often switch to English. Say "Ik ben nog aan het leren" and carry on.', `
+L('nl', 'nl-NL', 'Dutch', 'Nederlands', 'Hoi!', ['€3.50', '€2'], 'These use the friendly "je" in cafés and shops, and the polite "u" with the pharmacist, the doctor and the police. People will often switch to English. Say "Ik ben nog aan het leren" and carry on.', `
 Hoi! Wat mag het zijn?
 Een koffie met melk, alsjeblieft.
 Voor hier of om mee te nemen?
@@ -460,7 +460,7 @@ Goedemorgen! Wat mag het zijn?
 Wat kosten de tomaten?
 Twee euro per kilo.
 Een halve kilo, alsjeblieft.
-Proef er maar een! Ze zijn heel zoet.
+Proef er maar eentje! Ze zijn heel zoet.
 Mmm, lekker. Doe toch maar een kilo.
 Heb je een tasje nodig?
 Nee, ik heb er al een, dank je.
@@ -472,14 +472,14 @@ Natuurlijk. Ik breng meteen het juiste.
 Dank je. Geen haast.
 Zal ik iets te drinken brengen terwijl je wacht?
 Ja, een glaasje water, alsjeblieft.
-Hallo, waarmee kan ik je helpen?
-Ik heb keelpijn. Heb je daar iets voor?
-Hoe lang heb je dat al?
+Hallo, waarmee kan ik u helpen?
+Ik heb keelpijn. Heeft u daar iets voor?
+Hoe lang heeft u dat al?
 Sinds gisteren. En ik hoest een beetje.
-Heb je koorts?
+Heeft u koorts?
 Ik denk het niet.
 Neem dit drie keer per dag, na het eten.
-Sorry, kun je dat nog een keer zeggen, maar langzamer?
+Sorry, kunt u dat nog een keer zeggen, maar langzamer?
 Sorry, kun je dat herhalen?
 Iets langzamer, alsjeblieft.
 Hoe zeg je dit?
@@ -566,7 +566,7 @@ Proszę iść prosto, a potem w drugą ulicę w lewo.
 W drugą w lewo. Czy to daleko?
 Dziesięć minut pieszo. Albo można pojechać autobusem.
 Którym autobusem?
-Numer dwanaście. Zatrzymuje się o tam.
+Numer dwanaście. Zatrzymuje się tam.
 Świetnie, dziękuję za pomoc.
 Dzień dobry! Co podać?
 Po ile są pomidory?
@@ -599,14 +599,14 @@ Co to znaczy?
 Nie rozumiem.
 Chwileczkę, muszę pomyśleć.
 Dopiero się uczę.`),
-L('tr', 'tr-TR', 'Turkish', 'Türkçe', 'Merhaba!', ['90 lira', '60 lira'], '', `
+L('tr', 'tr-TR', 'Turkish', 'Türkçe', 'Merhaba!', ['150 lira', '60 lira'], 'Prices climb quickly in Turkey, so expect to pay more than it says here.', `
 Merhaba! Ne alırsınız?
 Sütlü bir kahve, lütfen.
 Burada mı içeceksiniz, paket mi?
 Burada içeceğim.
 Yiyecek bir şey ister misiniz?
 Hayır, teşekkürler, bu kadar.
-Doksan lira.
+Yüz elli lira.
 Kartla ödeyebilir miyim?
 Merhaba, sanırım tanışmadık. Adın ne?
 Ben {n}. Memnun oldum.
@@ -655,9 +655,9 @@ Bu ne demek?
 Anlamıyorum.
 Bir saniye düşüneyim.
 Hâlâ öğreniyorum.`),
-L('ja', 'ja-JP', 'Japanese', '日本語', 'こんにちは！', ['¥450', '¥600'], 'Polite everyday Japanese. It\'s safe to use with anyone you\'ve just met.', `
+L('ja', 'ja-JP', 'Japanese', '日本語', 'こんにちは！', ['¥450', '¥300'], 'Polite everyday Japanese. It\'s safe to use with anyone you\'ve just met.', `
 いらっしゃいませ。ご注文は？ | Irasshaimase. Go-chūmon wa?
-ミルク入りのコーヒーをください。 | Miruku-iri no kōhī o kudasai.
+カフェラテをください。 | Kafe rate o kudasai.
 店内ですか、お持ち帰りですか？ | Tennai desu ka, omochikaeri desu ka?
 店内でお願いします。 | Tennai de onegai shimasu.
 何か食べ物はいかがですか？ | Nanika tabemono wa ikaga desu ka?
@@ -682,16 +682,16 @@ L('ja', 'ja-JP', 'Japanese', '日本語', 'こんにちは！', ['¥450', '¥600
 助かりました。ありがとうございます。 | Tasukarimashita. Arigatō gozaimasu.
 おはようございます！何にしましょう？ | Ohayō gozaimasu! Nani ni shimashō?
 トマトはいくらですか？ | Tomato wa ikura desu ka?
-一キロ六百円です。 | Ichi-kiro roppyaku en desu.
-半キロください。 | Han-kiro kudasai.
+一袋三百円です。 | Hito-fukuro sanbyaku en desu.
+一袋ください。 | Hito-fukuro kudasai.
 一つ食べてみて！とても甘いですよ。 | Hitotsu tabete mite! Totemo amai desu yo.
-うーん、おいしい。やっぱり一キロください。 | Ūn, oishii. Yappari ichi-kiro kudasai.
+うーん、おいしい。やっぱり二袋ください。 | Ūn, oishii. Yappari futa-fukuro kudasai.
 袋はいりますか？ | Fukuro wa irimasu ka?
 いいえ、持っています。ありがとうございます。 | Iie, motte imasu. Arigatō gozaimasu.
 いかがですか？ | Ikaga desu ka?
 すみません、注文したものと違います。 | Sumimasen, chūmon shita mono to chigaimasu.
 申し訳ありません。何をご注文でしたか？ | Mōshiwake arimasen. Nani o go-chūmon deshita ka?
-魚です。それと、ナッツアレルギーがあります。 | Sakana desu. Sore to, nattsu arerugī ga arimasu.
+魚です。それと、ナッツとピーナッツのアレルギーがあります。 | Sakana desu. Sore to, nattsu to pīnattsu no arerugī ga arimasu.
 かしこまりました。すぐにお取り替えします。 | Kashikomarimashita. Sugu ni o-torikae shimasu.
 ありがとうございます。急がなくて大丈夫です。 | Arigatō gozaimasu. Isoganakute daijōbu desu.
 お待ちの間に、お飲み物をお持ちしましょうか？ | O-machi no aida ni, o-nomimono o o-mochi shimashō ka?
@@ -711,7 +711,7 @@ L('ja', 'ja-JP', 'Japanese', '日本語', 'こんにちは！', ['¥450', '¥600
 わかりません。 | Wakarimasen.
 ちょっと考えさせてください。 | Chotto kangaesasete kudasai.
 まだ勉強中です。 | Mada benkyō-chū desu.`),
-L('zh', 'zh-CN', 'Mandarin', '中文', '你好！', ['¥28', '¥12'], '', `
+L('zh', 'zh-CN', 'Mandarin', '中文', '你好！', ['¥28', '¥6'], '', `
 你好！想喝点什么？ | Nǐ hǎo! Xiǎng hē diǎn shénme?
 我要一杯加奶的咖啡，谢谢。 | Wǒ yào yì bēi jiā nǎi de kāfēi, xièxie.
 在这儿喝还是带走？ | Zài zhèr hē háishi dàizǒu?
@@ -719,7 +719,7 @@ L('zh', 'zh-CN', 'Mandarin', '中文', '你好！', ['¥28', '¥12'], '', `
 要吃点什么吗？ | Yào chī diǎn shénme ma?
 不用了，谢谢，就这些。 | Bú yòng le, xièxie, jiù zhèxiē.
 一共二十八块。 | Yígòng èrshíbā kuài.
-可以刷卡吗？ | Kěyǐ shuākǎ ma?
+可以用支付宝吗？ | Kěyǐ yòng Zhīfùbǎo ma?
 你好，我们好像没见过。你叫什么名字？ | Nǐ hǎo, wǒmen hǎoxiàng méi jiànguo. Nǐ jiào shénme míngzi?
 我叫{n}。很高兴认识你。 | Wǒ jiào {n}. Hěn gāoxìng rènshi nǐ.
 你是哪里人？ | Nǐ shì nǎlǐ rén?
@@ -729,19 +729,19 @@ L('zh', 'zh-CN', 'Mandarin', '中文', '你好！', ['¥28', '¥12'], '', `
 你说得很好！学了很久了吗？ | Nǐ shuō de hěn hǎo! Xué le hěn jiǔ le ma?
 没有，才几个星期。我常常说错。 | Méiyǒu, cái jǐ ge xīngqī. Wǒ chángcháng shuōcuò.
 你好，需要帮忙吗？ | Nǐ hǎo, xūyào bāngmáng ma?
-需要，谢谢。去车站怎么走？ | Xūyào, xièxie. Qù chēzhàn zěnme zǒu?
+需要，谢谢。去火车站怎么走？ | Xūyào, xièxie. Qù huǒchēzhàn zěnme zǒu?
 一直往前走，第二个路口左转。 | Yìzhí wǎng qián zǒu, dì-èr ge lùkǒu zuǒ zhuǎn.
 第二个路口左转。远吗？ | Dì-èr ge lùkǒu zuǒ zhuǎn. Yuǎn ma?
 走路十分钟。也可以坐公交车。 | Zǒulù shí fēnzhōng. Yě kěyǐ zuò gōngjiāochē.
 坐几路车？ | Zuò jǐ lù chē?
-十二路。车站就在那儿。 | Shí'èr lù. Chēzhàn jiù zài nàr.
+十二路。公交车站就在那儿。 | Shí'èr lù. Gōngjiāochēzhàn jiù zài nàr.
 太好了，谢谢你的帮助。 | Tài hǎo le, xièxie nǐ de bāngzhù.
 早上好！要点什么？ | Zǎoshang hǎo! Yào diǎn shénme?
 西红柿多少钱？ | Xīhóngshì duōshao qián?
-十二块一公斤。 | Shí'èr kuài yì gōngjīn.
-来半公斤，谢谢。 | Lái bàn gōngjīn, xièxie.
+六块一斤。 | Liù kuài yì jīn.
+来一斤，谢谢。 | Lái yì jīn, xièxie.
 尝一个！特别甜。 | Cháng yí ge! Tèbié tián.
-嗯，真好吃。那来一公斤吧。 | Ǹg, zhēn hǎochī. Nà lái yì gōngjīn ba.
+嗯，真好吃。那来两斤吧。 | Ǹg, zhēn hǎochī. Nà lái liǎng jīn ba.
 要袋子吗？ | Yào dàizi ma?
 不用，我有，谢谢。 | Bú yòng, wǒ yǒu, xièxie.
 菜还可以吗？ | Cài hái kěyǐ ma?
@@ -777,7 +777,7 @@ L('ko', 'ko-KR', 'Korean', '한국어', '안녕하세요!', ['₩4,500', '₩6,0
 사천오백 원입니다. | Sacheon-obaek won-imnida.
 카드로 계산해도 돼요? | Kadeuro gyesanhaedo dwaeyo?
 안녕하세요, 처음 뵙는 것 같아요. 이름이 뭐예요? | Annyeonghaseyo, cheoeum boemneun geot gatayo. Ireumi mwoyeyo?
-저는 {n}라고 해요. 반가워요. | Jeoneun {n}-rago haeyo. Bangawoyo.
+제 이름은 {n}입니다. 반가워요. | Je ireumeun {n}-imnida. Bangawoyo.
 어디에서 오셨어요? | Eodieseo osyeosseoyo?
 런던에서 왔어요. 어디 분이세요? | Reondeon-eseo wasseoyo. Eodi bun-iseyo?
 저는 여기 사람이에요. 이 도시 좋아하세요? | Jeoneun yeogi saram-ieyo. I dosi joahaseyo?
@@ -791,8 +791,8 @@ L('ko', 'ko-KR', 'Korean', '한국어', '안녕하세요!', ['₩4,500', '₩6,0
 걸어서 십 분이에요. 버스를 타도 돼요. | Georeoseo sip bun-ieyo. Beoseureul tado dwaeyo.
 몇 번 버스를 타요? | Myeot beon beoseureul tayo?
 십이 번이요. 바로 저기에 서요. | Sibi beon-iyo. Baro jeogie seoyo.
-좋아요, 도와주셔서 감사합니다. | Joayo, dowajusyeoseo gamsahamnida.
-좋은 아침이에요! 뭐 드릴까요? | Joeun achim-ieyo! Mwo deurilkkayo?
+아, 네. 도와주셔서 감사합니다. | A, ne. Dowajusyeoseo gamsahamnida.
+어서 오세요! 뭐 드릴까요? | Eoseo oseyo! Mwo deurilkkayo?
 토마토 얼마예요? | Tomato eolmayeyo?
 일 킬로에 육천 원이에요. | Il killo-e yukcheon won-ieyo.
 오백 그램 주세요. | Obaek geuraem juseyo.
@@ -803,7 +803,7 @@ L('ko', 'ko-KR', 'Korean', '한국어', '안녕하세요!', ['₩4,500', '₩6,0
 음식은 괜찮으세요? | Eumsigeun gwaenchaneuseyo?
 죄송한데, 제가 시킨 게 아니에요. | Joesonghande, jega sikin ge anieyo.
 아, 죄송합니다. 뭐 시키셨어요? | A, joesonghamnida. Mwo sikisyeosseoyo?
-생선이요. 그리고 견과류 알레르기가 있어요. | Saengseon-iyo. Geurigo gyeongwaryu allereugiga isseoyo.
+생선이요. 그리고 견과류하고 땅콩 알레르기가 있어요. | Saengseon-iyo. Geurigo gyeongwaryu-hago ttangkong allereugiga isseoyo.
 네, 바로 바꿔 드릴게요. | Ne, baro bakkwo deurilgeyo.
 감사합니다. 천천히 하세요. | Gamsahamnida. Cheoncheonhi haseyo.
 기다리시는 동안 마실 것 좀 드릴까요? | Gidarisineun dongan masil geot jom deurilkkayo?
@@ -823,12 +823,12 @@ L('ko', 'ko-KR', 'Korean', '한국어', '안녕하세요!', ['₩4,500', '₩6,0
 이해가 안 돼요. | Ihaega an dwaeyo.
 잠깐만요, 생각 좀 할게요. | Jamkkanmanyo, saenggak jom halgeyo.
 아직 배우고 있어요. | Ajik baeugo isseoyo.`),
-L('ar', 'ar-EG', 'Arabic (Egyptian)', 'العربية', 'أهلاً!', ['60 pounds', '20 pounds'], 'Egyptian Arabic, because people don\'t chat in the formal kind. Women say "mish fahma" for "I don\'t understand".', `
+L('ar', 'ar-EG', 'Arabic (Egyptian)', 'العربية', 'أهلاً!', ['60 Egyptian pounds', '20 Egyptian pounds'], 'Egyptian Arabic, because people don\'t chat in the formal kind. Women say "mish fahma" for "I don\'t understand".', `
 أهلاً! أجيبلك إيه؟ | Ahlan! Agiblak eh?
 قهوة بلبن، لو سمحت. | Ahwa bi-laban, law samaht.
 هنا ولا تيك أواي؟ | Hina walla take away?
 هنا، لو سمحت. | Hina, law samaht.
-حاجة تاكلها؟ | Haga taklha?
+تحب تاكل حاجة؟ | Teheb takol haga?
 لا شكراً، كده تمام. | La shukran, keda tamam.
 ستين جنيه. | Sittin gineh.
 ممكن أدفع بالكارت؟ | Mumkin adfaʿ bil-kart?
@@ -849,7 +849,7 @@ L('ar', 'ar-EG', 'Arabic (Egyptian)', 'العربية', 'أهلاً!', ['60 poun
 رقم اتناشر. بيقف هناك على طول. | Raqam itnashar. Byo'af henak ʿala tul.
 تمام، شكراً على المساعدة. | Tamam, shukran ʿala el-mosaʿda.
 صباح الخير! أجيبلك إيه؟ | Sabah el-kheir! Agiblak eh?
-الطماطم بكام؟ | El-tamatem bikam?
+الطماطم بكام؟ | Et-tamatem bikam?
 الكيلو بعشرين جنيه. | El-kilo bi-ʿishrin gineh.
 نص كيلو، لو سمحت. | Noss kilo, law samaht.
 دوق واحدة! مسكرة أوي. | Du' wahda! Mesakkara awi.
@@ -858,22 +858,22 @@ L('ar', 'ar-EG', 'Arabic (Egyptian)', 'العربية', 'أهلاً!', ['60 poun
 لا، معايا واحد، شكراً. | La, maʿaya wahed, shukran.
 كله تمام؟ | Kollo tamam?
 معلش، مش ده اللي طلبته. | Maʿlesh, mish da elli talabto.
-آسف جداً. كان الطلب إيه؟ | Asef geddan. Kan el-talab eh?
-السمك. وعندي حساسية من المكسرات. | El-samak. Wʿandi hasaseyya min el-mekassarat.
+آسف جداً. كان الطلب إيه؟ | Asef geddan. Kan et-talab eh?
+السمك. وعندي حساسية من المكسرات. | Es-samak. Wʿandi hasaseyya min el-mekassarat.
 أكيد. هغيره حالاً. | Akid. Haghayyaro halan.
 شكراً. مفيش استعجال. | Shukran. Mafish esteʿgal.
-أجيبلك حاجة للشرب على ما الأكل ييجي؟ | Agiblak haga lel-shorb ʿala ma el-akl yigi?
+أجيبلك حاجة للشرب على ما الأكل ييجي؟ | Agiblak haga lesh-shorb ʿala ma el-akl yigi?
 أيوه، شوية ميه، لو سمحت. | Aywa, shwayyet mayya, law samaht.
 أهلاً، أقدر أساعدك إزاي؟ | Ahlan, a'dar asaʿdak ezzay?
-زوري بيوجعني. عندك حاجة ليه؟ | Zori byewgaʿni. ʿAndak haga lih?
+زوري بيوجعني. عندك حاجة للزور؟ | Zori byewgaʿni. ʿAndak haga lez-zor?
 بيوجعك من إمتى؟ | Byewgaʿak min emta?
 من امبارح. وعندي كحة شوية. | Min embareh. Wʿandi kohha shwayya.
 عندك سخونية؟ | ʿAndak sokhoneyya?
 ما أظنش. | Ma azonnesh.
 خد ده تلات مرات في اليوم، بعد الأكل. | Khod da talat marrat fi el-yom, baʿd el-akl.
-معلش، ممكن تاني بس بالراحة؟ | Maʿlesh, mumkin tani bass bel-raha?
+معلش، ممكن تاني بس بالراحة؟ | Maʿlesh, mumkin tani bass ber-raha?
 معلش، ممكن تاني؟ | Maʿlesh, mumkin tani?
-بالراحة شوية، لو سمحت. | Bel-raha shwayya, law samaht.
+بالراحة شوية، لو سمحت. | Ber-raha shwayya, law samaht.
 ده بيتقال إزاي؟ | Da byet'al ezzay?
 يعني إيه؟ | Yaʿni eh?
 مش فاهم. | Mish fahem.
@@ -885,7 +885,7 @@ L('hi', 'hi-IN', 'Hindi', 'हिन्दी', 'नमस्ते!', ['₹80',
 यहीं पिएँगे या पैक कर दूँ? | Yaheen piyenge ya pack kar doon?
 यहीं, प्लीज़। | Yaheen, please.
 कुछ खाने के लिए? | Kuchh khaane ke liye?
-नहीं, शुक्रिया, बस इतना ही। | Nahin, shukriya, bas itna hi.
+नहीं, शुक्रिया, बस इतना ही। | Nahin, shukriya, bus itna hi.
 अस्सी रुपये हुए। | Assi rupaye hue.
 क्या कार्ड से पेमेंट हो जाएगा? | Kya card se payment ho jaega?
 नमस्ते, शायद हम पहले नहीं मिले। आपका नाम क्या है? | Namaste, shaayad hum pehle nahin mile. Aapka naam kya hai?
@@ -895,16 +895,16 @@ L('hi', 'hi-IN', 'Hindi', 'हिन्दी', 'नमस्ते!', ['₹80',
 मैं यहीं से हूँ। आपको शहर पसंद है? | Main yaheen se hoon. Aapko shehar pasand hai?
 हाँ, बहुत पसंद है। खाना सच में बहुत अच्छा है। | Haan, bahut pasand hai. Khaana sach mein bahut achchha hai.
 आप अच्छा बोलते हैं! कब से सीख रहे हैं? | Aap achchha bolte hain! Kab se seekh rahe hain?
-बस कुछ हफ़्तों से। मुझसे बहुत ग़लतियाँ होती हैं। | Bas kuchh hafton se. Mujhse bahut galtiyaan hoti hain.
+बस कुछ हफ़्तों से। मुझसे बहुत ग़लतियाँ होती हैं। | Bus kuchh hafton se. Mujhse bahut galtiyaan hoti hain.
 नमस्ते, क्या मैं आपकी मदद करूँ? | Namaste, kya main aapki madad karoon?
 जी हाँ। स्टेशन कैसे जाऊँ? | Ji haan. Station kaise jaoon?
 सीधे जाइए, फिर दूसरी गली से बाएँ मुड़िए। | Seedhe jaiye, phir doosri gali se baaen mudiye.
 दूसरी गली से बाएँ। क्या दूर है? | Doosri gali se baaen. Kya door hai?
-पैदल दस मिनट। या आप बस ले सकते हैं। | Paidal das minute. Ya aap bas le sakte hain.
-कौन सी बस लूँ? | Kaun si bas loon?
+पैदल दस मिनट। या आप बस ले सकते हैं। | Paidal das minute. Ya aap bus le sakte hain.
+कौन सी बस लूँ? | Kaun si bus loon?
 बारह नंबर। वहीं रुकती है। | Baarah number. Vaheen rukti hai.
 बढ़िया, मदद के लिए शुक्रिया। | Badhiya, madad ke liye shukriya.
-सुप्रभात! क्या दूँ आपको? | Suprabhaat! Kya doon aapko?
+नमस्ते! क्या दूँ आपको? | Namaste! Kya doon aapko?
 टमाटर कैसे दिए? | Tamaatar kaise diye?
 चालीस रुपये किलो। | Chaalees rupaye kilo.
 आधा किलो दीजिए। | Aadha kilo deejiye.
@@ -914,8 +914,8 @@ L('hi', 'hi-IN', 'Hindi', 'हिन्दी', 'नमस्ते!', ['₹80',
 नहीं, मेरे पास है, शुक्रिया। | Nahin, mere paas hai, shukriya.
 सब ठीक है? | Sab theek hai?
 माफ़ कीजिए, मैंने यह ऑर्डर नहीं किया था। | Maaf keejiye, maine yeh order nahin kiya tha.
-अरे, माफ़ कीजिए। आपने क्या ऑर्डर किया था? | Are, maaf keejiye. Aapne kya order kiya tha?
-मछली। और मुझे मेवों से एलर्जी है। | Machhli. Aur mujhe mevon se allergy hai.
+अरे, माफ़ कीजिए। आपने क्या ऑर्डर किया था? | Aray, maaf keejiye. Aapne kya order kiya tha?
+मछली। और मुझे मेवों और मूँगफली से एलर्जी है। | Machhli. Aur mujhe mevon aur moongphali se allergy hai.
 ज़रूर। मैं अभी बदल देता हूँ। | Zaroor. Main abhi badal deta hoon.
 शुक्रिया। कोई जल्दी नहीं है। | Shukriya. Koi jaldi nahin hai.
 तब तक पीने के लिए कुछ लाऊँ? | Tab tak peene ke liye kuchh laaoon?
@@ -927,7 +927,7 @@ L('hi', 'hi-IN', 'Hindi', 'हिन्दी', 'नमस्ते!', ['₹80',
 बुखार है? | Bukhaar hai?
 मुझे नहीं लगता। | Mujhe nahin lagta.
 यह दिन में तीन बार लीजिए, खाने के बाद। | Yeh din mein teen baar leejiye, khaane ke baad.
-माफ़ कीजिए, ज़रा धीरे से फिर बोलिए। | Maaf keejiye, zara dheere se phir boliye.
+माफ़ कीजिए, ज़रा धीरे-धीरे फिर से बोलिए। | Maaf keejiye, zara dheere-dheere phir se boliye.
 माफ़ कीजिए, फिर से बोलिए। | Maaf keejiye, phir se boliye.
 थोड़ा धीरे, प्लीज़। | Thoda dheere, please.
 इसे कैसे कहते हैं? | Ise kaise kehte hain?

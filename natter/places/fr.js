@@ -3,7 +3,7 @@ PLACES.fr = `
 twist: The quiche has sold out, so suggest a slice of pizza.
 want: Ask for a slice of quiche and some bread./You want wholemeal. Check it's fresh./Ask them to slice it./You'd like something sweet. Ask what's good.
 Bonjour !=good morning/Vous désirez ?=what would you like
-Une part de=a slice of/*quiche=quiche/et=and/un=a/*pain,=loaf of bread/s'il vous plaît.=please | A slice of quiche and a loaf of bread, please.
+Bonjour !=hello/Une part de=a slice of/*quiche=quiche/et=and/un=a/*pain,=loaf of bread/s'il vous plaît.=please | Hello! A slice of quiche and a loaf of bread, please.
 *Blanc=white/ou=or/complet ?=wholemeal | White or wholemeal?
 *Complet.=wholemeal/Il est=is it/*frais ?=fresh | Wholemeal. Is it fresh?
 Il sort=it's just come out/du=of the/*four.=oven
@@ -54,13 +54,13 @@ want: Ask what this dish is./Ask if it has nuts in it./You don't eat meat. Ask w
 Vous avez=do you have/des questions=any questions/sur=about/la carte ?=the menu
 Oui.=yes/C'est quoi,=what is/ce=this/*plat ?=dish
 C'est=it's/un gratin=a gratin/d'aubergines,=of aubergines/avec de la=with/*tomate=tomato/et du=and/*fromage.=cheese | It's an aubergine gratin, with tomato and cheese.
-Il y a=are there/des=any/*fruits à coque=nuts/dedans ?=in it | Are there any nuts in it?
+Il y a=are there/des=any/*fruits à coque=tree nuts/dedans ?=in it | Are there any nuts in it?
 Non,=no/juste=just/*de l'ail=garlic/et=and/des herbes.=herbs
 Je ne mange pas de=I don't eat/*viande.=meat/*Vous me conseillez=do you recommend/quoi ?=what
 La tarte=the tart/aux légumes.=with vegetables/C'est=it's/notre spécialité.=our speciality | The vegetable tart. It's our speciality.
 Ça a l'air=that sounds/parfait.=perfect/Je vais=I'm going to/*goûter.=try it | That sounds perfect. I'll try it.
 >C'est quoi ?=what is it | What is it?
->Il y a=are there/des fruits à coque ?=any nuts | Are there any nuts?
+>Il y a=are there/des fruits à coque ?=any tree nuts | Are there any nuts?
 >Je ne mange pas de=I don't eat/viande.=meat
 >Je vais=I'm going to/goûter.=try it | I'll try it.
 
@@ -84,13 +84,13 @@ title: Get a kebab
 can: order a kebab your way
 role: a fast-talking kebab shop owner with a queue
 twist: The chicken needs five more minutes, so offer lamb straight away.
-want: Two chicken kebabs./No onion, but lots of white sauce./Yes, and a bit more salt./To take away. Ask what you owe.
+want: Two chicken kebabs./No onion, but lots of white sauce./Yes, with a bit of salt./To take away. Ask what you owe.
 Bonjour !=hello/Je vous écoute.=I'm listening | Hello! What can I get you?
 Deux=two/*kebabs=kebabs/au=with/*poulet,=chicken/s'il vous plaît.=please | Two chicken kebabs, please.
 Salade,=lettuce/tomate,=tomato/oignon ?=onion | Lettuce, tomato, onion?
 *Sans=without/*oignon,=onion/mais avec=but with/beaucoup de=lots of/*sauce blanche.=white sauce | No onion, but with lots of white sauce.
 Avec des=with/*frites ?=chips | With chips?
-Oui,=yes/et=and/un peu plus de=a bit more/*sel.=salt
+Oui,=yes/avec=with/un peu de=a bit of/*sel.=salt | Yes, with a bit of salt.
 Sur place=for here/ou=or/à emporter ?=to take away
 À emporter.=to take away/*Je vous dois=do I owe you/combien ?=how much
 >Deux=two/kebabs.=kebabs | Two kebabs.
@@ -132,7 +132,7 @@ C'est=it's/{n}.={n}/Merci beaucoup !=thanks very much
 
 @bus
 Bonjour,=hello/vous cherchez=are you looking for/quelque chose ?=something
-Oui,=yes/où est=where is/*l'arrêt=the stop/pour=for/le=the/*centre-ville ?=town centre | Yes, where's the stop for the town centre?
+Bonjour.=hello/Oui,=yes/où est=where is/*l'arrêt=the stop/pour=for/le=the/*centre-ville ?=town centre | Hello. Yes, where's the stop for the town centre?
 *En face,=opposite/à côté=next/du tabac.=to the tobacconist's | Opposite, next to the tobacconist's.
 Il passe=does it come/*tous les combien ?=how often
 Toutes les=every/vingt minutes.=twenty minutes
@@ -148,7 +148,7 @@ Merci.=thank you/*Je descends=do I get off/à quel=at which/arrêt ?=stop
 goals: Say where you're going/Ask the price/Say you're short of time
 want: To the airport. Ask how much it is./That's fine. You don't have much time./Your plane leaves at ten./Here is fine. Tell them to keep the change.
 Bonjour !=good morning/Vous allez=are you going/où ?=where | Good morning! Where are you going?
-À=to/*l'aéroport,=the airport/s'il vous plaît.=please/C'est combien ?=how much is it | To the airport, please. How much is it?
+Bonjour.=hello/À=to/*l'aéroport,=the airport/s'il vous plaît.=please/C'est combien ?=how much is it | Hello. To the airport, please. How much is it?
 *Environ=about/quarante euros.=forty euros | About forty euros.
 *D'accord.=OK/Je n'ai pas=I don't have/beaucoup de=much/*temps.=time | OK. I don't have much time.
 Il y a=there's/beaucoup de=a lot of/*circulation=traffic/aujourd'hui.=today
@@ -243,7 +243,7 @@ Merci beaucoup !=thank you very much/La=the/*piscine=pool/*ferme=closes/à quell
 @aircon
 want: The air con isn't working./Room 203. It's very hot./Say thanks. The tap's leaking too./Yes, a quieter room if possible.
 Réception,=reception/bonjour.=hello
-*La clim=the air con/*ne marche pas.=isn't working
+Bonjour,=hello/*la clim=the air con/*ne marche pas.=isn't working | Hello, the air con isn't working.
 Vous êtes=are you/dans=in/quelle chambre ?=which room
 La=the/*deux cent trois.=203/Il fait=it's/très=very/*chaud.=hot | 203. It's very hot.
 Désolé !=sorry/J'envoie=I'm sending/quelqu'un=someone/tout de suite.=right away
@@ -474,7 +474,7 @@ Merci.=thank you/*Je dois=do I have to/*revenir ?=come back | Thank you. Do I ha
 @breakdown
 twist: The nearest van is an hour away, so ask if they're somewhere safe.
 *Dépannage,=breakdown service/bonjour.=hello
-Ma voiture=my car/*ne démarre pas.=won't start
+Bonjour,=hello/ma voiture=my car/*ne démarre pas.=won't start | Hello, my car won't start.
 Vous êtes=are you/où ?=where
 Sur=on/la=the/*route=road/de=to/*la plage.=the beach
 C'est=is it/la=the/*batterie ?=battery

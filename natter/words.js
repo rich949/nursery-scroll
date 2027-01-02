@@ -2,20 +2,20 @@
 // Meanings are split by "/". ":2" means the meaning covers two words. Japanese and Chinese spell out word=sound=meaning.
 const GLOSS = {
 el: `hello:2/what/shall I bring you:3
-a/coffee/with/milk/please
-for/here/or/for/take away
+a/coffee/filter/with/milk/please
+for/here/or/to take away:2
 for/here/please
 something/to eat:2
 no/thank you/that's all
-three/euros/and/fifty/cents
+three/and/fifty
 can I/pay:2/with/card
-hi/I think/that/not/we have/met/what are you called:3
+hi/not/we know each other/do we/what are you called:3
 my name is:2/{n}/nice to meet you
 from/where/are you
 I'm/from/London:2/and you
 I/am/from/here/do you like:2/the/city
 yes/it/I love/the/food/is/very/good
-you speak/well/are you learning/a long time:2
+you speak/very/good/Greek/are you learning/a long time:2
 no/only/a few/weeks/I make/many/mistakes
 hello:2/can I/help you:3
 yes/please/how/do I go/to the/station
@@ -53,9 +53,9 @@ es: `hello/what/shall I get you:2
 a/coffee/with/milk/please:2
 to/have/here/or/to take away:2
 to/have/here/please:2
-something/to eat:2
+something to eat:3
 no/thank you/that/is/all
-it's/three/fifty
+it's/two/euros
 can I/pay/with/card
 hello/I think:2/we don't know each other:3/what are you called:3
 my name is:2/{n}/nice to meet you:2
@@ -101,9 +101,9 @@ cy: `hello/what/will you have:2
 coffee/with/milk/please:4
 here/or/to take away:2
 here/please:4
-something/to eat:2
-no/thanks/that's all:2
-that's/three pounds:2/fifty:2
+something to eat:3
+no thanks:2/that's all:2
+three pounds:2/fifty:2/please
 can I:2/pay/by card:2
 hi/I don't think:5/that we've met:5/what's:2/your name:3
 {n}/I'm:2/nice to meet you:4
@@ -118,17 +118,17 @@ yes/please:4/how do I get:3/to the/station
 go/straight on:3/then/take/the second:2/on the left:3
 the second:2/on the left:3/is it:2/far
 ten/minutes/on foot:2/or/you can go:3/on the bus:3
-which bus:2/should I:2/take
+which bus:2/goes:2/to the/station
 number/twelve/it stops:2/right there:2
 great/thanks/for/your/help
 good morning:2/what/will you have:2
 how much/are the/tomatoes
 two pounds:2/a kilo:2
-half/a kilo/please:4
+half/a kilo/please
 taste/one/they're:2/sweet/very
 mmm/delicious/I'll take:2/a kilo/instead:3
 do you want:3/a bag
-no/thanks/I have one:4
+no thanks:2/I have one:4
 is/everything/all right:2
 sorry/not/this/I ordered:2
 oh/I'm sorry:4/what/did you order:2
@@ -146,7 +146,7 @@ I don't:3/think so:2
 take/this/three times:2/a/day/after:2/food
 sorry/can you:2/say/that/again/slower:2`,
 fr: `hello/what:2/can I get you:3
-a/coffee/with/milk/please:3
+hello/a/coffee/with/milk/please:3
 to have here:2/or/to take away:2
 to have here:2/please:3
 something:2/to eat:2
@@ -169,8 +169,8 @@ ten/minutes/on foot:2/or/you/can/take/the/bus
 I/take/which/bus
 the/number/twelve/it/stops/right/there
 great/thank you/for/your/help
-good morning/what:2/can I get you:3
-they/are/how much:2/the/tomatoes
+hello/what:2/can I get you:3
+hello/they/are/how much:2/the/tomatoes
 two/euros/a/kilo
 a/half kilo/please:3
 try/one/they/are/very/sweet
@@ -180,13 +180,13 @@ no/thank you/I've got:2/one
 everything/is going/well
 sorry/this/isn't:2/what:2/I've/ordered
 oh/I'm:2/sorry/you/had/ordered/what
-the/fish/and/I'm:2/allergic/to/nuts:3
+the/fish/and/I'm:2/allergic/to/tree nuts:3
 of course:2/I/for you/change/that/right away:3
 thank you/there's no rush:4
 I/you/bring/something:2/to drink:2/while you wait:2
 yes/some/water/please:3
 hello/I/can/you/help
-I have/pain/in the:2/throat/you/have/something:2/for/that
+hello/I have/pain/in the:2/throat/you/have/something:2/for/that
 you/have/pain/since/when
 since/yesterday/and/I/cough/a bit:2
 you/have/a:2/fever
@@ -194,12 +194,12 @@ I/don't think so:3
 take/that/three/times/a/day/after/the/meals
 sorry/you/can/repeat/more/slowly`,
 it: `hello/what/shall I give you:2
-a/coffee/with/milk/please:2
+a/cappuccino/please:2
 it/are you having/here/or/to take away:3
 here/please:2
-something/to eat:2
+something to eat:3
 no/thank you/that's all:2
-it's/three/euros/and/fifty
+it's/one/euro/and/eighty
 can I/pay/with/the/card
 hello/I think:2/we don't know each other:3/what are you called:3
 my name is:2/{n}/nice to meet you
@@ -208,7 +208,7 @@ I'm/from/London/and you:2
 I/am/from/here/do you like:2/the/city
 yes/it/I love/you eat:2/really well
 you speak/well/have you studied/for long:2
-no/only/for/a few/weeks/I make/lots of/mistakes
+no/only/for/a few weeks:2/I make/lots of/mistakes
 hello/can I/help you
 yes/thank you/how/do I get/to the/station
 go/straight on:2/then/take/the/second/on the left:2
@@ -228,8 +228,8 @@ no/I have one:2/already/thank you
 everything/good
 sorry/it isn't:2/what:2/I've/ordered
 oh/I'm sorry:2/what/had you/ordered
-the/fish/and/I have/an allergy/to/nuts:3
-of course/for you/it/I'll change/right away
+the/fish/and/I have/an allergy/to/tree nuts:3
+of course/it, for you/I'll change/right away
 thank you/there's no:2/rush
 shall I bring you:2/something/to drink:2/while/you wait
 yes/a bit:2/of water/please:2
@@ -290,12 +290,12 @@ I/think/not
 take:2/that/three times/a/day/after/the/food
 sorry/can/you/that/again:2/more slowly/say`,
 pt: `hello/what:2/will it be:2
-a/coffee/with/milk/please:2
+a/milky coffee:3/please:2
 is it/to/have/here/or/to take away:2
 it's/to/have/here/please:2
 something:2/to eat:2
 no/thank you/that's/all
-it's/three/euros/and/fifty
+it's/one/euro/and/eighty
 can I/pay/with/card
 hello/I think:2/we don't know each other:3/what are you called:3
 my name is/{n}/nice to meet you:2
@@ -318,7 +318,7 @@ how much:2/are/the/tomatoes
 at/two/euros/a/kilo
 half/kilo/please:2
 try/one/they're/very/sweet
-mmm/how/delicious/actually/I'll take/a/kilo
+mmm/how/good/actually/I'll take/a/kilo
 do you need:2/a/bag
 no/already/I have one/thank you
 is/everything/good
@@ -434,10 +434,10 @@ I/don't think so:3
 take/this:2/three/times/a/day/after/the food
 sorry/can/you/say/it/again/a little/slower`,
 pl: `hello/what/can I get you
-coffee/with/milk/please
+coffee/with milk:2/please
 to have here:2/or/to take away:2
 to have here:2/please
-something/to eat:2
+something to eat:3
 no/thank you/that's/all
 fourteen/zloty
 can I/pay/by card
@@ -455,7 +455,7 @@ please/go/straight on/and/then/into/the second/street/on the left:2
 into/the second/on the left:2/is it:2/far
 ten/minutes/on foot/or/you can/go/by bus
 by which/bus
-number/twelve/it stops:2/just there:2
+number/twelve/it stops:2/there
 great/thank you/for/the help
 good morning:2/what/can I get you
 how much:2/are/the tomatoes
@@ -487,7 +487,7 @@ here:2/will you drink/to take away:2
 here/I'll drink
 to eat/something:2/would you like:2
 no/thank you/that's all:2
-ninety/lira
+a hundred/fifty/lira
 by card/can I pay:2
 hello/I think/we haven't met/your name/what
 I'm/{n}/nice to meet you:2
@@ -525,7 +525,7 @@ hello/how/can I help:2
 my throat/hurts/for this:2/something:2/is there:2
 since when:2/does it hurt
 yesterday/since/a bit/also/I'm coughing
-a fever/do you have:2
+your fever/do you have:2
 I don't think so
 this/a day/three/times/meals/after/take
 sorry/more/slowly/can you repeat:3`,
@@ -538,13 +538,13 @@ no/I'm fine/that/is all
 4,500/won
 by card/pay/can I
 hello/first time/meeting/I think:2/your name/what is it
-I/{n}/am called/nice to meet you
+my/name/{n}/nice to meet you
 from where/did you come
 from London/I came/where/are you from
 I/here/am a person/this/city/do you like
 yes/really/I like it/the food/really/is tasty
 Korean/you speak well/for long/have you learned
-no/a few/weeks only/it's been:2/a lot/I make mistakes
+no/a few/more than that many weeks/it hasn't been:2/a lot/I make mistakes
 hello/shall I help you
 yes/please/to the station/how/do I go
 straight on/go, then/second:2/at the side street/to the left/go
@@ -552,8 +552,8 @@ at the second:2/left/is it far
 on foot/ten/minutes/the bus/take/you can
 which number:2/bus/do I take
 twelve/number/just/over there/it stops
-great/for helping/thank you
-good morning:2/what/shall I give you
+oh/yes/for helping/thank you
+welcome:2/what/shall I give you
 tomatoes/how much are
 one/kilo/6,000/won
 500/grams/please give me
@@ -564,7 +564,7 @@ no/I have one/thank you
 the food/is it all right
 sorry, but/I/ordered/the thing/it isn't
 oh/I'm sorry/what/did you order
-fish/and/nut/allergy/I have
+fish/and/nuts, and/peanut/allergy/I have
 yes/right away/I'll change it for you:2
 thank you/take your time:2
 waiting/while/something to drink:2/a little/shall I give you
@@ -581,7 +581,7 @@ ar: `hello/shall I get you/what
 coffee/with milk/please:2
 here/or/take away:2
 here/please:2
-something/to eat
+would you like/to eat/something
 no/thank you/that's all:2
 sixty/pounds
 can/I pay/by card
@@ -618,7 +618,7 @@ thank you/there's no/rush
 shall I get you/something/to drink/until:2/the food/comes
 yes/a little/water/please:2
 hello/can I/help you/how
-my throat/hurts me/do you have/something/for it
+my throat/hurts me/do you have/something/for the throat
 does it hurt you/since/when
 since/yesterday/and I have/a cough/a bit
 do you have/a fever
@@ -649,7 +649,7 @@ on foot/ten/minutes/or/you/the bus/can take:3
 which:2/bus/should I take
 twelve/number/right there/it stops:2
 great/help/for:2/thank you
-good morning/what/shall I give/you
+hello/what/shall I give/you
 tomatoes/how much are:2
 forty/rupees/a kilo
 half/kilo/please give me
@@ -660,7 +660,7 @@ no/I have one:3/thank you
 everything/all right/is
 sorry:2/I/this/order/not/did:2
 oh/sorry:2/you/what/ordered:3
-fish/and/I/nuts/to/allergy/have
+fish/and/I/nuts/and/peanuts/to/allergy/have
 of course/I/right away/will change it:3
 thank you/any/rush/there isn't:2
 until then:2/to drink:3/something/shall I bring
@@ -672,9 +672,9 @@ yesterday/since/and/a little/cough/also/there is
 a fever/is there
 I/don't/think so
 this/day/in a/three/times/take/food/after:2
-sorry:2/a little/slowly:2/again/say it`,
+sorry:2/a little/slowly/again:2/say it`,
 ja: `いらっしゃいませ=irasshaimase=welcome/ご注文は=go-chūmon wa=your order?
-ミルク入りの=miruku-iri no=with milk/コーヒーを=kōhī o=coffee/ください=kudasai=please
+カフェラテを=kafe rate o=a latte/ください=kudasai=please
 店内ですか=tennai desu ka=to have here?/お持ち帰りですか=omochikaeri desu ka=to take away?
 店内で=tennai de=to have here/お願いします=onegai shimasu=please
 何か=nanika=something/食べ物は=tabemono wa=to eat/いかがですか=ikaga desu ka=would you like?
@@ -688,7 +688,7 @@ ja: `いらっしゃいませ=irasshaimase=welcome/ご注文は=go-chūmon wa=yo
 私は=watashi wa=I/ここの=koko no=here/出身です=shusshin desu=am from/この=kono=this/街は=machi wa=city/好きですか=suki desu ka=do you like?
 はい=hai=yes/大好きです=daisuki desu=I love it/食べ物が=tabemono ga=the food/本当に=hontō ni=really/おいしいです=oishii desu=is tasty
 お上手ですね=o-jōzu desu ne=you're good/長く=nagaku=for long/勉強しているんですか=benkyō shite irun desu ka=have you studied?
-いいえ=iie=no/まだ=mada=only/数週間です=sūshūkan desu=a few weeks/よく=yoku=often/間違えます=machigaemasu=I make mistakes
+いいえ=iie=no/まだ=mada=still just/数週間です=sūshūkan desu=a few weeks/よく=yoku=often/間違えます=machigaemasu=I make mistakes
 こんにちは=konnichiwa=hello/何か=nanika=somehow/お手伝いしましょうか=o-tetsudai shimashō ka=shall I help?
 はい=hai=yes/お願いします=onegai shimasu=please/駅へは=eki e wa=to the station/どう=dō=how/行けばいいですか=ikeba ii desu ka=should I go?
 まっすぐ=massugu=straight on/行って=itte=go/二つ目の=futatsu-me no=the second/角を=kado o=corner/左に=hidari ni=to the left/曲がってください=magatte kudasai=please turn
@@ -699,16 +699,16 @@ ja: `いらっしゃいませ=irasshaimase=welcome/ご注文は=go-chūmon wa=yo
 助かりました=tasukarimashita=you've helped me/ありがとうございます=arigatō gozaimasu=thank you
 おはようございます=ohayō gozaimasu=good morning/何に=nani ni=what/しましょう=shimashō=shall it be?
 トマトは=tomato wa=tomatoes/いくらですか=ikura desu ka=how much?
-一=ichi=one/キロ=kiro=kilo/六百=roppyaku=600/円です=en desu=yen
-半=han=half/キロ=kiro=kilo/ください=kudasai=please
+一袋=hito-fukuro=one bag/三百=sanbyaku=300/円です=en desu=yen
+一袋=hito-fukuro=one bag/ください=kudasai=please
 一つ=hitotsu=one/食べてみて=tabete mite=try/とても=totemo=very/甘いですよ=amai desu yo=sweet
-うーん=ūn=mmm/おいしい=oishii=delicious/やっぱり=yappari=actually/一=ichi=one/キロ=kiro=kilo/ください=kudasai=please
+うーん=ūn=mmm/おいしい=oishii=delicious/やっぱり=yappari=actually/二袋=futa-fukuro=two bags/ください=kudasai=please
 袋は=fukuro wa=a bag/いりますか=irimasu ka=do you need?
 いいえ=iie=no/持っています=motte imasu=I have one/ありがとうございます=arigatō gozaimasu=thank you
 いかがですか=ikaga desu ka=how is it?
 すみません=sumimasen=sorry/注文したものと=chūmon shita mono to=from what I ordered/違います=chigaimasu=it's different
 申し訳ありません=mōshiwake arimasen=I'm very sorry/何を=nani o=what/ご注文でしたか=go-chūmon deshita ka=did you order?
-魚です=sakana desu=fish/それと=sore to=and also/ナッツ=nattsu=nut/アレルギーが=arerugī ga=allergy/あります=arimasu=I have
+魚です=sakana desu=fish/それと=sore to=and also/ナッツと=nattsu to=nuts and/ピーナッツの=pīnattsu no=peanut/アレルギーが=arerugī ga=allergy/あります=arimasu=I have
 かしこまりました=kashikomarimashita=certainly/すぐに=sugu ni=right away/お取り替えします=o-torikae shimasu=I'll change it
 ありがとうございます=arigatō gozaimasu=thank you/急がなくて=isoganakute=not rushing/大丈夫です=daijōbu desu=is fine
 お待ちの=o-machi no=waiting/間に=aida ni=while/お飲み物を=o-nomimono o=a drink/お持ちしましょうか=o-mochi shimashō ka=shall I bring?
@@ -728,7 +728,7 @@ zh: `你好=nǐ hǎo=hello/想=xiǎng=would you like/喝=hē=to drink/点什么=
 要=yào=do you want/吃=chī=to eat/点什么=diǎn shénme=something/吗=ma=(question)
 不用了=bú yòng le=no need/谢谢=xièxie=thank you/就这些=jiù zhèxiē=just these
 一共=yígòng=altogether/二十八=èrshíbā=28/块=kuài=yuan
-可以=kěyǐ=can I/刷卡=shuākǎ=pay by card/吗=ma=(question)
+可以=kěyǐ=can I/用=yòng=use/支付宝=Zhīfùbǎo=Alipay/吗=ma=(question)
 你好=nǐ hǎo=hello/我们=wǒmen=we/好像=hǎoxiàng=it seems/没见过=méi jiànguo=haven't met/你叫=nǐ jiào=you're called/什么名字=shénme míngzi=what name
 我叫=wǒ jiào=my name is/{n}=\${n}={n}/很高兴=hěn gāoxìng=very happy/认识你=rènshi nǐ=to meet you
 你是=nǐ shì=you are/哪里人=nǎlǐ rén=from where
@@ -738,19 +738,19 @@ zh: `你好=nǐ hǎo=hello/想=xiǎng=would you like/喝=hē=to drink/点什么=
 你说得=nǐ shuō de=you speak/很好=hěn hǎo=very well/学了=xué le=have you learned/很久了=hěn jiǔ le=for long/吗=ma=(question)
 没有=méiyǒu=no/才=cái=only/几个=jǐ ge=a few/星期=xīngqī=weeks/我=wǒ=I/常常=chángcháng=often/说错=shuōcuò=make mistakes
 你好=nǐ hǎo=hello/需要=xūyào=do you need/帮忙=bāngmáng=help/吗=ma=(question)
-需要=xūyào=yes, I do/谢谢=xièxie=thank you/去=qù=to go to/车站=chēzhàn=the station/怎么走=zěnme zǒu=how do I go
+需要=xūyào=yes, I do/谢谢=xièxie=thank you/去=qù=to go to/火车站=huǒchēzhàn=the train station/怎么走=zěnme zǒu=how do I go
 一直往前走=yìzhí wǎng qián zǒu=go straight on/第二个=dì-èr ge=the second/路口=lùkǒu=junction/左转=zuǒ zhuǎn=turn left
 第二个=dì-èr ge=the second/路口=lùkǒu=junction/左转=zuǒ zhuǎn=turn left/远=yuǎn=far/吗=ma=(question)
 走路=zǒulù=walking/十=shí=ten/分钟=fēnzhōng=minutes/也可以=yě kěyǐ=you can also/坐=zuò=take/公交车=gōngjiāochē=the bus
 坐=zuò=do I take/几路=jǐ lù=which number/车=chē=bus
-十二=shí'èr=twelve/路=lù=route/车站=chēzhàn=the stop/就在=jiù zài=is just/那儿=nàr=there
+十二=shí'èr=twelve/路=lù=route/公交车站=gōngjiāochēzhàn=the bus stop/就在=jiù zài=is just/那儿=nàr=there
 太好了=tài hǎo le=great/谢谢=xièxie=thank you/你的=nǐ de=your/帮助=bāngzhù=help
 早上好=zǎoshang hǎo=good morning/要=yào=do you want/点什么=diǎn shénme=something
 西红柿=xīhóngshì=tomatoes/多少钱=duōshao qián=how much
-十二=shí'èr=twelve/块=kuài=yuan/一=yì=a/公斤=gōngjīn=kilo
-来=lái=give me/半=bàn=half/公斤=gōngjīn=kilo/谢谢=xièxie=thank you
+六=liù=six/块=kuài=yuan/一=yì=a/斤=jīn=half a kilo
+来=lái=give me/一=yì=one/斤=jīn=half a kilo/谢谢=xièxie=thank you
 尝=cháng=try/一个=yí ge=one/特别=tèbié=really/甜=tián=sweet
-嗯=ǹg=mmm/真好吃=zhēn hǎochī=delicious/那=nà=then/来=lái=give me/一=yì=a/公斤=gōngjīn=kilo/吧=ba=(suggestion)
+嗯=ǹg=mmm/真好吃=zhēn hǎochī=delicious/那=nà=then/来=lái=give me/两=liǎng=two/斤=jīn=half kilos/吧=ba=(suggestion)
 要=yào=do you want/袋子=dàizi=a bag/吗=ma=(question)
 不用=bú yòng=no need/我有=wǒ yǒu=I have one/谢谢=xièxie=thank you
 菜=cài=the food/还可以=hái kěyǐ=is all right/吗=ma=(question)
@@ -774,27 +774,32 @@ GLOSS.ja = GLOSS.ja.replaceAll('${n}', '{n}'); GLOSS.zh = GLOSS.zh.replaceAll('$
 
 // The eight words each situation teaches first, found by meaning in the lines above so you only learn words you'll use.
 const TEACH = {
-  cafe: [/coffee/, /\bmilk/, /^please/, /thank/, /\bhere\b/, /away/, /\beat\b/, /card/],
+  cafe: [/coffee|latte|cappuccino/, /\bmilk|^no$/, /^please/, /thank/, /\bhere\b/, /away/, /\beat\b/, /card|Alipay/],
   meet: [/^hello|^hi\b/, /^yes/, /^no$/, /^and you|nice to meet|to meet you/, /city/, /food|^eat$|you eat/, /week/, /mistake/],
   way: [/station/, /left/, /straight/, /bus/, /\bfar/, /^ten\b/, /minutes/, /twelve/],
-  market: [/tomato/, /^(a )?kilo$/, /^half/, /how much|cost/, /bag/, /sweet/, /delicious|^good$/, /good morning/],
+  market: [/tomato/, /^(a )?kilo$|^one bag$|^two$/, /^half|^two bags$/, /how much|cost/, /bag$/, /sweet/, /delicious|^good$/, /good morning|^welcome$|^try/],
   table: [/fish/, /water/, /nut/, /^sorry|I'm sorry/, /drink/, /allerg/, /^this$|^that$/, /right away/],
   chemist: [/throat/, /hurt|^pain|^sore/, /cough/, /fever/, /yesterday/, /^(a |the )?day$/, /^three/, /slow/],
 };
 const bareWord = s => s.includes('{n}') ? s.replace(/[.,!?;:]+$/, '') : s.replace(/^[\p{P}\p{S}]+|[\p{P}\p{S}]+$/gu, '');
+// In Arabic spellings a mark on the end is a sound, the catch in "uh-oh", so it stays.
+const soundOf = (lang, s = '') => bareWord(s) + (lang === 'ar' && /\p{L}'[.,!?;:]*$/u.test(s) ? "'" : '');
 function chunksOf(l, i) {
   const row = GLOSS[l.id].split('\n')[i], line = l.lines[i];
   if (/^(ja|zh)$/.test(l.id)) return row.split('/').map(x => { const [t, r, en] = x.split('='); return { t, r, en }; });
   const words = s => s.split(/\s+/).reduce((a, w) => { if (/^[\p{P}\p{S}]+$/u.test(w) && a.length) a[a.length - 1] += ' ' + w; else a.push(w); return a; }, []);
   const w = words(line.t), r = line.r ? words(line.r) : []; let at = 0;
-  return row.split('/').map(g => { const [, en, n = 1] = g.match(/^(.*?)(?::(\d))?$/), to = at + +n, c = { t: w.slice(at, to).map((x, j, a) => j === a.length - 1 || !j ? x : x).join(' '), r: r.length === w.length ? r.slice(at, to).map(bareWord).join(' ') : '', en }; at = to; c.t = c.t.includes('{n}') ? c.t.replace(/[.,!?;:]+$/, '') : bareWord(c.t); return c; });
+  return row.split('/').map(g => { const [, en, n = 1] = g.match(/^(.*?)(?::(\d))?$/), to = at + +n, c = { t: w.slice(at, to).map((x, j, a) => j === a.length - 1 || !j ? x : x).join(' '), r: r.length === w.length ? r.slice(at, to).map(y => soundOf(l.id, y)).join(' ') : '', en }; at = to; c.t = c.t.includes('{n}') ? c.t.replace(/[.,!?;:]+$/, '') : bareWord(c.t); return c; });
 }
 // Tidy a word for learning on its own: no sentence capital, no Japanese particle, no question mark.
-const tidyEn = en => en.replace(/\?$/, '').replace(/^(a|an|the|my) (?!few)(?=\w)/, '').replace('do they cost', 'cost').replace('shall I pack it to take away', 'take away').replace('left, right', 'left');
+// "The" goes only where the language hasn't got one. "My" always stays, because it's part of the word.
+const NO_THE = /^(pl|tr|ja|ko|hi|zh)$/, plainEn = en => en.toLowerCase().replace(/^(a|an|the|my|your) (?!few)(?=\w)/, '');
+const tidyEn = (en, lang = 'el') => en.replace(/\?$/, '').replace(NO_THE.test(lang) ? /^(a|an|the) (?!few)(?=\w)/ : /^(a|an) (?!few)(?=\w)/, '').replace('do they cost', 'cost').replace('shall I pack it to take away', 'take away').replace('left, right', 'left');
 function tidy(l, c) {
-  let { t, r } = c, en = tidyEn(c.en); t = t.replace(/\s+[\p{P}\p{S}]*$/u, ''); r = r.trim(); const low = l.id !== 'de' || /^(ten|twelve|yes|no|hi|nice)/.test(en);
+  let { t, r } = c, en = tidyEn(c.en, l.id); t = t.replace(/\s+[\p{P}\p{S}]*$/u, ''); r = r.trim(); const low = l.id !== 'de' || /^(ten|twelve|yes|no|hi|nice)/.test(en);
   if (l.id === 'ja') { const m = r.match(/ (e wa|wa|ga|o|mo)$/) || (en === 'bus' && r.match(/ (ni)$/)); if (m) { r = r.slice(0, m.index); t = t.slice(0, m[1] === 'e wa' ? -2 : -1); en = en.replace(/^to the | too$/g, ''); } if (/fish|minutes|twelve|weeks/.test(en) && / desu$/.test(r)) { r = r.slice(0, -5); t = t.slice(0, -2); } if (r === 'tabemono') en = 'food'; }
-  const down = s => s && s[0].toLocaleLowerCase(l.code) + s.slice(1); return { t: low ? down(t) : t, r: low ? r.toLowerCase() : r, en, word: 1 };
+  const down = s => s && s[0].toLocaleLowerCase(l.code) + s.slice(1); const own = cardFor(l.id, down(t), en); if (own) return { t: own.t || (low ? down(t) : t), r: own.r || (low ? r.toLowerCase() : r), en: own.en, word: 1, ...(own.note ? { note: own.note } : {}), own: !!own.t };
+  return { t: low ? down(t) : t, r: low ? r.toLowerCase() : r, en, word: 1 };
 }
 function teachWords(l, id, lines, rest) {
   const seen = new Set(), out = [], all = [...[1, 3, 5, 7, 0, 2, 4, 6].map(i => lines[i]), ...rest].flatMap(x => x.c);
@@ -807,26 +812,26 @@ function teachWords(l, id, lines, rest) {
 const CUT_EN = ['A coffee, please.', 'Here, please.', 'No, thank you.', 'By card?', 'I\'m {n}.', 'I\'m from London.', 'Yes, I love it.', 'No, a few weeks.', 'To the station?', 'Is it far?', 'Which bus?', 'Great, thank you.', 'How much?', 'Half a kilo.', 'Mmm, delicious.', 'No, thank you.', '', 'The fish.', 'There\'s no rush.', 'Water, please.', 'My throat hurts.', 'Since yesterday.', 'I don\'t think so.', 'Sorry, more slowly?'];
 const CUTS = {
   es: '0 1, 4|2, 3|0, 1|2 3|0 1|0 1 2|0, 1|0, 2 3|4 5|4 5|0 1|0, 1|0|0 1|0, 1 2|0, 4|-|0 1|1 2|2, 3|0 1 2 3|0 1|0 1|0, 3 4',
-  cy: '0, 3|0, 1|0 1|2|0 1|0 1|0, 1|0, 1 2 3|3 4|2 3|0|0, 1|0|0 1|0, 1|0, 1|-|0 1|1 2|1, 2|0 1 2 3|0 1|0 1|0, 5',
-  fr: '0 1, 4|0, 1|0, 1|3 4|1 2|0 1 2 3|0, 1|0, 1 2 3|5 6|3 4|2 3|0, 1|2|0 1|0, 1|0, 1|-|0 1|1|1 2, 3|0 1 2 3|0 1|0 1|0, 4 5',
-  it: '0 1, 4|0, 1|0, 1|2 3 4|0 1|0 1 2|0, 1 2|0, 2 3 4|4 5|3 4|0 1|0, 1|0|0 1|0, 1 2|0, 3|-|0 1|1 2|1 2, 3|0 1 2 3|0 1|0|0, 3 4',
+  cy: '0, 3|0, 1|0|2|0 1|0 1|0, 1|0, 1 2 3|3 4|2 3|0|0, 1|0|0 1|0, 1|0|-|0 1|1 2|1, 2|0 1 2 3|0 1|0 1|0, 5',
+  fr: '0, 1 2, 5|0, 1|0, 1|3 4|1 2|0 1 2 3|0, 1|0, 1 2 3|5 6|3 4|2 3|0, 1|3|0 1|0, 1|0, 1|-|0 1|1|1 2, 3|1 2 3 4|0 1|0 1|0, 4 5',
+  it: '0 1, 2|0, 1|0, 1|2 3 4|0 1|0 1 2|0, 1 2|0, 2 3|4 5|3 4|0 1|0, 1|0|0 1|0, 1 2|0, 3|-|0 1|1 2|1 2, 3|0 1 2 3|0 1|0|0, 3 4',
   de: '0 1, 4|0 1, 2|0, 1|2 3|0 1 2|0 1 2 3|0, 1|0, 3 4|5 6|3 4 5|0 1|0, 1|0 1 2|0 1 2|0, 1|0, 1|-|0 1|1 2|1 2, 3|0 1 2|0 1|0 1 2|0, 5',
-  pt: '0 1, 4|3, 4|0, 1|2 3|0 1|0 1 2|0, 1|0, 3 4|4 5|4 5|0 1|0, 1|0|0 1|0, 1 2|0, 3|-|0 1|1 2|2, 3|0 1 2|0 1|0 1|0, 3 4',
+  pt: '0 1, 2|3, 4|0, 1|2 3|0 1|0 1 2|0, 1|0, 3 4|4 5|4 5|0 1|0, 1|0|0 1|0, 1 2|0, 3|-|0 1|1 2|2, 3|0 1 2|0 1|0 1|0, 3 4',
   nl: '0 1, 4|0 1, 2|0, 1|2 3|0 1 2|0 1 2 3|0, 1|0, 2 3|6 7|3 4 5|0 1|0, 1|-|0 1 2|0, 1|0, 4|-|0 1|1 2|2, 3|0 1 2|0 1|0 1|0, 7',
   sv: '0 1, 4|1, 2|0, 1|3 4|0 1|0 1 2 3|0, 1 2 3|0, 2 3|6|2 3 4|0 1|0, 1|-|0 1 2|0, 1 2|0, 1|-|0|1 2 3|2, 3|0 1 2 3 4|0 1|0 1|0, 7',
-  pl: '0 3|0 1|0, 1|2|0 1|0 1 2|0, 1|0, 2 3|4 5|3 4|0 1|0, 1|0|0 1|0, 1|0, 1|-|0|1 2|2 3 1|0 1 2|0 1|0 1|0, 3 4',
+  pl: '0 2|0 1|0, 1|2|0 1|0 1 2|0, 1|0, 2 3|4 5|3 4|0 1|0, 1|0|0 1|0, 1|0, 1|-|0|1 2|2 3 1|0 1 2|0 1|0 1|0, 3 4',
   tr: '1 2, 3|0|0, 1|0|0 1|0|0, 1 2|0, 2 3|2|3|0 1|0, 3|1|0 1|0, 1 2|0, 2|-|0|1|2, 3|0 1|0 1|0|0, 1 2',
-  ja: '1 2|0 1|0, 2|0|0 1|0 1|0, 1|0, 2|2|2|0 1|1|1|0 1|0, 1|0, 2|-|0|1 2|1 2|0 1|0 1|0 1|0, 2',
+  ja: '0 1|0 1|0, 2|0|0 1|0 1|0, 1|0, 2|2|2|0 1|1|1|0 1|0, 1|0, 2|-|0|1 2|1 2|0 1|0 1|0 1|0, 2',
   zh: '1 3, 4|0 1|0, 1|1 2|0 1|0 1|0, 1|0, 2 3|3|3 4|1 2|0, 1|1|1 2|0, 1|0, 2|-|2|1 2|1 2, 4|0 1 2|0 1 2|0 1|0, 2',
   ko: '0 3|0|0, 1|-|0 1 2|0 1|0, 1 2|-|2 3 4|2|0 1 2|0, 2|1|0 1 2|0, 1|0, 2|-|0|1|1 3|0 1|0|0 1|0, 1 3',
   ar: '0, 2|0, 1|0, 1|2|0 1|0 1 2|0, 1|0, 1 2 3|3|2 3|1 2|0, 1|1|0 1|0, 1|0, 3|-|0|1 2|2, 3|0 1|0 1|0|0, 4',
   hi: '0 3 4|0, 1|0, 1|1 2|0 1 2 3|0 1 2 3|0, 1 2|1 2 3|1|4|0 1|0, 3|1|0 1|0, 1 2|0, 2|-|0|1 2 3|2 3|0 1 2 3 4|0 1|0 1 2|0, 2',
 };
-const CUT_ALSO = { ja11: 'Thank you.', hi7: 'A few weeks.', nl8: 'The station?', ko0: 'A milky coffee, please.', ko8: 'How do I get to the station?', ko13: '500 grams, please.', ko23: 'Sorry, say it slowly, please.', pl19: 'Some water, please.', it19: 'Some water, please.', pl6: 'Yes, very much.', de6: 'Yes, totally.', nl6: 'Yes, it\'s great.' };
+const CUT_ALSO = { it0: 'A cappuccino, please.', pt0: 'A milky coffee, please.', ja0: 'A latte, please.', ko4: 'My name\'s {n}.', cy15: 'No thanks.', ja13: 'One bag, please.', ja11: 'Thank you.', hi7: 'A few weeks.', nl8: 'The station?', ko0: 'A milky coffee, please.', ko8: 'How do I get to the station?', ko13: '500 grams, please.', ko23: 'Sorry, say it slowly, please.', pl19: 'Some water, please.', it19: 'Some water, please.', pl6: 'Yes, very much.', de6: 'Yes, totally.', nl6: 'Yes, it\'s great.' };
 function shortsOf(l, i, rows) {
   const tight = /^(ja|zh)$/.test(l.id), q = { ar: '؟', ja: '？', zh: '？', fr: ' ?', el: ';' }[l.id] || '?', dot = { ja: '。', zh: '。', hi: '।' }[l.id] || '.', com = { ar: '، ', ja: '、', zh: '，' }[l.id] || ', ', up = s => s && s[0].toLocaleUpperCase(l.code) + s.slice(1);
   return CUTS[l.id].split('|').slice(i * 4, i * 4 + 4).map((cut, j) => {
-    if (cut === '-') return null; const n = i * 4 + j, en = CUT_ALSO[l.id + n] || CUT_EN[n], ask = en.endsWith('?'), c = [], out = { t: '', r: '' };
+    if (CUT_OWN[l.id + (i * 4 + j)]) return { j, ...cutRow(l, CUT_OWN[l.id + (i * 4 + j)]) }; if (cut === '-') return null; const n = i * 4 + j, en = CUT_ALSO[l.id + n] || CUT_EN[n], ask = en.endsWith('?'), c = [], out = { t: '', r: '' };
     cut.split(' ').forEach((x, k, a) => { const p = rows[j * 2 + 1].c[parseInt(x)], last = k === a.length - 1, cm = x.endsWith(','); c.push(p); out.t += p.t.trim() + (last ? '' : cm ? com : tight ? '' : ' '); out.r += (p.r || '').trim() + (last ? '' : cm ? ', ' : ' '); });
     let t = up(out.t).replace(/\bun po d/i, m => m[0] + 'n po\' d') + (ask ? q : dot); if (ask && l.id === 'es') t = t.includes(', ') ? t.replace(/, (.)/, ', ¿$1') : '¿' + t; return { j, t, r: c.some(p => p.r) ? up(out.r) : '', en, c };
   }).filter(Boolean);
@@ -879,4 +884,4 @@ const PICS = [
   [/throat/, F('M20 6h24v20l12 14v18H8V40l12 -14z', '#ffd0ae') + F('M27 30h10v18H27z', '#f04e32')], [/fever/, F('M26 8h12v28a13 13 0 1 1 -12 0z', '#fff') + '<circle cx="32" cy="47" r="8" fill="#f04e32"/>' + P('M32 20v24')],
   [/slow/, F('M4 52h42q12 0 12 -14v-6h-8v10H40z', '#ffd9b8') + '<circle cx="26" cy="36" r="17" fill="#ff8a5c"/>' + P('M26 36q5 -5 -1 -8t-9 5 5 13 16 -3M52 32l-3 -8M57 32l3 -8')],
 ];
-const pic = en => { const p = PICS.find(([re]) => re.test(en)); return p?.[1] ? `<svg class="pic" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${p[1]}</svg>` : ''; };
+const pic = e0 => { const en = plainEn(e0), p = PICS.find(([re]) => re.test(en)); return p?.[1] ? `<svg class="pic" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${p[1]}</svg>` : ''; };

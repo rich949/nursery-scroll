@@ -7,7 +7,8 @@ back: market
 role: a stallholder who's heard the council wants to close the high street to cars
 goals: Say what you think of the plan/Give a reason for it/Say what you expect to happen next
 twist: Their brother is on the council, and the plan was his idea.
-idea: Start with dw i'n meddwl bod or dw i'n credu bod, then say the thing as usual, leaving out mae. For he, she and they, use ei fod e, ei bod hi and eu bod nhw. Yn fy marn i goes in front of anything.
+idea: Start with dw i'n meddwl bod or dw i'n credu bod, then carry on, leaving out mae. For he, she and they: ei fod e, ei bod hi, eu bod nhw. For what's to come, use bydd. Yn fy marn i goes in front of anything.
+hear: In writing you'll see y bydd where people just say bydd: dw i'n credu y bydd hi'n braf.
 want: Yes, and in your opinion it's about time./Say it seems shops benefit when there are fewer cars./No, but you believe it's worth trying to convince them./You think they'll try it for a month before making it permanent.
 # ymddangos=to seem
 # dadleuol=controversial
@@ -37,7 +38,7 @@ want: Yes, and in your opinion it's about time./Say it seems shops benefit when 
 > A'r cyngor?=and the council/Wyt ti'n credu=do you believe/eu bod nhw'n=that they/gwrando arnon ni?=listen to us | And the council? Do you believe they listen to us?
 > Nac ydw,=no, I don't/ond=but/dw i'n credu=I believe/ei bod hi'n werth=that it's worth/ceisio=trying/eu hargyhoeddi nhw.=to convince them | No, but I believe it's worth trying to convince them.
 > Felly=so/beth wyt ti'n meddwl=what do you think/fydd yn digwydd=will happen/nesa?=next | So what do you think will happen next?
-> Dw i'n meddwl=I think/byddan nhw'n=they'll/trio fe=try it/am fis=for a month/cyn=before/ei wneud e'n=making it/barhaol.=permanent | I think they'll try it for a month before making it permanent.
+> Dw i'n meddwl=I think/byddan nhw'n=they'll/ei drio fe=try it/am fis=for a month/cyn=before/ei wneud e'n=making it/barhaol.=permanent | I think they'll try it for a month before making it permanent.
 % Nos Fawrth=on Tuesday night/es i=I went/i gyfarfod=to a meeting/am y stryd fawr.=about the high street | On Tuesday night I went to a meeting about the high street.
 % Ro'n i'n credu=I believed/bod fy marn i'n=that my opinion was/ddigon clir.=clear enough | I believed my opinion was clear enough.
 % Yn ôl y cyngor,=according to the council/mae'r ceir=the cars/yn achosi=cause/llygredd=pollution/ar bwys yr ysgol.=near the school | According to the council, the cars cause pollution near the school.
@@ -95,7 +96,7 @@ want: Say you don't agree. You're more productive at home./Say they're right abo
 % "Ti'n iawn,=you're right/ond=but/allwn ni ddim=we can't/ei orfodi fe,"=force him/dwedais i.=I said | "You're right, but we can't force him," I said.
 % "Paid â chyffredinoli=don't generalise/am hen bobl,"=about old people/atebodd Dad=answered Dad/o'r gegin.=from the kitchen | "Don't generalise about old people," answered Dad from the kitchen.
 % Roedd e wedi clywed=he'd heard/popeth,=everything/wrth gwrs.=of course | He'd heard everything, of course.
-% Yn y diwedd=in the end/gaethon ni=we got/gyfaddawd:=a compromise/dim gyrru=no driving/yn y nos.=at night | In the end we got a compromise: no driving at night.
+% Yn y diwedd=in the end/cawson ni=we got/gyfaddawd:=a compromise/dim gyrru=no driving/yn y nos.=at night | In the end we got a compromise: no driving at night.
 % Nawr=now/mae e'n cwyno=he complains/bod fy chwaer=that my sister/yn gyrru=drives/yn rhy araf.=too slowly | Now he complains that my sister drives too slowly.
 & What does the sister want to do? / Take Dad's keys away / Buy Dad a new car / Move in with Dad
 & Who heard the whole conversation? / Dad, from the kitchen / The neighbour / Nobody
@@ -110,7 +111,8 @@ role: a daydreaming friend who's just bought a lottery ticket
 goals: Say what you'd do with the money/Say what would have to be true first/Ask what they'd do
 twist: Their numbers come up, but they've only won twenty-five pounds.
 idea: Byddwn i'n means I would, and the thing you'd do goes straight after it. Put taswn i'n first for the if half. Now you can talk about things that aren't true, or aren't true yet.
-want: You'd clear the mortgage and resign the same day./No. You'd volunteer and renovate an old house by the sea./You would, if the children were willing to move school./To be honest, you'd be happy with a new bed.
+hear: Listen for the little word in the middle: byddwn ni'n is we will, byddwn i'n is I would.
+want: You'd clear the mortgage and leave your job the same day./No. You'd volunteer and renovate an old house by the sea./You would, if the children were willing to move school./To be honest, you'd be happy with a new bed.
 # etifeddu=to inherit
 # diflasu=to get bored
 # mentro=to take a risk
@@ -132,8 +134,8 @@ want: You'd clear the mortgage and resign the same day./No. You'd volunteer and 
 ? Say you'd buy a house by the sea. | Byddwn i'n prynu tŷ ar lan y môr. | I'd buy a house by the sea.
 ? Say that if you had time, you'd learn to swim. | Tasai amser gyda fi, byddwn i'n dysgu nofio. | If I had time, I'd learn to swim.
 ? Ask a friend what they'd do. | Beth fyddet ti'n wneud? | What would you do?
-> Taset ti'n ennill=if you won/miliwn o bunnau,=a million pounds/beth=what/fyddet ti'n wneud=would you do/gynta?=first | If you won a million pounds, what would you do first?
-> Byddwn i'n=I'd/clirio'r=clear the/morgais=mortgage/ac=and/ymddiswyddo=resign/yr un diwrnod.=the same day | I'd clear the mortgage and resign the same day.
+> Taset ti'n ennill=if you won/miliwn o bunnau,=a million pounds/beth=what/fyddet ti'n wneud=would you do/gyntaf?=first | If you won a million pounds, what would you do first?
+> Byddwn i'n=I'd/clirio'r=clear the/morgais=mortgage/a=and/gadael fy swydd=leave my job/yr un diwrnod.=the same day | I'd clear the mortgage and leave my job the same day.
 > Fyddet ti ddim=wouldn't you/yn diflasu=get bored/ar ôl mis?=after a month | Wouldn't you get bored after a month?
 > Na fyddwn.=no, I wouldn't/Byddwn i'n gwirfoddoli=I'd volunteer/ac=and/yn adnewyddu=renovate/hen dŷ=an old house/ar lan y môr.=by the sea | No, I wouldn't. I'd volunteer and renovate an old house by the sea.
 > Hoffwn i=I'd like/ymfudo=to emigrate/i'r Eidal.=to Italy/Fyddet ti'n dod=would you come/gyda fi?=with me | I'd like to emigrate to Italy. Would you come with me?
@@ -160,7 +162,8 @@ role: a friend who's had a cough for six weeks and hates going to the doctor
 goals: Tell them what they should have done/Tell them what they should do now/Offer to help
 twist: They admit they've already cancelled two appointments.
 idea: Dylwn i is I should and dylet ti is you should. Add fod wedi and you've got should have, for when it's too late. It sounds like advice from a friend, not an order.
-want: Say they should have seen someone before now./They shouldn't feel guilty. Their health should be a priority./They shouldn't delay again. You should come with them./They should tell the truth. They've neglected themselves for months.
+hear: Trawiad ar y galon is a heart attack. Plenty of people just call it a harten.
+want: Say they should have seen someone before now./They shouldn't feel guilty. Their health should be a priority./They shouldn't delay again. Offer to go with them./They should tell the truth. They've neglected themselves for months.
 # trawiad ar y galon=heart attack
 # difaru=to regret
 # oedi=to delay
@@ -187,12 +190,12 @@ want: Say they should have seen someone before now./They shouldn't feel guilty. 
 > Dw i'n gwybod,=I know/ond=but/do'n i ddim eisiau=I didn't want/gwastraffu=to waste/amser y meddyg.=the doctor's time | I know, but I didn't want to waste the doctor's time.
 > Ddylet ti ddim=you shouldn't/teimlo'n euog.=feel guilty/Dylai dy iechyd di=your health should/fod=be/yn flaenoriaeth.=a priority | You shouldn't feel guilty. Your health should be a priority.
 > Mae apwyntiad=there's an appointment/gyda fi=with me/ddydd Iau,=on Thursday/ond=but/dw i'n meddwl am=I'm thinking about/ei ohirio fe.=postponing it | I've got an appointment on Thursday, but I'm thinking about postponing it.
-> Na,=no/ddylet ti ddim=you shouldn't/oedi=delay/eto.=again/Dylwn i=I should/ddod=come/gyda ti.=with you | No, you shouldn't delay again. I should come with you.
+> Na,=no/ddylet ti ddim=you shouldn't/oedi=delay/eto.=again/Ddo i gyda ti,=I'll come with you/os wyt ti eisiau.=if you want | No, you shouldn't delay again. I'll come with you, if you want.
 > Beth=what/ddylwn i=should I/ddweud=say/wrth y meddyg?=to the doctor | What should I say to the doctor?
 > Dylet ti=you should/ddweud=tell/y gwir:=the truth/ti wedi esgeuluso=you've neglected/dy hunan=yourself/ers misoedd.=for months | You should tell the truth: you've neglected yourself for months.
 % Dylwn i=I should/fod wedi=have/ffonio Gareth=phoned Gareth/fisoedd yn ôl.=months ago | I should have phoned Gareth months ago.
 % Ro'n ni'n ffrindiau=we were friends/yn yr ysgol,=at school/ond=but/cwympon ni mas=we fell out/dros arian.=over money | We were friends at school, but we fell out over money.
-% Yr wythnos diwetha=last week/gwelais i=I saw/ei wraig e=his wife/yn y fferyllfa.=in the chemist's | Last week I saw his wife in the chemist's.
+% Yr wythnos diwetha=last week/gwelais i=I saw/ei wraig e=his wife/yn siop y cemist.=in the chemist's | Last week I saw his wife in the chemist's.
 % Roedd e wedi cael=he'd had/trawiad ar y galon,=a heart attack/meddai hi.=she said | He'd had a heart attack, she said.
 % Yn sydyn,=suddenly/do'n i ddim yn cofio=I didn't remember/pwy oedd yn iawn.=who was right | Suddenly, I didn't remember who was right.
 % Roedd fy nghydwybod i'n=my conscience was/fy mhoeni i,=bothering me/felly=so/es i=I went/i'r ysbyty=to the hospital/gyda grawnwin.=with grapes | My conscience was bothering me, so I went to the hospital with grapes.
@@ -285,7 +288,7 @@ want: You're phoning because the washing machine you bought in May is faulty./Th
 ? Ask when you'll get your money back. | Pryd bydda i'n cael fy arian yn ôl? | When will I get my money back?
 ? Say that isn't good enough. | Dyw hynny ddim yn ddigon da. | That isn't good enough.
 > Bore da,=good morning/gwasanaeth cwsmeriaid.=customer services/Sut=how/alla i helpu?=can I help | Good morning, customer services. How can I help?
-> Dw i'n ffonio=I'm phoning/achos=because/mae'r peiriant golchi=the washing machine/brynais i=I bought/ym mis Mai=in May/yn ddiffygiol.=is faulty | I'm phoning because the washing machine I bought in May is faulty.
+> Dw i'n ffonio=I'm phoning/achos=because/mae'r peiriant golchi=the washing machine/brynais i=I bought/ym mis Mai=in May/wedi torri.=is broken | I'm phoning because the washing machine I bought in May is broken.
 > Mae'n flin gyda ni=we're sorry/am yr anghyfleustra.=for the inconvenience/Gallwn ni=we can/anfon peiriannydd=send an engineer/mewn tair wythnos.=in three weeks | We're sorry for the inconvenience. We can send an engineer in three weeks.
 > Dyw hynny ddim=that isn't/yn ddigon da.=good enough/Mae tri o blant=there are three children/gyda fi=with me/a=and/dim dillad glân.=no clean clothes | That isn't good enough. I've got three children and no clean clothes.
 > Yn anffodus,=unfortunately/daeth y warant=the guarantee came/i ben=to an end/ddoe.=yesterday | Unfortunately, the guarantee came to an end yesterday.
@@ -312,7 +315,8 @@ back: harbour
 role: a retired dock worker who loves showing people round the old harbour
 goals: Ask when something was built/Ask what's happening to it now/Say something about your own family
 twist: They once worked with your grandfather.
-idea: When it doesn't matter who did it, start with cafodd. Cafodd y tŷ ei werthu, the house was sold. For something going on now, use yn cael ei. Learn the word after ei as one piece, because its front can change.
+idea: When it doesn't matter who did it, start with cafodd. Cafodd y tŷ ei werthu is the house got its selling: it was sold. For something going on now, use yn cael ei.
+hear: After a he word, the front of the next word goes softer: gwerthu, ei werthu. After a she word, c, p and t go breathy and a vowel adds h: ei thrwsio, ei hadeiladu.
 want: Ask when it was built./What a shame. Ask if it's going to be demolished./Great. Ask if the work's being funded by the government./Your grandfather was born near here, so you'd like to give something.
 # sefydlu=to establish
 # dymchwel=to demolish
@@ -330,7 +334,7 @@ want: Ask when it was built./What a shame. Ask if it's going to be demolished./G
 + Ganwyd fy mam=my mum was born/yn y tŷ 'ma.=in this house | My mum was born in this house.
 + Mae'r papur=the paper is/yn cael=being/ei gyhoeddi=published/bob dydd Iau.=every Thursday | The paper is published every Thursday.
 + Cafodd y plant=the children were/eu dewis=chosen/i'r tîm.=for the team | The children were chosen for the team.
-+ Ces i=I was/fy mhenodi=appointed/ym mis Medi.=in September | I was appointed in September.
++ Ces i fy mhenodi=I was appointed/ym mis Medi.=in September | I was appointed in September.
 ? Say the car was sold yesterday. | Cafodd y car ei werthu ddoe. | The car was sold yesterday.
 ? Say the bridge is being repaired. | Mae'r bont yn cael ei thrwsio. | The bridge is being repaired.
 ? Say you were born in London. | Ces i fy ngeni yn Llundain. | I was born in London.
@@ -364,6 +368,7 @@ role: a friend you're on holiday with, who wants to give up and go home
 goals: Find something good to say/Stand up for the hotel staff/Agree what to do next
 twist: The hotel offers you both a free extra night.
 idea: Er bod is although, and it works just like dw i'n meddwl bod. Use er gwaethaf when it's only a thing, like er gwaethaf y glaw, in spite of the rain. Serch hynny starts a fresh sentence: even so.
+hear: Er gwaethaf and serch hynny are more for writing. Said fast, er gwaethaf y turns into er gwaetha'r, and in a chat people say ond, chwarae teg.
 want: Although it's raining, the view is wonderful./You know. Even so, the staff are doing their best./Tell them not to lose heart. In spite of everything, you've laughed every day./Although you love this place, you'd move to another hotel.
 # er gwaethaf=in spite of
 # serch hynny=even so
@@ -415,7 +420,8 @@ back: table
 role: a colleague who's sure somebody is stealing their lunch from the office fridge
 goals: Say what may have happened/Say what you think is unlikely/Help them find the answer
 twist: There's a note in the lunch box, from their mum.
-idea: Pick how sure you are. Falle bod is maybe, mae'n siŵr bod is probably, and mae'n rhaid bod means it must be. Go brin bod means it's hardly likely. What comes after stays the same.
+idea: Pick how sure you are. Falle bod is maybe, mae'n siŵr bod is probably, and mae'n rhaid bod means it must be. Go brin bod means it's hardly likely.
+hear: Use bod for now or before. For what's still to come, use bydd: falle bydd hi, mae'n siŵr bydd hi, and go brin y bydd hi.
 want: Maybe someone's misunderstood. All the boxes are similar./It's hardly likely. He eats out every day, and there's no evidence./There must be a simple answer. Ask if they looked in their bag./They're probably tired. They shouldn't worry, it happens to everyone.
 # go brin=hardly likely
 # tebygol=likely
@@ -467,6 +473,7 @@ role: a chatty friend from Bangor who's driving you to a match
 goals: Ask about a word you don't know/Say you're not sure about something/Spot three northern words
 twist: They want to teach you how to order chips in Bangor.
 idea: Ta beth means anyway and moves things along. T'mod is you know. Sa i'n is the quick southern way to say I don't. In the north, nawr turns into rŵan, and gyda turns into efo.
+hear: Said fast, gyda fi turns into 'da fi: does dim amser 'da fi. And you'll hear ry'n ni as well as dyn ni. They both mean we are.
 want: You're not familiar with the word. Ask what panad is, then./Usually dishgled. Anyway, you're ready for one now./You don't know. At seven, you think./So Nain is gran, is it? You'll be talking like a northerner by tonight!
 # ta beth=anyway
 # sa i=I don't (south)

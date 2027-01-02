@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url)), from = join(here, '..'), out = process.argv[2] && resolve(process.argv[2]);
 if (!out) throw new Error('Say which folder to put it in');
 await rm(out, { recursive: true, force: true }); await mkdir(out, { recursive: true });
-for (const f of ['app.js', 'cast.js', 'greek.js', 'langs.js', 'mark.js', 'places.js', 'replies.js', 'words.js', 'places', 'voices']) await cp(join(from, f), join(out, f), { recursive: true, filter: s => !/voices\/make/.test(s) });
+for (const f of ['app.js', 'cast.js', 'greek.js', 'langs.js', 'mark.js', 'notes.js', 'places.js', 'replies.js', 'words.js', 'places', 'voices']) await cp(join(from, f), join(out, f), { recursive: true, filter: s => !/voices\/make/.test(s) });
 await cp(join(from, 'course'), join(out, 'course'), { recursive: true, filter: s => !/\.(md|mjs)$/.test(s) });
 for (const f of ['phone.js', 'ear.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'fonts']) await cp(join(here, f), join(out, f), { recursive: true });
 await writeFile(join(out, 'style.css'), await readFile(join(here, 'fonts.css'), 'utf8') + await readFile(join(from, 'style.css'), 'utf8') + await readFile(join(here, 'phone.css'), 'utf8'));

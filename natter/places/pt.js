@@ -82,14 +82,14 @@ Paga=are you paying/agora=now/ou=or/*depois?=later
 title: Get a bifana
 can: order a hot pork roll your way
 role: a fast-talking bifana (hot pork roll) seller with a queue, who uses the friendly you
-want: Two bifanas, the hot pork rolls, with cheese./No onion, but lots of mustard./Yes, and a bit more salt./To take away. Ask what you owe.
+want: Two bifanas, the hot pork rolls, with cheese./No onion, but lots of mustard./Yes, and a bit of salt./To take away. Ask what you owe.
 twist: The pork needs five more minutes, so offer a steak roll straight away.
 Olá!=hi/O que=what/vai ser?=will it be
 Duas=two/*bifanas=pork rolls/com=with/queijo.=cheese | Two pork rolls with cheese.
 Com=with/tudo?=everything
 *Sem=without/*cebola,=onion/mas=but/com=with/muita=lots of/*mostarda.=mustard | No onion, but with lots of mustard.
 Queres=do you want/*batatas fritas?=chips | Do you want chips?
-Sim,=yes/e=and/um pouco=a bit/mais de=more/*sal.=salt
+Sim,=yes/e=and/um pouco de=a bit of/*sal.=salt | Yes, and a bit of salt.
 É para=is it to/comer aqui=eat here/ou=or/para levar?=to take away
 *Para levar.=to take away/Quanto=how much/*te devo?=do I owe you
 >Duas=two/bifanas.=pork rolls | Two pork rolls.

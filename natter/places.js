@@ -9,8 +9,8 @@ function readPlaces(id) {
     const c = [], raw = body.trim().split('/').map(x => x.split('=')), wide = raw[0].length > 2;
     raw.forEach((p, k) => {
       const star = p[0][0] === '*', flip = star && p[0][1] === '~', t = p[0].replace(/^\*~?/, ''), en = p.at(-1).trim(), r = wide ? p[1] : '';
-      const o = { t: bareWord(t), r: bareWord(r), en }; c.push(o); p[0] = t;
-      if (star) { const w = tidy(l, o), low = (id !== 'de') !== flip; w.t = low ? o.t[0].toLocaleLowerCase(l.code) + w.t.slice(1) : o.t[0] + w.t.slice(1); stars.push({ j, k, w }); }
+      const o = { t: bareWord(t), r: soundOf(id, r), en }; c.push(o); p[0] = t;
+      if (star) { const w = tidy(l, o), low = (id !== 'de') !== flip; if (!w.own) w.t = low ? o.t[0].toLocaleLowerCase(l.code) + w.t.slice(1) : o.t[0] + w.t.slice(1); stars.push({ j, k, w }); }
     });
     return { t: raw.map(p => p[0]).join(tight ? '' : ' '), r: wide ? raw.map(p => p[1]).join(' ') : '', c };
   };

@@ -16,7 +16,7 @@ function readStage(lang, n) {
     const rows = u.split('\n').map(x => x.trim()).filter(Boolean), g = { id: rows.shift().slice(1), stage: n, unit: 1, short: [] }, of = k => rows.filter(x => x[0] === k && x[1] === ' ').map(x => x.slice(2).trim());
     for (const r of rows) { const m = r.match(/^([a-z]+): (.+)$/); if (m) g[m[1]] = /goals|want/.test(m[1]) ? m[2].split('/').map(x => x.trim()) : m[2]; }
     g.teach = of('#').map(x => { const [t, en] = x.split('='); return { t, r: loud(t), en, word: 1 }; }); g.show = of('=').map(line); g.swap = of('+').map(line); g.lines = of('>').map(line); g.story = of('%').map(line);
-    g.make = of('?').map(x => { const [ask, t, en] = x.split(' | '); return { ask, t, r: '', en }; }); g.quiz = of('&').map(x => { const [q, ...a] = x.split(' / '); return { q, a }; });
+    g.make = of('?').map(x => { const [ask, t, en, or] = x.split(' | '); return { ask, t, r: '', en, ...(or ? { or } : {}) }; }); g.quiz = of('&').map(x => { const [q, ...a] = x.split(' / '); return { q, a }; });
     return g;
   });
 }
@@ -24,19 +24,19 @@ function readStage(lang, n) {
 const LETTERS = {
   el: [
     ['Letters that look like ours', 'Α α=a, as in father/Ε ε=e, as in bed/Ι ι=ee, as in see/Ο ο=o, as in hot/Κ κ=k/Μ μ=m/Τ τ=t', 'τι=ti=what/μία=mía=one/κάτι=káti=something/μάτι=máti=eye'],
-    ['Letters that trick you', 'Ν ν=n, though it looks like a v/Ρ ρ=r, though it looks like a p/Η η=ee, though it looks like an n/Υ υ=ee, though it looks like a u/Β β=v, as in van/Χ χ=h, as in loch', 'ένα=éna=one, a/νερό=neró=water/κρύο=krío=cold/τυρί=tirí=cheese/όχι=óhi=no/μέρα=méra=day'],
+    ['Letters that trick you', 'Ν ν=n, though it looks like a v/Ρ ρ=r, though it looks like a p/Η η=ee, though it looks like an n/Υ υ=ee, though it looks like a u/Β β=v, as in van/Χ χ=we write it h, but it\'s the ch in loch. Before ee and e it\'s softer, like the h in huge', 'ένα=éna=one, a/νερό=neró=water/κρύο=krío=cold/τυρί=tirí=cheese/όχι=óhi=no/μέρα=méra=day'],
     ['New shapes', 'Π π=p/Λ λ=l/Σ σ ς=s, and it\'s ς at the end of a word/Ω ω=o, the same as ο/Δ δ=th, as in this', 'εδώ=edhó=here/πόλη=póli=town/κρασί=krasí=wine/σαλάτα=saláta=salad/δύο=dhío=two/καλός=kalós=good'],
-    ['The rest of them', 'Φ φ=f/Γ γ=a soft g from the throat, or a y before ee and e/Θ θ=th, as in thin/Ξ ξ=x, as in taxi/Ψ ψ=ps, as in lapse/Ζ ζ=z', 'καφές=kafés=coffee/γάλα=gála=milk/θέλω=thélo=I want/ταξί=taxí=taxi/ψωμί=psomí=bread/ζάχαρη=záhari=sugar'],
-    ['Two letters, one sound', 'ου=oo, as in food/αι=e, as in bed/ει οι=ee, as in see/αυ=av or af/ευ=ev or ef', 'πού=pu=where/και=ke=and/είναι=íne=is/αυτό=aftó=this/ευχαριστώ=efharistó=thank you/παιδί=pedhí=child'],
+    ['The rest of them', 'Φ φ=f/Γ γ=a soft g from the throat, or a y before ee and e/Θ θ=th, as in thin/Ξ ξ=x, as in taxi/Ψ ψ=ps, as in lapse/Ζ ζ=z', 'καφές=kafés=coffee/γάλα=ghála=milk/θέλω=thélo=I want/ταξί=taxí=taxi/ψωμί=psomí=bread/ζάχαρη=záhari=sugar'],
+    ['Two letters, one sound', 'ου=oo, as in food/αι=e, as in bed/ει οι=ee, as in see/αυ=av, but af before κ π τ χ φ θ σ ξ ψ/ευ=ev, but ef before the same letters', 'πού=pu=where/και=ke=and/είναι=íne=is/αυτό=aftó=this/ευχαριστώ=efharistó=thank you/παιδί=pedhí=child'],
     ['Two letters that make a new one', 'μπ=b/ντ=d, or nd in the middle/γκ γγ=g, or ng in the middle/τσ=ts, as in cats/τζ=dz, as in adze', 'μπίρα=bíra=beer/ντομάτα=domáta=tomato/τσάι=tsái=tea/αγγούρι=angúri=cucumber/γκαράζ=garáz=garage/τζατζίκι=dzadzíki=tzatziki'],
   ],
   cy: [
-    ['The vowels, and there are seven', 'a=a, as in cat/e=e, as in bed/i=ee, as in see/o=o, as in hot/u=ee too, in the south/w=oo, as in good/y=uh, as in above, or ee at the end of a word', 'un=een=one/te=teh=tea/bws=boos=bus/mynd=mind, with a short i=go/cwm=coom=valley'],
+    ['The vowels, and there are seven', 'a=a, as in cat/e=e, as in bed/i=ee, as in see/o=o, as in hot/u=ee too, in the south/w=oo, as in good/y=ee or a short i in the last part of a word and in most short words, like mynd. Earlier in a word, and in y, yr, yn, fy and dy, it\'s uh, as in above', 'un=een=one/te=teh=tea/bws=boos=bus/mynd=mind, with a short i=go/cwm=coom=valley'],
     ['Letters that trick you', 'f=v, as in van/ff=f, as in off/c=k, always/g=g, as in go, always/s=s, as in sit, never z', 'fi=vee=me/coffi=coff-ee=coffee/cig=keeg=meat/haf=hahv=summer/ceffyl=keff-il=horse'],
-    ['Two letters, one sound', 'dd=th, as in this/th=th, as in thin/ch=ch, as in loch/si=sh, as in shop/ph=f', 'heddiw=heh-thew=today/peth=pehth=thing/bach=bahch=small/siop=shop=shop/siarad=shar-ad=talk'],
-    ['The famous one', 'll=put your tongue where you\'d say l, and blow/rh=an r with a puff of air/r=r, with a tap of the tongue', 'llaeth=llyth=milk/llaw=llow, like now=hand/rhad=rhahd=cheap/lle=lleh=where, place/bara=ba-ra=bread'],
+    ['Two letters, one sound', 'dd=th, as in this/th=th, as in thin/ch=ch, as in loch/si=sh before another vowel, as in siop. Otherwise a plain see, as in sinema/ph=f', 'heddiw=heh-thew=today/peth=pehth=thing/bach=bahch=small/siop=shop=shop/siarad=shar-ad=talk'],
+    ['The famous one', 'll=put your tongue where you\'d say l, and blow/rh=an r with a puff of air/r=r, with a tap of the tongue', 'llaeth=ll-eye-th=milk/llaw=llow, like now=hand/rhad=rhahd=cheap/lle=lleh=where, place/bara=ba-ra=bread'],
     ['Vowels in pairs', 'ae ai au=eye/aw=ow, as in now/oe oi=oy, as in boy/wy=oo-ee, run together/ei eu=ay, as in day', 'mae=my=is/mawr=mowr, like hour=big/oes=oyss=is there/wy=oo-ee=egg/neu=nay=or/dau=die=two'],
-    ['Little roofs, and where to lean', 'â=a long a, as in father/ê=a long e, like air/î=a long ee/ô=a long o, as in more/ŵ=a long oo, as in food/ŷ=a long ee', 'tân=tahn=fire/dŵr=door=water/tŷ=tee=house/môr=more=sea/trên=trairn=train'],
+    ['Little roofs, and where to lean', 'â=a long a, as in father/ê=a long e, like the start of air/î=a long ee/ô=a long o, as in more/ŵ=a long oo, as in food/ŷ=a long ee', 'tân=tahn=fire/dŵr=doo-r=water/tŷ=tee=house/môr=more=sea/trên=trehn=train'],
   ],
 };
 const lettersOf = lang => (LETTERS[lang] || []).map(([title, ls, ws]) => ({ title, letters: ls.split('/').map(x => { const [l, s] = x.split('='); return { l, s }; }), words: ws.split('/').map(x => { const [t, r, en] = x.split('='); return { t, r, en, word: 1 }; }) }));

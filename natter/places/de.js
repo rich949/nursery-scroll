@@ -40,12 +40,12 @@ Haben Sie=have you/schon=already/gewählt?=chosen | Have you decided?
 Und=and/*danach?=after that
 Welchen=which/*Fisch=fish/haben Sie=do you have/*heute?=today
 Wir haben=we have/frische=fresh/Forelle=trout/vom Grill.=from the grill | We have fresh grilled trout.
-Klingt gut,=sounds good/*die nehme ich.=I'll have that | Sounds good, I'll have that.
+Klingt gut,=sounds good/*das nehme ich.=I'll have that | Sounds good, I'll have that.
 Und=and/zu trinken?=to drink
 *~Ein Glas=a glass of/*Weißwein,=white wine/bitte.=please | A glass of white wine, please.
 >Eine Suppe,=a soup/bitte.=please | A soup, please.
 >Haben Sie=do you have/Fisch?=fish
->Die nehme ich.=I'll have that
+>Das nehme ich.=I'll have that
 >Einen Weißwein,=a white wine/bitte.=please | A white wine, please.
 
 @menu
@@ -72,12 +72,12 @@ Klein=small/oder=or/groß?=large
 *~Ein kleines=a small one/und=and/*ein großes.=a large one
 Sonst noch=else/was?=anything | Anything else?
 Ja,=yes/ein=a/*Wasser=water/*mit Eis,=with ice/bitte.=please | Yes, a water with ice, please.
-Zahlt ihr=are you paying/gleich=right away/oder=or/*später?=later
-*~Gleich.=right away/*~Prost!=cheers
+Zahlt ihr=are you paying/jetzt=now/oder=or/*später?=later
+*~Jetzt.=now/*~Prost!=cheers
 >Zwei Bier.=two beers
 >Zwei kleine.=two small ones | Two small ones.
 >Ja,=yes/ein Wasser.=a water | Yes, a water.
->Gleich.=right away
+>Jetzt.=now
 
 @souvlaki
 title: Get a doner kebab
@@ -280,7 +280,7 @@ Kann ich=can I/Ihnen=you/helfen?=help
 Ja,=yes/wo=where/finde ich=do I find/die=the/*Eier?=eggs | Yes, where do I find the eggs?
 *~Ganz hinten,=right at the back/neben=next to/dem Käse.=the cheese | Right at the back, next to the cheese.
 Haben Sie=do you have/*laktosefreie=lactose-free/Milch?=milk
-Die ist=it is/*leider=unfortunately/aus.=sold out/Morgen früh=tomorrow morning/kommt=comes/neue.=new milk | It's sold out, sorry. There'll be more tomorrow morning.
+Die ist=it is/*leider=unfortunately/ausverkauft.=sold out/Morgen früh=tomorrow morning/kommt=comes/neue.=new milk | It's sold out, sorry. There'll be more tomorrow morning.
 *~Schade.=that's a shame/Ich hätte=I would/auch gern=also like/etwas=some/*Bergkäse.=mountain cheese | That's a shame. I'd like some mountain cheese too.
 *~Wie viel=how much/möchten Sie?=would you like
 Zweihundert=two hundred/*Gramm,=grams/bitte.=please
@@ -399,7 +399,7 @@ Nein.=no/*~Schickst du mir=will you send me/die=the/*Adresse?=address
 want: Say thanks for the invitation. You've brought a present./What a lovely flat. Offer to help./A bit. It smells so good./You can't eat any more, but it was very tasty.
 Willkommen!=welcome/*~Komm rein.=come in
 Danke=thanks/für die=for the/*Einladung!=invitation/Das ist=this is/*für dich.=for you | Thanks for the invitation! This is for you.
-Das wäre doch=that really would/nicht nötig=not have been/gewesen!=necessary/*~Setz dich.=sit down
+Das wäre doch=that really would/nicht nötig=not necessary/gewesen!=have been/*~Setz dich.=sit down
 Was für eine=what a/schöne=lovely/*Wohnung!=flat/Kann ich=can I/*helfen?=help | What a lovely flat! Can I help?
 Nein, nein.=no, no/Hast du=do you have/Hunger?=hunger
 Ein bisschen.=a bit/*~Es riecht=it smells/so gut!=so good | A bit. It smells so good!

@@ -7,12 +7,12 @@ back: meet
 role: a friend who's planning a day out with you, using the friendly you
 goals: Say what you want to do/Ask what someone else wants/Agree on a plan
 twist: They can't stay out late, so the plan has to change.
-idea: Put θέλω να in front of something you do and you've said you want to do it. Both halves show who you mean: θέλω να πάω is me, θέλεις να πας is you.
+idea: Put θέλω να in front of something you do: θέλω να πάω is me, θέλεις να πας is you. After να the word often changes shape: μαγειρεύω is I cook, θέλω να μαγειρέψω is I want to cook.
 want: You want the two of you to go on a day trip./The sea. You want to eat fish./Perfect. Ask if he wants to bring the car./That's no problem. You want to sleep too.
 # φάω=eat
 # βγω=go out
 # μάθω=learn
-# μαγειρεύω=cook
+# μαγειρέψω=cook
 # εκδρομή=day trip
 # βουνό=mountain
 # ταινία=film
@@ -30,7 +30,7 @@ want: You want the two of you to go on a day trip./The sea. You want to eat fish
 ? Ask a friend if they want to eat here. | Θέλεις να φας εδώ; | Do you want to eat here?
 ? Say you don't want to cook tonight. | Δεν θέλω να μαγειρέψω απόψε. | I don't want to cook tonight.
 ? Say you and your family want to see a film. | Θέλουμε να δούμε μια ταινία. | We want to see a film.
-> Τι=what/θέλεις να=do you want/κάνουμε=us to do/το Σάββατο;=on Saturday | What do you want us to do on Saturday?
+> Τι=what/θέλεις να=do you want/κάνουμε=we do/το Σάββατο;=on Saturday | What do you want us to do on Saturday?
 > Θέλω να=I want/πάμε=us to go on/μια=a/εκδρομή.=day trip | I want us to go on a day trip.
 > Ωραία=nice/ιδέα!=idea/Στη θάλασσα=to the sea/ή=or/στο βουνό;=to the mountain | Nice idea! To the sea or the mountains?
 > Στη θάλασσα.=to the sea/Θέλω να=I want to/φάω=eat/ψάρι.=fish | To the sea. I want to eat fish.
@@ -58,7 +58,8 @@ back: home
 role: a neighbour who's always ready to help, using the friendly you
 goals: Ask a favour/Say how long you'll need/Offer something back
 twist: They're allergic to cats, so they need to find another way to help.
-idea: Put μπορώ να in front of something you do and you've said you can do it. Ask with μπορείς να and you've asked a favour. With a stranger, make it μπορείτε να.
+idea: Put μπορώ να in front and you can do it. It mostly takes the shape you used after θέλω να: οδηγώ is I drive, μπορώ να οδηγήσω is I can drive. Ask μπορείς να for a favour, or μπορείτε να with a stranger.
+hear: For something you'll keep on doing, the everyday shape stays: μπορώ να έρχομαι κάθε πρωί, I can come every morning.
 want: Yes. Ask if they can look after your cat./To the village, for three days./Thank them. Ask if they can keep the key./Of course. You can bring wine too.
 # προσέχω=look after
 # γάτα=cat
@@ -111,6 +112,7 @@ role: a pharmacist who won't let you ignore your health, using the polite you
 goals: Say what you need/Explain why you can't rest/Agree what to do next
 twist: The doctor is away until Monday, so they have to find another one.
 idea: Πρέπει is the same for everyone. Say πρέπει να and let the next word show who has to do it: πρέπει να πάω is me, πρέπει να πας is you. For something you need, say χρειάζομαι.
+hear: For a bad back people say μέση, the lower back. Πλάτη is up by the shoulders.
 want: You need something for your back./You can't today. You have to work./They're right. Ask if you have to book an appointment./OK. You have to phone your doctor.
 # χρειάζομαι=need
 # γιατρός=doctor
@@ -134,7 +136,7 @@ want: You need something for your back./You can't today. You have to work./They'
 ? Ask if you have to pay now. | Πρέπει να πληρώσω τώρα; | Do I have to pay now?
 ? Say you and your friend have to leave early. | Πρέπει να φύγουμε νωρίς. | We have to leave early.
 > Γεια σας.=hello/Τι=what/χρειάζεστε;=do you need | Hello. What do you need?
-> Χρειάζομαι=I need/κάτι=something/για=for/την πλάτη μου.=my back | I need something for my back.
+> Χρειάζομαι=I need/κάτι=something/για=for/τη μέση μου.=my back | I need something for my back.
 > Πρέπει να=you have to/πάτε=go/στον=to the/γιατρό.=doctor | You have to go to the doctor.
 > Δεν μπορώ=I can't/σήμερα.=today/Πρέπει να=I have to/δουλέψω.=work | I can't today. I have to work.
 > Πρέπει να=you have to/ξεκουραστείτε,=rest/όχι=not/να δουλέψετε!=work | You have to rest, not work!
@@ -169,7 +171,7 @@ want: At six. Ask if the two of you will make it./Good. You'll get a coffee at t
 # βαλίτσα=suitcase
 # στέλνω=send
 # μήνυμα=message
-# υπόσχομαι=promise
+# το υπόσχομαι=I promise
 # ξεχνάω=forget
 # αεροπλάνο=plane
 = Θα φύγω=I'll leave/στις επτά.=at seven | I'll leave at seven.
@@ -177,12 +179,12 @@ want: At six. Ask if the two of you will make it./Good. You'll get a coffee at t
 = Δεν θα φύγουμε=we won't leave/στις επτά.=at seven | We won't leave at seven.
 + Θα στείλω=I'll send/ένα=a/μήνυμα.=message | I'll send a message.
 + Θα πάμε=we'll go/ταξίδι=on a trip/μεθαύριο.=the day after tomorrow | We'll go on a trip the day after tomorrow.
-+ Δεν θα ξεχάσω,=I won't forget/υπόσχομαι.=I promise | I won't forget, I promise.
++ Δεν θα το ξεχάσω,=I won't forget it/το υπόσχομαι.=I promise | I won't forget, I promise.
 + Αύριο=tomorrow/θα βρέξει=it'll rain/πάλι.=again | It'll rain again tomorrow.
 + Θα μπορέσεις=will you be able/να έρθεις;=to come | Will you be able to come?
 + Οι γονείς μου=my parents/θα έρθουν=will come/τον Αύγουστο.=in August | My parents will come in August.
-? Say you'll phone tomorrow. | Θα τηλεφωνήσω αύριο. | I'll phone tomorrow.
-? Promise you won't be late. | Δεν θα αργήσω, υπόσχομαι. | I won't be late, I promise.
+? Say you'll phone tomorrow. | Θα πάρω τηλέφωνο αύριο. | I'll phone tomorrow. | Θα τηλεφωνήσω αύριο.
+? Promise you won't be late. | Δεν θα αργήσω, το υπόσχομαι. | I won't be late, I promise.
 ? Ask a friend what they'll do the day after tomorrow. | Τι θα κάνεις μεθαύριο; | What will you do the day after tomorrow?
 ? Say the two of you will go to the beach on Sunday. | Θα πάμε στην παραλία την Κυριακή. | We'll go to the beach on Sunday.
 > Τι ώρα=what time/φεύγει=leaves/το=the/αεροπλάνο;=plane | What time does the plane leave?
@@ -192,7 +194,7 @@ want: At six. Ask if the two of you will make it./Good. You'll get a coffee at t
 > Και=and/πότε=when/θα γυρίσεις;=will you come back | And when will you be back?
 > Την άλλη=next/Πέμπτη.=Thursday/Θα στείλω=I'll send/μήνυμα.=a message | Next Thursday. I'll send a message.
 > Θα έρθω=I'll come/εγώ=myself/να σε πάρω.=to pick you up | I'll come and pick you up.
-> Ευχαριστώ!=thank you/Θα φέρω=I'll bring/κάτι=something/ωραίο,=nice/υπόσχομαι.=I promise | Thank you! I'll bring something nice, I promise.
+> Ευχαριστώ!=thank you/Θα φέρω=I'll bring/κάτι=something/ωραίο,=nice/το υπόσχομαι.=I promise | Thank you! I'll bring something nice, I promise.
 % Αύριο=tomorrow/η Σοφία=Sofia/θα πάει=will go/στη=to/Ρόδο.=Rhodes | Tomorrow Sofia will go to Rhodes.
 % Ο άντρας της=her husband/λέει:=says/Θα βρέξει!=it'll rain | Her husband says: It'll rain!
 % Η Σοφία=Sofia/λέει:=says/Δεν θα βρέξει,=it won't rain/είναι=it's/Ιούλιος!=July | Sofia says: It won't rain, it's July!
@@ -265,7 +267,8 @@ back: cafe
 role: the barista who sees you every morning, using the friendly you
 goals: Say when you get up/Talk about work/Ask about their day
 twist: They've made you the wrong coffee because they're half asleep.
-idea: For things you do again and again, just say them, with no να and no θα. Add πάντα or συνήθως for how often, and στις for the time. Some end in μαι: κοιμάμαι for me, κοιμάσαι for you.
+idea: For things you do again and again, just say them, with no να and no θα. Add πάντα or συνήθως for how often, and στις for the time (στη μία for one o'clock). Some end in μαι: κοιμάμαι for me, κοιμάσαι for you.
+hear: For finishing work, people also say σχολάω: τι ώρα σχολάς; is what time do you finish?
 want: Yes, you get up at six every day./At eight, but first you want coffee./Usually at eleven. Ask about them./At one! Ask if they don't get tired.
 # ξυπνάω=wake up
 # σηκώνομαι=get up
@@ -285,7 +288,7 @@ want: Yes, you get up at six every day./At eight, but first you want coffee./Usu
 + Αρχίζουμε=we start/δουλειά=work/στις εννιά.=at nine | We start work at nine.
 + Δεν τρώω=I don't eat/πρωινό=breakfast/κάθε=every/μέρα.=day | I don't eat breakfast every day.
 ? Say you get up at six. | Σηκώνομαι στις έξι. | I get up at six.
-? Ask a friend what time they finish. | Τι ώρα τελειώνεις; | What time do you finish?
+? Ask a friend what time they finish. | Τι ώρα τελειώνεις; | What time do you finish? | Τι ώρα σχολάς;
 ? Say your brother's always tired. | Ο αδερφός μου είναι πάντα κουρασμένος. | My brother's always tired.
 ? Say you usually go to sleep at eleven. | Συνήθως κοιμάμαι στις έντεκα. | I usually go to sleep at eleven.
 > Καλημέρα!=good morning/Ξυπνάς=do you wake up/πάντα=always/τόσο=so/νωρίς;=early | Good morning! Do you always wake up so early?
@@ -300,7 +303,7 @@ want: Yes, you get up at six every day./At eight, but first you want coffee./Usu
 % Ξυπνάει=he wakes up/πάντα=always/στις πέντε,=at five/με=with/τον=the/κόκορα.=cockerel | He always wakes up at five, with the cockerel.
 % Πίνει=he drinks/τον καφέ του=his coffee/και=and/πάει=goes/στον=to the/κήπο.=garden | He drinks his coffee and goes to the garden.
 % Κάθε=every/μεσημέρι=midday/τρώει=he eats/και=and/κοιμάται=sleeps/δύο=two/ώρες.=hours | Every midday he eats and sleeps for two hours.
-% Σήμερα=today/στις πέντε=at five/ο=the/κόκορας=cockerel/δεν φωνάζει.=isn't crowing | Today at five the cockerel isn't crowing.
+% Σήμερα=today/στις πέντε=at five/ο=the/κόκορας=cockerel/δεν λαλεί.=isn't crowing | Today at five the cockerel isn't crowing.
 % Ο=(the)/παππούς=grandfather/σηκώνεται=gets up/και=and/τρέχει=runs/έξω.=outside | Grandfather gets up and runs outside.
 % Ο=the/κόκορας=cockerel/κοιμάται=is sleeping/ακόμα!=still | The cockerel is still asleep!
 % Τώρα=now/ο=(the)/παππούς=grandfather/ξυπνάει=wakes up/τον=the/κόκορα.=cockerel | Now Grandfather wakes up the cockerel.
@@ -317,6 +320,7 @@ role: a colleague in the shop on a Monday morning, using the friendly you
 goals: Say what you did at the weekend/Say what you bought/Ask what they did
 twist: The boss walks in, so you both have to look busy.
 idea: When it's over and done, the end changes: δουλεύω becomes δούλεψα, μιλάω becomes μίλησα. Short ones get an extra έ at the front, so κάνω is έκανα. Finish with α for me, ες for you, ε for him or her.
+hear: Τηλεφωνώ is right but a bit stiff. What people say most is παίρνω τηλέφωνο: πήρες τηλέφωνο τη μαμά σου; is did you phone your mum?
 want: You stayed at home and painted the kitchen./You bought blue, but you don't like it./A hundred euros. Ask what they did./Three hours! Ask if she phoned from Australia.
 # τηλεφωνώ=phone
 # μιλάω=talk
@@ -329,8 +333,8 @@ want: You stayed at home and painted the kitchen./You bought blue, but you don't
 = Χθες=yesterday/δούλεψα=I worked/πολύ.=a lot | I worked a lot yesterday.
 = Χθες=yesterday/δούλεψες=you worked/πολύ.=a lot | You worked a lot yesterday.
 = Χθες=yesterday/δούλεψε=she worked/πολύ.=a lot | She worked a lot yesterday.
-+ Αγόρασα=I bought/ένα=a/βιβλίο.=book | I bought a book.
-+ Τηλεφώνησες=did you phone/στη μαμά σου;=your mum | Did you phone your mum?
++ Πήρες τηλέφωνο=did you phone/τη μαμά σου;=your mum | Did you phone your mum?
++ Τηλεφώνησα=I phoned/στη δουλειά.=work | I phoned work.
 + Η Άννα=Anna/μίλησε=talked/με=with/το=the/αφεντικό.=boss | Anna talked to the boss.
 + Δεν καθάρισα=I didn't clean/την=the/κουζίνα.=kitchen | I didn't clean the kitchen.
 + Ξοδέψαμε=we spent/πολλά=a lot of/λεφτά.=money | We spent a lot of money.

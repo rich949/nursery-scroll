@@ -136,7 +136,7 @@ Tak,=yes/gdzie jest=where is/*przystanek=the stop/*do centrum?=for the centre
 *Jak często=how often/jeździ=does it run/autobus?=the bus | How often does the bus come?
 Co=every/dwadzieścia=twenty/minut.=minutes
 A=and/gdzie=where/*kupię=can I buy/*bilet?=a ticket | And where can I buy a ticket?
-*W automacie,=from the machine/o tam.=just there
+*W automacie,=from the machine/tam.=there
 Dziękuję.=thank you/Na którym=at which/przystanku=stop/*wysiąść?=to get off
 >Gdzie jest=where is/przystanek?=the stop
 >Jak często?=how often
@@ -156,7 +156,7 @@ Może być=it can be/*tutaj.=here/Reszty=the change/nie trzeba.=isn't needed
 >Na lotnisko,=to the airport/poproszę.=please | To the airport, please.
 >Dobrze.=OK
 >Spieszy mi się.=I'm in a hurry
->Tutaj,=here/poproszę.=please
+>Może być=it can be/tutaj.=here | Here is fine.
 
 @ferry
 want: Two tickets to Hel, a seaside town. Ask when it leaves./At eleven. Ask how long it takes./No bikes. Ask where the boat leaves from./Good. Now ask about a return ticket.
@@ -189,20 +189,22 @@ Dobrze.=OK/Jakie=what/*paliwo=fuel/tankować?=to fill up with | OK. What fuel do
 >Jakie=what/paliwo?=fuel | What fuel?
 
 @petrol
-role: a cheerful petrol station attendant who helps drivers at the pumps
-want: Unleaded. Ask them to fill it up./Not the oil, just the tyres./Say thanks. Ask if there's a toilet./Ask if you pay inside.
-Dzień dobry!=hello/Co=what/tankujemy?=are we filling up with | Hello! What are we putting in?
-*Bezołowiową.=unleaded/*Do pełna,=fill it up/poproszę.=please
-Sprawdzić=check/*olej?=the oil
-Nie,=no/tylko=just/*opony,=the tyres/poproszę.=please | No, just the tyres, please.
-Z tyłu=at the back/jest=there is/za mało=not enough/powietrza.=air | There's not enough air in the back ones.
-Dziękuję.=thank you/Czy jest=is there/tu=here/*toaleta?=a toilet | Thank you. Is there a toilet here?
-Tak,=yes/*po prawej,=on the right/*przy kasie.=by the till | Yes, on the right, by the till.
-Czy=do/płacę=I pay/*w środku?=inside
->Do pełna,=fill it up/poproszę.=please
->Nie,=no/dziękuję.=thank you
+role: a cheerful cashier at a self-service petrol station
+goals: Say which pump you're at/Get a coffee and some water/Pay and get a receipt
+twist: The coffee machine is broken, so offer something cold.
+want: Pump three. You had unleaded./Yes, a coffee and some water./You'll pay by card. Ask if there's a toilet./Say thanks. Ask for the receipt.
+Dzień dobry!=hello/Który=which/*dystrybutor?=pump | Hello! Which pump?
+*Trójka.=number three/*Bezołowiowa.=unleaded | Number three. Unleaded.
+Coś=something/jeszcze?=else | Anything else?
+Tak,=yes/kawę=a coffee/*i wodę,=and a water/poproszę.=please | Yes, a coffee and a water, please.
+Kartą=by card/czy=or/*gotówką?=in cash | Card or cash?
+Kartą.=by card/Czy jest=is there/tu=here/*toaleta?=a toilet | By card. Is there a toilet here?
+Tak,=yes/*po prawej.=on the right | Yes, on the right.
+Dziękuję.=thank you/I=and/*paragon,=the receipt/poproszę.=please | Thank you. And the receipt, please.
+>Trójka.=number three | Number three.
+>Kawę,=a coffee/poproszę.=please | A coffee, please.
 >Czy jest=is there/toaleta?=a toilet | Is there a toilet?
->Czy=do/płacę=I pay/w środku?=inside
+>Paragon,=the receipt/poproszę.=please | The receipt, please.
 
 @checkin
 want: Yes, a room for two nights./Here you are. Ask if there's a nice view./Ask if there's a lift./Ask what time breakfast is.
@@ -329,7 +331,7 @@ want: Very! It's raining in London./You like the sun, but it burns./They're righ
 Ale=so/dziś=today/gorąco!=hot
 Bardzo!=very/A=and/w Londynie=in London/*pada deszcz.=it's raining | Very! And it's raining in London.
 U nas=here with us/cały tydzień=all week/świeci=shines/słońce.=the sun | It's been sunny here all week.
-*Lubię=I like/*słońce,=the sun/ale=but/mocno=strongly/*pali.=it burns | I like the sun, but it really burns.
+*Lubię=I like/*słońce,=the sun/ale=but/mocno=strongly/*przypieka.=it burns | I like the sun, but it really burns.
 Weź=take/*czapkę=a hat/i=and/dużo wody.=lots of water | Take a hat and lots of water.
 *Masz rację.=you're right/Czy=is it/wieczorem=in the evening/*wieje?=windy
 Trochę.=a bit/Robi się=it gets/chłodniej.=cooler | A bit. It gets cooler.

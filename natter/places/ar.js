@@ -23,10 +23,10 @@ want: You haven't booked. Ask for a table for two./Outside, by the Nile if possi
 مساء الخير!=Masa' el-kheir!=good evening/عندك=ʿAndak=do you have/*حجز؟=hagz?=a booking
 لا.=La.=no/فيه=Fih=is there/*ترابيزة=tarabeza=a table/*لاتنين؟=letnein?=for two | No. Is there a table for two?
 جوه=Gowwa=inside/ولا=walla=or/بره؟=barra?=outside
-*بره،=Barra,=outside/*على النيل=ʿala el-nil=by the Nile/لو ممكن.=law mumkin.=if possible | Outside, by the Nile if possible.
+*بره،=Barra,=outside/*على النيل=ʿala en-nil=by the Nile/لو ممكن.=law mumkin.=if possible | Outside, by the Nile if possible.
 بعد=Baʿd=in/عشر=ʿashar=ten/دقايق.=da'aye'.=minutes/ينفع؟=Yenfaʿ?=does that work? | In ten minutes. Is that all right?
 تمام،=Tamam,=fine/*هنستنى.=hanestanna.=we'll wait | That's fine, we'll wait.
-الترابيزة=El-tarabeza=the table/*جاهزة.=gahza.=ready/اتفضلوا!=Etfaddalu!=come through
+الترابيزة=Et-tarabeza=the table/*جاهزة.=gahza.=ready/اتفضلوا!=Etfaddalu!=come through
 جميل!=Gamil!=lovely/ممكن=Mumkin=can we have/*المنيو؟=el-menu?=the menu | Lovely! Can we have the menu?
 >ترابيزة=Tarabeza=a table/لاتنين.=letnein.=for two
 >بره،=Barra,=outside/لو سمحت.=law samaht.=please
@@ -40,7 +40,7 @@ want: Order a baladi salad to start./Ask what fish they have today./Say you'll h
 تحب=Teheb=would you like/تطلب=totlob=to order/إيه؟=eh?=what | What would you like to order?
 *سلطة=Salata=salad/بلدي=baladi=local style/*في الأول،=fi el-awwel,=to start/لو سمحت.=law samaht.=please | A baladi salad to start, please.
 وبعد=Wbaʿd=and after/كده؟=keda?=that
-عندك=ʿAndak=do you have/*سمك=samak=fish/إيه=eh=what/*النهارده؟=el-naharda?=today
+عندك=ʿAndak=do you have/*سمك=samak=fish/إيه=eh=what/*النهارده؟=en-naharda?=today
 عندنا=ʿAndena=we have/بوري=buri=mullet/*مشوي=mashwi=grilled/طازة.=taza.=fresh | We have fresh grilled mullet.
 حلو أوي،=Helw awi,=lovely/*هاخد=hakhod=I'll have/ده.=da.=that
 وتشرب=Wteshrab=and will you drink/إيه؟=eh?=what
@@ -54,7 +54,7 @@ want: Order a baladi salad to start./Ask what fish they have today./Say you'll h
 want: Ask what this dish is./Ask if it has nuts in it./You don't eat meat. Ask what they recommend./Say you'll try the mahshi.
 عندك=ʿAndak=do you have/أي=ayy=any/*سؤال=so'al=question/عن=ʿan=about/المنيو؟=el-menu?=the menu
 أيوه.=Aywa.=yes/إيه=Eh=what is/*الأكلة=el-akla=the dish/دي؟=di?=this
-دي=Di=this is/مسقعة،=mesa''aʿa,=moussaka/*بتنجان=betengan=aubergine/بالطماطم=bel-tamatem=with tomatoes/والتوم.=wel-tom.=and garlic | It's moussaka, aubergine with tomatoes and garlic.
+دي=Di=this is/مسقعة،=mesa''aʿa,=moussaka/*بتنجان=betengan=aubergine/بالطماطم=bet-tamatem=with tomatoes/والتوم.=wet-tom.=and garlic | It's moussaka, aubergine with tomatoes and garlic.
 فيها=Fiha=does it have/*مكسرات؟=mekassarat?=nuts
 لا،=La,=no/فيها=fiha=it has/*فلفل=felfel=peppers/وبهارات=wbaharat=and spices/بس.=bass.=only | No, just peppers and spices.
 *ما باكلش=Ma bakolsh=I don't eat/*لحمة.=lahma.=meat/تنصحني=Tensahni=do you recommend/بإيه؟=bi-eh?=what
@@ -89,13 +89,13 @@ title: Get a falafel sandwich
 can: order a falafel sandwich your way
 role: a fast-talking falafel seller with a queue, who uses the friendly you
 twist: The falafel needs five more minutes, so offer a bean sandwich straight away.
-want: Two falafel sandwiches./No onion, but lots of tahini./Yes, and a bit more salt./To take away. Ask how much that is.
+want: Two falafel sandwiches./No onion, but lots of tahini./Yes, and a bit of salt./To take away. Ask how much that is.
 أهلاً!=Ahlan!=hello/تاخد=Takhod=will you have/إيه؟=eh?=what
 ساندوتشين=Sandawetshein=two sandwiches/*طعمية،=taʿmeyya,=falafel/لو سمحت.=law samaht.=please | Two falafel sandwiches, please.
 *بكل حاجة؟=Bi-kol haga?=with everything?
 *من غير=Min gheir=without/*بصل،=basal,=onion/بس=bass=but/*طحينة=tehina=tahini/كتير.=ktir.=a lot of | No onion, but lots of tahini.
 أحط=Ahott=shall I put in/*بطاطس؟=batates?=chips | Shall I put chips in?
-أيوه،=Aywa,=yes/وشوية=wshwayyet=and a bit of/*ملح=malh=salt/كمان.=kaman.=more
+أيوه،=Aywa,=yes/وشوية=wshwayyet=and a bit of/*ملح.=malh.=salt | Yes, and a bit of salt.
 هنا=Hina=here/ولا=walla=or/تيك أواي؟=take away?=take away
 تيك أواي.=Take away.=take away/*كده كام؟=Keda kam?=how much is that? | To take away. How much is that?
 >ساندوتشين.=Sandawetshein.=two sandwiches | Two sandwiches.
@@ -107,7 +107,7 @@ want: Two falafel sandwiches./No onion, but lots of tahini./Yes, and a bit more 
 want: Say the food was amazing./No dessert, you've eaten a lot. Ask for the bill./Together. But there's a mistake./No problem. Tell them to keep the change.
 كله=Kollo=everything/تمام؟=tamam?=all right
 الأكل=El-akl=the food/كان=kan=was/*تحفة!=tohfa!=amazing | The food was amazing!
-بالهنا والشفا!=Bel-hana wel-shefa!=may it do you good/تحب=Teheb=would you like/حاجة=haga=something/حلوة؟=helwa?=sweet | Glad you enjoyed it! Would you like something sweet?
+بالهنا والشفا!=Bel-hana wesh-shefa!=may it do you good/تحب=Teheb=would you like/حاجة=haga=something/حلوة؟=helwa?=sweet | Glad you enjoyed it! Would you like something sweet?
 لا شكراً،=La shukran,=no thanks/*أكلت=akalt=I ate/كتير.=ktir.=a lot/*الحساب،=El-hesab,=the bill/لو سمحت.=law samaht.=please | No thanks, I've eaten a lot. The bill, please.
 مع بعض=Maʿa baʿd=together/ولا=walla=or/كل واحد=kol wahed=each one/*لوحده؟=lwahdo?=separately
 *مع بعض.=Maʿa baʿd.=together/بس=Bass=but/فيه=fih=there's/*غلطة=ghalta=a mistake/هنا.=hina.=here
@@ -120,17 +120,17 @@ want: Say the food was amazing./No dessert, you've eaten a lot. Ask for the bill
 
 @book
 role: the owner of a noisy restaurant called The Nile, on the phone
-*مطعم=Matʿam=restaurant/النيل،=el-nil,=the Nile/أهلاً.=ahlan.=hello | The Nile restaurant, hello.
+*مطعم=Matʿam=restaurant/النيل،=en-nil,=the Nile/أهلاً.=ahlan.=hello | The Nile restaurant, hello.
 مساء الخير.=Masa' el-kheir.=good evening/ممكن=Mumkin=can I/*أحجز=ahgez=book/ترابيزة؟=tarabeza?=a table | Good evening. Can I book a table?
 لكام=Lkam=for how many/واحد؟=wahed?=people
 *أربعة.=Arbaʿa.=four/*بكرة=Bokra=tomorrow/*بالليل.=bel-leil.=in the evening
-الساعة=El-saʿa=the time/كام؟=kam?=what
-*الساعة تسعة.=El-saʿa tesʿa.=at nine/*ينفع؟=Yenfaʿ?=is that possible?
+الساعة=Es-saʿa=the time/كام؟=kam?=what
+*الساعة تسعة.=Es-saʿa tesʿa.=at nine/*ينفع؟=Yenfaʿ?=is that possible?
 أكيد.=Akid.=certainly/باسم=Besm=in the name of/مين؟=meen?=who
 *باسم=Besm=in the name of/{n}.={n}.={n}/شكراً جداً!=Shukran geddan!=thanks very much
 >ترابيزة،=Tarabeza,=a table/لو سمحت.=law samaht.=please
 >أربعة.=Arbaʿa.=four
->الساعة تسعة.=El-saʿa tesʿa.=at nine
+>الساعة تسعة.=Es-saʿa tesʿa.=at nine
 >باسم=Besm=in the name of/{n}.={n}.={n}
 
 @bus
@@ -141,22 +141,22 @@ want: Ask where the bus to the centre stops./Ask how often it comes./Ask where t
 *قدامك،=Oddamak,=in front of you/*جنب=ganb=next to/*الكشك.=el-koshk.=the kiosk | In front of you, next to the kiosk.
 بييجي=Byigi=does it come/*كل قد إيه؟=kol addi eh?=how often
 كل=Kol=every/تلت ساعة.=telt saʿa.=twenty minutes
-وأشتري=Washteri=and do I buy/*التذكرة=el-tazkara=the ticket/منين؟=mineen?=from where
+وأشتري=Washteri=and do I buy/*التذكرة=et-tazkara=the ticket/منين؟=mineen?=from where
 من=Min=from/الكمسري،=el-komsari,=the conductor/في=fi=on/الأتوبيس.=el-otobis.=the bus | From the conductor, on the bus.
 شكراً.=Shukran.=thank you/*أنزل=Anzel=do I get off/فين؟=fein?=where | Thank you. Where do I get off?
 >الأتوبيس=El-otobis=the bus/فين؟=fein?=where | Where's the bus?
 >كل قد إيه؟=Kol addi eh?=how often
->التذكرة=El-tazkara=the ticket/منين؟=mineen?=from where | Where do I get a ticket?
+>التذكرة=Et-tazkara=the ticket/منين؟=mineen?=from where | Where do I get a ticket?
 >أنزل=Anzel=do I get off/فين؟=fein?=where | Where do I get off?
 
 @taxi
 want: To the airport. Ask how much it is./That's fine. But quickly, please./Your plane's at ten./Here is fine. Tell them to keep the change.
 صباح الخير!=Sabah el-kheir!=good morning/على=ʿAla=to/فين؟=fein?=where | Good morning! Where to?
 *المطار،=El-matar,=the airport/لو سمحت.=law samaht.=please/بكام؟=Bikam?=how much | The airport, please. How much is it?
-*حوالي=Hawali=about/ميتين=miteen=two hundred/جنيه.=gineh.=pounds | About two hundred pounds.
+*حوالي=Hawali=about/ميتين=miteen=two hundred/جنيه.=gineh.=pounds | About 200 Egyptian pounds.
 *ماشي.=Mashi.=OK/بس=Bass=but/*بسرعة،=bi-sorʿa,=quickly/لو سمحت.=law samaht.=please | OK. But quickly, please.
-الدنيا=El-donya=it's/*زحمة=zahma=busy/النهارده.=el-naharda.=today | It's really busy today.
-*الطيارة=El-tayyara=the plane/*الساعة عشرة.=el-saʿa ʿashra.=at ten | The plane's at ten.
+الدنيا=Ed-donya=it's/*زحمة=zahma=busy/النهارده.=en-naharda.=today | It's really busy today.
+*الطيارة=Et-tayyara=the plane/*الساعة عشرة.=es-saʿa ʿashra.=at ten | The plane's at ten.
 هنلحق.=Hanelha'.=we'll make it/أقف=A'af=shall I stop/فين؟=fein?=where
 هنا=Hina=here/*كويس.=kwayyes.=fine/خلي=Khalli=keep/الباقي.=el-ba'i.=the change
 >المطار،=El-matar,=the airport/لو سمحت.=law samaht.=please | The airport, please.
@@ -167,27 +167,27 @@ want: To the airport. Ask how much it is./That's fine. But quickly, please./Your
 @ferry
 want: Two tickets for Sharm. Ask what time the boat is./At eleven. Ask how long it takes./Just a small bag. Ask where you board./Good. Now ask about the return.
 أهلاً،=Ahlan,=hello/رايحين=rayhin=are you going/فين؟=fein?=where | Hello, where are you going?
-*تذكرتين=Tazkartein=two tickets/لشرم.=li-Sharm.=to Sharm/*المركب=El-markeb=the boat/الساعة كام؟=el-saʿa kam?=what time | Two tickets for Sharm. What time is the boat?
-الساعة تمانية=El-saʿa tamanya=at eight/أو=aw=or/حداشر.=hedashar.=eleven
+*تذكرتين=Tazkartein=two tickets/لشرم.=li-Sharm.=to Sharm/*المركب=El-markeb=the boat/الساعة كام؟=es-saʿa kam?=what time | Two tickets for Sharm. What time is the boat?
+الساعة تمانية=Es-saʿa tamanya=at eight/أو=aw=or/حداشر.=hedashar.=eleven
 *حداشر.=Hedashar.=eleven/بياخد=Byakhod=does it take/*قد إيه؟=addi eh?=how long
 ساعتين ونص.=Saʿtein wnoss.=two and a half hours/معاكم=Maʿako=do you have/شنط؟=shonat?=bags | Two and a half hours. Do you have any bags?
 *شنطة=Shanta=a bag/صغيرة=sughayyara=small/بس.=bass.=only/*نركب=Nerkab=do we board/منين؟=mineen?=from where | Just a small bag. Where do we board?
 من=Min=from/*رصيف=rasif=pier/تلاتة.=talata.=three/تعالوا=Taʿalu=come/*بدري.=badri.=early | From pier three. Come early.
-تمام.=Tamam.=good/والرجوع؟=Wel-rogoʿ?=and the return?
+تمام.=Tamam.=good/والرجوع؟=Wer-rogoʿ?=and the return?
 >تذكرتين،=Tazkartein,=two tickets/لو سمحت.=law samaht.=please
 >حداشر.=Hedashar.=eleven
 >شنطة=Shanta=a bag/صغيرة.=sughayyara.=small | A small bag.
->والرجوع؟=Wel-rogoʿ?=and the return?
+>والرجوع؟=Wer-rogoʿ?=and the return?
 
 @hire
 want: A small car, for a week./Here you are. Ask if insurance is included./Point out a scratch and say you're taking a photo./OK. Ask what petrol it takes.
 صباح الخير!=Sabah el-kheir!=good morning/عندك=ʿAndak=do you have/حجز؟=hagz?=a booking
 أيوه،=Aywa,=yes/*عربية=ʿarabeyya=a car/صغيرة=sughayyara=small/*لأسبوع.=l-osbuʿ.=for a week | Yes, a small car for a week.
-*الرخصة،=El-rokhsa,=the licence/لو سمحت.=law samaht.=please
-*اتفضل.=Etfaddal.=here you are/شامل=Shamel=does it include/*التأمين؟=el-ta'min?=the insurance
+*الرخصة،=Er-rokhsa,=the licence/لو سمحت.=law samaht.=please
+*اتفضل.=Etfaddal.=here you are/شامل=Shamel=does it include/*التأمين؟=et-ta'min?=the insurance
 أيوه،=Aywa,=yes/شامل=shamel=it includes/كل حاجة.=kol haga.=everything
 فيه=Fih=there's/*خربوش=kharbush=a scratch/هنا.=hina.=here/*هصوره.=Hasawwaro.=I'll take a photo | There's a scratch here. I'll take a photo.
-ماشي.=Mashi.=OK/رجّعها=Raggaʿha=bring it back/والتانك=wel-tank=with the tank/مليان.=malyan.=full | OK. Bring it back with a full tank.
+ماشي.=Mashi.=OK/رجّعها=Raggaʿha=bring it back/والتانك=wet-tank=with the tank/مليان.=malyan.=full | OK. Bring it back with a full tank.
 تمام.=Tamam.=OK/بتاخد=Btakhod=does it take/*بنزين=banzin=petrol/كام؟=kam?=which number
 >عربية=ʿArabeyya=a car/صغيرة.=sughayyara.=small
 >اتفضل.=Etfaddal.=here you are
@@ -198,7 +198,7 @@ want: A small car, for a week./Here you are. Ask if insurance is included./Point
 want: Ninety-two. Ask them to fill it up./No, but ask them to check the tyres./Say thanks. Ask if there's a toilet./Ask if you pay inside.
 مساء الخير!=Masa' el-kheir!=good evening/بنزين=Banzin=petrol/كام؟=kam?=which number | Good evening! Which petrol?
 اتنين وتسعين.=Etnein wtesʿin.=ninety-two/*فوّلها،=Fawwelha,=fill it up/لو سمحت.=law samaht.=please | Ninety-two. Fill it up, please.
-أبص على=Aboss ʿala=shall I check/*الزيت؟=el-zeit?=the oil
+أبص على=Aboss ʿala=shall I check/*الزيت؟=ez-zeit?=the oil
 لا،=La,=no/بس=bass=but/شوف=shuf=check/*الكاوتش،=el-kawetsh,=the tyres/لو سمحت.=law samaht.=please | No, but check the tyres, please.
 الوراني=El-warrani=the back one/محتاج=mehtag=needs/شوية=shwayyet=a bit of/*هوا.=hawa.=air
 شكراً.=Shukran.=thank you/فيه=Fih=is there/*حمام=hammam=a toilet/هنا؟=hina?=here | Thank you. Is there a toilet here?
@@ -214,15 +214,15 @@ want: Yes, a room for two nights./Here you are. Ask if the room looks out on the
 أهلاً وسهلاً!=Ahlan wa sahlan!=welcome/عندك=ʿAndak=do you have/حجز؟=hagz?=a booking
 أيوه،=Aywa,=yes/*أوضة=oda=a room/*لليلتين.=li-leltein.=for two nights
 *الباسبور،=El-basbor,=the passport/لو سمحت.=law samaht.=please
-اتفضل.=Etfaddal.=here you are/الأوضة=El-oda=the room/*بتطل على=betoll ʿala=looks out on/النيل؟=el-nil?=the Nile | Here you are. Does the room look out on the Nile?
-أيوه،=Aywa,=yes/في=fi=on/*الدور التالت.=el-dor el-talet.=the third floor | Yes, it's on the third floor.
+اتفضل.=Etfaddal.=here you are/الأوضة=El-oda=the room/*بتطل على=betoll ʿala=looks out on/النيل؟=en-nil?=the Nile | Here you are. Does the room look out on the Nile?
+أيوه،=Aywa,=yes/في=fi=on/*الدور التالت.=ed-dor et-talet.=the third floor | Yes, it's on the third floor.
 فيه=Fih=is there/*أسانسير؟=asanser?=a lift
 طبعاً.=Tabʿan.=of course/اتفضل=Etfaddal=here is/*المفتاح.=el-moftah.=the key
-شكراً.=Shukran.=thank you/*الفطار=El-fetar=breakfast/الساعة كام؟=el-saʿa kam?=what time
+شكراً.=Shukran.=thank you/*الفطار=El-fetar=breakfast/الساعة كام؟=es-saʿa kam?=what time
 >أوضة،=Oda,=a room/لو سمحت.=law samaht.=please
 >اتفضل.=Etfaddal.=here you are
 >فيه=Fih=is there/أسانسير؟=asanser?=a lift
->الفطار=El-fetar=breakfast/الساعة كام؟=el-saʿa kam?=what time
+>الفطار=El-fetar=breakfast/الساعة كام؟=es-saʿa kam?=what time
 
 @ask
 want: Ask for two more towels./Ask for the wifi password./You found it. The pillow is hard./Say thank you. Ask when the pool closes.
@@ -241,7 +241,7 @@ want: Ask for two more towels./Ask for the wifi password./You found it. The pill
 
 @aircon
 الاستقبال،=El-este'bal,=reception/أهلاً.=ahlan.=hello
-*التكييف=El-takyif=the air con/*مش شغال.=mish shaghal.=isn't working
+*التكييف=Et-takyif=the air con/*مش شغال.=mish shaghal.=isn't working
 أوضة=Oda=room/كام؟=kam?=which number | Which room?
 ميتين وتلاتة.=Miteen wtalata.=203/الأوضة=El-oda=the room/*حر=harr=hot/أوي.=awi.=very | 203. The room's very hot.
 آسف!=Asef!=sorry/هبعتلك=Habʿatlak=I'll send you/حد=hadd=someone/حالاً.=halan.=right away
@@ -259,7 +259,7 @@ want: Some chewing gum and a bottle of water./Very cold. Ask for a phone charger
 *لبان=Leban=chewing gum/وإزازة=w ezazet=and a bottle of/ميه،=mayya,=water/لو سمحت.=law samaht.=please | Some chewing gum and a bottle of water, please.
 تحب=Teheb=would you like/الميه=el-mayya=the water/ساقعة؟=sa'ʿa?=cold
 *ساقعة=Sa'ʿa=cold/أوي.=awi.=very/عندك=ʿAndak=do you have/*شاحن=shahen=a charger/*موبايل؟=mobayel?=mobile
-عندي=ʿAndi=I have/ده،=da,=this one/بمية جنيه.=bi-mit gineh.=for a hundred pounds | I've got this one, a hundred pounds.
+عندي=ʿAndi=I have/ده،=da,=this one/بمية جنيه.=bi-mit gineh.=for a hundred pounds | I've got this one, 100 Egyptian pounds.
 *غالي=Ghali=expensive/شوية.=shwayya.=a bit/فيه=Fih=is there/حاجة=haga=something/*أرخص؟=arkhas?=cheaper | It's a bit expensive. Is there anything cheaper?
 لا،=La,=no/بس=bass=but/ده=da=this one/كويس.=kwayyes.=good
 ماشي،=Mashi,=all right/*هاخده.=hakhdo.=I'll take it/مفيش=Mafish=there isn't/معايا=maʿaya=with me/*فكة.=fakka.=small change
@@ -275,7 +275,7 @@ want: Ask where the eggs are./Ask for lactose-free milk./That's a shame. Ask for
 *البيض=El-beid=the eggs/فين؟=fein?=where
 في الآخر،=Fi el-akher,=at the back/جنب=ganb=next to/الجبنة.=el-gebna.=the cheese | At the back, next to the cheese.
 عندك=ʿAndak=do you have/*لبن=laban=milk/من غير=min gheir=without/*لاكتوز؟=laktoz?=lactose
-*خلص.=Kheles.=it's run out/هييجي=Hayigi=it'll come/بكرة=bokra=tomorrow/*الصبح.=el-sobh.=in the morning | It's run out. There'll be more tomorrow morning.
+*خلص.=Kheles.=it's run out/هييجي=Hayigi=it'll come/بكرة=bokra=tomorrow/*الصبح.=es-sobh.=in the morning | It's run out. There'll be more tomorrow morning.
 *يا خسارة.=Ya khsara.=that's a shame/ممكن=Mumkin=can I have/*جبنة بيضا=gebna beida=white cheese/كمان؟=kaman?=too | That's a shame. Can I have some white cheese too?
 تحب=Teheb=would you like/قد إيه؟=addi eh?=how much
 *ربع كيلو،=Robʿ kilo,=a quarter of a kilo/لو سمحت.=law samaht.=please | A quarter of a kilo, please.
@@ -290,7 +290,7 @@ want: Ask if they have this shirt in blue./Medium. Ask to try it on./It's a bit 
 *القميص=El-amis=the shirt/ده،=da,=this/فيه=fih=is there/منه=menno=of it/*أزرق؟=azra'?=blue | This shirt, do you have it in blue?
 مقاسك=Ma'asak=your size/كام؟=kam?=what
 *ميديم.=Medium.=medium/ممكن=Mumkin=can I/*أقيسه؟=a'iso?=try it on
-أكيد،=Akid,=certainly/هناك=henak=over there/على الشمال.=ʿala el-shmal.=on the left
+أكيد،=Akid,=certainly/هناك=henak=over there/على الشمال.=ʿala esh-shmal.=on the left
 *ضيق=Dayya'=tight/شوية.=shwayya.=a bit/فيه=Fih=is there/*مقاس=ma'as=a size/*أكبر؟=akbar?=bigger | It's a bit tight. Is there a bigger size?
 اتفضل.=Etfaddal.=here you are/*لايق عليك=Laye' ʿaleik=it suits you/أوي!=awi!=really
 شكراً!=Shukran!=thank you/هاخده.=Hakhdo.=I'll take it
@@ -323,25 +323,25 @@ want: You work in a school./You like it but it's tiring. Ask what they do./That'
 بطبخ=Batbokh=I cook/في=fi=in/مطعم،=matʿam,=a restaurant/كل=kol=every/ليلة.=leila.=night | I cook in a restaurant, every night.
 شغل=Shoghl=work/*صعب!=saʿb!=hard/*أجازتك=Agaztak=your day off/إمتى؟=emta?=when | That's hard work! When's your day off?
 *يوم الاتنين=Yom el-etnein=on Mondays/بس.=bass.=only
-أجازتي=Agazti=my days off are/*الجمعة=el-gomʿa=Friday/والسبت.=wel-sabt.=and Saturday | My days off are Friday and Saturday.
+أجازتي=Agazti=my days off are/*الجمعة=el-gomʿa=Friday/والسبت.=wes-sabt.=and Saturday | My days off are Friday and Saturday.
 >في=Fi=in/مدرسة.=madrasa.=a school
 >أيوه،=Aywa,=yes/أوي.=awi.=very much
 >شغل=Shoghl=work/صعب!=saʿb!=hard | That's hard work!
->الجمعة=El-gomʿa=Friday/والسبت.=wel-sabt.=and Saturday | Friday and Saturday.
+>الجمعة=El-gomʿa=Friday/والسبت.=wes-sabt.=and Saturday | Friday and Saturday.
 
 @weather
 twist: A sandstorm is coming tonight, so tell them.
 want: Very! It's raining in London./You like the sun, but it burns./They're right. Ask if there's a breeze at night./Good. You'll go for a walk later.
-*الجو=El-gaw=the weather/حر=harr=hot/أوي=awi=very/النهارده!=el-naharda!=today
+*الجو=El-gaw=the weather/حر=harr=hot/أوي=awi=very/النهارده!=en-naharda!=today
 أوي!=Awi!=very/في=Fi=in/لندن=London=London/*بتمطر.=betmattar.=it's raining
 هنا=Hina=here/فيه شمس=fih shams=it's sunny/كل يوم.=kol yom.=every day
-بحب=Bahebb=I like/*الشمس،=el-shams,=the sun/بس=bass=but/*بتحرقني.=btehra'ni.=it burns me
+بحب=Bahebb=I like/*الشمس،=esh-shams,=the sun/بس=bass=but/*بتحرقني.=btehra'ni.=it burns me
 لازم=Lazem=you need/*كاب=kab=a cap/وميه.=wmayya.=and water | You need a cap and water.
 *عندك حق.=ʿAndak ha'.=you're right/فيه=Fih=is there/هوا=hawa=a breeze/بالليل؟=bel-leil?=at night | You're right. Is there a breeze at night?
 شوية.=Shwayya.=a bit/الجو=El-gaw=the weather/*بيبرد.=byebrad.=cools down
 كويس.=Kwayyes.=good/*هتمشى=Hatmasha=I'll go for a walk/بعدين.=baʿden.=later
 >حر=Harr=hot/أوي!=awi!=very
->بحب=Bahebb=I like/الشمس.=el-shams.=the sun
+>بحب=Bahebb=I like/الشمس.=esh-shams.=the sun
 >عندك حق.=ʿAndak ha'.=you're right
 >هتمشى.=Hatmasha.=I'll go for a walk
 
@@ -349,12 +349,12 @@ want: Very! It's raining in London./You like the sun, but it burns./They're righ
 twist: It might be too hot, so suggest the cinema instead.
 want: Nothing. Suggest a walk by the Nile./Perfect. Ask where you'll meet./Ask if they can do a bit later./Agree. See you tomorrow.
 هتعمل=Hateʿmel=will you do/إيه=eh=what/بكرة؟=bokra?=tomorrow
-ولا حاجة.=Wala haga.=nothing/*نتمشى=Netmasha=shall we go for a walk/على النيل؟=ʿala el-nil?=by the Nile | Nothing. Shall we go for a walk by the Nile?
-عندي=ʿAndi=I have/شغل=shoghl=work/الصبح.=el-sobh.=in the morning/*بعد الضهر؟=Baʿd el-dohr?=in the afternoon
+ولا حاجة.=Wala haga.=nothing/*نتمشى=Netmasha=shall we go for a walk/على النيل؟=ʿala en-nil?=by the Nile | Nothing. Shall we go for a walk by the Nile?
+عندي=ʿAndi=I have/شغل=shoghl=work/الصبح.=es-sobh.=in the morning/*بعد الضهر؟=Baʿd ed-dohr?=in the afternoon
 تمام.=Tamam.=perfect/*نتقابل=Net'abel=shall we meet/فين؟=fein?=where
-في=Fi=in/*ميدان=midan=square/التحرير،=el-tahrir,=Tahrir/الساعة خمسة.=el-saʿa khamsa.=at five | In Tahrir Square, at five.
+في=Fi=in/*ميدان=midan=square/التحرير،=et-tahrir,=Tahrir/الساعة خمسة.=es-saʿa khamsa.=at five | In Tahrir Square, at five.
 ينفع=Yenfaʿ=does it work/*متأخر=met'akhar=late/شوية؟=shwayya?=a bit
-خلاص،=Khalas,=all right then/*الساعة ستة.=el-saʿa setta.=at six | All right, at six then.
+خلاص،=Khalas,=all right then/*الساعة ستة.=es-saʿa setta.=at six | All right, at six then.
 *اتفقنا!=Ettafa'na!=agreed/*أشوفك=Ashufak=see you/بكرة.=bokra.=tomorrow | Agreed! See you tomorrow.
 >ولا حاجة.=Wala haga.=nothing
 >نتقابل=Net'abel=shall we meet/فين؟=fein?=where
@@ -367,16 +367,16 @@ goals: Get chairs and an umbrella/Say where you'd like them/Ask about the sea
 want: Two, and an umbrella. Ask how much they are./OK. At the front, by the sea./No problem. Ask if the water's warm./Say thanks. Ask where the shower is.
 صباح الخير!=Sabah el-kheir!=good morning/تحبوا=Tehebbu=would you like/*كراسي؟=karasi?=chairs | Good morning! Would you like chairs?
 أيوه،=Aywa,=yes/كرسيين=korsiyyein=two chairs/وشمسية.=wshamseyya.=and an umbrella/بكام؟=Bikam?=how much | Yes, two chairs and an umbrella. How much are they?
-مية جنيه=Mit gineh=a hundred pounds/طول=tul=all/اليوم.=el-yom.=day | A hundred pounds all day.
+مية جنيه=Mit gineh=a hundred pounds/طول=tul=all/اليوم.=el-yom.=day | 100 Egyptian pounds all day.
 ماشي.=Mashi.=OK/*قدام،=Oddam,=at the front/جنب=ganb=by/*البحر.=el-bahr.=the sea | OK. At the front, by the sea.
-الصف=El-saff=the row/الأول=el-awwel=front/*مليان.=malyan.=full
+الصف=Es-saff=the row/الأول=el-awwel=front/*مليان.=malyan.=full
 *مش مشكلة.=Mish moshkela.=no problem/الميه=El-mayya=the water/*دافية؟=dafya?=warm | No problem. Is the water warm?
 جميلة!=Gamila!=lovely/خلي بالك من=Khalli balak min=watch out for/*القناديل.=el-'anadil.=the jellyfish | It's lovely! Watch out for jellyfish.
-شكراً.=Shukran.=thank you/*الدش=El-dosh=the shower/فين؟=fein?=where | Thank you. Where's the shower?
+شكراً.=Shukran.=thank you/*الدش=Ed-dosh=the shower/فين؟=fein?=where | Thank you. Where's the shower?
 >كرسيين،=Korsiyyein,=two chairs/لو سمحت.=law samaht.=please | Two chairs, please.
 >قدام،=Oddam,=at the front/لو سمحت.=law samaht.=please
 >مش مشكلة.=Mish moshkela.=no problem | No problem.
->الدش=El-dosh=the shower/فين؟=fein?=where | Where's the shower?
+>الدش=Ed-dosh=the shower/فين؟=fein?=where | Where's the shower?
 
 @invite
 twist: Your mother-in-law is coming and she talks very fast.
@@ -384,13 +384,13 @@ want: You'd love to. Ask what to bring./You'll bring some sweets. Ask what time.
 تيجي=Tigi=will you come/*تتعشى=tetʿasha=to have dinner/عندنا=ʿandena=at our place/*يوم الخميس؟=yom el-khamis?=on Thursday | Will you come for dinner on Thursday?
 *يا ريت!=Ya reit!=I'd love to/*أجيب=Agib=shall I bring/إيه=eh=what/معايا؟=maʿaya?=with me
 ولا حاجة،=Wala haga,=nothing/*تعالى=taʿala=come/بس!=bass!=just | Nothing, just come!
-هجيب=Hagib=I'll bring/*حلويات.=halaweyyat.=sweets/الساعة كام؟=El-saʿa kam?=what time | I'll bring some sweets. What time?
-الساعة تسعة.=El-saʿa tesʿa.=at nine/بتاكل=Btakol=do you eat/كل حاجة؟=kol haga?=everything
+هجيب=Hagib=I'll bring/*حلويات.=halaweyyat.=sweets/الساعة كام؟=Es-saʿa kam?=what time | I'll bring some sweets. What time?
+الساعة تسعة.=Es-saʿa tesʿa.=at nine/بتاكل=Btakol=do you eat/كل حاجة؟=kol haga?=everything
 ما باكلش=Ma bakolsh=I don't eat/لحمة،=lahma,=meat/بس=bass=but/باكل=bakol=I eat/أي حاجة تانية.=ayy haga tanya.=anything else | I don't eat meat, but I eat anything else.
 ولا يهمك.=Wala yehemmak.=no problem/عارف=ʿAref=do you know/البيت؟=el-beit?=the house | No problem. Do you know where the house is?
 لا.=La.=no/ممكن=Mumkin=can you/*تبعتلي=tebʿatli=send me/*العنوان؟=el-ʿenwan?=the address
 >يا ريت!=Ya reit!=I'd love to
->الساعة كام؟=El-saʿa kam?=what time
+>الساعة كام؟=Es-saʿa kam?=what time
 >ما باكلش=Ma bakolsh=I don't eat/لحمة.=lahma.=meat
 >العنوان=El-ʿenwan=the address/إيه؟=eh?=what
 
@@ -415,12 +415,12 @@ can: wish someone a happy birthday
 role: a delighted host whose birthday it is, using the friendly you
 goals: Wish them well/Give them a present/Talk about your birthday
 want: Say happy birthday. You brought a present./A little juice. Ask who's coming./How lovely! Say the cake looks amazing./In May. You'll have a party.
-اتفضل!=Etfaddal!=come in/النهارده=El-naharda=today is/عيد ميلادي.=ʿid miladi.=my birthday | Come in! It's my birthday today.
+اتفضل!=Etfaddal!=come in/النهارده=En-naharda=today is/عيد ميلادي.=ʿid miladi.=my birthday | Come in! It's my birthday today.
 *كل سنة وإنت طيب!=Kol sana winta tayyeb!=happy birthday/دي=Di=this is/*هدية=hedeyya=a present/عشانك.=ʿashanak.=for you | Happy birthday! This is a present for you.
 شكراً!=Shukran!=thank you/تشرب=Teshrab=will you drink/إيه؟=eh?=what | Thank you! What will you drink?
 شوية=Shwayyet=a little/عصير.=ʿasir.=juice/*مين=Meen=who/*جاي؟=gayy?=is coming | A little juice. Who's coming?
 العيلة=El-ʿela=the family/كلها=kollaha=whole/والجيران!=wel-giran!=and the neighbours | The whole family and the neighbours!
-يا سلام!=Ya salam!=how lovely/*التورتة=El-torta=the cake/شكلها=shaklaha=looks/تحفة.=tohfa.=amazing | How lovely! The cake looks amazing.
+يا سلام!=Ya salam!=how lovely/*التورتة=Et-torta=the cake/شكلها=shaklaha=looks/تحفة.=tohfa.=amazing | How lovely! The cake looks amazing.
 *عيد ميلادك=ʿId miladak=your birthday/إمتى؟=emta?=when | When's your birthday?
 *في مايو.=Fi mayo.=in May/هعمل=Haʿmel=I'll have/*حفلة!=hafla!=a party
 >كل سنة وإنت طيب!=Kol sana winta tayyeb!=happy birthday | Happy birthday!
@@ -476,7 +476,7 @@ role: a calm doctor in a small clinic
 @breakdown
 twist: Your van is on the other side of the city, so ask if they're somewhere safe.
 want: Your car won't start./On the road to Alexandria./You don't know. There's a strange noise./Say thanks. You'll wait for them here.
-خدمة الطريق،=Khedmet el-tari',=road service/أهلاً.=ahlan.=hello
+خدمة الطريق،=Khedmet et-tari',=road service/أهلاً.=ahlan.=hello
 عربيتي=ʿArabeyyeti=my car/*مش بتدور.=mish betdur.=won't start
 إنت=Inta=you/فين؟=fein?=where
 على=ʿAla=on/*طريق=tari'=road/إسكندرية.=Eskendereyya.=Alexandria | On the road to Alexandria.

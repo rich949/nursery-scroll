@@ -127,7 +127,7 @@ El próximo sale en una hora.
 La calle está cortada. Vamos por otro sitio.
 Hoy solo hay uno, a las ocho.
 No, el seguro se paga aparte.
-Aquí es autoservicio.
+-
 Su habitación todavía no está lista.
 Se las traigo esta tarde.
 No puede ir nadie hasta mañana.
@@ -543,7 +543,7 @@ Następny jest za godzinę.
 Droga jest zamknięta. Pojedziemy inaczej.
 Dzisiaj jest tylko jeden, o ósmej.
 Nie, ubezpieczenie jest dodatkowo płatne.
-Tutaj tankuje się samemu.
+-
 Pokój nie jest jeszcze gotowy.
 Przyniosę je po południu.
 Nikt nie może przyjść przed jutrem.
@@ -637,7 +637,7 @@ ja: `すみません、今日は現金だけです。 | Sumimasen, kyō wa genki
 これを一日二回、食前に飲んでください。 | Kore o ichinichi ni-kai, shokuzen ni nonde kudasai.
 白いパンしか残っていません。 | Shiroi pan shika nokotte imasen.
 席は中だけです。 | Seki wa naka dake desu.
-今日は魚がありません。肉だけです。 | Kyō wa sakana ga arimasen. Niku dake desu.
+今日は魚がありません。肉だけです。 | Kyō wa sakana ga arimasen. Niku dake desu. | | 3
 はい、ナッツが入っています。 | Hai, nattsu ga haitte imasu.
 小さいのしかありません。 | Chiisai no shika arimasen.
 十分かかります。いいですか？ | Juppun kakarimasu. Ii desu ka?
@@ -785,117 +785,117 @@ ko: `죄송해요, 오늘은 현금만 돼요. | Joesonghaeyo, oneureun hyeongeu
 지금 보낼게요. 도착하면 전화하세요. | Jigeum bonaelgeyo. Dochakamyeon jeonhwahaseyo.
 그럼요. 여기에 전화번호를 적어 주세요. | Geureomyo. Yeogie jeonhwabeonhoreul jeogeo juseyo.
 네, 계속 아프면 금요일에 오세요. | Ne, gyesok apeumyeon geumyoire oseyo.`,
-ar: `آسف، النهارده كاش بس. | Āsif, innahārda kāsh bass.
-إنت ساكن قريب من هنا؟ | Inta sākin 'urayyib min hina?
-امشي على طول وبعدين خد أول يمين. | Imshi 'ala ṭūl wi-ba'dēn khud awwil yimīn.
-آسف، الطماطم خلصت. | Āsif, iṭ-ṭamāṭim khilṣit.
-آسف، السمك خلص. | Āsif, is-samak khiliṣ.
-خد ده مرتين في اليوم قبل الأكل. | Khud da marritēn fil-yōm 'abl il-akl.
-فاضل عيش أبيض بس. | Fāḍil 'ēsh abyaḍ bass.
-عندنا ترابيزة جوه بس. | 'Andina tarabēza guwwa bass.
-مفيش سمك النهارده، لحمة بس. | Mafīsh samak innahārda, laḥma bass.
-أيوه، فيه مكسرات. | Aywa, fīh mikassarāt.
-عندنا صغير بس. | 'Andina ṣughayyar bass.
-هياخد عشر دقايق. ماشي؟ | Hayākhud 'ashar da'āyi'. Māshi?
-آسف، مكنة الكارت مش شغالة. | Āsif, makanit ik-kart mish shaghghāla.
-آسف، بكره بالليل كله محجوز. | Āsif, bukra bil-lēl kullu maḥgūz.
-اللي بعده كمان ساعة. | Illi ba'du kamān sā'a.
-الطريق مقفول. هنروح من طريق تاني. | Iṭ-ṭarī' ma'fūl. Hanrūḥ min ṭarī' tāni.
-فيه واحدة بس النهارده، الساعة تمانية. | Fīh waḥda bass innahārda, is-sā'a tamanya.
-لأ، التأمين لوحده. | La', it-ta'mīn li-waḥdu.
+ar: `آسف، النهارده كاش بس. | Asif, en-naharda kash bass.
+إنت ساكن قريب من هنا؟ | Inta sakin 'urayyib min hina?
+امشي على طول وبعدين خد أول يمين. | Imshi ʿala tul wi-baʿdein khud awwil yimin.
+آسف، الطماطم خلصت. | Asif, et-tamatim khilsit.
+آسف، السمك خلص. | Asif, es-samak khilis.
+خد ده مرتين في اليوم قبل الأكل. | Khud da marritein fel-yom 'abl el-akl.
+فاضل عيش أبيض بس. | Fadil ʿeish abyad bass.
+عندنا ترابيزة جوه بس. | ʿAndina tarabeiza guwwa bass.
+مفيش سمك النهارده، لحمة بس. | Mafish samak en-naharda, lahma bass.
+أيوه، فيه مكسرات. | Aywa, fih mikassarat.
+عندنا صغير بس. | ʿAndina sughayyar bass.
+هياخد عشر دقايق. ماشي؟ | Hayakhud ʿashar da'ayi'. Mashi?
+آسف، مكنة الكارت مش شغالة. | Asif, makanit el-kart mish shaghghala.
+آسف، بكره بالليل كله محجوز. | Asif, bukra bel-leil kullu mahguz.
+اللي بعده كمان ساعة. | Illi baʿdu kaman saʿa.
+الطريق مقفول. هنروح من طريق تاني. | Et-tari' ma'ful. Hanruh min tari' tani.
+فيه واحدة بس النهارده، الساعة تمانية. | Fih wahda bass en-naharda, es-saʿa tamanya.
+لأ، التأمين لوحده. | La', et-ta'min li-wahdu.
 هنا بتموّن بنفسك. | Hina bitmawwin bi-nafsak.
-أوضتك لسه مش جاهزة. | Uḍtak lissa mish gahza.
-هجيبهم بعد الضهر. | Hagibhum ba'd iḍ-ḍuhr.
-محدش هيقدر ييجي قبل بكره. | Maḥaddish hayi'dar yīgi 'abl bukra.
-عندنا أزايز صغيرة بس. | 'Andina azāyiz ṣughayyara bass.
-البيض خلص. | Il-bēḍ khiliṣ.
-عندنا الأسود بس. | 'Andina il-iswid bass.
+أوضتك لسه مش جاهزة. | Udtak lissa mish gahza.
+هجيبهم بعد الضهر. | Hagibhum baʿd ed-duhr.
+محدش هيقدر ييجي قبل بكره. | Mahaddish hayi'dar yigi 'abl bukra.
+عندنا أزايز صغيرة بس. | ʿAndina azayiz sughayyara bass.
+البيض خلص. | El-beid khilis.
+عندنا الأسود بس. | ʿAndina el-iswid bass.
 إنت متجوز؟ | Inta mitgawwiz?
-بقالك قد إيه بتشتغل هناك؟ | Ba'ālak 'add ēh bitishtaghal hināk?
-بكره هتمطر. | Bukra hatmaṭṭar.
-بكره مش هقدر. نروح يوم الحد؟ | Bukra mish ha'dar. Nirūḥ yōm il-ḥadd?
-فاضل واحد بس. | Fāḍil wāḥid bass.
-تقدر تيجي يوم الحد بدل كده؟ | Ti'dar tīgi yōm il-ḥadd badal kida?
-أيوه، لو سمحت. هات الكوبايات. | Aywa, law samaḥt. Hāt ik-kubbayāt.
-شكراً! إنت جعان؟ | Shukran! Inta ga'ān?
-إحنا بدأنا ناكل خلاص. | Iḥna bada'na nākul khalāṣ.
-حد جاب شنطة النهارده الصبح. | Ḥadd gāb shanṭa innahārda iṣ-ṣubḥ.
-أكلت إيه امبارح؟ | Akalt ēh imbāriḥ?
-مش هنقدر نيجي قبل بالليل. | Mish hani'dar nīgi 'abl bil-lēl.
-طبعاً. حطه هنا لو سمحت. | Ṭab'an. Ḥuṭṭu hina law samaḥt.
-تلات مرات في اليوم بعد الأكل. | Talat marrāt fil-yōm ba'd il-akl.
-كيكة التفاح. عملتها النهارده الصبح. | Kēkit it-tuffāḥ. 'Amaltaha innahārda iṣ-ṣubḥ.
-طبعاً. السمك حلو قوي النهارده. | Ṭab'an. Is-samak ḥilw 'awi innahārda.
-أربعين جنيه لو سمحت. | Arbi'īn ginēh law samaḥt.
-المحطة الرابعة، جنب السوق. | Il-maḥaṭṭa ir-rab'a, gamb is-sū'.
-الساعة ستة بالليل. متتأخرش. | Is-sā'a sitta bil-lēl. Matit'akhkharsh.
-سولار. خد بالك. | Sulār. Khud bālak.
-من سبعة لعشرة، تحت. | Min sab'a li-'ashara, taḥt.
-الساعة تسعة بالليل. | Is-sā'a tis'a bil-lēl.
-لأ، ساكنين بعيد. بشوفهم في الصيف. | La', saknīn bi'īd. Bashufhum fiṣ-ṣēf.
-ورا القهوة، على الشمال. | Wara il-'ahwa, 'ash-shimāl.
-هبعته دلوقتي. كلمني لما توصل. | Hab'atu dilwa'ti. Kallimni lamma tiwṣal.
-طبعاً. اكتب رقمك هنا. | Ṭab'an. Iktib ra'mak hina.
-أيوه، يوم الجمعة، لو لسه بيوجعك. | Aywa, yōm il-gum'a, law lissa biyiwga'ak.`,
-hi: `माफ़ कीजिए, आज सिर्फ़ कैश चलेगा। | Māf kījie, āj sirf kaish chalegā.
-आप यहीं आसपास रहते हैं? | Āp yahīṁ āspās rahte haiṁ?
-सीधे जाइए, फिर पहला दायाँ मोड़ लीजिए। | Sīdhe jāie, phir pahlā dāyāṁ moṛ lījie.
-माफ़ कीजिए, टमाटर ख़त्म हो गए। | Māf kījie, ṭamāṭar khatm ho gae.
-माफ़ कीजिए, मछली ख़त्म हो गई। | Māf kījie, machhlī khatm ho gaī.
-इसे दिन में दो बार, खाने से पहले लीजिए। | Ise din meṁ do bār, khāne se pahle lījie.
-सिर्फ़ सफ़ेद ब्रेड बची है। | Sirf safed breḍ bachī hai.
-सिर्फ़ अंदर टेबल ख़ाली है। | Sirf andar ṭebal khālī hai.
-आज पनीर नहीं है, सिर्फ़ दाल है। | Āj panīr nahīṁ hai, sirf dāl hai. | There's no paneer today, only dal.
-हाँ, इसमें मेवे हैं। | Hāṁ, ismeṁ meve haiṁ.
-हमारे पास सिर्फ़ छोटी है। | Hamāre pās sirf chhoṭī hai.
-दस मिनट लगेंगे। ठीक है? | Das minaṭ lageṁge. Ṭhīk hai?
-माफ़ कीजिए, कार्ड मशीन ख़राब है। | Māf kījie, kārḍ mashīn kharāb hai.
-माफ़ कीजिए, कल शाम सब बुक है। | Māf kījie, kal shām sab buk hai.
-अगली एक घंटे बाद आएगी। | Aglī ek ghanṭe bād āegī.
-सड़क बंद है। दूसरे रास्ते से चलेंगे। | Saṛak band hai. Dūsre rāste se chaleṁge.
-आज सिर्फ़ एक है, आठ बजे। | Āj sirf ek hai, āṭh baje.
-नहीं, हेलमेट के पैसे अलग हैं। | Nahīṁ, helmeṭ ke paise alag haiṁ. | No, the helmet is extra.
-यहाँ ख़ुद भरना होता है। | Yahāṁ khud bharnā hotā hai.
-आपका कमरा अभी तैयार नहीं है। | Āpkā kamrā abhī taiyār nahīṁ hai.
-मैं दोपहर में ले आऊँगा। | Maiṁ dopahar meṁ le āūṁgā.
-कल से पहले कोई नहीं आ सकता। | Kal se pahle koī nahīṁ ā saktā.
-हमारे पास सिर्फ़ छोटी बोतल है। | Hamāre pās sirf chhoṭī botal hai.
-अंडे ख़त्म हो गए। | Aṇḍe khatm ho gae.
-यह सिर्फ़ काले रंग में है। | Yah sirf kāle raṁg meṁ hai.
-आपकी शादी हो गई है? | Āpkī shādī ho gaī hai?
-आप वहाँ कब से काम कर रहे हैं? | Āp vahāṁ kab se kām kar rahe haiṁ?
-कल बारिश होगी। | Kal bārish hogī.
-कल मैं नहीं आ सकता। रविवार को चलें? | Kal maiṁ nahīṁ ā saktā. Ravivār ko chaleṁ?
-सिर्फ़ एक बची है। | Sirf ek bachī hai.
-क्या आप रविवार को आ सकते हैं? | Kyā āp ravivār ko ā sakte haiṁ?
-हाँ, प्लीज़। गिलास ले आइए। | Hāṁ, plīz. Gilās le āie.
-शुक्रिया! भूख लगी है? | Shukriyā! Bhūkh lagī hai?
-हमने खाना शुरू कर दिया है। | Hamne khānā shurū kar diyā hai.
-आज सुबह कोई एक बैग दे गया। | Āj subah koī ek baig de gayā.
-आपने कल क्या खाया था? | Āpne kal kyā khāyā thā?
-हम शाम से पहले नहीं आ सकते। | Ham shām se pahle nahīṁ ā sakte.
-ज़रूर। कार्ड यहाँ लगाइए। | Zarūr. Kārḍ yahāṁ lagāie.
-दिन में तीन बार, खाने के बाद। | Din meṁ tīn bār, khāne ke bād.
-सेब का केक। आज सुबह बनाया है। | Seb kā kek. Āj subah banāyā hai.
-ज़रूर। आज मछली बहुत अच्छी है। | Zarūr. Āj machhlī bahut achchhī hai.
-एक सौ बीस रुपये। | Ek sau bīs rupaye.
-चौथे स्टॉप पर, बाज़ार के पास। | Chauthe sṭop par, bāzār ke pās.
-शाम छह बजे। देर मत कीजिए। | Shām chhah baje. Der mat kījie.
+بقالك قد إيه بتشتغل هناك؟ | Ba'alak 'add eh bitishtaghal hinak?
+بكره هتمطر. | Bukra hatmattar.
+بكره مش هقدر. نروح يوم الحد؟ | Bukra mish ha'dar. Niruh yom el-hadd?
+فاضل واحد بس. | Fadil wahid bass.
+تقدر تيجي يوم الحد بدل كده؟ | Ti'dar tigi yom el-hadd badal kida?
+أيوه، لو سمحت. هات الكوبايات. | Aywa, law samaht. Hat el-kubbayat.
+شكراً! إنت جعان؟ | Shukran! Inta gaʿan?
+إحنا بدأنا ناكل خلاص. | Ihna bada'na nakul khalas.
+حد جاب شنطة النهارده الصبح. | Hadd gab shanta en-naharda es-subh.
+أكلت إيه امبارح؟ | Akalt eh imbarih?
+مش هنقدر نيجي قبل بالليل. | Mish hani'dar nigi 'abl bel-leil.
+طبعاً. حطه هنا لو سمحت. | Tabʿan. Huttu hina law samaht.
+تلات مرات في اليوم بعد الأكل. | Talat marrat fel-yom baʿd el-akl.
+كيكة التفاح. عملتها النهارده الصبح. | Keikit et-tuffah. ʿAmaltaha en-naharda es-subh.
+طبعاً. السمك حلو قوي النهارده. | Tabʿan. Es-samak hilw 'awi en-naharda.
+أربعين جنيه لو سمحت. | Arbiʿin gineh law samaht.
+المحطة الرابعة، جنب السوق. | El-mahatta er-rabʿa, gamb es-su'.
+الساعة ستة بالليل. متتأخرش. | Es-saʿa sitta bel-leil. Matit'akhkharsh.
+سولار. خد بالك. | Sular. Khud balak.
+من سبعة لعشرة، تحت. | Min sabʿa li-ʿashara, taht.
+الساعة تسعة بالليل. | Es-saʿa tisʿa bel-leil.
+لأ، ساكنين بعيد. بشوفهم في الصيف. | La', saknin biʿid. Bashufhum fes-seif.
+ورا القهوة، على الشمال. | Wara el-'ahwa, ʿash-shimal.
+هبعته دلوقتي. كلمني لما توصل. | Habʿatu dilwa'ti. Kallimni lamma tiwsal.
+طبعاً. اكتب رقمك هنا. | Tabʿan. Iktib ra'mak hina.
+أيوه، يوم الجمعة، لو لسه بيوجعك. | Aywa, yom el-gumʿa, law lissa biyiwgaʿak.`,
+hi: `माफ़ कीजिए, आज सिर्फ़ कैश चलेगा। | Maaf keejiye, aaj sirf cash chalega.
+आप यहीं आसपास रहते हैं? | Aap yaheen aaspaas rehte hain?
+सीधे जाइए, फिर पहला दायाँ मोड़ लीजिए। | Seedhe jaiye, phir pehla daayaan mod leejiye.
+माफ़ कीजिए, टमाटर ख़त्म हो गए। | Maaf keejiye, tamaatar khatm ho gae.
+माफ़ कीजिए, मछली ख़त्म हो गई। | Maaf keejiye, machhli khatm ho gai.
+इसे दिन में दो बार, खाने से पहले लीजिए। | Ise din mein do baar, khaane se pehle leejiye.
+सिर्फ़ सफ़ेद ब्रेड बची है। | Sirf safed bread bachi hai.
+सिर्फ़ अंदर टेबल ख़ाली है। | Sirf andar table khaali hai.
+आज पनीर नहीं है, सिर्फ़ दाल है। | Aaj paneer nahin hai, sirf daal hai. | There's no paneer today, only dal.
+हाँ, इसमें मेवे हैं। | Haan, ismein meve hain.
+हमारे पास सिर्फ़ छोटी है। | Hamaare paas sirf chhoti hai.
+दस मिनट लगेंगे। ठीक है? | Das minute lagenge. Theek hai?
+माफ़ कीजिए, कार्ड मशीन ख़राब है। | Maaf keejiye, card machine kharaab hai.
+माफ़ कीजिए, कल शाम सब बुक है। | Maaf keejiye, kal shaam sab book hai.
+अगली एक घंटे बाद आएगी। | Agli ek ghante baad aaegi.
+सड़क बंद है। दूसरे रास्ते से चलेंगे। | Sadak band hai. Doosre raaste se chalenge.
+आज सिर्फ़ एक है, आठ बजे। | Aaj sirf ek hai, aath baje.
+नहीं, हेलमेट के पैसे अलग हैं। | Nahin, helmet ke paise alag hain. | No, the helmet is extra.
+यहाँ ख़ुद भरना होता है। | Yahaan khud bharna hota hai.
+आपका कमरा अभी तैयार नहीं है। | Aapka kamra abhi taiyaar nahin hai.
+मैं दोपहर में ले आऊँगा। | Main dopahar mein le aaoonga.
+कल से पहले कोई नहीं आ सकता। | Kal se pehle koi nahin aa sakta.
+हमारे पास सिर्फ़ छोटी बोतल है। | Hamaare paas sirf chhoti botal hai.
+अंडे ख़त्म हो गए। | Ande khatm ho gae.
+यह सिर्फ़ काले रंग में है। | Yeh sirf kaale rang mein hai.
+आपकी शादी हो गई है? | Aapki shaadi ho gai hai?
+आप वहाँ कब से काम कर रहे हैं? | Aap vahaan kab se kaam kar rahe hain?
+कल बारिश होगी। | Kal baarish hogi.
+कल मैं नहीं आ सकता। रविवार को चलें? | Kal main nahin aa sakta. Ravivaar ko chalein?
+सिर्फ़ एक बची है। | Sirf ek bachi hai.
+क्या आप रविवार को आ सकते हैं? | Kya aap ravivaar ko aa sakte hain?
+हाँ, प्लीज़। गिलास ले आइए। | Haan, please. Gilaas le aaiye.
+शुक्रिया! भूख लगी है? | Shukriya! Bhookh lagi hai?
+हमने खाना शुरू कर दिया है। | Hamne khaana shuroo kar diya hai.
+आज सुबह कोई एक बैग दे गया। | Aaj subah koi ek bag de gaya.
+आपने कल क्या खाया था? | Aapne kal kya khaaya tha?
+हम शाम से पहले नहीं आ सकते। | Hum shaam se pehle nahin aa sakte.
+ज़रूर। कार्ड यहाँ लगाइए। | Zaroor. Card yahaan lagaiye.
+दिन में तीन बार, खाने के बाद। | Din mein teen baar, khaane ke baad.
+सेब का केक। आज सुबह बनाया है। | Seb ka cake. Aaj subah banaaya hai.
+ज़रूर। आज मछली बहुत अच्छी है। | Zaroor. Aaj machhli bahut achchhi hai.
+एक सौ बीस रुपये। | Ek sau bees rupaye.
+चौथे स्टॉप पर, बाज़ार के पास। | Chauthe stop par, baazaar ke paas.
+शाम छह बजे। देर मत कीजिए। | Shaam chhah baje. Der mat keejiye.
 -
-सात से दस बजे तक, नीचे। | Sāt se das baje tak, nīche.
-रात नौ बजे। | Rāt nau baje.
-नहीं, वे दूर रहते हैं। गर्मियों में मिलता हूँ। | Nahīṁ, ve dūr rahte haiṁ. Garmiyoṁ meṁ miltā hūṁ.
-कैफ़े के पीछे, बाईं तरफ़। | Kaife ke pīchhe, bāīṁ taraf.
-अभी भेजता हूँ। पहुँचकर फ़ोन कीजिए। | Abhī bhejtā hūṁ. Pahuṁchkar fon kījie.
-ज़रूर। यहाँ अपना नंबर लिखिए। | Zarūr. Yahāṁ apnā nambar likhie.
-हाँ, शुक्रवार को, अगर तब भी दर्द हो। | Hāṁ, shukravār ko, agar tab bhī dard ho.`,
+सात से दस बजे तक, नीचे। | Saat se das baje tak, neeche.
+रात नौ बजे। | Raat nau baje.
+नहीं, वे दूर रहते हैं। गर्मियों में मिलता हूँ। | Nahin, ve door rehte hain. Garmiyon mein milta hoon.
+कैफ़े के पीछे, बाईं तरफ़। | Cafe ke peechhe, baaeen taraf.
+अभी भेजता हूँ। पहुँचकर फ़ोन कीजिए। | Abhi bhejta hoon. Pahunchkar phone keejiye.
+ज़रूर। यहाँ अपना नंबर लिखिए। | Zaroor. Yahaan apna number likhiye.
+हाँ, शुक्रवार को, अगर तब भी दर्द हो। | Haan, shukravaar ko, agar tab bhi dard ho.`,
 };
 const repliesMade = {};
 function repliesOf(lang) {
   return repliesMade[lang] ??= (() => {
     const rows = (REPLIES[lang] || '').split('\n').map(x => x.split('|').map(y => y.trim())), cost = COSTS[lang] || ['€8', '€18', '€80'], fill = s => s.replace(/\{(\d)\}/g, (_, n) => cost[n]), out = {};
     const line = ([t, r, en], or) => ({ t, r: lang === 'el' ? sounds(t) : r || '', en: en || fill(or) });
-    TURNS.forEach((x, i) => { const row = rows[i]; if (row?.[0] && row[0] !== '-') (out[x.id] ??= {}).turn = { ...line(row, x.en), j: x.j, not: x.not }; });
+    TURNS.forEach((x, i) => { const row = rows[i]; if (row?.[0] && row[0] !== '-') (out[x.id] ??= {}).turn = { ...line(row, x.en), j: +(row[3] || x.j), not: x.not }; });
     ENDS.forEach((x, i) => { const row = rows[TURNS.length + i]; if (row?.[0] && row[0] !== '-') (out[x.id] ??= {}).end = { ...line(row, x.en), q: x.q, a: x.a.map(fill) }; }); return out;
   })();
 }

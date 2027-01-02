@@ -74,7 +74,7 @@ Ja,=yes/*bitterballen=fried meat snacks/en een water=and a water/met=with/*ijs.=
 Nu=now/betalen=pay/of=or/*straks?=later | Pay now or later?
 *Nu,=now/graag.=please/*Proost!=cheers | Now, please. Cheers!
 >Twee=two/biertjes.=beers
->Kleine,=small ones/alsjeblieft.=please | Small ones, please.
+>Twee=two/kleine,=small ones/alsjeblieft.=please | Two small ones, please.
 >Ja,=yes/graag.=please
 >Nu,=now/graag.=please | Now, please.
 
@@ -85,14 +85,14 @@ role: a fast-talking snack bar owner with a queue, who uses the friendly you
 twist: The croquettes need five more minutes, so offer a frikandel (a long fried sausage) straight away.
 want: Two portions of chips and a croquette./No onion, but lots of mayonnaise./Yes, a cola. And some extra salt./To take away. Ask what you owe.
 Hoi!=hi/Zeg het maar.=go ahead | Hi! What can I get you?
-Twee=two/*patat=chips/en een=and a/*kroket,=croquette/alsjeblieft.=please | Two chips and a croquette, please.
-Met=with/*alles=everything/erop?=on it
+Twee=two/*patat=chips/en een=and a/*kroket,=croquette/alsjeblieft.=please | Two portions of chips and a croquette, please.
+Patat=chips/*speciaal?=special | Special? That's with mayonnaise, curry sauce and onion.
 *Zonder=without/*ui,=onion/maar=but/met veel=with lots of/*mayonaise.=mayonnaise | No onion, but with lots of mayonnaise.
 Iets=something/te drinken=to drink/erbij?=with it | Anything to drink with that?
 Ja,=yes/een cola.=a cola/En=and/wat extra=some extra/*zout.=salt | Yes, a cola. And some extra salt.
 Voor hier=for here/of=or/om mee te nemen?=to take away
 Om mee te nemen.=to take away/Wat=what/*krijg je=do you get/van me?=from me
->Twee=two/patat.=chips | Two chips.
+>Twee=two/patat.=chips | Two portions of chips.
 >Zonder=without/ui.=onion
 >Ja,=yes/graag.=please
 >Om mee te nemen.=to take away
@@ -442,12 +442,12 @@ Oké,=OK/*doe rustig aan.=take it easy | OK, take it easy.
 @lost
 Goedemorgen.=good morning/Wat is er=what has/gebeurd?=happened
 Ik ben=I have/mijn=my/*tas=bag/*kwijt.=lost
-Waar=where/had je=did you have/hem=it/voor het laatst?=last
+Waar=where/had u=did you have/hem=it/voor het laatst?=last
 In de=on the/*trein,=train/een uur=an hour/*geleden.=ago
 Wat=what/zat=was/erin?=in it
 Mijn=my/*portemonnee=wallet/en mijn=and my/telefoon.=phone
 Welke=what/*kleur=colour/heeft hij?=does it have
-Hij is=it's/*zwart=black/en klein.=and small/Wil je me=will you/*bellen=ring/als je=if you/hem vindt?=find it | It's black and small. Will you ring me if you find it?
+Hij is=it's/*zwart=black/en klein.=and small/Wilt u me=will you/*bellen=ring/als u=if you/hem vindt?=find it | It's black and small. Will you ring me if you find it?
 >Ik ben=I have/mijn=my/tas=bag/kwijt.=lost
 >In de trein.=on the train
 >Mijn=my/portemonnee.=wallet
@@ -458,16 +458,16 @@ role: a calm doctor in a small local practice
 want: You've had stomach ache since yesterday./Yes, once. And you feel dizzy./No, but you're allergic to penicillin./Ask if you need to come back.
 Kom binnen.=come in/Wat is er=what is/aan de hand?=the matter
 Ik heb=I have/sinds gisteren=since yesterday/*buikpijn.=stomach ache | I've had stomach ache since yesterday.
-Heb je=have you/*overgegeven?=been sick
+Heeft u=have you/*overgegeven?=been sick
 Ja,=yes/*één keer.=once/En=and/ik ben=I'm/*duizelig.=dizzy | Yes, once. And I'm dizzy.
-Gebruik je=do you take/*medicijnen?=medicines | Do you take any medicines?
+Gebruikt u=do you take/*medicijnen?=medicines | Do you take any medicines?
 Nee,=no/maar=but/ik ben=I'm/*allergisch=allergic/voor=to/penicilline.=penicillin
 Neem=take/*rust=rest/en drink=and drink/veel water.=lots of water | Rest and drink lots of water.
 Moet ik=do I have to/*terugkomen?=come back
 >Ik heb=I have/buikpijn.=stomach ache | I have stomach ache.
 >Ja,=yes/één keer.=once | Yes, once.
 >Nee,=no/niets.=nothing
->Dank je,=thank you/dokter.=doctor
+>Dank u wel,=thank you/dokter.=doctor
 
 @breakdown
 twist: Your van is on the other side of the city, so ask if they're somewhere safe.

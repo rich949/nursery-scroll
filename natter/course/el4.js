@@ -33,7 +33,7 @@ want: Yes, you saw. You think it's a very good idea./In your opinion it'll be go
 > Το έμαθες;=have you heard/Θέλουν να κάνουν=they want to make/τον δρόμο μας=our street/πεζόδρομο.=a pedestrian street | Have you heard? They want to make our street pedestrian only.
 > Ναι,=yes/το είδα.=I saw it/Νομίζω ότι=I think/είναι=it is/πολύ καλή=a very good/ιδέα.=idea | Yes, I saw. I think it's a very good idea.
 > Εγώ=I/έχω την εντύπωση ότι=get the impression/κανείς δεν=nobody/σκέφτηκε=thought about/τα μαγαζιά.=the shops | I get the impression nobody thought about the shops.
-> Κατά τη γνώμη μου,=in my opinion/ο πεζόδρομος=the pedestrian street/θα ωφελήσει=will benefit/και τα μαγαζιά.=the shops too | In my opinion, the pedestrian street will benefit the shops too.
+> Κατά τη γνώμη μου,=in my opinion/ο πεζόδρομος=the pedestrian street/θα κάνει καλό=will do good/και στα μαγαζιά.=to the shops too | In my opinion, the pedestrian street will be good for the shops too.
 > Και=and/πού=where/θα παρκάρουμε;=will we park/Εμένα μου φαίνεται=to me it seems/υπερβολικό.=over the top | And where will we park? It seems over the top to me.
 > Εκεί=there/έχεις δίκιο.=you're right/Πιστεύω ότι=I believe/χρειαζόμαστε=we need/ένα πάρκινγκ=a car park/εδώ κοντά.=near here | You're right there. I believe we need a car park near here.
 > Ωραία ιδέα,=nice idea/αλλά=but/ο προϋπολογισμός=the budget/δεν φτάνει=isn't enough/ούτε=even/για δέντρα.=for trees | Nice idea, but the budget won't even stretch to trees.
@@ -76,7 +76,7 @@ want: You don't agree. You finish your work faster at home./They're right, but o
 + Εξαρτάται=it depends/από τη δουλειά=on the job/και=and/από τον άνθρωπο.=on the person | It depends on the job and on the person.
 + Εξαρτάται=it depends/από το πόσο=on how much/θα κοστίσει.=it will cost | It depends how much it'll cost.
 + Από την άλλη,=on the other hand/με την τηλεργασία=with working from home/έχω=I have/περισσότερη=more/ευελιξία.=flexibility | On the other hand, with working from home I have more flexibility.
-+ Καλό=good/επιχείρημα,=point/αλλά=but/νομίζω ότι=I think/υπερβάλλεις=you're exaggerating/λίγο.=a bit | Good point, but I think you're exaggerating a bit.
++ Δεν είναι=it isn't/κακό=a bad/επιχείρημα,=point/αλλά=but/νομίζω ότι=I think/υπερβάλλεις=you're exaggerating/λίγο.=a bit | It's not a bad point, but I think you're exaggerating a bit.
 ? Say you don't agree with her. | Δεν συμφωνώ μαζί της. | I don't agree with her.
 ? Tell a friend they're right, but it's very expensive. | Έχεις δίκιο, αλλά είναι πολύ ακριβό. | You're right, but it's very expensive.
 ? Say it depends on the weather. | Εξαρτάται από τον καιρό. | It depends on the weather.
@@ -224,7 +224,7 @@ want: Say sorry for bothering them. Ask if they're having some renovation done./
 = Θα σας πείραζε να=would you mind/σταματήσετε=stopping/λίγο;=for a bit | Would you mind stopping for a bit?
 = Με συγχωρείτε που=I'm sorry that/σας σταματάω=I'm stopping you/λίγο.=for a bit | I'm sorry to stop you for a moment.
 + Μήπως=perhaps/ξεχάσατε=you forgot/τα κοινόχρηστα=the building charges/του Μαρτίου;=for March | Have you perhaps forgotten the building charges for March?
-+ Θα σας πείραζε να=would you mind/μην χρησιμοποιείτε=not using/το τρυπάνι=the drill/το μεσημέρι;=at midday | Would you mind not using the drill in the middle of the day?
++ Θα σας πείραζε να=would you mind/μη χρησιμοποιείτε=not using/το τρυπάνι=the drill/το μεσημέρι;=at midday | Would you mind not using the drill in the middle of the day?
 + Με συγχωρείτε που=I'm sorry that/σας το λέω=I say it to you/έτσι,=like this/αλλά=but/ακούγονται=can be heard/όλα.=everything | I'm sorry to put it like this, but we can hear everything.
 + Δεν θέλω να=I don't want to/φανώ=seem/αγενής,=rude/αλλά=but/είναι=it's/η σειρά μου.=my turn | I don't want to seem rude, but it's my turn.
 + Μήπως=perhaps/θα μπορούσαμε να=we could/συνεννοηθούμε=come to an understanding/για τις ώρες;=about the times | Could we perhaps come to an understanding about the times?
@@ -236,7 +236,7 @@ want: Say sorry for bothering them. Ask if they're having some renovation done./
 > Καλησπέρα!=good evening/Όλα καλά;=is everything all right | Good evening! Is everything all right?
 > Με συγχωρείτε που=I'm sorry that/σας ενοχλώ.=I'm bothering you/Μήπως=perhaps/κάνετε=you're doing/ανακαίνιση;=renovation | I'm sorry to bother you. Are you perhaps having some renovation done?
 > Ναι,=yes/φτιάχνουμε=we're doing up/το μπάνιο.=the bathroom/Ακούγεται=can it be heard/πολύ;=a lot | Yes, we're doing up the bathroom. Is it very loud?
-> Λίγο.=a bit/Θα σας πείραζε να=would you mind (if)/μην αρχίζει=doesn't start/το τρυπάνι=the drill/στις επτά;=at seven | A bit. Would you mind if the drill didn't start at seven?
+> Λίγο.=a bit/Θα σας πείραζε να=would you mind (if)/μην αρχίζει=doesn't start/το τρυπάνι=the drill/από τις επτά;=from seven | A bit. Would you mind if the drill didn't start at seven?
 > Έχετε δίκιο,=you're right/αλλά=but/ο μάστορας=the builder/μόνο τότε=only then/μπορεί.=can | You're right, but that's the only time the builder can do.
 > Σας καταλαβαίνω.=I understand you/Μήπως=perhaps/θα μπορούσε να=he could/έρχεται=come/στις εννιά;=at nine | I understand. Could he perhaps come at nine?
 > Θα του το πω.=I'll tell him/Και=and/με συγχωρείτε που=I'm sorry that/σας αναστατώσαμε.=we disturbed you | I'll tell him. And I'm sorry we disturbed you.
@@ -284,13 +284,13 @@ want: You'd like to make a complaint. Your fridge hasn't worked for ten days./So
 ? Say you'd like to make a complaint. | Θα ήθελα να κάνω ένα παράπονο. | I'd like to make a complaint.
 ? Say your phone hasn't worked for three days. | Το τηλέφωνό μου δεν δουλεύει εδώ και τρεις μέρες. | My phone hasn't worked for three days.
 ? Say you want your money back. | Θέλω τα χρήματά μου πίσω. | I want my money back.
-> Καλημέρα σας,=good morning/τι=what/μπορώ να=can I/κάνω=do/για εσάς;=for you | Good morning, what can I do for you?
+> Καλημέρα σας,=good morning/πώς=how/μπορώ να=can I/σας εξυπηρετήσω;=help you | Good morning, how can I help you?
 > Θα ήθελα να κάνω=I'd like to make/ένα παράπονο.=a complaint/Το ψυγείο μου=my fridge/δεν δουλεύει=hasn't worked/εδώ και=for/δέκα μέρες.=ten days | I'd like to make a complaint. My fridge hasn't worked for ten days.
 > Λυπάμαι.=I'm sorry/Μπορούμε να=we can/στείλουμε=send/τεχνικό=a technician/σε δύο εβδομάδες.=in two weeks | I'm sorry. We can send a technician in two weeks.
 > Με συγχωρείτε,=excuse me/αλλά=but/αυτό=that/είναι=is/απαράδεκτο.=unacceptable/Το ψυγείο=the fridge/έχει=has/ακόμα=still/εγγύηση.=a guarantee | I'm sorry, but that's unacceptable. The fridge is still under guarantee.
 > Έχετε δίκιο.=you're right/Μήπως=perhaps/θα θέλατε=you would like/ένα κουπόνι=a voucher/είκοσι ευρώ;=(of) twenty euros | You're right. Would you perhaps like a twenty euro voucher?
 > Όχι,=no/ευχαριστώ.=thank you/Θέλω=I want/αντικατάσταση=a replacement/ή=or/τα χρήματά μου=my money/πίσω.=back | No, thank you. I want a replacement or my money back.
-> Ρωτάω=I'll ask/την υπεύθυνη.=the person in charge/Εντάξει,=all right/σας στέλνουμε=we'll send you/καινούργιο=a new one/την Πέμπτη.=on Thursday | I'll ask the person in charge. All right, we'll send you a new one on Thursday.
+> Μισό λεπτό=one moment/να ρωτήσω=let me ask/την υπεύθυνη.=the person in charge/Εντάξει,=all right/θα σας στείλουμε=we'll send you/καινούργιο=a new one/την Πέμπτη.=on Thursday | One moment, let me ask the person in charge. All right, we'll send you a new one on Thursday.
 > Ωραία.=good/Μπορείτε να=can you/μου το γράψετε=write it for me/και=also/σε ένα μέιλ,=in an email/παρακαλώ;=please | Good. Can you put that in an email for me too, please?
 % Πέρσι=last year/αγόρασα=I bought/μια καφετιέρα=a coffee machine/που έκανε=that made/θόρυβο=a noise/σαν ελικόπτερο.=like a helicopter | Last year I bought a coffee machine that made a noise like a helicopter.
 % Πήρα τηλέφωνο=I rang/στο μαγαζί=the shop/και=and/έμεινα=I stayed/σε αναμονή=on hold/σαράντα λεπτά.=forty minutes | I rang the shop and was on hold for forty minutes.
@@ -311,7 +311,8 @@ back: road
 role: a local who's showing you round a mountain village
 goals: Ask when the building was built/Ask what will happen to it/Ask how to spell the village's name
 twist: Something was found under the floor last week, and the whole village is talking about it.
-idea: When it doesn't matter who did it, the ending changes: έχτισαν is they built it, χτίστηκε is it was built. Listen for ηκε at the end for what happened once, and εται for what happens always.
+idea: When it doesn't matter who did it, the ending changes: έχτισαν is they built it, χτίστηκε is it was built. Here ηκε means it was done, once, and εται means it's done as a rule: γράφεται.
+hear: Plenty of everyday words just end that way too. Κοιμήθηκε is he slept and έρχεται is he's coming.
 want: You're surprised. Ask when it was built./What a shame. Ask if it'll be knocked down or can be restored./Ask what will happen now. You hope not another hotel./Then you'll come back. Ask how the village's name is spelt.
 # κατεδαφίζω=knock down
 # ερείπιο=ruin
@@ -362,6 +363,7 @@ role: a keen runner who wants you to sign up for Sunday's race
 goals: Say why you aren't sure/Admit you could do it/Say yes or no, with one worry
 twist: The race has just been made five kilometres longer.
 idea: Αν και and παρόλο που both mean although. Carry on with a whole sentence. Παρά goes before a thing: παρά τη ζέστη, in spite of the heat. Ωστόσο opens a new sentence and means however.
+hear: Ωστόσο is mostly for writing and careful speech. When you're chatting, say όμως: το φαγητό όμως ήταν υπέροχο.
 want: Although you like running, you don't have that much stamina./You admit it, you managed, although you stopped twice./But they say there'll be a heatwave. Ask if the heat doesn't scare them./All right, you'll come, although you know you'll regret it.
 # προπόνηση=training
 # αντοχή=stamina
@@ -473,9 +475,9 @@ want: No way! Ask if he means to invite the whole family again./And he'll put yo
 # στριμώχνομαι=squeeze in
 # χαζομάρα=silly thing
 # σόι=whole family, clan
-= Θα έρθω=I will come/από το σπίτι=round to the house/στις οκτώ.=at eight | I will come round to the house at eight.
-= Θα 'ρθω=I'll come/απ' το σπίτι=round to the house/στις οκτώ.=at eight | I'll come round to the house at eight.
-= Λοιπόν,=right then/θα 'ρθω=I'll come/απ' το σπίτι=round to the house/στις οκτώ.=at eight | Right then, I'll come round to the house at eight.
+= Θα έρθω=I will come/από το σπίτι σου=round to your place/στις οκτώ.=at eight | I will come round to your place at eight.
+= Θα 'ρθω=I'll come/απ' το σπίτι σου=round to your place/στις οκτώ.=at eight | I'll come round to your place at eight.
+= Λοιπόν,=right then/θα 'ρθω=I'll come/απ' το σπίτι σου=round to your place/στις οκτώ.=at eight | Right then, I'll come round to your place at eight.
 + Άντε,=come on/πάμε,=let's go/θα χάσουμε=we'll miss/το πλοίο!=the boat | Come on, let's go, we'll miss the boat!
 + Δηλαδή=you mean/δεν θα 'ρθεις=you won't come/στον γάμο;=to the wedding | You mean you won't come to the wedding?
 + Έλα ρε Νίκο,=come on, Nikos/μην γκρινιάζεις=don't moan/συνέχεια!=all the time | Come on, Nikos, stop moaning all the time!
@@ -486,7 +488,7 @@ want: No way! Ask if he means to invite the whole family again./And he'll put yo
 ? Ask a friend if they mean they won't come. | Δηλαδή δεν θα 'ρθεις; | You mean you won't come?
 ? Say anyway, it doesn't matter. | Τέλος πάντων, δεν πειράζει. | Anyway, it doesn't matter.
 ? Say you'll get it from the kiosk, the quick way. | Θα το πάρω απ' το περίπτερο. | I'll get it from the kiosk.
-> Λοιπόν,=so/τα 'μαθες;=have you heard/Ο Γιώργος=Giorgos/παντρεύεται=is getting married/ξανά!=again | So, have you heard? Giorgos is getting married again!
+> Λοιπόν,=so/τα 'μαθες;=have you heard/Ο Γιώργος=Giorgos/ξαναπαντρεύεται!=is getting married again | So, have you heard? Giorgos is getting married again!
 > Έλα ρε!=no way/Δηλαδή=you mean/θα καλέσει=he'll invite/πάλι=again/όλο το σόι;=the whole family | No way! You mean he'll invite the whole family again?
 > Διακόσια άτομα.=two hundred people/Και=and/θα στριμωχτούμε=we'll squeeze in/όλοι=all/σ' ένα ταβερνάκι.=at one little taverna | Two hundred people. And we'll all be squeezed into one little taverna.
 > Κι εμένα=and me/θα με βάλει=he'll put me/δίπλα=next/στον θείο του,=to his uncle/τον τσιγκούνη.=the stingy one | And he'll put me next to his uncle, the stingy one.

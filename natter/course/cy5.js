@@ -8,6 +8,7 @@ role: an older neighbour who hasn't seen you for weeks and wants all your news
 goals: Say how you're really feeling/Put her right about a rumour/Say you haven't given up
 twist: She's heard that you're moving away, and she wants the truth.
 idea: Learn a saying whole and say it whole. The picture is what makes it stick: old women and sticks for heavy rain, a fiddle in the roof for giving up.
+hear: Everyone knows hen wragedd a ffyn, but day to day you'll mostly hear mae'n arllwys y glaw, it's pouring.
 want: Say it's raining cats and dogs and you're fed up./Say the house is a mess and money's tight./Tell her not to listen to gossip. You're going nowhere./Agree, and say you won't give up now.
 # llond bol=a bellyful, fed up
 # ffidil=fiddle
@@ -17,9 +18,9 @@ want: Say it's raining cats and dogs and you're fed up./Say the house is a mess 
 # dros ben llestri=over the top
 # traed moch=a right mess
 # dyfal donc=steady tapping, keeping at it
-= Mae'n bwrw=it's raining/hen wragedd a ffyn.=old women and sticks | It's raining cats and dogs.
 = Dw i wedi cael=I've had/llond bol=a bellyful/ar y tywydd 'ma.=of this weather | I'm fed up with this weather.
 = Dw i ar fin=I'm about to/rhoi'r ffidil=put the fiddle/yn y to.=in the roof | I'm about to give up.
+= Mae'n bwrw=it's raining/hen wragedd a ffyn.=old women and sticks | It's raining cats and dogs.
 + Mae e wedi cael=he's had/llond bol=a bellyful/ar ei fòs.=of his boss | He's fed up with his boss.
 + Paid â=don't/rhoi'r ffidil=put the fiddle/yn y to=in the roof/nawr!=now | Don't give up now!
 + Daeth hi mewn=she came in/a'i gwynt=with her breath/yn ei dwrn.=in her fist | She came in all out of breath.
@@ -59,6 +60,7 @@ role: an old friend who teases everybody, you included
 goals: Answer a cheeky remark/Tease them back/Show you were only joking
 twist: They pretend to be hurt, so keep teasing but stay kind.
 idea: Say something's so big, so slow or so old that the impossible happens: mor, then nes bod. Keep a straight face. If it lands badly, say dim ond tynnu coes o'n i.
+hear: Use taw for that, instead of bod, when you put the thing first: taw dafad oedd e, that it was a sheep.
 want: Tell them not to exaggerate. You're only ten minutes late./Get your own back about buying rounds./Say they're not thin-skinned at all./Ask for a pint, and say you were only joking.
 # tynnu coes=to pull someone's leg
 # draenog=hedgehog
@@ -72,7 +74,7 @@ want: Tell them not to exaggerate. You're only ten minutes late./Get your own ba
 = Mae hi mor oer 'ma=it's so cold here/nes bod pengwiniaid=that penguins/yn cwyno.=complain | It's so cold here that penguins complain.
 = Dw i mor llwglyd=I'm so hungry/nes bod fy mola'n=that my belly's/siarad.=talking | I'm so hungry that my belly's talking.
 + Mae'r car mor hen=the car's so old/nes bod amgueddfa=that a museum/wedi gofyn=has asked/amdano fe.=for it | The car's so old that a museum has asked for it.
-+ Roedd y ci mor dew=the dog was so fat/nes bod pobl=that people/yn meddwl=thought/taw dafad oedd e.=it was a sheep | The dog was so fat that people thought it was a sheep.
++ Roedd y ci mor dew=the dog was so fat/nes bod pobl=that people/yn meddwl=thought/taw dafad oedd e.=that it was a sheep | The dog was so fat that people thought it was a sheep.
 + Mae draenog=there's a hedgehog/yn ei boced e!=in his pocket | He never puts his hand in his pocket!
 + Ti'n tynnu=you're pulling/'nghoes i!=my leg | You're pulling my leg!
 + Dim ond tynnu coes=only pulling a leg/o'n i.=I was | I was only joking.
@@ -125,7 +127,7 @@ want: First of all, say Saturday's the busiest day./Yes. A hundred people every 
 + Yn gyntaf oll,=first of all/pwy ofynnodd=who asked/i'r bobl leol?=the local people | First of all, who asked the local people?
 + Y pwynt yw=the point is/nad oes neb=that nobody/wedi gofyn i ni.=has asked us | The point is that nobody has asked us.
 + Ar ben hynny,=on top of that/mae'n rhatach=it's cheaper/na'r llall.=than the other one | On top of that, it's cheaper than the other one.
-+ Wedi'r cyfan,=after all/dim ond unwaith=only once/ry'n ni'n byw.=do we live | After all, we only live once.
++ Wedi'r cyfan,=after all/dim ond unwaith=only once/dyn ni'n byw.=do we live | After all, we only live once.
 + Ti wedi taro'r hoelen=you've hit the nail/ar ei phen.=on its head | You've hit the nail on the head.
 + Dewch i ni beidio â=let's not/hollti blew.=split hairs | Let's not split hairs.
 ? Say first of all, it's too expensive. | Yn gyntaf oll, mae'n rhy ddrud. | First of all, it's too expensive.
@@ -160,7 +162,7 @@ back: home
 role: a very proper council officer on the phone about your parking permit
 goals: Say why you're ringing/Explain the wait/Ask politely for it in writing
 twist: They can't find your name at first, so they ask you to spell it.
-idea: With a friend, wnei di will do. With an office, say a fyddech cystal â, or byddwn yn ddiolchgar pe gallech, which also looks right in a letter. Same request, smarter coat.
+idea: With a friend, wnei di will do. On the phone to an office, say allech chi. Keep a fyddech cystal â, or byddwn yn ddiolchgar pe gallech, for letters and emails. Same request, smarter coat.
 want: Say you're ringing regarding your parking permit application./Give your reference. You sent the form a month ago and you're still waiting./Say that's good news, and ask for a letter to confirm it./Thank them for their help and say you appreciate it.
 # ynghylch=regarding
 # a fyddech cystal â=would you be so kind as to
@@ -185,7 +187,7 @@ want: Say you're ringing regarding your parking permit application./Give your re
 ? Write that you'd be grateful if they could confirm the date. | Byddwn yn ddiolchgar pe gallech gadarnhau'r dyddiad. | I would be grateful if you could confirm the date.
 > Cyngor y Sir,=County Council/bore da.=good morning/Sut gallaf i=how can I/eich helpu?=help you | County Council, good morning. How can I help you?
 > Bore da.=good morning/Rwy'n ffonio=I'm ringing/ynghylch fy nghais=regarding my application/am drwydded barcio.=for a parking permit | Good morning. I'm ringing regarding my application for a parking permit.
-> Diolch.=thank you/A fyddech cystal â=would you be so kind/rhoi'ch cyfeirnod=as to give your reference/i mi?=to me | Thank you. Would you be so kind as to give me your reference number?
+> Diolch.=thank you/Allech chi roi'ch cyfeirnod=could you give your reference/i mi,=to me/os gwelwch yn dda?=please | Thank you. Could you give me your reference number, please?
 > Wrth gwrs:=of course/un, pump, naw.=one, five, nine/Anfonais i'r ffurflen=I sent the form/fis yn ôl,=a month ago/ond=but/rwy'n dal i aros=I'm still waiting/am ateb.=for a reply | Of course: one, five, nine. I sent the form a month ago, but I'm still waiting for a reply.
 > Mae'n ddrwg gennym=we are sorry/am yr oedi.=for the delay/Mae'ch cais=your application has/eisoes=already/wedi'i gymeradwyo.=been approved | We are sorry for the delay. Your application has already been approved.
 > Mae hynny'n=that's/newyddion da.=good news/Byddwn yn ddiolchgar=I'd be grateful/pe gallech=if you could/anfon llythyr=send a letter/i gadarnhau hynny.=to confirm that | That's good news. I'd be grateful if you could send a letter to confirm that.
@@ -248,7 +250,7 @@ want: Say yes, but the radio says inflation is starting to fall./You don't see i
 % Os oedd rhywun=if anyone/yn dweud=said/medden nhw,=so they say/roedd hi'n canu'r gloch=she rang the bell/ac yn gofyn=and asked/am ffynhonnell.=for a source | If anyone said so they say, she rang the bell and asked for a source.
 % Os oedd rhywun=if anyone/yn codi gwrychyn=raised the hackles/rhywun arall,=of someone else/roedd rhaid iddo fe=he had to/olchi'r llestri.=wash the dishes | If anyone got someone else's back up, he had to wash the dishes.
 % Y Sul cyntaf,=the first Sunday/golchodd Dad=Dad washed/y llestri=the dishes/deirgwaith.=three times | The first Sunday, Dad washed the dishes three times.
-% Erbyn hyn,=by now/ry'n ni'n dal i=we still/anghytuno=disagree/am bron popeth,=about almost everything/ond=but/mae'r llestri=the dishes are/wastad yn lân.=always clean | These days we still disagree about almost everything, but the dishes are always clean.
+% Erbyn hyn,=by now/dyn ni'n dal i=we still/anghytuno=disagree/am bron popeth,=about almost everything/ond=but/mae'r llestri=the dishes are/wastad yn lân.=always clean | These days we still disagree about almost everything, but the dishes are always clean.
 & Who decided to be the chair? / Gran / Dad / Auntie Sioned
 & What happened if you got someone's back up? / You had to wash the dishes / You got no pudding / You had to leave the table
 & How often did Dad wash up on the first Sunday? / Three times / Once / Not at all
@@ -312,7 +314,8 @@ back: harbour
 role: an old friend walking by the harbour with you and talking about old times
 goals: Say what you wish you'd done/Say what you'd have done if you'd known/Look on the bright side
 twist: The little white cottage is for sale again, so ask what they'll do this time.
-idea: Taswn i wedi gwybod looks back at the thing nobody told you. Say it first, then say what you'd have done. For a plain wish, o na bai is your sigh: if only.
+idea: Taswn i wedi gwybod looks back at the thing nobody told you: if I'd known. Trueni na fyddai is for what you wish were different. Trueni bod is for something that's true: trueni bod y siop wedi cau.
+hear: O na bai is an older, more heartfelt if only. You'll meet it in songs and hymns.
 want: Yes. Say you wish you'd bought it when you had the chance./Less! Say if you'd known, you'd have jumped at the chance./Sometimes. Wish you could turn the clock back./Agree that it was fate, and offer an ice cream.
 # o na bai=if only it were
 # hen dro=what a shame
@@ -322,22 +325,22 @@ want: Yes. Say you wish you'd bought it when you had the chance./Less! Say if yo
 # troi'r cloc yn ôl=to turn the clock back
 # gwireddu=to make come true
 # ffawd=fate
-= O na bai=if only/hi'n haf!=it were summer | If only it were summer!
-= Trueni=a pity/na fyddet ti 'ma.=you aren't here | I wish you were here.
+= Trueni na=I wish/fyddai hi'n haf!=it were summer | I wish it were summer!
+= Trueni na fyddet ti=I wish you were/'ma.=here | I wish you were here.
 = Taswn i wedi gwybod,=if I'd known/byddwn i wedi ffonio.=I'd have rung | If I'd known, I'd have rung.
-+ O na bai=if only/hynny'n wir!=that were true | If only that were true!
-+ O na bai=if only/mwy o amser=more time/'da fi!=I had | If only I had more time!
++ Trueni na=I wish/fyddai hynny'n wir!=that were true | I wish that were true!
++ Trueni na fyddai=I wish there were/mwy o amser=more time/'da fi!=with me | I wish I had more time!
 + Trueni=a pity/bod y siop=that the shop/wedi cau.=has closed | It's a shame the shop has closed.
-+ Trueni=a pity/na fyddwn i wedi=that I hadn't/gofyn iddi hi.=asked her | I wish I'd asked her.
++ Trueni na fyddwn i wedi=I wish I had/gofyn iddi hi.=asked her | I wish I'd asked her.
 + Taswn i wedi gwybod,=if I'd known/fyddwn i ddim=I wouldn't/wedi dod.=have come | If I'd known, I wouldn't have come.
 + Gobeithio=hopefully/y byddi di'n well=you'll be better/cyn bo hir.=before long | I hope you'll be better before long.
-? Say if only it were Friday! | O na bai hi'n ddydd Gwener! | If only it were Friday!
+? Say you wish it were Friday! | Trueni na fyddai hi'n ddydd Gwener! | I wish it were Friday!
 ? Say if you'd known, you'd have brought a cake. | Taswn i wedi gwybod, byddwn i wedi dod â chacen. | If I'd known, I'd have brought a cake.
 ? Say it's a shame the weather's so bad. | Trueni bod y tywydd mor wael. | It's a shame the weather's so bad.
 ? Say you hope everything will be all right. | Gobeithio y bydd popeth yn iawn. | I hope everything will be all right.
 > Edrycha ar=look at/y bwthyn bach gwyn 'na.=that little white cottage/Ti'n cofio=you remember/pan oedd e=when it was/ar werth?=for sale | Look at that little white cottage. Do you remember when it was for sale?
-> Ydw.=yes, I do/Trueni=a pity/na fyddwn i wedi=that I hadn't/ei brynu fe=bought it/pan ges i'r cyfle.=when I got the chance | Yes. I wish I'd bought it when I had the chance.
-> Faint oedd e=how much was it/bryd hynny?=back then/Deugain mil?=forty thousand | How much was it back then? Forty thousand?
+> Ydw.=yes, I do/Trueni na fyddwn i wedi=I wish I had/ei brynu fe=bought it/pan ges i'r cyfle.=when I got the chance | Yes. I wish I'd bought it when I had the chance.
+> Faint oedd e=how much was it/bryd hynny?=back then/Pedwar deg mil?=forty thousand | How much was it back then? Forty thousand?
 > Llai!=less/Taswn i wedi gwybod,=if I'd known/byddwn i wedi=I'd have/achub ar=seized/y cyfle'n=the chance/syth.=straight away | Less! If I'd known, I'd have jumped at the chance straight away.
 > Wyt ti'n difaru?=do you regret it/Ti'n edrych=you look/yn ddigon hapus=happy enough/i fi.=to me | Do you regret it? You look happy enough to me.
 > Weithiau.=sometimes/O na bai modd=if only it were possible/troi'r cloc=to turn the clock/yn ôl!=back | Sometimes. If only I could turn the clock back!
@@ -363,7 +366,8 @@ back: market
 role: a friend who's been offered a better paid job and can't decide
 goals: Ask what they'd give up/Say what matters to you/Help them decide
 twist: They have to give an answer by tomorrow morning.
-idea: Yr hyn sy'n bwysig yw puts the big idea last, right where people notice it. Change bwysig to say what's hard, what worries you or what surprises you.
+idea: Beth sy'n bwysig yw puts the big idea last, right where people notice it. Change bwysig to say what's hard, what worries you or what surprises you.
+hear: In writing and speeches it's yr hyn sy'n bwysig yw. Same meaning, smarter coat.
 want: Congratulate them, say money isn't everything, and ask about the family./Say what matters is balance. Ask if their job satisfies them now./Say you understand, and ask if they could get a pay rise./Say it's a matter of fairness, and they're worth every penny.
 # tegwch=fairness
 # rhyddid=freedom
@@ -373,23 +377,23 @@ want: Congratulate them, say money isn't everything, and ask about the family./S
 # cydbwysedd=balance
 # boddhad=satisfaction
 # cael dau ben llinyn ynghyd=to make ends meet
-= Yr hyn sy'n bwysig=what matters/yw tegwch.=is fairness | What matters is fairness.
-= Yr hyn sy'n fy mhoeni i=what worries me/yw'r ddyled.=is the debt | What worries me is the debt.
-= Yr hyn dw i eisiau=what I want/yw rhyddid.=is freedom | What I want is freedom.
-+ Yr hyn sy'n fy synnu i=what surprises me/yw'r pris.=is the price | What surprises me is the price.
-+ Yr hyn sy'n anodd=what's hard/yw cael cydbwysedd.=is getting a balance | What's hard is getting a balance.
-+ Yr hyn dw i'n ei gasáu=what I hate/yw gwastraff.=is waste | What I hate is waste.
+= Beth sy'n bwysig=what matters/yw tegwch.=is fairness | What matters is fairness.
+= Beth sy'n fy mhoeni i=what worries me/yw'r ddyled.=is the debt | What worries me is the debt.
+= Beth dw i eisiau=what I want/yw rhyddid.=is freedom | What I want is freedom.
++ Beth sy'n fy synnu i=what surprises me/yw'r pris.=is the price | What surprises me is the price.
++ Beth sy'n anodd=what's hard/yw cael cydbwysedd.=is getting a balance | What's hard is getting a balance.
++ Beth dw i'n ei gasáu=what I hate/yw gwastraff.=is waste | What I hate is waste.
 + Mae'n anodd=it's hard/cael dau ben llinyn=to get two string ends/ynghyd.=together | It's hard to make ends meet.
 + Does dim pris=there's no price/ar urddas.=on dignity | You can't put a price on dignity.
 + Mae cyfoeth=wealth is/yn fwy nag arian.=more than money | There's more to wealth than money.
-? Say what matters is health. | Yr hyn sy'n bwysig yw iechyd. | What matters is health.
+? Say what matters is health. | Beth sy'n bwysig yw iechyd. | What matters is health.
 ? Say you can't put a price on freedom. | Does dim pris ar ryddid. | You can't put a price on freedom.
 ? Say you haven't got any debts. | Does dim dyledion 'da fi. | I haven't got any debts.
-? Say what worries you is the children's future. | Yr hyn sy'n fy mhoeni i yw dyfodol y plant. | What worries me is the children's future.
+? Say what worries you is the children's future. | Beth sy'n fy mhoeni i yw dyfodol y plant. | What worries me is the children's future.
 > Dw i wedi cael cynnig=I've had an offer/swydd newydd,=of a new job/ac=and/mae'r cyflog=the pay is/yn anhygoel.=incredible | I've been offered a new job, and the pay is incredible.
 > Llongyfarchiadau!=congratulations/Ond=but/nid arian=not money/yw popeth.=is everything/Beth am y teulu?=what about the family | Congratulations! But money isn't everything. What about the family?
 > Yn union.=exactly/Byddwn i bant=I'd be away/bob wythnos,=every week/a'r plant=and the children/yn tyfu=growing/mor gyflym.=so fast | Exactly. I'd be away every week, with the children growing so fast.
-> Yr hyn sy'n bwysig=what matters/yw cydbwysedd.=is balance/Wyt ti'n cael boddhad=do you get satisfaction/yn dy swydd nawr?=in your job now | What matters is balance. Do you get satisfaction from your job now?
+> Beth sy'n bwysig=what matters/yw cydbwysedd.=is balance/Wyt ti'n cael boddhad=do you get satisfaction/yn dy swydd nawr?=in your job now | What matters is balance. Do you get satisfaction from your job now?
 > Ydw,=yes, I do/ond=but/mae'n anodd=it's hard/cael dau ben llinyn=to get two string ends/ynghyd=together/bob mis.=every month | Yes, but it's hard to make ends meet every month.
 > Dw i'n deall=I understand/yn iawn.=completely/Allet ti ofyn=could you ask/am godiad cyflog?=for a pay rise | I completely understand. Could you ask for a pay rise?
 > Falle,=maybe/ond=but/dw i'n casáu gofyn.=I hate asking/Dw i'n teimlo=I feel/fel plentyn bach.=like a little child | Maybe, but I hate asking. I feel like a little child.

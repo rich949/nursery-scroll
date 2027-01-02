@@ -408,7 +408,7 @@ goals: Give some flowers/Say something nice/Turn down more food politely
 want: Say thanks. You've brought flowers for them./What a lovely home. Offer to help./A bit. It smells good./You're full. Thank them for the meal.
 Välkommen!=welcome/Kom in!=come in | Welcome! Come in!
 Tack!=thank you/*Blommorna=the flowers/är=are/*till dig.=for you | Thank you! The flowers are for you.
-Vad snällt!=how kind/Ta av dig=take off/*skorna=your shoes/och=and/sitt ner.=sit down | How kind! Take off your shoes and sit down.
+Vad snällt!=how kind/Ta av dig=take off/*skorna=the shoes/och=and/sitt ner.=sit down | How kind! Take off your shoes and sit down.
 *Vad fint ni har det!=what a lovely home/Kan jag=can I/*hjälpa till?=help out | What a lovely home! Can I help?
 Nej då.=no, no/Är du=are you/*hungrig?=hungry
 Ja,=yes/lite.=a bit/Det luktar=it smells/gott!=good | Yes, a bit. It smells good!

@@ -54,7 +54,7 @@ Oes=is there/cwestiwn=a question/gyda chi=with you/am=about/y fwydlen?=the menu 
 Oes.=yes/Beth yw'r=what is the/*pryd=dish/yma?=here
 Cawl yw e,=it's cawl/gyda chig oen,=with lamb/*cennin=leeks/a thatws.=and potatoes | It's cawl, with lamb, leeks and potatoes.
 Oes=are there/*cnau=nuts/ynddo fe?=in it | Are there nuts in it?
-Nac oes,=no/dim ond=only/*garlleg=garlic/a pherlysiau.=and herbs
+Nac oes,=no/dim ond=only/*llysiau=vegetables/a phersli.=and parsley | No, just vegetables and parsley.
 Dw i ddim yn=I don't/bwyta=eat/*cig.=meat/Beth=what/dych chi'n=do you/*argymell?=recommend
 Selsig Morgannwg.=Glamorgan sausages/*Caws=cheese/a chennin,=and leeks/dim cig.=no meat | Glamorgan sausages. Cheese and leeks, no meat.
 Maen nhw'n=they/swnio'n=sound/*hyfryd.=lovely/Cymera i=I'll have/nhw.=them | They sound lovely. I'll have them.
@@ -67,18 +67,18 @@ Maen nhw'n=they/swnio'n=sound/*hyfryd.=lovely/Cymera i=I'll have/nhw.=them | The
 title: Order at the pub
 role: a lively bartender on a busy Friday night
 twist: The lager has run out, so offer a local ale.
-want: Order two beers./One pint, one half./Yes, and a water with ice./Now. Then say cheers.
+want: Order two beers./One pint, one half./Yes, and a water with ice./Now, please. Say thank you.
 Shwmae!=hi/Beth=what/dych chi'n yfed?=are you drinking
-*Dau gwrw,=two beers/os gwelwch yn dda.=please
+*Dau gwrw,=two beers/plîs.=please
 *Peint=a pint/neu=or/hanner?=a half | A pint or a half?
 Un=one/peint=pint/ac=and/un=one/*hanner.=half | One pint and one half.
 Dych chi eisiau=do you want/*creision?=crisps | Do you want crisps?
 Ydw,=yes/a=and/*dŵr=water/gyda=with/*rhew.=ice
-Dych chi'n talu=are you paying/nawr=now/neu=or/wedyn?=later
-*Nawr.=now/*Iechyd da!=cheers
+Dych chi'n talu=are you paying/nawr=now/neu=or/*wedyn?=later
+*Nawr,=now/plîs.=please/Diolch!=thank you | Now, please. Thank you!
 >Dau gwrw.=two beers
->Peint,=a pint/os gwelwch yn dda.=please | A pint, please.
->Ydw,=yes/os gwelwch yn dda.=please
+>Peint,=a pint/plîs.=please | A pint, please.
+>Ydw,=yes/plîs.=please
 >Nawr.=now
 
 @souvlaki
@@ -154,7 +154,7 @@ Bore da!=good morning/Ble=where/dych chi'n mynd?=are you going | Good morning! W
 I'r=to the/*maes awyr,=airport/os gwelwch yn dda.=please/Faint=how much/fydd e?=will it be | To the airport, please. How much will it be?
 *Tua=about/dau ddeg punt.=twenty pounds | About twenty pounds.
 *Iawn.=OK/Dw i=I'm/*ar frys.=in a hurry | OK. I'm in a hurry.
-Mae=there's/*traffig=traffic/trwm=heavy/heddiw.=today | There's heavy traffic today.
+Mae=there's/lot o=a lot of/*draffig=traffic/heddiw.=today | There's a lot of traffic today.
 Mae'r=is the/*awyren=plane/yn gadael=leaving/*am ddeg.=at ten | The plane leaves at ten.
 Byddwn ni'n=we'll be/iawn.=all right/Ble=where/dych chi eisiau=do you want/stopio?=to stop | We'll be all right. Where do you want to stop?
 *Fan hyn,=here/diolch.=thanks/Cadwch=keep/y newid.=the change | Here, thanks. Keep the change.
@@ -412,11 +412,11 @@ Nac ydw.=no/Beth yw'r=what's the/*cyfeiriad?=address | No. What's the address?
 want: Say it's nice to be here. You've brought a present./What a lovely house. Offer to help./Yes, a bit. It smells amazing./You're full, but it was very tasty.
 *Croeso!=welcome/Dere=come/mewn.=in
 Mae'n braf=it's nice/bod yma!=to be here/Mae hwn=this is/*i ti.=for you | It's nice to be here! This is for you.
-O,=oh/diolch!=thank you/*Eistedda.=sit down | Oh, thank you! Sit down.
+O,=oh/diolch!=thank you/*Eistedda=sit down/fan hyn.=here | Oh, thank you! Sit down here.
 Am dŷ=what a house/*hyfryd!=lovely/*Alla i helpu?=can I help
 Na, na.=no, no/Oes=is there/*chwant bwyd=hunger/arnat ti?=on you
-Oes,=yes/tipyn bach.=a bit/Mae'n arogli'n=it smells/*anhygoel!=amazing | Yes, a bit. It smells amazing!
-Cymera=take/fwy!=more | Have some more!
+Oes,=yes/tipyn bach.=a bit/Mae'n gwynto'n=it smells/*anhygoel!=amazing | Yes, a bit. It smells amazing!
+Dere,=come on/cymer=take/ragor!=some more | Come on, have some more!
 *Dw i'n llawn,=I'm full/diolch,=thanks/ond=but/roedd e'n=it was/flasus iawn.=very tasty | I'm full, thanks, but it was very tasty.
 >Mae'n braf=it's nice/bod yma!=to be here | It's nice to be here!
 >Am dŷ=what a house/hyfryd!=lovely
@@ -445,7 +445,7 @@ A fi!=me too/Pryd mae=when is/dy ben-blwydd di?=your birthday | Me too! When's y
 @late
 want: Sorry, you'll be late. You missed the bus./In half an hour. You're getting a taxi./Yes, a beer. Tell them not to wait./You'll be there soon.
 Haia,=hi/ble=where/wyt ti?=are you
-Sori,=sorry/*bydda i'n hwyr.=I'll be late/*Colles i'r bws.=I missed the bus
+Sori,=sorry/*bydda i'n hwyr.=I'll be late/*Collais i'r bws.=I missed the bus
 Pryd=when/fyddi di=will you be/yma?=here | When will you be here?
 Mewn=in/*hanner awr.=half an hour/Dw i'n cael=I'm getting/*tacsi.=a taxi | In half an hour. I'm getting a taxi.
 Wyt ti eisiau=do you want/i fi=me/archebu=to order/rhywbeth?=something | Do you want me to order something?
@@ -492,7 +492,7 @@ Nac ydw,=no/ond=but/dw i'n=I'm/*alergaidd=allergic/i benisilin.=to penicillin
 twist: Your van is an hour away, so ask if they're somewhere safe.
 want: The car won't start./On the road to the beach./You don't know. You can hear a noise./Say thanks. You'll wait for them here.
 Helo,=hello/y gwasanaeth=the service/torri lawr.=breakdown | Hello, breakdown service.
-Dyw'r=is the/car=car/*ddim yn dechrau.=not starting | The car won't start.
+Dyw'r=is the/car=car/*ddim yn startio.=not starting | The car won't start.
 Ble=where/dych chi?=are you
 Ar yr=on the/*heol=road/i'r=to the/*traeth.=beach
 Y=the/*batri=battery/yw e?=is it

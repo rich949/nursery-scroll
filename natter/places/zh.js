@@ -88,7 +88,7 @@ goals: Order for two/Say what to leave out/Ask what you owe
 twist: The sausage has run out, so offer crispy fried dough instead.
 want: Two pancakes with sausage./No coriander, but lots of chilli sauce./Yes, and a bit more spring onion./To take away. Ask how much it is.
 你好！=Nǐ hǎo!=hello/来=Lái=you'll have/点什么？=diǎn shénme?=something
-*两个=Liǎng ge=two/*煎饼，=jiānbing,=savoury pancakes/加=jiā=with/*香肠。=xiāngcháng.=sausage | Two pancakes with sausage.
+*两个=Liǎng ge=two/*煎饼，=jiānbing,=savoury pancakes/加=jiā=with/*火腿肠。=huǒtuǐcháng.=sausage | Two pancakes with sausage.
 葱=Cōng=spring onion/和=hé=and/香菜=xiāngcài=coriander/都要=dōu yào=want both/吗？=ma?=(question) | Spring onion and coriander?
 *不要=Bú yào=I don't want/*香菜，=xiāngcài,=coriander/*多放点=duō fàng diǎn=put in plenty of/*辣酱。=làjiàng.=chilli sauce | No coriander, but lots of chilli sauce.
 要=Yào=do you want/生菜=shēngcài=lettuce/吗？=ma?=(question) | Lettuce in it?
@@ -137,7 +137,7 @@ want: Say you want to book a table./Four people, tomorrow evening./At seven. Ask
 twist: The stop has moved today because of roadworks, so warn them.
 want: Ask where the stop for the centre is./Ask how often it comes./Ask how to buy a ticket./Ask which stop to get off at.
 你好，=Nǐ hǎo,=hello/你在找=nǐ zài zhǎo=are you looking for/什么=shénme=something/吗？=ma?=(question)
-对，=Duì,=yes/去=qù=going to/*市中心=shìzhōngxīn=the city centre/的车站=de chēzhàn=the bus stop/在哪儿？=zài nǎr?=where is
+对，=Duì,=yes/去=qù=going to/*市中心=shìzhōngxīn=the city centre/的=de=(links it on)/车站=chēzhàn=the bus stop/在哪儿？=zài nǎr?=where is
 在=Zài=it's/*对面，=duìmiàn,=opposite/便利店=biànlìdiàn=the corner shop/旁边。=pángbiān.=next to | Opposite, next to the corner shop.
 *多久=Duō jiǔ=how often/来一趟？=lái yí tàng?=does one come
 二十分钟=Èrshí fēnzhōng=twenty minutes/一趟。=yí tàng.=each bus
@@ -247,11 +247,11 @@ want: Ask for two more towels./Ask for the wifi password./You found it. The pill
 对不起！=Duìbuqǐ!=I'm sorry/我马上=Wǒ mǎshàng=I'll, right away/叫人=jiào rén=get someone/去看。=qù kàn.=to go and look
 谢谢。=Xièxie.=thank you/*水龙头=Shuǐlóngtóu=the tap/也=yě=also/*漏水。=lòushuǐ.=leaks
 您想=Nín xiǎng=would you like/*换个房间=huàn ge fángjiān=to change rooms/吗？=ma?=(question)
-想，=Xiǎng,=yes, I would/最好=zuìhǎo=ideally/*安静一点。=ānjìng yìdiǎn.=quieter
+好的，=Hǎo de,=yes, please/最好=zuìhǎo=ideally/*安静一点。=ānjìng yìdiǎn.=quieter
 >空调=Kōngtiáo=the air con/坏了。=huài le.=broken | The air con is broken.
 >二零三。=Èr líng sān.=203 | 203.
 >太谢谢了。=Tài xièxie le.=thank you so much | Thank you so much.
->想，=Xiǎng,=yes, I would/谢谢。=xièxie.=thank you | Yes, please.
+>好的，=Hǎo de,=yes, please/谢谢。=xièxie.=thank you | Yes, please.
 
 @kiosk
 title: Stop at a corner shop
@@ -337,7 +337,7 @@ role: a local fanning themselves on a shady bench, using the friendly you
 want: Too hot! It's raining in London./You like the sun, but it's too strong./They're right. Ask if it's windy in the evening./Great. You'll go for a walk later.
 今天=Jīntiān=today/真热！=zhēn rè!=it's so hot
 太热了！=Tài rè le!=too hot/伦敦=Lúndūn=London/*在下雨。=zài xià yǔ.=it's raining | Too hot! It's raining in London.
-这里=Zhèlǐ=here/每天=měi tiān=every day/都=dōu=always/出太阳。=chū tàiyáng.=is sunny
+最近=Zuìjìn=lately/每天=měi tiān=every day/都=dōu=always/出太阳。=chū tàiyáng.=is sunny | It's been sunny every day lately.
 我喜欢=Wǒ xǐhuan=I like/*太阳，=tàiyáng,=the sun/但是=dànshì=but/*太晒了。=tài shài le.=the sun's too strong | I like the sun, but it's too strong.
 你要=Nǐ yào=you need to/戴=dài=wear/*帽子，=màozi,=a hat/多=duō=plenty of/喝水。=hē shuǐ.=drink water | You need to wear a hat and drink plenty of water.
 *你说得对。=Nǐ shuō de duì.=you're right/晚上=Wǎnshang=in the evening/*有风=yǒu fēng=windy/吗？=ma?=(question)

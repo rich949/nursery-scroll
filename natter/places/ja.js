@@ -34,21 +34,21 @@ want: You haven't booked. Ask for a table for two./On the terrace, with a sea vi
 
 @order
 role: a proud waiter in a Japanese pub who knows what's good today
-goals: Order a starter/Ask about the fish/Order some sake
+goals: Order some sake/Order a starter/Ask about the fish
 twist: The octopus has just run out, so offer the mackerel.
-want: Order some edamame to start./Ask what today's fish is./Say you'll have that./Order a small flask of sake.
-ご注文は=Go-chūmon wa=your order/お決まりですか？=o-kimari desu ka?=have you decided | Are you ready to order?
+want: Order a small flask of sake./Order some edamame to start./Ask what today's fish is./Say you'll have that.
+お飲み物は=O-nomimono wa=drinks/何に=nani ni=what/しますか？=shimasu ka?=will you have | What would you like to drink?
+*日本酒を=Nihonshu o=sake/*一合=ichi-gō=one small flask/お願いします。=onegai shimasu.=please | A small flask of sake, please.
+お料理は=O-ryōri wa=food/お決まりですか？=o-kimari desu ka?=have you decided | Are you ready to order food?
 *まず、=Mazu,=to start/*枝豆を=edamame o=edamame beans/お願いします。=onegai shimasu.=please | Some edamame to start, please.
 ほかには=Hoka ni wa=anything else/いかがですか？=ikaga desu ka?=would you like | Would you like anything else?
 *今日の=Kyō no=today's/*魚は=sakana wa=fish/何ですか？=nan desu ka?=what is it | What's today's fish?
 新鮮な=Shinsen na=fresh/タコの=tako no=octopus/*刺身が=sashimi ga=sashimi (raw fish)/あります。=arimasu.=we have | We have fresh octopus sashimi.
 いいですね。=Ii desu ne.=lovely/*それにします。=Sore ni shimasu.=I'll have that | Lovely, I'll have that.
-お飲み物は？=O-nomimono wa?=drinks | And to drink?
-*日本酒を=Nihonshu o=sake/*一合=ichi-gō=one small flask/お願いします。=onegai shimasu.=please | A small flask of sake, please.
->枝豆を=Edamame o=edamame beans/お願いします。=onegai shimasu.=please | Edamame, please.
->魚は=Sakana wa=fish/ありますか？=arimasu ka?=do you have
->それにします。=Sore ni shimasu.=I'll have that
 >日本酒を=Nihonshu o=sake/お願いします。=onegai shimasu.=please | Sake, please.
+>枝豆を=Edamame o=edamame beans/お願いします。=onegai shimasu.=please | Edamame, please.
+>魚は=Sakana wa=fish/ありますか？=arimasu ka?=do you have | Do you have fish?
+>それにします。=Sore ni shimasu.=I'll have that | I'll have that.
 
 @menu
 want: Ask what this dish is./Ask if it has nuts in it./You don't eat meat. Ask what they recommend./Say it sounds tasty and you'll try it.
@@ -272,21 +272,21 @@ want: Some water and some chewing gum./Yes, cold. Ask for a phone charger./It's 
 >それを=Sore o=that one/ください。=kudasai.=please | I'll take it.
 
 @supermarket
-goals: Ask where something is/Ask about something they don't have/Order at the deli counter
-twist: The ham is on offer if they buy half a kilo.
-want: Ask where the eggs are./Ask for soya milk./That's a shame. Ask for some ham too./Two hundred grams.
+goals: Ask where something is/Ask about something they don't have/Ask where the ham is
+twist: The ham is on offer if they buy two packets.
+want: Ask where the eggs are./Ask for soya milk./That's a shame. Ask if they have ham./You've got that. Say thank you.
 何か=Nanika=something/お探しですか？=o-sagashi desu ka?=are you looking for | Are you looking for something?
 すみません、=Sumimasen,=excuse me/*卵は=tamago wa=eggs/どこですか？=doko desu ka?=where are they | Excuse me, where are the eggs?
 *奥です。=Oku desu.=at the back/チーズの=Chīzu no=the cheese/隣です。=tonari desu.=next to | At the back, next to the cheese.
 *豆乳は=Tōnyū wa=soya milk/ありますか？=arimasu ka?=do you have | Do you have soya milk?
 *売り切れです。=Urikire desu.=it's sold out/明日の=Ashita no=tomorrow/*朝=asa=morning/入ります。=hairimasu.=it comes in | It's sold out. We'll have some tomorrow morning.
-*残念です。=Zannen desu.=that's a shame/*ハムも=Hamu mo=ham too/ください。=kudasai.=please | That's a shame. Some ham too, please.
-どのくらい=Dono kurai=how much/ですか？=desu ka?=is it | How much would you like?
-*二百グラム=Nihyaku guramu=200 grams/お願いします。=onegai shimasu.=please
+*残念です。=Zannen desu.=that's a shame/*ハムは=Hamu wa=ham/ありますか？=arimasu ka?=do you have | That's a shame. Do you have ham?
+はい、=Hai,=yes/お肉の=o-niku no=the meat/隣です。=tonari desu.=next to | Yes, it's next to the meat.
+*わかりました。=Wakarimashita.=got it/ありがとうございます。=Arigatō gozaimasu.=thank you | Got it. Thank you.
 >卵は=Tamago wa=eggs/どこですか？=doko desu ka?=where are they | Where are the eggs?
 >豆乳は=Tōnyū wa=soya milk/ありますか？=arimasu ka?=do you have | Do you have soya milk?
 >残念です。=Zannen desu.=that's a shame
->二百グラム=Nihyaku guramu=200 grams/です。=desu.=it's
+>わかりました。=Wakarimashita.=got it | Got it.
 
 @clothes
 want: You're after a shirt. Ask if they have this in blue./Medium. Ask to try it on./It's a bit tight. Ask for a bigger one./Say you'll take this one.
@@ -340,7 +340,7 @@ role: a sunburnt local on a bench
 want: Agree. It's raining in London./You like sunny days, but you burn easily./They're right. Ask if it's windy in the evening./Good. You'll go for a walk later.
 今日は=Kyō wa=today/暑いですね！=atsui desu ne!=it's hot, isn't it | It's hot today, isn't it!
 本当に=Hontō ni=really/暑いですね！=atsui desu ne!=it's hot, isn't it/ロンドンは=Rondon wa=London/*雨です。=ame desu.=it's raining | It really is hot! It's raining in London.
-ここは=Koko wa=here/毎日=mainichi=every day/晴れですよ。=hare desu yo.=it's sunny
+最近は=Saikin wa=lately/毎日=mainichi=every day/晴れていますよ。=harete imasu yo.=it's been sunny | It's been sunny every day lately.
 *晴れの日は=Hare no hi wa=sunny days/好きです。=suki desu.=I like/でも、=Demo,=but/すぐ=sugu=quickly/*日焼けします。=hiyake shimasu.=I get sunburnt | I like sunny days, but I burn easily.
 *帽子=Bōshi=a hat/と=to=and/お水が=o-mizu ga=water/必要ですよ。=hitsuyō desu yo.=you need
 *そうですね。=Sō desu ne.=you're right/夜は=Yoru wa=in the evening/*風が=kaze ga=wind/ありますか？=arimasu ka?=is there

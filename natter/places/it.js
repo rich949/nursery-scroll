@@ -2,14 +2,14 @@ PLACES.it = `
 @bakery
 want: Ask for a piece of focaccia and half a kilo of bread./You want brown. Check it's fresh./Ask for it sliced./You'd like something sweet. Ask what's good.
 twist: The focaccia has sold out, so suggest a slice of pizza.
-Buongiorno!=good morning/Cosa=what/ti do?=can I get you
+Buongiorno!=good morning/Cosa=what/le do?=can I get you
 *Un pezzo di=a piece of/focaccia=focaccia/e=and/mezzo chilo di=half a kilo of/*pane,=bread/per favore.=please | A piece of focaccia and half a kilo of bread, please.
 *Bianco=white/o=or/integrale?=brown | White or brown?
 *Integrale.=brown/È=is it/*fresco?=fresh
 È appena uscito=it's just come/dal forno.=out of the oven
-Perfetto.=perfect/Me lo tagli=can you cut it for me/*a fette?=in slices | Perfect. Can you slice it for me?
-Vuoi=do you want/*altro?=anything else | Do you want anything else?
-Sì,=yes/*un dolce.=something sweet/Quale=which one/mi consigli?=do you recommend | Yes, something sweet. Which one do you recommend?
+Perfetto.=perfect/Me lo taglia=can you cut it for me/*a fette?=in slices | Perfect. Can you slice it for me?
+Vuole=do you want/*altro?=anything else | Do you want anything else?
+Sì,=yes/*un dolce.=something sweet/Quale=which one/mi consiglia?=do you recommend | Yes, something sweet. Which one do you recommend?
 >Mezzo chilo di=half a kilo of/pane,=bread/per favore.=please | Half a kilo of bread, please.
 >Integrale,=brown/per favore.=please
 >A fette,=in slices/per favore.=please
@@ -50,13 +50,13 @@ Mezzo litro di=half a litre of/*vino=wine/*bianco.=white
 Avete=do you have/domande=questions/sul menù?=about the menu
 Sì.=yes/Cos'è=what is/*questo piatto?=this dish
 Sono=they're/melanzane=aubergines/con=with/*pomodoro=tomato/e=and/*formaggio.=cheese | It's aubergines with tomato and cheese.
-Contiene=does it contain/*frutta a guscio?=nuts | Does it contain nuts?
+Contiene=does it contain/*frutta a guscio?=tree nuts | Does it contain nuts?
 No,=no/solo=just/*aglio=garlic/e=and/basilico.=basil | No, just garlic and basil.
 Non mangio=I don't eat/*carne.=meat/Cosa=what/*mi consiglia?=do you recommend
 I ravioli=the ravioli/di zucca.=with pumpkin/Sono=they're/la nostra=our/specialità.=speciality | The pumpkin ravioli. They're our speciality.
 Perfetto!=perfect/*Li provo.=I'll try them | Perfect! I'll try them.
 >Cos'è=what is/questo?=this
->Contiene=does it contain/frutta a guscio?=nuts | Does it contain nuts?
+>Contiene=does it contain/frutta a guscio?=tree nuts | Does it contain nuts?
 >Non mangio=I don't eat/carne.=meat
 >Li provo.=I'll try them
 
@@ -172,7 +172,7 @@ Bene.=good/E=and/*il ritorno?=the return
 want: A small car, for three days./Here you are. Ask if insurance is included./Point out a scratch and say you're taking a photo./OK. Ask if it takes petrol or diesel.
 Buongiorno!=good morning/Ha=do you have/una prenotazione?=a booking
 Sì,=yes/*una macchina=a car/piccola=small/per tre=for three/*giorni.=days
-*La patente,=your licence/per favore.=please
+*La patente,=the driving licence/per favore.=please
 *Ecco qui.=here you are/*L'assicurazione=insurance/è inclusa?=is it included
 Sì,=yes/è=it's/tutto=all/incluso.=included | Yes, it's all included.
 Qui=here/c'è=there's/*un graffio.=a scratch/Faccio=I'm taking/*una foto.=a photo | There's a scratch here. I'm taking a photo.
@@ -202,7 +202,7 @@ Pago=do I pay/*dentro?=inside
 want: Yes, a room for two nights./Here you are. Ask if it has a sea view./Ask if there's a lift./Ask what time breakfast is.
 Buonasera!=good evening/Ha=do you have/una prenotazione?=a booking | Good evening! Do you have a booking?
 Sì,=yes/*una camera=a room/per due=for two/*notti.=nights
-*Il passaporto,=your passport/per favore.=please
+*Il passaporto,=the passport/per favore.=please
 Ecco qui.=here you are/Ha=does it have/*la vista=a view/sul mare?=of the sea | Here you are. Does it have a sea view?
 Sì,=yes/è=it's/al terzo=on the third/piano.=floor | Yes, it's on the third floor.
 C'è=is there/*l'ascensore?=a lift
@@ -247,12 +247,12 @@ title: Stop at a tobacconist's
 can: get bits and pieces at a tobacconist's
 role: a deadpan tobacconist who sells a bit of everything
 want: A bottle of water and some chewing gum./Yes, cold. Ask for a phone charger./It's a bit expensive. Ask for something cheaper./All right, you'll take it. You have no small change.
-Buongiorno!=good morning/Dimmi.=tell me | Good morning! What can I get you?
+Buongiorno!=good morning/Mi dica.=tell me | Good morning! What can I get you?
 *Una bottiglia=a bottle/d'acqua=of water/e=and/delle=some/*gomme da masticare.=chewing gum
-L'acqua=the water/la vuoi=do you want it/*fredda?=cold
-Sì,=yes/grazie.=thank you/Hai=do you have/*un caricabatterie=a charger/per il=for the/*cellulare?=mobile | Yes, thank you. Do you have a phone charger?
+L'acqua=the water/la vuole=do you want it/*fredda?=cold
+Sì,=yes/grazie.=thank you/Avete=do you have/*un caricabatterie=a charger/per il=for the/*cellulare?=mobile | Yes, thank you. Do you have a phone charger?
 C'è=there's/questo,=this one/dieci=ten/euro.=euros | There's this one, ten euros.
-È=it's/un po'=a bit/*caro.=expensive/Hai=do you have/qualcosa di=something/*più economico?=cheaper
+È=it's/un po'=a bit/*caro.=expensive/Avete=do you have/qualcosa di=something/*più economico?=cheaper
 No,=no/ma=but/questo=this one/è=is/buono.=good
 Va bene,=all right/lo prendo.=I'll take it/Non ho=I don't have/*spiccioli.=small change | All right, I'll take it. I don't have any small change.
 >Un'acqua,=a water/per favore.=please

@@ -25,22 +25,22 @@ taverna|Olive|taverna|Get a table|get a table at a taverna|a busy waiter at a ta
 order|Olive|taverna|Order a meal|order a meal|a proud waiter who knows what's good today//Order a starter/Ask about the fish/Order some wine//The octopus has just run out, so offer the sardines.//Order a Greek salad to start./Ask what fish they have today./Say you'll have that./Order half a litre of white wine.
 Είστε=are you/έτοιμοι;=ready/Τι=what/θα πάρετε;=will you have | Are you ready? What will you have?
 Μία=one/χωριάτικη=village/*σαλάτα=salad/*για αρχή.=to start | A Greek salad to start.
-Και=and/μετά;=after that | And after that?
+Και=and/για=for/κυρίως;=main course | And for your main course?
 Τι=what/*ψάρια=fish/έχετε=do you have/*σήμερα;=today | What fish do you have today?
 Έχουμε=we have/φρέσκο=fresh/*χταπόδι=octopus/στα κάρβουνα.=on the grill | We have fresh grilled octopus.
 Ωραία,=lovely/*θα πάρω=I'll have/αυτό.=that | Lovely, I'll have that.
 Και=and/να πιείτε;=to drink | And to drink?
 Μισό=half/κιλό=a kilo (litre)/*λευκό=white/*κρασί.=wine | Half a litre of white wine.
 
-menu|Olive|taverna|Ask about the menu|find out what's in a dish|a waiter who is proud of the cooking//Ask what a dish is/Say what you can't eat/Choose something//Their first choice has run out today, so suggest another dish.//Ask what this dish is./Ask if it has nuts in it./You don't eat meat. Ask what they recommend./Say they sound perfect and you'll try them.
-Έχετε=do you have/ερωτήσεις=questions/για=about/το=the/μενού;=menu | Do you have any questions about the menu?
+menu|Olive|taverna|Ask about the menu|find out what's in a dish|a waiter who is proud of the cooking//Ask what a dish is/Say what you can't eat/Choose something//Their first choice has run out today, so suggest another dish.//Ask what this dish is./Ask if it has nuts in it./You don't eat meat. Ask what they recommend./Lovely. Say you'll try them.
+Θέλετε=do you want/να σας εξηγήσω=me to explain/κάτι;=something | Would you like me to explain anything?
 Ναι.=yes/Τι=what/είναι=is/αυτό=this/το=the/*πιάτο;=dish | Yes. What is this dish?
 Είναι=it is/μελιτζάνες=aubergines/με=with/*ντομάτα=tomato/και=and/*τυρί.=cheese | It's aubergines with tomato and cheese.
 Έχει=does it have/μέσα=inside/*ξηρούς καρπούς;=nuts | Does it have nuts in it?
 Όχι,=no/μόνο=only/*σκόρδο=garlic/και=and/μυρωδικά.=herbs | No, just garlic and herbs.
 Δεν τρώω=I don't eat/*κρέας.=meat/Τι=what/*μου προτείνετε;=do you recommend | I don't eat meat. What do you recommend?
-Τα γεμιστά.=stuffed vegetables/Είναι=they are/η=the/σπεσιαλιτέ μας.=our speciality | The stuffed vegetables. They're our speciality.
-Ακούγονται=they sound/τέλεια.=perfect/*Θα τα δοκιμάσω.=I'll try them | They sound perfect. I'll try them.
+Τα γεμιστά.=stuffed vegetables/Είναι=they are/χωρίς=without/κιμά.=mince | The stuffed vegetables. There's no mince in them.
+Ωραία,=lovely/*θα τα δοκιμάσω.=I'll try them | Lovely, I'll try them.
 
 bar|Fizz|bar|Order at a bar|get a round in|a lively bartender on a warm night//Order some drinks/Say what size/Sort out paying//Only bottles are left, the draught has gone.//Order two beers./One small, one large./Yes, and a water with ice./Now. Then say cheers.
 Γεια!=hi/Τι=what/θα πιείτε;=will you drink | Hi! What are you drinking?
@@ -52,13 +52,13 @@ bar|Fizz|bar|Order at a bar|get a round in|a lively bartender on a warm night//O
 Πληρώνετε=are you paying/τώρα=now/ή=or/*μετά;=later | Are you paying now or later?
 *Τώρα.=now/*Στην υγειά μας!=cheers | Now. Cheers!
 
-souvlaki|Milo|market|Get a souvlaki|order a souvlaki your way|a fast-talking souvlaki seller with a queue, who uses the friendly you//Order for two/Say what to leave out/Ask what you owe//The chicken needs five more minutes, so offer pork straight away.//Two pittas with chicken./No onion, but lots of tzatziki./Yes, and a bit more salt./To take away. Ask what you owe.
+souvlaki|Milo|market|Get a souvlaki|order a souvlaki your way|a fast-talking souvlaki seller with a queue, who uses the friendly you//Order for two/Say what to leave out/Ask what you owe//The chicken needs five more minutes, so offer pork straight away.//Two chicken gyros pittas./No onion, but lots of tzatziki./Yes, and a bit of salt./To take away. Ask what you owe.
 Γεια σου!=hi/Τι=what/θα πάρεις;=will you have | Hi! What will you have?
-Δύο=two/*πίτες=pittas/με=with/*κοτόπουλο.=chicken | Two pittas with chicken.
+Δύο=two/*πίτες=pittas/με=with/γύρο=gyros/*κοτόπουλο.=chicken | Two chicken gyros pittas.
 Απ' όλα;=with everything | With everything on?
 *Χωρίς=without/*κρεμμύδι,=onion/αλλά=but/με=with/πολύ=lots of/τζατζίκι.=tzatziki | No onion, but with lots of tzatziki.
 *Πατάτες=chips/μέσα;=inside | Chips in it?
-Ναι,=yes/και=and/λίγο=a bit of/*αλάτι=salt/ακόμα.=more | Yes, and a bit more salt.
+Ναι,=yes/και=and/βάλε=put/λίγο=a bit of/*αλάτι.=salt | Yes, and put a bit of salt on.
 Για=for/εδώ=here/ή=or/στο χέρι;=in the hand | For here or to take away?
 *Στο χέρι.=in the hand/Τι=what/*χρωστάω;=do I owe | To take away. What do I owe you?
 
@@ -85,11 +85,11 @@ book|Ring|own|Book a table by phone|book a table over the phone|the owner of a n
 bus|Bea|road|Catch a bus|catch the right bus|an older local waiting at the bus stop who loves a chat//Find the stop/Ask how often it comes/Ask where to get off//There's a strike this afternoon, so warn them.//Ask where the stop for the centre is./Ask how often it comes./Ask where to buy a ticket./Ask which stop to get off at.
 Γεια σας,=hello/ψάχνετε=are you looking for/κάτι;=something | Hello, are you looking for something?
 Ναι,=yes/πού=where/είναι=is/η=the/*στάση=stop/για=for/το=the/*κέντρο;=centre | Yes, where's the stop for the centre?
-*Απέναντι,=opposite/δίπλα=next/στο=to the/περίπτερο.=kiosk | Opposite, next to the kiosk.
+*Απέναντι,=opposite/δίπλα=next/στην=to the/τράπεζα.=bank | Opposite, next to the bank.
 *Κάθε πότε=how often/περνάει;=does it come | How often does it come?
 Κάθε=every/είκοσι=twenty/λεπτά.=minutes | Every twenty minutes.
 Και=and/πού=where/*αγοράζω=do I buy/*εισιτήριο;=ticket | And where do I buy a ticket?
-Από=from/το=the/*μηχάνημα,=machine/εκεί.=there | From the machine, over there.
+Από=from/το=the/*περίπτερο,=kiosk/εκεί.=there | From the kiosk, over there.
 Ευχαριστώ.=thank you/Σε ποια=at which/στάση=stop/*κατεβαίνω;=do I get off | Thank you. Which stop do I get off at?
 
 taxi|Zip|road|Take a taxi|get across town in a taxi|a chatty taxi driver with opinions on everything//Say where you're going/Ask the price/Say you're in a hurry//The main road is closed, so suggest a longer way round.//To the port. Ask how much it is./That's fine. You're in a bit of a hurry./Your boat leaves at ten./Here is fine. Tell them to keep the change.
@@ -188,7 +188,7 @@ clothes|Penny|shop|Try on clothes|buy something to wear|a stylish shop assistant
 Τι=what/*νούμερο=size/φοράτε;=do you wear | What size are you?
 *Μεσαίο.=medium/Μπορώ=can I/*να το δοκιμάσω;=try it on | Medium. Can I try it on?
 Βεβαίως,=certainly/εκεί=there/αριστερά.=on the left | Certainly, over there on the left.
-Είναι=it's/*στενό.=tight/Έχετε=do you have/ένα=a/*πιο μεγάλο;=bigger one | It's tight. Do you have a bigger one?
+Μου είναι=on me it's/*στενό.=tight/Έχετε=do you have/ένα=a/*πιο μεγάλο;=bigger one | It's tight. Do you have a bigger one?
 Ορίστε.=here you are/Σας πάει=it suits you/πολύ!=a lot | Here you are. It really suits you!
 Ευχαριστώ!=thank you/*Θα το πάρω.=I'll take it | Thank you! I'll take it.
 
@@ -207,9 +207,9 @@ work|Fern|meet|Say what you do|talk about work|a friendly guest at a party, usin
 *Δουλεύω=I work/σε=in/ένα=a/*σχολείο.=school | I work in a school.
 Σου αρέσει;=do you like it | Do you like it?
 Ναι,=yes/αλλά=but/είναι=it's/*κουραστικό.=tiring/Εσύ=you/τι=what/κάνεις;=do you do | Yes, but it's tiring. What do you do?
-Μαγειρεύω=I cook/σε=in/μια=a/ταβέρνα,=taverna/κάθε=every/βράδυ.=evening | I cook in a taverna, every evening.
+Είμαι=I'm/μαγείρισσα=a cook/σε=in/μια=a/ταβέρνα.=taverna/Δουλεύω=I work/κάθε=every/βράδυ.=evening | I'm a cook in a taverna. I work every evening.
 *Δύσκολο!=hard/Πότε=when/έχεις=do you have/*ρεπό;=a day off | That's hard! When's your day off?
-Μόνο=only/*τη Δευτέρα.=on Mondays | Only on Mondays.
+Μόνο=only/*τη Δευτέρα.=on Monday | Only on Monday.
 Εγώ=I/έχω=have/το=the/*Σαββατοκύριακο.=weekend | I get the weekend.
 
 weather|Sunny|beach|Chat about the weather|make small talk about the weather|a sunburnt local on a bench, using the friendly you//Agree about the heat/Say what it's like at home/Say what you'll do later//A storm is coming tonight, so tell them.//Very! It's raining in London./You like the sun, but it burns./They're right. Ask if it's windy in the evening./Good. You'll go for a walk later.
@@ -235,7 +235,7 @@ plans|Lumo|way|Make plans|arrange to meet someone|a new friend with a busy week,
 beach|Sunny|beach|Get sunbeds at the beach|sort yourself out at the beach|a barefoot beach attendant who knows everyone//Get sunbeds/Say where you'd like them/Ask about the sea//The wind has picked up and the red flag is out.//Two, and an umbrella. Ask how much they are./Good. At the front, by the sea./OK. Ask if the water's warm./Say thanks. Ask where the showers are.
 Καλημέρα!=good morning/Θέλετε=do you want/*ξαπλώστρες;=sunbeds | Good morning! Do you want sunbeds?
 Ναι,=yes/δύο=two/και=and/μία=one/*ομπρέλα.=umbrella/Πόσο=how much/κάνουν;=are they | Yes, two and an umbrella. How much are they?
-Δέκα=ten/ευρώ=euros/όλη=all/τη μέρα.=day | Ten euros all day.
+Είκοσι=twenty/ευρώ=euros/όλη=all/τη μέρα.=day | Twenty euros all day.
 Ωραία.=good/*Μπροστά,=in front/στη=by the/θάλασσα.=sea | Good. At the front, by the sea.
 Η=the/πρώτη=first/*σειρά=row/είναι=is/*γεμάτη.=full | The front row is full.
 Εντάξει.=OK/Το=the/νερό=water/είναι=is/*ζεστό;=warm | OK. Is the water warm?
@@ -299,7 +299,7 @@ doctor|Dot|chemist|See a doctor|see a doctor|a calm doctor in a small island cli
 *Μία φορά.=once/Και=and/*ζαλίζομαι.=I feel dizzy | Once. And I feel dizzy.
 Παίρνετε=do you take/*φάρμακα;=medicines | Do you take any medicines?
 Όχι,=no/αλλά=but/έχω=I have/αλλεργία=an allergy/*στην πενικιλίνη.=to penicillin | No, but I'm allergic to penicillin.
-*Ξεκουραστείτε=rest/και=and/πιείτε=drink/νερό.=water | Rest and drink water.
+*Να ξεκουραστείτε=you should rest/και=and/να πίνετε=drink/πολύ=a lot of/νερό.=water | Rest, and drink plenty of water.
 *Πρέπει=do I have to/*να ξαναέρθω;=come back | Do I have to come back?
 
 breakdown|Zip|road|Get help when you break down|get help when the car breaks down|a calm breakdown operator on the phone//Say what's wrong/Say where you are/Find out how long//Your van is on the other side of the island, so ask if they're somewhere safe.//Your car won't start./On the road to the beach./You don't know. You can hear a noise./Say thanks. You'll wait for them here.
@@ -316,7 +316,7 @@ breakdown|Zip|road|Get help when you break down|get help when the car breaks dow
 const STRESS = { ά: 'α', έ: 'ε', ή: 'η', ί: 'ι', ό: 'ο', ύ: 'υ', ώ: 'ω', ΐ: 'ϊ', ΰ: 'ϋ' }, ACUTE = { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú' };
 function sounds(text) {
   const word = w => {
-    if (/^μμμ$/i.test(w)) return 'Mmm'; if (w === 'ίντερνετ') return 'ínternet';
+    if (/^μμμ$/i.test(w)) return 'Mmm'; if (w === 'ίντερνετ') return 'ínternet'; if (/^γυαλι/.test(w)) return 'yaliá';
     let s = w.toLowerCase(), out = '', i = 0; const up = w[0] !== s[0], soft = '[αάοόωώυύηήιίεέ]';
     const vow = { α: 'a', ε: 'e', η: 'i', ι: 'i', ο: 'o', υ: 'i', ω: 'o', ϊ: 'i', ϋ: 'i' }, con = { β: 'v', δ: 'dh', ζ: 'z', θ: 'th', κ: 'k', λ: 'l', μ: 'm', ν: 'n', ξ: 'x', π: 'p', ρ: 'r', σ: 's', ς: 's', τ: 't', φ: 'f', χ: 'h', ψ: 'ps' };
     const has = re => { const m = s.slice(i).match(new RegExp('^(?:' + re + ')')); return m && m[0]; }; let m;
@@ -326,7 +326,7 @@ function sounds(text) {
       else if (has('γ(?=[εέηήιίυύ]|α[ιί]|ο[ιί])')) put(1, 'y');
       else if (has('γγν')) put(3, 'ghn');
       else if (has('γγ|γκ')) put(2, i ? 'ng' : 'g');
-      else if (has('γ')) put(1, !i && has('γ[αάοόωώλρ]') ? 'g' : 'gh');
+      else if (has('γ')) put(1, 'gh');
       else if (has('μπ')) put(2, i ? 'b' : 'b'); else if (has('ντ')) put(2, i ? 'nd' : 'd'); else if (has('τζ')) put(2, 'dz');
       else if ((m = has('ου|ού'))) put(2, a(m[1]) ? 'ú' : 'u');
       else if ((m = has('α[ιί]'))) put(2, a(m[1]) ? 'é' : 'e');
@@ -383,7 +383,7 @@ ask#Δύο=two/πετσέτες,=towels/παρακαλώ.=please|Two towels, ple
 aircon#Έχω=I have/ένα=a/πρόβλημα.=problem|I have a problem.#Στο=in/διακόσια τρία.=203|In 203.#Ευχαριστώ=thank you/πολύ.=very much|Thank you very much.#Ναι,=yes/αν γίνεται.=if possible|Yes, if possible.
 kiosk#Ένα=a/νερό,=water/παρακαλώ.=please|A water, please.#Ναι,=yes/κρύο.=cold|Yes, cold.#Είναι=it is/ακριβός.=expensive|It's expensive.#Τον παίρνω.=I'll take it|I'll take it.
 supermarket#Τα αυγά;=the eggs|The eggs?#Έχετε=do you have/γάλα;=milk|Do you have milk?#Κρίμα.=that's a shame|That's a shame.#Διακόσια γραμμάρια.=200 grams|200 grams.
-clothes#Ένα=a/πουκάμισο.=shirt|A shirt.#Μεσαίο.=medium|Medium.#Είναι=it is/στενό.=tight|It's tight.#Θα το πάρω.=I'll take it|I'll take it.
+clothes#Ένα=a/πουκάμισο.=shirt|A shirt.#Μεσαίο.=medium|Medium.#Μου είναι=on me it's/στενό.=tight|It's tight on me.#Θα το πάρω.=I'll take it|I'll take it.
 family#Έναν=a/αδερφό.=brother|A brother.#Ναι,=yes/δύο.=two|Yes, two.#Πέντε=five/και=and/οκτώ.=eight|Five and eight.#Μένουν=do they live/κοντά;=nearby|Do they live nearby?
 work#Σε=in/ένα=a/σχολείο.=school|In a school.#Ναι,=yes/πολύ.=very much|Yes, very much.#Δύσκολο!=hard|That's hard!#Εγώ=I (for me)/το Σαββατοκύριακο.=the weekend|Mine's the weekend.
 weather#Πολλή=a lot of/ζέστη!=heat|Very hot!#Μου αρέσει=I like/ο ήλιος.=the sun|I like the sun.#Έχεις δίκιο.=you're right|You're right.#Πάω=I'm going/βόλτα.=walk|I'm going for a walk.
