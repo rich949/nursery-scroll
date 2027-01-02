@@ -807,7 +807,7 @@ function teachWords(l, id, lines, rest) {
 const CUT_EN = ['A coffee, please.', 'Here, please.', 'No, thank you.', 'By card?', 'I\'m {n}.', 'I\'m from London.', 'Yes, I love it.', 'No, a few weeks.', 'To the station?', 'Is it far?', 'Which bus?', 'Great, thank you.', 'How much?', 'Half a kilo.', 'Mmm, delicious.', 'No, thank you.', '', 'The fish.', 'There\'s no rush.', 'Water, please.', 'My throat hurts.', 'Since yesterday.', 'I don\'t think so.', 'Sorry, more slowly?'];
 const CUTS = {
   es: '0 1, 4|2, 3|0, 1|2 3|0 1|0 1 2|0, 1|0, 2 3|4 5|4 5|0 1|0, 1|0|0 1|0, 1 2|0, 4|-|0 1|1 2|2, 3|0 1 2 3|0 1|0 1|0, 3 4',
-  cy: '0, 3|0, 1|0 1, 2|2|0 1|0 1|0, 1|0, 1 2 3|3 4|2 3|0|0, 1|0|0 1|0, 1|0, 1|-|0 1|1 2|1, 2|0 1 2 3|0 1|0 1|0, 5',
+  cy: '0, 3|0, 1|0 1|2|0 1|0 1|0, 1|0, 1 2 3|3 4|2 3|0|0, 1|0|0 1|0, 1|0, 1|-|0 1|1 2|1, 2|0 1 2 3|0 1|0 1|0, 5',
   fr: '0 1, 4|0, 1|0, 1|3 4|1 2|0 1 2 3|0, 1|0, 1 2 3|5 6|3 4|2 3|0, 1|2|0 1|0, 1|0, 1|-|0 1|1|1 2, 3|0 1 2 3|0 1|0 1|0, 4 5',
   it: '0 1, 4|0, 1|0, 1|2 3 4|0 1|0 1 2|0, 1 2|0, 2 3 4|4 5|3 4|0 1|0, 1|0|0 1|0, 1 2|0, 3|-|0 1|1 2|1 2, 3|0 1 2 3|0 1|0|0, 3 4',
   de: '0 1, 4|0 1, 2|0, 1|2 3|0 1 2|0 1 2 3|0, 1|0, 3 4|5 6|3 4 5|0 1|0, 1|0 1 2|0 1 2|0, 1|0, 1|-|0 1|1 2|1 2, 3|0 1 2|0 1|0 1 2|0, 5',

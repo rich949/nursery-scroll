@@ -75,16 +75,16 @@ function getScene(id) {
   const l = cur(), i = SCENES.findIndex(s => s.id === id);
   if (i < 0) {
     const x = morePlaces(l.id).find(p => p.id === id); if (!x) return mine().own.find(o => o.id === id);
-    return made[[id, l.id, S.name]] ??= { ...x, short: named(x.short || brief[id]), lines: x.lines.map(y => ({ t: nm(y.t), r: nm(y.r), en: nm(y.en), c: y.c.map(c => ({ t: nm(c.t), r: nm(c.r), en: nm(c.en) })) })) };
+    return made[[id, l.id, S.name]] ??= { ...x, ...repliesOf(l.id)[id], short: named(x.short || brief[id]), lines: x.lines.map(y => ({ t: nm(y.t), r: nm(y.r), en: nm(y.en), c: y.c.map(c => ({ t: nm(c.t), r: nm(c.r), en: nm(c.en) })) })) };
   }
   return made[[id, l.id, S.name]] ??= (() => {
     const s = SCENES[i], raw = l.lines.slice(0, 48).map((_, j) => ({ c: chunksOf(l, j) })), row = raw.slice(i * 8, i * 8 + 8);
-    return { ...s, teach: teachWords(l, s.id, row, raw), short: named(l.id === 'el' ? brief[s.id] : shortsOf(l, i, row)), lines: s.en.map((en, j) => { const x = l.lines[i * 8 + j]; return { t: nm(x.t), r: nm(x.r), en: nm(en).replace('{p0}', l.p[0]).replace('{p1}', l.p[1]), c: row[j].c.map(c => ({ t: nm(c.t), r: nm(c.r), en: nm(c.en) })) }; }) };
+    return { ...s, ...repliesOf(l.id)[s.id], teach: teachWords(l, s.id, row, raw), short: named(l.id === 'el' ? brief[s.id] : shortsOf(l, i, row)), lines: s.en.map((en, j) => { const x = l.lines[i * 8 + j]; return { t: nm(x.t), r: nm(x.r), en: nm(en).replace('{p0}', l.p[0]).replace('{p1}', l.p[1]), c: row[j].c.map(c => ({ t: nm(c.t), r: nm(c.r), en: nm(c.en) })) }; }) };
   })();
 }
 
 // ---------- quiet practice: sound and talking switch off separately, and stay that way on this device only ----------
-const M = { sound: true, talk: true, fx: true, buzz: true };
+const M = { sound: true, talk: true, fx: true, buzz: true, clock: true };
 try { Object.assign(M, JSON.parse(localStorage.getItem('natter.mode') || '{}')); } catch {}
 // "I can't talk right now" only lasts for the lesson it's tapped in. The button at the top lasts until it's tapped again.
 const talkOn = () => M.talk && !ses.mute, isOn = k => k === 'talk' ? talkOn() : M[k];
@@ -171,24 +171,24 @@ const hush = () => { run++; stopOwn?.(); try { tts?.stop?.()?.catch?.(() => {});
 const TAPSOUND = (ua => /iPhone|iPad|Firefox\//.test(ua) || /AppleWebKit/.test(ua) && !/Chrome\//.test(ua))(UA);
 const deviceHas = code => { if (!synth) return null; const vs = synth.getVoices(); return vs.find(x => x.lang.replace('_', '-') === code) || vs.find(x => x.lang.slice(0, 2) === code.slice(0, 2)) || (vs.length ? null : 'unsure'); };
 // Says it with the device's own voice. Gives back '' once it's been heard, or why it wasn't.
-async function deviceVoice(text, code, slow, again) {
+async function deviceVoice(text, code, slow, again, fast = 1) {
   const v = deviceHas(code), my = run; if (!v) return 'no-voice';
   if (synth.speaking || synth.pending) { synth.cancel(); await sleep(80); if (my !== run) return ''; } // speaking straight after a cancel can be dropped
   const out = await new Promise(done => {
-    const u = utter = new SpeechSynthesisUtterance(text); u.lang = code; if (v !== 'unsure') u.voice = v; u.rate = slow ? .6 : easy() ? .8 : .95; let began = false;
+    const u = utter = new SpeechSynthesisUtterance(text); u.lang = code; if (v !== 'unsure') u.voice = v; u.rate = slow ? .6 : easy() ? .8 : .95 * fast; let began = false;
     const late = setTimeout(() => { if (!began) done('silent'); }, 2500), cap = setTimeout(() => done(''), 6000 + text.length * 170), end = x => { clearTimeout(late); clearTimeout(cap); done(x); };
     u.onstart = () => { began = true; }; u.onend = () => end(began ? '' : 'silent'); u.onerror = e => end(['interrupted', 'canceled'].includes(e.error) ? (my === run ? 'silent' : '') : e.error || 'silent');
     try { synth.resume(); synth.speak(u); } catch { end('silent'); }
   });
-  if (out === 'silent' && !again && my === run) { synth.cancel(); await sleep(120); return my === run ? deviceVoice(text, code, slow, true) : ''; }
+  if (out === 'silent' && !again && my === run) { synth.cancel(); await sleep(120); return my === run ? deviceVoice(text, code, slow, true, fast) : ''; }
   return out;
 }
 // Phones only let a page speak once a tap has started it off.
 document.addEventListener('click', () => setTimeout(() => { try { if (synth && !synth.speaking && !synth.pending) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } } catch {} }), { once: true });
-async function claudeVoice(text, code, { you, slow, ours }, wait) {
+async function claudeVoice(text, code, { you, slow, ours, fast = 1 }, wait) {
   let late; viewerStopped = false;
   try {
-    const said = tts.speak(text, { voice: you ? 'airy' : 'rounded', rate: slow ? .7 : easy() ? .85 : 1, ...(ours ? { language: code } : {}) }); said.catch(() => {});
+    const said = tts.speak(text, { voice: you ? 'airy' : 'rounded', rate: slow ? .7 : easy() ? .85 : fast, ...(ours ? { language: code } : {}) }); said.catch(() => {});
     const slowly = new Promise((_, no) => { late = setTimeout(() => { if (tts?.onState && ttsState !== 'speaking') no({ code: 'slow' }); }, wait); });
     await Promise.race([said, slowly]); return '';
   } catch (e) { if (e?.code === 'slow') try { tts?.stop?.()?.catch?.(() => {}); } catch {} return viewerStopped ? '' : e?.code === 'stopped' && e.reason && !['interrupted', 'stopped'].includes(e.reason) ? '' : e?.code || 'unavailable'; } finally { clearTimeout(late); }
@@ -196,7 +196,7 @@ async function claudeVoice(text, code, { you, slow, ours }, wait) {
 const where = () => ({ on: IPHONE ? 'iPhone or iPad' : /Android/.test(UA) ? 'Android' : 'computer', app: PHONEAPP ? 'phone app' : DESKAPP ? 'desktop app' : BROWSER, ver: VER, claude: tts ? (TAPSOUND ? (soundOn ? 'button on' : 'button off') : 'yes') : 'no' });
 // In the Claude app on an iPhone the phone's own voice says it's speaking, but nothing comes out. Recordings do.
 const MUTE = IPHONE && PHONEAPP;
-let told = 0, stalled = false;
+let toldAt = 0, stalled = false;
 
 // ---------- Natter's own recordings: one file of clips for each place, and a list of where each clip starts ----------
 // They come as script files, the same way as the places, because that's known to work in the Claude phone app.
@@ -214,13 +214,13 @@ async function clip(text, you) {
 // A phone lets a page play sound later on if the same player was started by a tap, so there's only one and the first tap starts it.
 const thePlayer = () => { if (!player) { player = new Audio(); player.setAttribute('playsinline', ''); player.preservesPitch = true; } return player; };
 document.addEventListener('click', () => { try { if (player?.src) return; const p = thePlayer(); p.src = wav(() => 128); p.play().catch(() => {}); } catch {} }, { once: true, capture: true });
-async function ownVoice(text, slow, you) {
+async function ownVoice(text, slow, you, fast = 1) {
   const my = run, { url, why } = await clip(text, you); if (my !== run) return ''; if (!url) return why;
   const p = thePlayer();
   return new Promise(done => {
     const end = x => { clearTimeout(cap); p.onended = p.onerror = null; stopOwn = null; done(x); }, cap = setTimeout(() => end('silent'), 9000 + text.length * 200);
     stopOwn = () => { try { p.pause(); } catch {} end(''); }; p.onended = () => end(''); p.onerror = () => end(`broken ${p.error?.code || ''}`);
-    p.src = url; p.playbackRate = p.defaultPlaybackRate = slow ? .7 : easy() ? .9 : 1; p.play().catch(e => { if (e.name !== 'AbortError') end(e.name === 'NotAllowedError' ? 'not-allowed' : `refused ${e.name}`); });
+    p.src = url; p.playbackRate = p.defaultPlaybackRate = slow ? .7 : easy() ? .9 : fast; p.play().catch(e => { if (e.name !== 'AbortError') end(e.name === 'NotAllowedError' ? 'not-allowed' : `refused ${e.name}`); });
   });
 }
 
@@ -241,33 +241,40 @@ async function try1(w) {
   if (my !== run) return; if (err && tested[w] !== 'heard') tested[w] = err; if (dlg.open && $('[data-f=ears]')) soundCheck(err ? `That one wouldn't play here (${err}).` : 'Did you hear that?'); checked();
 }
 const checked = () => { S.check = { at: Date.now(), ...tested, ...where() }; save(); };
-async function voice(text, { you, slow, ours = true } = {}) {
+async function voice(text, { you, slow, ours = true, fast = 1 } = {}) {
   const my = run, code = cur().code, read = () => sleep(Math.min(7000, 900 + text.length * 60)), over = () => my !== run || !M.sound;
   if (!M.sound) return read();
   const like = ear || S.speak || 'own', mineFirst = (stalled || TAPSOUND && !soundOn) && !!deviceHas(code), ways = [], errs = {};
   if (tts) ways.push('claude'); if (!MUTE || ear === 'device') ways.push('device'); if (mineFirst) ways.reverse(); ways.unshift('own'); if (like !== 'own') ways.sort((a, b) => (b === like) - (a === like));
   for (const way of ways) {
     if (way === 'claude' && TAPSOUND && !soundOn) toast('Tap the sound button that\'s come up to hear this.');
-    const err = way === 'own' ? await ownVoice(text, slow, you) : way === 'claude' ? await claudeVoice(text, code, { you, slow, ours }, TAPSOUND && !soundOn ? 31000 : 6000) : await deviceVoice(text, code, slow);
+    const err = way === 'own' ? await ownVoice(text, slow, you, fast) : way === 'claude' ? await claudeVoice(text, code, { you, slow, ours, fast }, TAPSOUND && !soundOn ? 31000 : 6000) : await deviceVoice(text, code, slow, false, fast);
     if (!err) { if (S.snd?.way !== way || S.snd.err || S.snd.ver !== VER) { S.snd = { at: Date.now(), way, err: '', first: errs[ways[0]] || '', ...where() }; save(); } return; }
     if (over()) return; errs[way] = err; if (err === 'slow') stalled = true; if (way === 'claude' && err === 'not_granted') tts = null;
   }
-  S.snd = { at: Date.now(), way: '', err: errs, ...where() }; save();
-  if (Date.now() - told > 60000) {
-    told = Date.now(); const c = errs.claude, d = errs.device;
+  S.snd = { at: Date.now(), way: '', err: errs, ...where() }; save(); unheard();
+  if (Date.now() - toldAt > 60000) {
+    toldAt = Date.now(); const c = errs.claude, d = errs.device;
     if (MUTE) return toast(errs.own === 'not-recorded' ? 'There\'s no recording of that one, and the Claude phone app can\'t read it out. Read along here.' : errs.own === 'no-list' && !RECORDED.includes(S.lang) ? `There are no ${cur().name} recordings yet, so the Claude phone app stays silent. Open Natter in your phone\'s browser to hear it.` : `The recording didn't play (${errs.own}). Tap Hear it to try again.`, 7000), read();
     if (OWN && errs.own && errs.own !== 'not-allowed') { if (Date.now() - (ownVoice.said || 0) < 60000) return read(); ownVoice.said = Date.now(); return toast(errs.own === 'too-fast' ? 'That\'s a lot of lines at once. Give it a minute.' : navigator.onLine === false ? 'You\'re offline, and that one isn\'t on your phone yet.' : 'Natter couldn\'t fetch the voice for that one. Tap Hear it to try again.', 6000), read(); }
     toast(c === 'no_gesture' || d === 'not-allowed' ? 'Tap Hear it to turn the sound on.' : d === 'no-voice' && c === 'rate_limited' ? `Claude's voice has hit its limit for now, and this device has no ${cur().name} voice. Try again later.` : d === 'no-voice' ? `This device has no ${cur().name} voice${PHONEAPP ? '. Try Natter in your phone\'s browser.' : ', so read the words as they come up.'}` : 'No sound came out. Check the volume, then tap Hear it.', 6000);
   }
   return read();
 }
+// If a line was hidden so they'd listen, and then no sound came out, show it.
+function unheard() {
+  if (ses.view === 'steps' && ses.q && !ses.q.ok && !ses.q.words) { ses.q.words = 1; const t = $('#typed'); if (t) ses.draft = t.value; if ($('#panel')) repanel(); }
+  else if (ses.view === 'scene' && ses.stage === 2 && !ses.help) { ses.help = true; const t = $('#typed'); if (t) ses.draft = t.value; if ($('#panel')) repanel(); }
+}
 const mood = (who, m) => { const e = document.getElementById(who); if (e) { e.dataset.mood = 'idle'; void e.getBoundingClientRect(); e.dataset.mood = m; } };
 function bubble(who, html) { const a = $('.art'); if (!a) return; a.querySelector(`.bub.${who}`)?.remove(); if (html) a.insertAdjacentHTML('beforeend', `<div class="bub ${who}" dir="auto">${html}</div>`); }
+// From stage 3 they talk a bit faster each time. Slower still slows them right down.
+const BRISK = { 3: 1.08, 4: 1.15, 5: 1.22 }, brisk = () => easy() ? 1 : BRISK[getScene(ses.scene)?.stage] || 1;
 async function speak(line, who = 'them', o = {}) {
   hush(); const my = run, el = document.getElementById(who);
   if (!o.quiet) bubble(who, `<span lang="${cur().code}">${esc(line.t)}</span>`);
   el?.classList.add('talking');
-  await voice(line.t, { you: who === 'you', ...o });
+  await voice(line.t, { you: who === 'you', fast: who === 'you' ? 1 : brisk(), ...o });
   el?.classList.remove('talking'); return my === run;
 }
 
@@ -457,6 +464,7 @@ const LEVEL = { new: 'a complete beginner: use very common words and sentences o
 const STAGELV = { 2: 'at about A2: everyday words, one or two short sentences at a time, steady speed', 3: 'at about B1: a few ordinary sentences at a time, nearly normal speed, some longer ones joined together', 4: 'at about B2: talk as you really would to another adult, with opinions and everyday expressions', 5: 'at about C1: make no allowances at all, use idiom, humour and changes of tone' };
 const level = () => LEVEL[mine().coach?.level || ['new', 'new', 'some', 'some', 'good'][know()]] || LEVEL.new;
 const vocab = () => { const w = Object.values(mine().bank).filter(b => b.word).slice(-60).map(b => b.t); return w.length && know() < 3 ? `Words they've learned, so lean on these: ${JSON.stringify(w)}.` : ''; };
+const told = id => { (mine().told ??= {})[id] ??= Date.now(); save(); }; // things that only need explaining once
 const easy = () => mine().coach?.pace === 'slower';
 function note(kind, o = {}) { const m = mine(); m.log = [...(m.log || []), { at: Date.now(), kind, scene: getScene(ses.scene)?.title || '', ...o }].slice(-120); save(); }
 const sinceCoach = () => mine().log.filter(e => e.at > (mine().coach?.at || 0)).length;
@@ -513,6 +521,8 @@ const SKEY = 'natter.here', here = () => { try { sessionStorage.setItem(SKEY, JS
 window.claude?.hot?.snapshot?.(() => ses);
 const who = () => getScene(ses.scene)?.who || 'Ring';
 
+const lineAt = (s, i) => i === 8 ? s.end : s.lines[i], mineAt = i => i < 8 && i % 2 === 1;
+
 // ---------- home: one next thing to do, and the rest only once it's any use ----------
 let hiT;
 const adv = () => know() >= 2 || Object.values(mine().step).some(n => n >= 11) || Object.values(mine().did).some(d => d[11] > 0);
@@ -543,9 +553,9 @@ function home() {
   const p = place(), g = getScene(p.id), nx = nextOf(p.id), ls = lessons(g), now = ls.find(x => x.i >= nx) || ls.at(-1), lvs = levels(g), at = lvs.find(x => x.n === levelOf(now.i)), hold = held(g), soft = hold == null ? 0 : slipped(g, hold).length, n = due().length, warm = !soft && n >= 3 && m.warm !== day(), kept = Object.keys(m.bank).length, words = Object.values(m.bank).filter(b => b.word).length, over = nx >= LAST;
   const week = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return d; }), any = m.log.length > 0;
   app.innerHTML = `${topbar(true)}${OWN?.hint() || ''}${any ? statusBar() : ''}${M.sound && M.talk ? '' : `<p class="quiet offs">${!M.talk ? 'Talking is off, so you\'ll choose your answers. <button class="link" data-a="mode" data-v="talk">Turn talking back on</button>' : ''} ${!M.sound ? 'Sound is off, so you\'ll read what people say. <button class="link" data-a="mode" data-v="sound">Turn sound back on</button>' : ''}</p>`}${stageBar()}
-  <section class="hero now"><div class="in"><div class="txt"><h1>${esc(p.title)}</h1><p>${over ? 'All five levels ticked off. Have the chat again, or pick somewhere else.' : p.unit ? unitSays(p, now.i) : now.i < 3 ? `${now.i ? 'A few more' : 'First, a few'} words: ${esc(lcf(now.title))}.` : now.i < 5 ? `The shortest thing you can say back, and when to say it.` : now.i < 9 ? 'You know the short answer. Now the whole line, one at a time.' : now.i < 11 ? 'Now what they\'ll say to you, and what to say back.' : now.i === 11 ? 'You know the lines. Time to use them all in one go.' : `Now ${esc(p.who)} goes off script.`}</p>
+  <section class="hero now"><div class="in"><div class="txt"><h1>${esc(p.title)}</h1><p>${over ? `All five levels ticked off. Have the ${now.i === 12 ? 'chat' : 'conversation'} again, or pick somewhere else.` : p.unit ? unitSays(p, now.i) : now.i < 3 ? `${now.i ? 'A few more' : 'First, a few'} words: ${esc(lcf(now.title))}.` : now.i < 5 ? `The shortest thing you can say back, and when to say it.` : now.i < 9 ? 'You know the short answer. Now the whole line, one at a time.' : now.i < 11 ? 'Now what they\'ll say to you, and what to say back.' : now.i === 11 ? 'You know the lines. Time to use them all in one go.' : `Now ${esc(p.who)} goes off script.`}</p>
     ${soft ? `<p class="note2">${soft} things slipped in level ${hold + 1}. Go over them and it's ticked off.</p>` : warm ? '<p class="note2">First, a minute on what you\'re about to forget.</p>' : ''}
-    <div class="row">${soft ? `<button class="btn" data-a="firm" data-v="${g.id}">Go over ${soft} for level ${hold + 1}</button>` : warm ? `<button class="btn" data-a="warm">Warm up with ${Math.min(n, 10)}</button>` : ''}<button class="btn ${soft || warm ? 'ghost' : ''}" data-a="lesson" data-v="${now.i}">${over ? 'Chat again' : !started(p.id) ? 'Start' : at.got ? 'Next lesson' : `Start level ${at.n + 1}`}</button>${n && !soft && !warm ? `<button class="btn ghost" data-a="warm">Go over ${Math.min(n, 10)} due today</button>` : ''}</div>
+    <div class="row">${soft ? `<button class="btn" data-a="firm" data-v="${g.id}">Go over ${soft} for level ${hold + 1}</button>` : warm ? `<button class="btn" data-a="warm">Warm up with ${Math.min(n, 10)}</button>` : ''}<button class="btn ${soft || warm ? 'ghost' : ''}" data-a="lesson" data-v="${now.i}">${over ? (now.i === 12 ? 'Chat again' : 'Do it again') : !started(p.id) ? 'Start' : at.got ? 'Next lesson' : `Start level ${at.n + 1}`}</button>${n && !soft && !warm ? `<button class="btn ghost" data-a="warm">Go over ${Math.min(n, 10)} due today</button>` : ''}</div>
     <ol class="levels">${lvs.map(x => { const now1 = x === at && !over; return `<li class="lv ${now1 ? 'on' : x.done ? 'past' : ''}" data-n="${x.n}"><div><button class="tickbox ${x.done ? 'done' : ''} ${x.gold && x.done ? 'gold' : ''}" data-a="${x.done ? 'untick' : 'tick'}" data-v="${x.n}" aria-label="${x.done ? 'Untick' : 'Tick off'} level ${x.n + 1}">${x.done ? TICK : x.n + 1}</button><button class="lgo" data-a="lesson" data-v="${x.done ? x.ls[0].i : x.next}" ${now1 ? 'aria-current="step"' : ''}><span class="lt"><b>${x.name}</b><small>${esc(x.say)}</small></span><span class="lc">${x.done ? (x.gold ? 'No slips' : '') : x.held ? 'To go over' : x.got || now1 ? `${x.got} of ${x.ls.length}` : ''}</span></button>${x.done ? `<button class="link" data-a="untick" data-v="${x.n}">Untick</button>` : ''}</div>${now1 ? `<button class="link" data-a="tick" data-v="${x.n}">I know this already, tick it off</button>` : ''}</li>`; }).join('')}</ol></div>
     <div class="view" style="background:${backOf(p).bg}">${shopArt(p.back || p.id, p.who)}</div></div></section>
   ${lettersBand()}
@@ -591,6 +601,7 @@ function panel() {
 }
 // Redraw without moving the page or replaying animations, for taps that only change a tile.
 const repanel = () => { const p = $('#panel'), y = p.scrollTop; panel(); p.firstElementChild.classList.add('still'); p.scrollTop = y; };
+const redo = () => { const t = $('#typed'); if (t) ses.draft = t.value; repanel(); };
 const go = (stage) => { hush(); stopMic(); clearTimeout(nudgeT); ses = { ...ses, stage, i: 0, round: 0, phase: '', heard: '', draft: '', tries: 0, result: null, sel: null, items: null, error: '' }; bubble('them', ''); bubble('you', ''); mood('them', 'idle'); mood('you', 'idle'); panel(); if (stage === 2) { cue(); } };
 const roman = x => x.r && S.roman ? `<span class="tiny">${esc(x.r)}</span>` : '';
 const typebox = (ph, go) => `<form class="typed" data-f="typed"><input id="typed" autocomplete="off" autocapitalize="off" lang="${cur().code}" dir="auto" placeholder="${ph}" aria-label="${ph}" value="${esc(ses.draft)}"><button class="btn ghost">${go}</button></form>`;
@@ -601,7 +612,7 @@ const talkbar = (ph = 'Type what you\'d say') => `<div class="talk">${!talkOn() 
 function watch() {
   const s = getScene(ses.scene), q = ses.quiz;
   if (!ses.seen.length) return `<h2>${esc(s.title)}</h2><p>${M.sound ? 'You know these lines now. Listen to the whole thing go by.' : 'You know these lines now. Read the whole thing through.'}</p><div class="row foot"><button class="btn" data-a="play">Play the scene</button></div>`;
-  const list = `<ol class="lines">${ses.seen.map(i => { const x = s.lines[i]; return `<li class="${i % 2 ? 'me' : ''}"><button data-a="line" data-v="${i}"><b lang="${cur().code}" dir="auto">${esc(x.t)}</b>${roman(x)}${ses.shown?.includes(i) ? `<small>${esc(x.en)}</small>` : ''}</button></li>`; }).join('')}</ol>`;
+  const list = `<ol class="lines">${ses.seen.map(i => { const x = lineAt(s, i); return `<li class="${mineAt(i) ? 'me' : ''}"><button data-a="line" data-v="${i}"><b lang="${cur().code}" dir="auto">${esc(x.t)}</b>${roman(x)}${ses.shown?.includes(i) ? `<small>${esc(x.en)}</small>` : ''}</button></li>`; }).join('')}</ol>`;
   if (ses.phase === 'playing') return `<p class="soft">${M.sound ? 'Listening.' : 'Read along.'} Tap a line afterwards to see what it means.</p>${list}<div class="row foot"><button class="btn ghost" data-a="skip">Skip to the end</button></div>`;
   const x = q && s.lines[q.at];
   return `${q ? `<h3>${esc(s.who)} says this. What would you say back?</h3><div class="row">${snd(`<button class="play" data-a="qplay" aria-label="Hear it again">${PLAY}</button>`)}<b lang="${cur().code}" dir="auto">${esc(x.t)}</b></div>${q.opts.map(o => `<button class="opt ${q.pick.includes(o) ? (o === q.at + 1 ? 'right' : 'wrong') : ''}" data-a="pick" data-v="${o}" lang="${cur().code}" dir="auto">${esc(s.lines[o].t)}${roman(s.lines[o])}</button>`).join('')}` : ''}
@@ -609,14 +620,14 @@ function watch() {
 }
 async function playScene() {
   hush(); const s = getScene(ses.scene); ses.phase = 'playing'; ses.seen = []; ses.quiz = null; bubble('you', ''); let my;
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < (s.end ? 9 : 8); i++) {
     ses.seen.push(i); panel(); const p = $('#panel'); if (p) p.scrollTop = p.scrollHeight;
-    bubble(i % 2 ? 'them' : 'you', ''); mood(i % 2 ? 'them' : 'you', 'listen'); mood(i % 2 ? 'you' : 'them', 'idle');
-    if (!await speak(s.lines[i], i % 2 ? 'you' : 'them')) return; my = run; await sleep(260); if (my !== run) return;
+    const me = mineAt(i); bubble(me ? 'them' : 'you', ''); mood(me ? 'them' : 'you', 'listen'); mood(me ? 'you' : 'them', 'idle');
+    if (!await speak(lineAt(s, i), me ? 'you' : 'them')) return; my = run; await sleep(260); if (my !== run) return;
   }
   endWatch();
 }
-function endWatch() { hush(); mood('them', 'happy'); mood('you', 'idle'); const at = 2 * Math.floor(Math.random() * 4); ses.phase = 'done'; ses.seen = [0, 1, 2, 3, 4, 5, 6, 7]; ses.quiz = { at, pick: [], opts: shuffle([at + 1, ...shuffle([1, 3, 5, 7].filter(x => x !== at + 1)).slice(0, 2)]) }; panel(); }
+function endWatch() { hush(); mood('them', 'happy'); mood('you', 'idle'); const at = 2 * Math.floor(Math.random() * 4); ses.phase = 'done'; ses.seen = Array.from({ length: getScene(ses.scene).end ? 9 : 8 }, (_, i) => i); ses.quiz = { at, pick: [], opts: shuffle([at + 1, ...shuffle([1, 3, 5, 7].filter(x => x !== at + 1)).slice(0, 2)]) }; panel(); }
 
 // ---------- 2. reply: no script, then the same again with less time ----------
 let nudgeT;
@@ -624,15 +635,30 @@ const items = () => ses.items ??= [0, 1, 2, 3].map(i => { const s = getScene(ses
 const allowed = (r = ses.round) => { const p = pace(), t = p ? Math.max(8, Math.min(20, Math.round(p * 1.8))) : 15; return r ? Math.max(4, Math.round(t / 2)) : t; };
 const waited = () => { if (ses.t0 && !ses.wait) ses.wait = Math.max(.1, Math.round((Date.now() - ses.t0) / 100) / 10); };
 function reply() {
-  const it = items(), x = it[ses.i], r = ses.result;
-  if (ses.phase === 'between') return `<h2>Same again, but quicker</h2><p>${talkOn() ? `You'll ${M.sound ? 'hear' : 'get'} the same four. This time you've got ${allowed(1)} seconds to start talking, not ${allowed(0)}.` : `You'll get the same four, but nothing to choose from. Build each reply yourself, and try to get going within ${allowed(1)} seconds.`} It's the second go that makes it stick.</p><div class="row foot"><button class="btn" data-a="round2">Go</button><button class="btn ghost" data-a="talked">That'll do</button></div>`;
-  return `<div class="row" style="flex-wrap:nowrap">${r ? '' : `<svg class="clock" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/>${ses.phase === 'answer' ? `<circle class="run" style="--t:${allowed()}s" cx="24" cy="24" r="21"/>` : ''}</svg>`}<h2 style="font-size:26px">${esc(x.want)}</h2></div>
+  if (ses.phase === 'extra') return extraSay(); const it = items(), x = it[ses.i], r = ses.result;
+  if (ses.phase === 'between') return `<h2>Same again, but quicker</h2><p>${talkOn() ? `You'll ${M.sound ? 'hear' : 'get'} the same four. ${M.clock ? `This time you've got ${allowed(1)} seconds to start talking, not ${allowed(0)}.` : 'Try to start talking sooner this time.'}` : `You'll get the same four, but nothing to choose from. Build each reply yourself, and try to get going ${M.clock ? `within ${allowed(1)} seconds` : 'sooner this time'}.`} It's the second go that makes it stick.</p><div class="row foot"><button class="btn" data-a="round2">Go</button><button class="btn ghost" data-a="talked">That'll do</button></div>`;
+  return `<div class="row" style="flex-wrap:nowrap">${r || !M.clock ? '' : `<svg class="clock" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/>${ses.phase === 'answer' ? `<circle class="run" style="--t:${allowed()}s" cx="24" cy="24" r="21"/>` : ''}</svg>`}<h2 style="font-size:26px">${esc(x.want)}</h2></div>
+  ${M.clock && !r && !mine().told?.clock ? '<p class="soft">The ring is a rough guide to how long people wait for an answer. Nothing happens if it runs out. <button class="link" data-a="clockoff">Turn it off</button></p>' : ''}
   ${x.cue && !M.sound ? `<p><b lang="${cur().code}" dir="auto">${esc(x.cue.t)}</b>${roman(x.cue)}</p>` : x.cue ? `<div class="row"><button class="btn ghost" data-a="again">Hear ${esc(who())} again</button><button class="link" data-a="words">${ses.help ? esc(x.cue.t) + (x.cue.r && S.roman ? ` (${esc(x.cue.r)})` : '') : 'Show what was said'}</button></div>` : ''}
   ${ses.say && !r ? `<p role="status">${esc(ses.say)}</p>` : ''}${ses.busy ? '<p class="soft" role="status">Checking whether that would make sense<span class="dots"> <i></i><i></i><i></i></span></p>' : r ? `<div class="verdict"><h3 class="${r.ok ? 'ok' : 'nr'}">${r.ok ? 'They\'d understand you' : r.shown ? 'Here\'s one way to say it' : r.sure ? 'That means something else' : 'Nearly. Have another go.'}</h3>${r.said ? `<p class="soft" dir="auto">You: ${esc(r.said)}</p>` : ''}${r.note ? `<p>${esc(r.note)}</p>` : ''}
     ${r.ok || r.shown ? `<div class="say" lang="${cur().code}" dir="auto" style="font-size:25px">${esc(x.t)}</div><p>${roman(x)}</p>` : r.sel ? `<p>${ses.sel?.kind === 'build' ? partway() : 'Read what they said again. What are they after?'}</p>` : `<p>It starts: <b lang="${cur().code}" dir="auto">${esc(start(x.t))}</b></p>`}</div>` : ''}
   ${r && (r.ok || r.shown) ? `<div class="row foot"><button class="btn" data-a="next">${ses.i < it.length - 1 ? 'Next' : !ses.round ? 'Carry on' : 'Finish'}</button>${snd('<button class="btn ghost" data-a="hear">Hear it</button>')}${r.said && !r.ok && !r.sel && !r.sure && !r.judged ? '<button class="link" data-a="mineline">Mine did the job</button>' : ''}</div>` : ses.busy ? '' : (talkOn() ? talkbar() : selHTML(x, !ses.round ? 'pick' : 'build')) + `<div class="row"><button class="link" data-a="reveal">I don't know this one</button>${talkOn() ? '<button class="link" data-a="notalk">I can\'t talk right now</button>' : ''}</div>`}`;
 }
 const start = t => /^(ja|zh)$/.test(S.lang) ? t.slice(0, Math.ceil(t.length / 3)) + '...' : t.split(' ').slice(0, Math.max(1, Math.ceil(t.split(' ').length / 3))).join(' ') + '...';
+// After the last line they say one more thing. First time round it's their answer to your question. Second time it's something you weren't expecting.
+function extra() {
+  const s = getScene(ses.scene), x = ses.round ? s.turn : s.end; if (!x) return false;
+  const opts = ses.round ? [{ t: x.en, ok: 1 }, { t: s.lines[x.j * 2].en }, { t: x.not }] : x.a.map((t, n) => ({ t, ok: !n })); hush(); clearTimeout(nudgeT);
+  ses.phase = 'extra'; ses.result = null; ses.more = { bad: [], ok: false, words: !M.sound, opts: shuffle(opts) }; bubble('you', ''); bubble('them', ''); mood('you', 'listen'); mood('them', 'idle'); panel(); sayMore(); return true;
+}
+const moreLine = () => { const s = getScene(ses.scene); return ses.round ? s.turn : s.end; };
+const sayMore = slow => { const q = ses.more, hid = M.sound && !q.words && !q.ok; if (hid) bubble('them', '<span class="dots"><i></i><i></i><i></i></span>'); speak(moreLine(), 'them', { slow, quiet: hid }); };
+function extraSay() {
+  const q = ses.more, x = moreLine(), hid = M.sound && !q.words && !q.ok;
+  return `<h2>${ses.round ? 'Now something different' : esc(x.q)}</h2><p>${ses.round ? `Same place, but ${esc(who())} doesn't say what you're used to. What was it?` : `${esc(who())} answers you.`}</p>
+  ${hid ? '' : `<p><b lang="${cur().code}" dir="auto">${esc(x.t)}</b>${roman(x)}${q.ok ? `<span class="tiny">${esc(x.en)}</span>` : ''}</p>`}<div class="row">${snd('<button class="btn ghost" data-a="more1">Hear it</button><button class="btn ghost" data-a="more2">Slower</button>')}${hid ? '<button class="link" data-a="morewords">Show me the words</button>' : ''}</div>
+  ${q.bad.length && !q.ok ? '<p class="near" role="status">Not that one. Listen again.</p>' : ''}<div class="stack">${q.opts.map((o, i) => `<button class="opt ${q.ok && o.ok ? 'right' : q.bad.includes(i) ? 'wrong' : ''}" data-a="more" data-v="${i}" ${q.ok || q.bad.includes(i) ? 'disabled' : ''}>${esc(o.t)}</button>`).join('')}</div>${q.ok ? `<p class="yes" role="status">That's it.</p><div class="foot"><button class="btn" data-a="moredone">${ses.round ? 'Finish' : 'Carry on'}</button></div>` : ''}`;
+}
 async function cue() {
   clearTimeout(nudgeT); const x = items()[ses.i]; if (!x) return; ses.phase = 'cue'; ses.help = false; ses.say = ''; ses.asks = 0; ses.result = null; ses.heard = ''; ses.draft = ''; ses.tries = 0; ses.sel = null; bubble('you', ''); mood('you', 'idle'); mood('them', 'idle'); panel();
   if (x.cue) { if (M.sound) bubble('them', '<span class="dots"><i></i><i></i><i></i></span>'); if (!await speak(x.cue, 'them', { quiet: M.sound })) return; }
@@ -666,7 +692,7 @@ function chat() {
   const s = getScene(ses.scene), last = [...ses.chat].reverse().find(c => c.who === 'them');
   if (!sample && !asked) return `<p class="soft" role="status">Getting ${esc(s.who)}<span class="dots"> <i></i><i></i><i></i></span></p>`;
   if (!sample && OWN) return `<h2>${esc(s.who)} can't go off script yet</h2>${invite(`Chats with no script need Claude to play ${esc(s.who)}, using your own Claude account.`)}<div class="row"><button class="btn ghost" data-a="home">Back to the street</button></div>`;
-  if (!sample) return `<h2>The open chat isn't available here</h2><p>It needs Claude to play ${esc(s.who)}, and this view can't reach it. Another quick round of replies is the next best thing.</p><div class="row"><button class="btn" data-a="stage" data-v="2">Do another round</button><button class="btn ghost" data-a="home">Back to the street</button></div>`;
+  if (!sample) return `<h2>The open chat isn't available here</h2><p>It needs Claude to play ${esc(s.who)}, and this view can't reach it. Another quick round of replies is the next best thing.</p><div class="row"><button class="btn" data-a="stage" data-v="2">Do it again</button><button class="btn ghost" data-a="home">Back to the street</button></div>`;
   if (!ses.chat.length && !ses.busy && !ses.error) return `<h2>${s.exam ? `The end of stage ${s.exam}` : 'Now have the real thing'}</h2><p>${s.exam ? `You haven't practised this one. ${esc(s.who)} is ${esc(s.role)}. ${esc(s.rule)}` : `${esc(s.who)} won't stick to the script this time, and you don't have to either.${s.unit ? ' See if you can use what you\'ve just learned.' : ''}`} Get these done however you like:</p><ul class="goals">${s.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ul><div class="row foot"><button class="btn" data-a="begin">${talkOn() ? 'Start talking' : 'Start the chat'}</button></div>`;
   return `<ul class="goals">${s.goals.map((g, i) => `<li class="${ses.goals[i] ? 'done' : ''}">${esc(g)}</li>`).join('')}</ul>
   ${last ? `<div class="row">${snd('<button class="btn ghost" data-a="lasthear">Hear it again</button><button class="btn ghost" data-a="lastslow">Slower</button>')}${ses.help ? '' : '<button class="link" data-a="en">What did that mean?</button>'}</div>${ses.help ? `<p>${esc(last.en)}</p>` : ''}${last.r && S.roman ? `<p class="soft">${esc(last.r)}</p>` : ''}` : ''}
@@ -749,6 +775,7 @@ function settings() {
   <label>Points to aim for each day<select id="setgoal">${[[150, '150, a quick go'], [300, '300, a lesson or two'], [600, '600, a proper session']].map(([v, t]) => `<option value="${v}" ${target() === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
   <label class="check"><input type="checkbox" id="setfx" ${M.fx ? 'checked' : ''}>Sounds when you get things right or wrong</label>
   <label class="check"><input type="checkbox" id="setbuzz" ${M.buzz ? 'checked' : ''}>Buzz the phone too</label>
+  <label class="check"><input type="checkbox" id="setclock" ${M.clock ? 'checked' : ''}>Show the clock in conversations</label>
   <label class="check"><input type="checkbox" id="setroman" ${S.roman ? 'checked' : ''}>Show how it sounds in our letters</label>
   <p class="soft">The phrases were written by Claude and haven't been checked by native speakers.${OWN ? ' When you use the microphone, the recording goes to Natter\'s server to be turned into words, and it isn\'t kept. Listening uses NVIDIA\'s Parakeet (CC BY 4.0), Whisper, SenseVoice and Omnilingual ASR.' : ''}</p><div class="row"><button class="btn">Save</button></div></form>`; dlg.showModal();
 }
@@ -901,12 +928,14 @@ function enter() {
 // A test done with tiles gets some that don't belong.
 function extras(s) { const cs = chunks(s.x), had = new Set(cs.map(c => norm(c.t))); return shuffle(ses.steps.filter(o => o !== s).flatMap(o => chunks(o.x))).filter(c => !had.has(norm(c.t)) && had.add(norm(c.t))).slice(0, Math.max(3, Math.ceil(cs.length / 2))); }
 function play1(slow) {
-  const s = step(), k = kind(s), q = ses.q; if (['idea', 'tale', 'letters'].includes(k) || ['skim', 'word', 'build'].includes(k) && !q.ok || k === 'make' && (s.free || !q.ok && !q.shown)) return;
+  const s = step(), k = kind(s), q = ses.q; const quiet = hush1(s), theirs = () => { if (quiet) bubble('them', '<span class="dots"><i></i><i></i><i></i></span>'); return void speak(s.cue, 'them', { slow, quiet }); };
+  if (s.cue && !q.ok && !q.shown && !q.gave && !q.said && (k === 'fit' || k === 'make' || k === 'build' && (s.test || s.blind) || k === 'say' && s.blind)) return theirs();
+  if (['idea', 'tale', 'letters'].includes(k) || ['skim', 'word', 'build'].includes(k) && !q.ok || k === 'make' && (s.free || !q.ok && !q.shown)) return;
   if (k === 'ask') { if (s.x && M.sound && (s.ear || q.ok)) { hush(); voice(s.x.t, { slow }); } return; }
   if (k === 'say' && s.blind && !q.shown && !q.said) return;
   if (k === 'when' && !q.cued) { q.cued = 1; return void speak(s.cue, 'them').then(ok => ok && step() === s && speak(s.x, 'you')); }
-  if (k === 'fit' && !q.ok) return speak(s.cue, 'them', { slow });
-  speak(s.x, k === 'mean' || k === 'hear' || k === 'meet' ? 'them' : 'you', { slow, quiet: k === 'mean' && s.ear && M.sound && !q.ok && !q.shown, ours: !s.x.claude });
+  if (k === 'fit' && !q.ok) return theirs();
+  speak(s.x, k === 'mean' || k === 'hear' || k === 'meet' ? 'them' : 'you', { slow, quiet: quiet || k === 'mean' && s.ear && M.sound && !q.ok && !q.shown, ours: !s.x.claude });
 }
 const LN = () => `lang="${cur().code}" dir="auto"`, RTL = () => `dir="${S.lang === 'ar' ? 'rtl' : 'ltr'}"`;
 const big = x => `<div class="say" ${LN()}>${esc(x.t)}</div>${roman(x)}`;
@@ -932,8 +961,8 @@ const STEP = {
   line: s => `<p class="soft">${esc(ses.lesson < 11 ? 'This is what you\'d say' : 'Here it is again')}</p><h2>${esc(s.x.en)}</h2>${inter(s.x, { fresh: true })}<p class="soft">${chunks(s.x).some(c => c.en && !knownWord(c)) ? 'Words with a line under them are new. ' : ''}${M.sound ? 'Tap a word to hear it on its own.' : ''}</p>${ears()}${foot('Got it')}`,
   when: s => `${cueBox(s)}<p class="soft">${s.was ? `You've been saying <b ${LN()}>${esc(s.was.t)}</b> Here's the whole thing.` : 'All you need to say back is'}</p><h2>${esc(s.x.en)}</h2>${inter(s.x, { fresh: true })}${ears()}${foot('Got it')}`,
   build: (s, q) => { const cs = [...chunks(s.x), ...(q.more || [])], tile = (t, a, v, off) => `<button class="tile" data-a="${a}" data-v="${v}" ${off ? 'disabled' : ''}><span lang="${cur().code}">${esc(cs[t].t)}</span>${roman(cs[t])}</button>`;
-    return `${s.from ? `<p class="soft">You know <b ${LN()}>${esc(s.from.t)}</b> Now swap a bit.</p>` : `<p class="soft">${s.test ? `${ses.i + 1} of ${ses.steps.length}. Not all of these belong` : 'Put it together'}</p>${s.test && s.cue ? cueBox(s) : ''}`}<h2>${esc(s.ask && !q.ok ? s.ask : s.x.en)}</h2>${msg(q)}${q.ok ? inter(s.x) + good(q.way2 ? 'That works too. This is how we had it.' : right()) + foot() : q.gave ? `${big(s.x)}<p class="means">${esc(s.x.en)}</p>` + foot() : `<div class="slot" ${RTL()} aria-label="Your line so far">${q.put.map((t, i) => tile(t, 'untile', i)).join('') || '<span class="soft">Tap the words in order</span>'}</div><div class="tiles" ${RTL()}>${q.tiles.map(t => tile(t, 'tile', t, q.put.includes(t))).join('')}</div><div class="foot"><button class="btn" data-a="chk" ${q.put.length ? '' : 'disabled'}>Check</button></div>`}`; },
-  hear: (s, q) => `<h2>${esc(who())} says this. What does it mean?</h2>${inter(s.x, { hide: !q.ok })}${q.ok ? '' : ears()}${msg(q)}${s.opts.map((o, i) => `<button class="opt ${q.ok && o.t === s.x.t ? 'right' : q.bad.includes(i) ? 'wrong' : ''}" data-a="opt" data-v="${i}" ${q.ok || q.bad.includes(i) ? 'disabled' : ''}>${esc(o.en)}</button>`).join('')}${q.ok ? good(right()) + foot(ses.steps[ses.i + 1]?.k === 'fit' ? 'What do I say back?' : undefined) : ''}`,
+    return `${s.from ? `<p class="soft">You know <b ${LN()}>${esc(s.from.t)}</b> Now swap a bit.</p>` : `<p class="soft">${s.test ? `${ses.i + 1} of ${ses.steps.length}. Not all of these belong` : 'Put it together'}</p>${(s.test || s.blind) && s.cue ? cueBox(s) : ''}`}<h2>${esc(s.ask && !q.ok ? s.ask : s.x.en)}</h2>${msg(q)}${q.ok ? inter(s.x) + good(q.way2 ? 'That works too. This is how we had it.' : right()) + foot() : q.gave ? `${big(s.x)}<p class="means">${esc(s.x.en)}</p>` + foot() : `<div class="slot" ${RTL()} aria-label="Your line so far">${q.put.map((t, i) => tile(t, 'untile', i)).join('') || '<span class="soft">Tap the words in order</span>'}</div><div class="tiles" ${RTL()}>${q.tiles.map(t => tile(t, 'tile', t, q.put.includes(t))).join('')}</div><div class="foot"><button class="btn" data-a="chk" ${q.put.length ? '' : 'disabled'}>Check</button></div>`}`; },
+  hear: (s, q) => `<h2>${hush1(s) ? `What does ${esc(who())} say?` : `${esc(who())} says this. What does it mean?`}</h2>${hush1(s) ? '' : inter(s.x, { hide: !q.ok })}${q.ok ? '' : ears()}${hush1(s) ? '<div><button class="link" data-a="cuewords">Show me the words</button></div>' : ''}${msg(q)}${s.opts.map((o, i) => `<button class="opt ${q.ok && o.t === s.x.t ? 'right' : q.bad.includes(i) ? 'wrong' : ''}" data-a="opt" data-v="${i}" ${q.ok || q.bad.includes(i) ? 'disabled' : ''}>${esc(o.en)}</button>`).join('')}${q.ok ? good(right()) + foot(ses.steps[ses.i + 1]?.k === 'fit' ? 'What do I say back?' : undefined) : ''}`,
   fit: (s, q) => `${cueBox(s)}<h2>What would you say back?</h2>${msg(q)}${optList(s, q)}${q.ok ? good(`${right()} You said: ${esc(s.x.en)}`) + foot() : ''}`,
 };
 const talelist = xs => `<ol class="lines">${xs.map((x, i) => `<li><button data-a="tl" data-v="${i}"><b ${LN()}>${esc(x.t)}</b>${ses.q.open?.includes(i) ? `<small>${esc(x.en)}</small>` : ''}</button></li>`).join('')}</ol>`;
@@ -969,7 +998,11 @@ async function playTale() {
   for (let n = 0; n < s.xs.length; n++) { q.seen = n + 1; repanel(); const p = $('#panel'); if (p) p.scrollTop = p.scrollHeight; if (!await speak(s.xs[n], 'them', { quiet: s.stage > 2 })) return; const my = run; await sleep(240); if (my !== run || step() !== s) return; }
   q.on = 0; q.done = true; panel();
 }
-const cueBox = s => getScene(ses.scene)?.stage > 2 && !ses.q.cueen && M.sound ? `<div class="cue"><p class="soft">${esc(who())} says</p><b ${LN()}>${esc(s.cue.t)}</b><div><button class="link" data-a="cueen">What does that mean?</button></div></div>` : `<div class="cue"><p class="soft">${ses.scene === 'brush' ? 'They say' : `${esc(who())} says`}</p><b>${esc(s.cue.en)}</b><span ${LN()}>${esc(s.cue.t)}</span>${roman(s.cue)}</div>`;
+// With the sound on, what they say stays hidden until it's been answered or they ask for the words.
+const hush1 = s => { const k = kind(s), q = ses.q; return M.sound && !q.words && !q.ok && !q.shown && !q.gave && (k === 'hear' || !!s.cue && k !== 'when'); };
+const cueBox = s => { const q = ses.q, name = ses.scene === 'brush' ? 'They say' : `${esc(who())} says`, hear = snd('<button class="btn ghost" data-a="cueplay">Hear it</button><button class="btn ghost" data-a="cueslow">Slower</button>');
+  if (hush1(s)) return `<div class="cue"><p class="soft">${name}</p><div class="row">${hear}<button class="link" data-a="cuewords">Show me the words</button></div></div>`;
+  const en = kind(s) === 'when' || q.ok || q.shown || q.gave || q.cueen; return `<div class="cue"><p class="soft">${name}</p>${en ? `<b>${esc(s.cue.en)}</b><span ${LN()}>${esc(s.cue.t)}</span>${roman(s.cue)}` : `<b ${LN()}>${esc(s.cue.t)}</b>${roman(s.cue)}<div class="row">${hear}<button class="link" data-a="cueen">What does that mean?</button></div>`}</div>`; };
 const optList = (s, q) => `<div class="stack">${s.opts.map((o, i) => `<button class="opt ${q.ok && o.t === s.x.t ? 'right' : q.bad.includes(i) ? 'wrong' : ''}" data-a="opt" data-v="${i}" ${q.ok || q.bad.includes(i) ? 'disabled' : ''} ${LN()}>${esc(o.t)}${roman(o)}</button>`).join('')}</div>`;
 const steps = () => STEP[kind(step())](step(), ses.q, step().x);
 // Anything you got wrong comes round once more before the lesson ends.
@@ -987,7 +1020,7 @@ const loosely = Mark.loosely;
 // Everything the app knows in this language, for working out what somebody's words mean.
 let knownKey = '', knownAll = []; const corpus = () => { const key = `${S.lang}:${every().length}:${mine().own.length}:${S.name}`; if (key !== knownKey) { knownKey = key; knownAll = [...every(), ...mine().own].flatMap(p => { const g = getScene(p.id) || p; return [...g.lines, ...(g.teach || []), ...(g.short || []), ...(g.show || []), ...(g.swap || []), ...(g.story || [])]; }).concat(nums()); } return knownAll; };
 // What they said against the line, and against any shorter answer that suits the same moment. See mark.js.
-const weigh = (text, x, also = [], order = false) => { const v = Mark.weigh(text, x, { all: corpus, also, order }); if (/\d/.test(text) && v.score < .9 && !v.sure) { const d = match(text, inDigits(x)); if (d > v.score) return { ...v, score: d, sure: '', note: '' }; } return v; };
+const weigh = (text, x, also = [], order = false) => { const v = Mark.weigh(text, x, { all: corpus, also, order, typed: !ses.spoke }); if (/\d/.test(text) && v.score < .9 && !v.sure) { const d = match(text, inDigits(x)); if (d > v.score) return { ...v, score: d, sure: '', note: '' }; } return v; };
 const PASSMARK = .74, shortOf = (g, j) => (g?.short || []).filter(y => y.j === j).map(slim);
 const nums = () => typeof numbersOf === 'function' ? numbersOf(S.lang) : [];
 const DIG = { ten: '10', twelve: '12', three: '3' };
@@ -1066,7 +1099,8 @@ const A = {
     const s = step(), q = ses.q, o = s.opts[v]; if (q.ok || q.bad.includes(+v)) return; talked(); ses.asked = ses.asked || {}; if (!(ses.i in ses.asked)) ses.asked[ses.i] = o.ok ? 1 : 0; mood('them', o.ok ? 'happy' : 'confused'); chime(o.ok);
     if (o.ok) { q.ok = true; q.msg = ''; reward(q.bad.length ? 1 : s.again ? 4 : 10); } else { q.bad.push(+v); q.msg = 'Not that one.'; if (!s.again && !q.sent) { q.sent = 1; ses.steps.push({ ...s, again: 1 }); } } settle(); if (o.ok) play1();
   },
-  tale: () => playTale(), taleend: () => { hush(); ses.q.on = 0; ses.q.done = true; panel(); }, look: () => { ses.q.look = 1; repanel(); }, cueen: () => { ses.q.cueen = 1; repanel(); },
+  tale: () => playTale(), taleend: () => { hush(); ses.q.on = 0; ses.q.done = true; panel(); }, look: () => { ses.q.look = 1; repanel(); }, cueen: () => { ses.q.cueen = 1; redo(); }, cuewords: () => { const s = step(), x = s.cue || s.x; note('words', { t: x.t }); ses.q.words = 1; bubble('them', ''); redo(); },
+  cueplay: () => speak(step().cue, 'them', { quiet: hush1(step()) }), cueslow: () => { const s = step(); note('slow', { t: s.cue.t }); speak(s.cue, 'them', { slow: true, quiet: hush1(s) }); },
   tl: v => { const s = step(), q = ses.q; if (!s?.xs || q.on) return; q.open = [...new Set([...(q.open || []), +v])]; if (s.k !== 'idea') repanel(); speak(s.xs[v], s.k === 'idea' ? 'you' : 'them'); },
   mineok: () => { const s = step(), q = ses.q; q.ok = true; q.own = 1; if (s.test) { (ses.asked ??= {})[ses.i] = 'own'; note('make', { t: s.x.t, want: s.ask, said: q.said, ok: true, how: 'judged it themselves' }); talked(); ses.i++; return enter(); } note('make', { t: s.x.t, want: s.ask, said: q.said, ok: true, how: 'judged it themselves' }); talked(); ses.asked = ses.asked || {}; ses.asked[ses.i] ??= 'own'; chime(); reward(5); ses.i++; enter(); },
   minenot: () => { const s = step(); result(false, s.x, ses.q.said, 'make'); ses.i++; enter(); },
@@ -1112,14 +1146,21 @@ const A = {
   },
   replyWith: v => { const h = ses.chat.findLast(c => c.who === 'them')?.help[v]; if (h) answer(h.t, true); }, gloss: () => { ses.gloss = true; ses.draft = $('#typed')?.value || ''; repanel(); },
   play: playScene, skip: endWatch, stage: v => go(+v),
-  line: v => { ses.shown = [...new Set([...(ses.shown || []), +v])]; if (ses.phase !== 'playing') { panel(); speak(getScene(ses.scene).lines[v], v % 2 ? 'you' : 'them'); } },
+  line: v => { ses.shown = [...new Set([...(ses.shown || []), +v])]; if (ses.phase !== 'playing') { panel(); speak(lineAt(getScene(ses.scene), +v), mineAt(+v) ? 'you' : 'them'); } },
   qplay: () => speak(getScene(ses.scene).lines[ses.quiz.at]),
   pick: v => { const q = ses.quiz, ok = +v === q.at + 1; if (!q.pick.includes(+v)) q.pick.push(+v); const y = $('#panel').scrollTop; panel(); $('#panel').scrollTop = y; chime(ok); mood('them', ok ? 'happy' : 'confused'); if (ok) speak(getScene(ses.scene).lines[+v], 'you'); },
   hear: () => speak(items()[ses.i], 'you'),
+  clockoff: () => { M.clock = false; told('clock'); try { localStorage.setItem('natter.mode', JSON.stringify(M)); } catch {} redo(); toast('No more clock. You can turn it back on in Settings.'); },
   next: () => {
-    hush();
+    hush(); told('clock');
     if (ses.i < items().length - 1) { nextItem(); return void cue(); }
-    if (!ses.round) { ses.phase = 'between'; ses.result = null; bubble('them', ''); bubble('you', ''); panel(); } else lessonDone();
+    if (!extra()) A.moredone();
+  },
+  moredone: () => { hush(); if (!ses.round) { ses.phase = 'between'; ses.result = null; bubble('them', ''); bubble('you', ''); panel(); } else lessonDone(); },
+  more1: () => sayMore(), more2: () => { note('slow', { t: moreLine().t }); sayMore(true); }, morewords: () => { note('words', { t: moreLine().t }); ses.more.words = true; bubble('them', ''); repanel(); },
+  more: v => {
+    const q = ses.more, o = q.opts[v], x = moreLine(); if (q.ok || q.bad.includes(+v)) return; note('hear', { t: x.t, want: x.en, said: o.t, ok: !!o.ok && !q.bad.length }); talked(); chime(!!o.ok); mood('them', o.ok ? 'happy' : 'confused');
+    if (o.ok) { q.ok = true; reward(q.bad.length ? 1 : 10); } else q.bad.push(+v); repanel(); if (o.ok) { bubble('them', `<span lang="${cur().code}">${esc(x.t)}</span>`); $('.foot')?.firstElementChild.focus({ preventScroll: true }); $('.foot')?.scrollIntoView({ block: 'nearest' }); } else sayMore();
   },
   round2: () => { ses.round = 1; ses.i = 0; cue(); },
   again: () => { const x = items()[ses.i]; speak(x.cue, 'them', { quiet: !ses.help, slow: ses.tries > 0 }); }, words: () => { if (!ses.help) note('words', { t: items()[ses.i].cue.t }); ses.help = true; const t = $('#typed'); if (t) ses.draft = t.value; panel(); },
@@ -1138,10 +1179,10 @@ const A = {
   link: () => OWN?.link(), remic: () => { refused = ''; earOff = false; earBad = 0; srOff = !SR; srQuiet = 0; dictOff = false; delete dictBad[S.lang]; if (hasMic()) { repanel(); A.mic(); } },
   mic: () => {
     if (rec || dictOn) return stopMic(); const b = $('#mic'), h = $('#heard'); b.classList.add('on'); h.textContent = IPHONE ? 'Getting the microphone ready...' : 'Listening...'; mood('them', 'listen'); clearTimeout(nudgeT); waited(); const at = ses, was = ses.i;
-    listen(t => { const e = $('#heard'); if (e) e.textContent = t; $('#mic')?.classList.toggle('busy', /^Working out/.test(t)); }, (text, err) => {
+    ses.spoke = true; listen(t => { const e = $('#heard'); if (e) e.textContent = t; $('#mic')?.classList.toggle('busy', /^Working out/.test(t)); }, (text, err) => {
       if (at !== ses && (at.view !== ses.view || at.scene !== ses.scene) || at.i !== was) return; $('#mic')?.classList.remove('on', 'busy');
       if (!text) { const m = micSays(err); toast(m); if (!hasMic()) panel(); else { if (srQuiet > 1 && ses.view === 'steps') repanel(); if ($('#heard')) $('#heard').textContent = m; } return; }
-      said(text);
+      said(text, true);
     }, ses.view === 'steps' ? (step().free ? null : t => sayScore(t, step().x)) : ses.stage === 2 ? t => { const x = items()[ses.i]; return weigh(t, x, x.also, !getScene(ses.scene)?.unit).score; } : null);
   },
   begin: () => { ses.chat = []; ses.goals = []; ses.turns = 0; ses.picked = 0; ses.over = false; turn(); }, retry: turn, stuck: () => { if (!ses.stuck) { ses.helps = (ses.helps || 0) + 1; note('stuck', { t: ses.chat.findLast(c => c.who === 'them')?.t || '' }); } ses.stuck = true; ses.draft = $('#typed')?.value || ''; panel(); },
@@ -1153,7 +1194,8 @@ const A = {
   brush: () => { const d = due(); drill(d.length ? d : Object.values(mine().bank).sort((a, b) => a.due - b.due)); },
 };
 let sayT;
-function said(text) {
+function said(text, spoke = false) {
+  ses.spoke = spoke;
   if (ses.view === 'steps') return stepSaid(text);
   if (ses.stage === 3) return answer(text); judge(text);
 }
@@ -1166,7 +1208,7 @@ document.addEventListener('submit', e => {
   if (f === 'own') { const t = $('#ownbox').value.trim(); if (t && !ses.busy) build(t); else $('#ownbox').focus(); }
   if (f === 'coach') { const t = $('#tell').value.trim(); if (t && !coaching) { ses.tell = t; coachUp(t); } else $('#tell').focus(); }
   if (f === 'move') unpack($('#theirs').value).then(o => { S = merge(S, o); save(); dlg.close(); toast('Your progress is here.'); ses = fresh(); withPlaces(home); }, () => move('That doesn\'t look like all of it. Copy the whole thing and try again.'));
-  if (f === 'settings') { S.name = $('#setname').value.trim(); mine().know = +$('#know').value; S.about = $('#setabout')?.value.trim() ?? S.about; if ((ear || S.speak || 'own') !== $('#setvoice').value) { S.speak = $('#setvoice').value; ear = ''; try { localStorage.removeItem('natter.ear'); } catch {} } S.goal = +$('#setgoal').value; M.fx = $('#setfx').checked; M.buzz = $('#setbuzz').checked; try { localStorage.setItem('natter.mode', JSON.stringify(M)); } catch {} S.roman = $('#setroman').checked; save(); if (ses.view === 'home') home(); }
+  if (f === 'settings') { S.name = $('#setname').value.trim(); mine().know = +$('#know').value; S.about = $('#setabout')?.value.trim() ?? S.about; if ((ear || S.speak || 'own') !== $('#setvoice').value) { S.speak = $('#setvoice').value; ear = ''; try { localStorage.removeItem('natter.ear'); } catch {} } S.goal = +$('#setgoal').value; M.fx = $('#setfx').checked; M.buzz = $('#setbuzz').checked; M.clock = $('#setclock').checked; try { localStorage.setItem('natter.mode', JSON.stringify(M)); } catch {} S.roman = $('#setroman').checked; save(); if (ses.view === 'home') home(); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ses.view !== 'home' && !dlg.open) A.home(); });
 

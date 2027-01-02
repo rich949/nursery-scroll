@@ -157,6 +157,8 @@ const Mark = (() => {
     if (!note && !sure && score >= .7 && lost.length === 1) note = `You left out ${quote(lost[0].en)}, but they'd follow you.`;
     else if (!note && !sure && lost.length) note = `I was listening for ${quote((lost.find(t => !t.m.want) || lost[0]).en)}.`;
     else if (!note && !sure && slip && score >= .7 && o.typed) note = `Close. Here it's "${bareWord(x.t.split(' ').find(w => canon(w) === slip.t.w) || slip.t.w)}".`;
+    // Said out loud, a word one letter off is as likely the listener's slip as theirs. Typed, it's a different word.
+    if (!o.typed && letters >= .88 && !['not', 'number', 'who'].includes(sure) && (sure === 'word' && clash && near(clash.s.w, clash.t.w) >= .6 || !sure && lost.length === 1 && T.length > 2)) { sure = ''; swap = null; score = letters; note = clash ? `I heard ${quoteT(clash.s.w, said)}. Here it's ${quoteT(clash.t.w, x.t)}.` : ''; }
     if (blur && !sure && !swap && letters >= (lang === 'cy' ? .74 : .85)) { score = letters; note = ''; } // listeners run words together, the Welsh one most of all
     const order = !gone.length && !extra.length;
     return { score, sure, note, cover, letters, swap: !!swap, full: order && !slip && !T.some(t => t.syn), ...(order && letters < .9 ? { order: 1 } : {}) };
